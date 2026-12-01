@@ -23,7 +23,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent / "landing"
 DOMINIO = "https://consonaapp.com"
 IDIOMAS = ["es", "ca", "en"]
-ACTUALIZACION = {"es": "30 de octubre de 2026", "ca": "30 d’octubre de 2026", "en": "30 October 2026"}
+ACTUALIZACION = {"es": "1 de diciembre de 2026", "ca": "1 de desembre de 2026", "en": "1 December 2026"}
 
 # --- Rutas -------------------------------------------------------------------
 
@@ -151,13 +151,15 @@ PRIVACIDAD = {
 
       <h2>Qué datos tratamos</h2>
       <p>Si te apuntas en el formulario: tu dirección de correo, el idioma de la página y la fecha y hora en que te apuntaste. No te pedimos el nombre. Si nos escribes, también tu correo y el contenido del mensaje.</p>
-      <p>Para evitar abusos, los formularios guardan una huella cifrada de la dirección IP desde la que se envían y la borran en 24 horas. La portada lee el idioma configurado en tu navegador para mostrarte la web en castellano, catalán o inglés, y no lo guarda. Esta web no usa cookies, analítica ni recursos de terceros.</p>
+      <p>Para evitar abusos, los formularios guardan una huella cifrada de la dirección IP desde la que se envían y la borran en 24 horas. La portada lee el idioma configurado en tu navegador para mostrarte la web en castellano, catalán o inglés, y no lo guarda. Esta web no usa cookies, analítica ni recursos de terceros. Como cualquier servidor web, el de esta web registra cada visita: la dirección IP, la página pedida, la fecha y la hora, y datos técnicos del navegador. Esos registros se borran en 48 horas como máximo y no se usan para analizar las visitas.</p>
 
       <h2>Para qué</h2>
       <p>Para enviarte un único aviso cuando abra el piloto de Consona y para responder a lo que nos preguntes. No enviaremos publicidad ni cederemos tu correo a nadie.</p>
+      <p>Los registros del servidor y la huella de la IP de los formularios sirven para mantener la web en funcionamiento y protegerla de abusos y ataques.</p>
 
       <h2>Base jurídica</h2>
       <p>Tu consentimiento (artículo 6.1.a del RGPD), que das al marcar la casilla del formulario. Puedes retirarlo en cualquier momento con el <a href="{baja}">formulario de baja</a> o escribiendo a hola@consonaapp.com.</p>
+      <p>Para los registros del servidor y la huella de la IP, nuestro interés legítimo en mantener la web segura (artículo 6.1.f del RGPD). Puedes oponerte escribiendo a hola@consonaapp.com.</p>
 
       <h2>Edad</h2>
       <p>El piloto es solo para personas de 18 años o más, y el formulario te pide confirmarlo. Si eres menor de edad, no te apuntes; si lo haces, borraremos tus datos.</p>
@@ -167,6 +169,7 @@ PRIVACIDAD = {
 
       <h2>Cuánto tiempo</h2>
       <p>Conservamos tu correo hasta enviarte el aviso de apertura del piloto o hasta que te des de baja, lo que ocurra antes. Después lo eliminamos.</p>
+      <p>Los registros del servidor, 48 horas como máximo. La huella de la IP de los formularios, 24 horas.</p>
 
       <h2>Quién más interviene</h2>
       <p>Dos proveedores tratan datos por cuenta del responsable, solo para prestar su servicio:</p>
@@ -190,13 +193,15 @@ PRIVACIDAD = {
 
       <h2>Quines dades tractem</h2>
       <p>Si t’apuntes al formulari: la teva adreça de correu, l’idioma de la pàgina i la data i l’hora en què t’hi vas apuntar. No et demanem el nom. Si ens escrius, també el teu correu i el contingut del missatge.</p>
-      <p>Per evitar abusos, els formularis desen una empremta xifrada de l’adreça IP des de la qual s’envien i l’esborren en 24 hores. La portada llegeix l’idioma configurat al teu navegador per mostrar-te el web en castellà, català o anglès, i no el desa. Aquest web no fa servir galetes, analítica ni recursos de tercers.</p>
+      <p>Per evitar abusos, els formularis desen una empremta xifrada de l’adreça IP des de la qual s’envien i l’esborren en 24 hores. La portada llegeix l’idioma configurat al teu navegador per mostrar-te el web en castellà, català o anglès, i no el desa. Aquest web no fa servir galetes, analítica ni recursos de tercers. Com qualsevol servidor web, el d’aquest web registra cada visita: l’adreça IP, la pàgina demanada, la data i l’hora, i dades tècniques del navegador. Aquests registres s’esborren en 48 hores com a màxim i no es fan servir per analitzar les visites.</p>
 
       <h2>Per a què</h2>
       <p>Per enviar-te un únic avís quan obri el pilot de Consona i per respondre al que ens preguntis. No enviarem publicitat ni cedirem el teu correu a ningú.</p>
+      <p>Els registres del servidor i l’empremta de la IP dels formularis serveixen per mantenir el web en funcionament i protegir-lo d’abusos i atacs.</p>
 
       <h2>Base jurídica</h2>
       <p>El teu consentiment (article 6.1.a del RGPD), que dones en marcar la casella del formulari. El pots retirar en qualsevol moment amb el <a href="{baja}">formulari de baixa</a> o escrivint a hola@consonaapp.com.</p>
+      <p>Per als registres del servidor i l’empremta de la IP, el nostre interès legítim a mantenir el web segur (article 6.1.f del RGPD). T’hi pots oposar escrivint a hola@consonaapp.com.</p>
 
       <h2>Edat</h2>
       <p>El pilot és només per a persones de 18 anys o més, i el formulari et demana que ho confirmis. Si ets menor d’edat, no t’hi apuntis; si ho fas, esborrarem les teves dades.</p>
@@ -206,6 +211,7 @@ PRIVACIDAD = {
 
       <h2>Quant de temps</h2>
       <p>Conservem el teu correu fins que t’enviem l’avís d’obertura del pilot o fins que et donis de baixa, el que passi abans. Després l’eliminem.</p>
+      <p>Els registres del servidor, 48 hores com a màxim. L’empremta de la IP dels formularis, 24 hores.</p>
 
       <h2>Qui més hi intervé</h2>
       <p>Dos proveïdors tracten dades per compte del responsable, només per prestar el seu servei:</p>
@@ -229,13 +235,15 @@ PRIVACIDAD = {
 
       <h2>What data we process</h2>
       <p>If you sign up through the form: your email address, the language of the page and the date and time you signed up. We do not ask for your name. If you write to us, also your email address and the content of your message.</p>
-      <p>To prevent abuse, the forms store an encrypted fingerprint of the IP address they are sent from and delete it within 24 hours. The home page reads the language set in your browser to show you the site in Spanish, Catalan or English, and does not store it. This website uses no cookies, analytics or third-party resources.</p>
+      <p>To prevent abuse, the forms store an encrypted fingerprint of the IP address they are sent from and delete it within 24 hours. The home page reads the language set in your browser to show you the site in Spanish, Catalan or English, and does not store it. This website uses no cookies, analytics or third-party resources. Like any web server, ours logs each visit: the IP address, the page requested, the date and time, and technical details of the browser. These logs are deleted after 48 hours at most and are not used to analyse visits.</p>
 
       <h2>Why</h2>
       <p>To send you a single notice when the Consona pilot opens and to answer your questions. We will not send you advertising or share your email with anyone.</p>
+      <p>The server logs and the IP fingerprint from the forms are used to keep the website running and protect it from abuse and attacks.</p>
 
       <h2>Legal basis</h2>
       <p>Your consent (Article 6(1)(a) GDPR), which you give by ticking the box on the form. You can withdraw it at any time with the <a href="{baja}">unsubscribe form</a> or by writing to hola@consonaapp.com.</p>
+      <p>For the server logs and the IP fingerprint, our legitimate interest in keeping the website secure (Article 6(1)(f) GDPR). You can object by writing to hola@consonaapp.com.</p>
 
       <h2>Age</h2>
       <p>The pilot is only for people aged 18 or over, and the form asks you to confirm this. If you are under 18, please do not sign up; if you do, we will delete your data.</p>
@@ -245,6 +253,7 @@ PRIVACIDAD = {
 
       <h2>How long</h2>
       <p>We keep your email until we send you the notice that the pilot has opened, or until you unsubscribe, whichever comes first. Then we delete it.</p>
+      <p>Server logs, 48 hours at most. The IP fingerprint from the forms, 24 hours.</p>
 
       <h2>Who else is involved</h2>
       <p>Two providers process data on the controller’s behalf, only to provide their service:</p>

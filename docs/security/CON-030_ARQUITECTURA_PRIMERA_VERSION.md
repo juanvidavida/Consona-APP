@@ -1,6 +1,6 @@
 # CON-030 — Arquitectura de la primera versión del modelo E
 
-**Estado:** primer borrador, 26-11-2026. Decididas el mismo día D-01 a D-04 y D-06 a D-08 (§12); D-05 espera a JUA-22. Pendiente de revisión por producto, seguridad e ingeniería.
+**Estado:** primer borrador, 26-11-2026. Decididas el mismo día D-01 a D-04 y D-06 a D-08 (§12), y D-09 el 01-12; D-05 espera a JUA-22. Pendiente de revisión por producto, seguridad e ingeniería.
 **Incidencia:** JUA-47. Puerta 2 de la [ruta crítica](../governance/ruta-critica-modelo-e.md).
 **Parte de:** las decisiones de la [revisión arquitectónica del modelo E](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (JUA-42), [CON-007](./CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) y [CON-008](./CON-008_REQUERIMIENTOS_TECNICOS_Y_API.md).
 **No habilita** datos reales, despliegue, emparejamiento ni piloto. Es arquitectura, no implementación (puerta 3).
@@ -292,7 +292,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 * Un origen exacto y una ruta: `POST /v1/coordination`. Sin parámetros de consulta.
 * Esquema cerrado con `additionalProperties: false` y tamaño máximo estricto. El sobre debe tener exactamente el tamaño fijado.
 * Sin cookies, sin CORS abierto, `Cache-Control: no-store` y errores genéricos que no dicen si un buzón existe.
-* Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos.
+* Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales semanales de §10.4.
 * Limitación de peticiones sin guardar IP: por ejemplo, contadores en memoria con un hash de la IP y una sal diaria, que se borran al día siguiente. Debe validarlo JUA-43.
 
 ### 10.2. Modelo de datos
@@ -302,6 +302,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | `pairing_slot` | referencia de la ranura, mensajes del emparejamiento | Minutos; se borra al terminar. |
 | `mailbox` | referencia del buzón, verificador de escritura, hash de lectura, verificadores de cierre, sobre o marcador de cierre, día de última actividad (D-06), marca de cambio del móvil de él, sin fecha (D-08) | Hasta el cierre, la inactividad o la rotación de referencia. |
 | `dedup` | `event_ref` | Corta (CON-008 §4). |
+| `weekly_metrics` | semana ISO, nombre del contador, total (§10.4) | Hasta el final del piloto (propuesta). |
 
 No hay tabla de usuarios, dispositivos, parejas ni historial.
 
@@ -329,6 +330,30 @@ La elección depende del dictamen de JUA-22 (pregunta 1).
 
 Las respuestas se adjuntan al expediente de JUA-22.
 
+### 10.4. Métricas agregadas (D-09, decidido el 01-12)
+
+**Para qué.** Saber cuánto se usa Consona en conjunto, sin saber de qué pareja. Las preguntas sobre cómo y para qué la usan se responden fuera de la app: cuestionarios y entrevistas del plan de evaluación (JUA-58).
+
+**Qué se cuenta, por semana ISO:**
+
+| Contador | Cómo se obtiene |
+|---|---|
+| Sobres enviados (uso de la app de ella) | +1 en cada `put_envelope` aceptado. |
+| Sobres consultados (uso de la app de él) | +1 en cada `get_envelope`. |
+| Emparejamientos completados | +1 al crear un buzón. |
+| Vínculos cerrados | +1 en cada `close`. |
+| Buzones borrados por inactividad | +1 en cada borrado de §6.5. |
+| Buzones existentes | Recuento al cerrar la semana. |
+| Buzones con actividad en los últimos 30 días | Recuento al cerrar la semana, con el día de actividad que ya existe (D-06). |
+
+**Reglas:**
+
+* **Solo totales.** El contador no lleva referencia del buzón, IP, hora ni día: solo la semana y el total. No se puede saber qué pareja sumó.
+* **Nunca por buzón.** No se guarda cuándo se consultó o se escribió cada buzón: ese historial seguiría el ciclo de ella (R-08, R-11).
+* **Umbral mínimo.** Las cifras no se consultan mientras haya menos buzones que el mínimo que fije la EIPD (JUA-44). Con pocas parejas, un pico semanal podría señalar a una.
+* **Sin cruces.** No se combinan con los logs del alojamiento, la lista de aviso ni la lista de evaluación.
+* **Declaradas.** El «Más información» de la promesa a ella (JUA-42 §4.2) y el expediente de JUA-22 lo dicen.
+
 ## 11. Borrado verificable (para JUA-18)
 
 | Qué | Dónde | Cuándo se borra |
@@ -354,6 +379,7 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | D-06 | Actividad en el relé | Fecha y hora. Solo el día. Solo la semana. | **Decidido (26-11): solo el día, sobrescrito.** Basta para la inactividad de 90 días y no guarda historial. |
 | D-07 | ¿Quién invita? | Él (es quien usa Consona primero). Ella. Cualquiera. | **Decidido (26-11): cualquiera de los dos.** El consentimiento y la confirmación del código siempre se hacen en la app de ella (§5.2). |
 | D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | **Decidido (26-11): sí, como hecho neutro** (§7). El relé guarda una marca sin fecha y la borra al entregarla. JUA-44 revisa el texto. |
+| D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con umbral mínimo fijado por la EIPD. Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). |
 
 ## 13. Riesgos para el modelo de amenazas (JUA-43) y la EIPD (JUA-44)
 
@@ -371,6 +397,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-08 | Aperturas de ella correlacionadas con la regla. | Sobre en cada apertura y tamaño fijo (JUA-42 §4.5). | Correlación débil; lo evalúa la EIPD. |
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03); copia (§7). | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del relé borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
+| R-11 | Con pocas parejas, los totales semanales señalan a una pareja concreta. | Solo semanas, sin referencias, y umbral mínimo para consultarlos (§10.4). | El umbral lo fija la EIPD. |
 
 ## 14. Qué falta para cerrar JUA-47
 
