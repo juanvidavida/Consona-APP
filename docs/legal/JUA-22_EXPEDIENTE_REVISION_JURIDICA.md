@@ -1,7 +1,7 @@
 # Consona — Expediente para la revisión jurídica del modelo E
 
 **Para:** la persona o entidad que haga la revisión jurídica independiente.
-**Fecha:** 26 de noviembre de 2026; actualizado el 1 de diciembre de 2026. **Estado:** expediente preparado. Faltan cuatro documentos, que se enumeran en el apartado 7.
+**Fecha:** 26 de noviembre de 2026; actualizado el 1 de diciembre de 2026. **Estado:** expediente preparado. Faltan tres documentos, que se enumeran en el apartado 7.
 **Incidencia interna:** JUA-22 (CON-010).
 
 > Este expediente presenta el proyecto y ordena la documentación. No contiene asesoramiento jurídico: es lo que se somete a revisión. Ningún tratamiento descrito aquí está en marcha. No hay datos reales, servidor desplegado ni piloto.
@@ -29,7 +29,7 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 4. Los **riesgos que queden** después de aplicarlos.
 5. La identidad, las credenciales y la fecha de quien firma.
 
-**No se solicita:** auditar código ni infraestructura (no existen todavía), ni redactar la política de privacidad o la EIPD, salvo que se acuerde aparte.
+**No se solicita:** auditar código ni infraestructura (no existen todavía), ni redactar la política de privacidad o la EIPD, salvo que se acuerde aparte. De la EIPD se entrega un borrador (documento 9): se agradecen observaciones dentro de la respuesta a la pregunta 14.
 
 ## 3. El tratamiento, en una página
 
@@ -47,17 +47,17 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 | Datos | Móvil de ella | Servidor de Consona | Móvil de él | Conservación |
 |---|---|---|---|---|
 | Fechas de inicio de la regla y duraciones (datos de salud, art. 9 RGPD) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Historial de 6 ciclos |
-| Variables consentidas (previstas, sin aprobar): tres categorías físicas candidatas (dolor o calambres, hinchazón y cansancio), con intensidad simple y registradas solo por ella. La app actual no las registra | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Historial de 6 ciclos, como las fechas (propuesta; CON-009 puede reducirlo) |
+| Variables consentidas (previstas, sin aprobar): tres categorías físicas candidatas (dolor o calambres, hinchazón y cansancio), con intensidad simple y registradas solo por ella. La app actual no las registra | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Historial de 6 ciclos, como las fechas (EIPD; CON-009 puede reducirlo) |
 | Franja de edad (opcional; solo para destacar contenido educativo) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Mientras esté vigente el consentimiento |
 | Consentimiento por alcance: qué acepta compartir ella, cada cosa por separado (fase, cuenta atrás, calendario, franja de edad y cada variable) | Sí | No | Lo necesario para respetarlo | Mientras esté vigente |
 | Datos de él: el vínculo (claves y referencia del buzón) y ajustes de la app (por definir) | — | Solo la referencia del buzón; nada que lo identifique | Sí | El vínculo, mientras exista; los ajustes, por definir |
 | Fase y estimaciones | Calculadas, no guardadas | Nunca | Calculadas, no guardadas | — |
-| Datos borrados por ella | En una papelera local | No | No | {N} días, fijados por la EIPD |
-| Último mensaje cifrado de cada pareja («sobre») | — | Sí, solo el último | — | Hasta que llega otro o se cierra el vínculo; se borra tras 90 días sin uso (propuesta) |
-| Marcador de cierre del vínculo | — | Sí, sin indicar quién lo cerró | — | Plazo limitado, fijado por la EIPD |
+| Datos borrados por ella | En una papelera local | No | No | 30 días (EIPD) |
+| Último mensaje cifrado de cada pareja («sobre») | — | Sí, solo el último | — | Hasta que llega otro o se cierra el vínculo; se borra tras 90 días sin uso (EIPD) |
+| Marcador de cierre del vínculo | — | Sí, sin indicar quién lo cerró | — | 30 días (EIPD) |
 | Material de emparejamiento | — | Sí | — | 10 minutos |
 | Día del último uso del buzón | — | Sí, solo el día | — | Se sobrescribe |
-| Totales semanales de uso (sobres enviados y consultados, altas, cierres y buzones activos) | — | Sí, sin relación con ninguna pareja | — | Hasta el final del piloto (propuesta) |
+| Totales semanales de uso (sobres enviados y consultados, altas, cierres y buzones activos) | — | Sí, sin relación con ninguna pareja | — | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD) |
 | Copia de seguridad | La crea ella y la guarda donde quiere | Nunca | La de él no lleva datos de ella | Fuera del alcance de Consona |
 
 **Nota sobre las variables.** El diseño las incluye, pero la [taxonomía que las define](../taxonomy/consona-local-taxonomy-v1.0.0.md) es un candidato sin aprobar. Dependen del consentimiento por categoría (JUA-6) y del borrado verificable (JUA-18). La pregunta 18, sobre minimización, enumera lo que ve él y no las menciona: se pide que la respuesta las incluya.
@@ -68,7 +68,7 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 * Que la app de él lo recoge, y cuándo.
 * La dirección IP en tránsito. No se registra (pregunta 7, sobre las aperturas de la app).
 
-De todo eso, el servidor solo guarda el día del último uso de cada buzón y unos totales semanales de uso, sin relación con ninguna pareja. No guarda cuándo se usa cada buzón, porque ese historial seguiría el ciclo de ella ([CON-030, apartado 10.4](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md)). Se pide que la respuesta a la pregunta 7, sobre las aperturas de la app, incluya estos totales y oriente sobre el número mínimo de parejas a partir del cual se pueden consultar.
+De todo eso, el servidor solo guarda el día del último uso de cada buzón y unos totales semanales de uso, sin relación con ninguna pareja. No guarda cuándo se usa cada buzón, porque ese historial seguiría el ciclo de ella ([CON-030, apartado 10.4](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md)). La EIPD fija que no se consultan con menos de 10 buzones. Se pide que la respuesta a la pregunta 7, sobre las aperturas de la app, incluya estos totales y valore ese umbral.
 
 ### 3.4. Qué no hace Consona
 
@@ -79,7 +79,7 @@ No tiene cuentas, ni correo, teléfono o nombres. No usa cookies, analítica, te
 1. **Emparejamiento.** Los dos móviles intercambian claves a través del servidor y comparan un código de 6 cifras, en persona o por teléfono, para descartar que alguien se interponga.
 2. **Consentimiento.** Ella elige en su app qué comparte, tras desbloquear el móvil. Puede ver antes, en su móvil, lo que vería él. La app de él muestra solo lo que ella comparte, sin indicar qué ha decidido no compartir.
 3. **Envío.** Cada vez que ella abre su app, sale un mensaje cifrado con el estado completo de lo que comparte. Lo que corrige o borra se corrige o se borra en el móvil de él la próxima vez que abre la app o vuelve a ella.
-4. **Retirada.** Cualquiera de los dos puede deshacer el vínculo. Se borran los datos de ella en el móvil de él, el mensaje y el vínculo en el servidor, y las claves. Si el móvil de él pasa un plazo sin poder consultar el servidor, los datos de ella se borran igualmente (plazo fijado por la EIPD; propuesta, 30 días).
+4. **Retirada.** Cualquiera de los dos puede deshacer el vínculo. Se borran los datos de ella en el móvil de él, el mensaje y el vínculo en el servidor, y las claves. Si el móvil de él pasa un plazo sin poder consultar el servidor, los datos de ella se borran igualmente (30 días, según la EIPD).
 
 **Protección dentro del móvil.** Las dos apps piden desbloquear el móvil antes de las acciones sensibles y para volver a mostrar los datos de ella tras unos minutos sin usarlas. Así se protege un móvil compartido o que se queda desbloqueado.
 
@@ -100,7 +100,7 @@ Para orientar la lectura, estos son los puntos en los que el diseño tiene menos
 1. **El servidor transmite y guarda datos de salud cifrados.** Partimos de que es tratamiento de datos de salud, aunque no pueda leerlos (preguntas 6, sobre los datos cifrados, y 8, sobre la conservación del buzón).
 2. **Los momentos de apertura pueden revelar la regla** (pregunta 7, sobre las aperturas de la app).
 3. **Consentimiento y derechos sin identificar a nadie** (preguntas 3, sobre el consentimiento; 10, sobre la desvinculación, y 12, sobre los derechos).
-4. **Riesgo de control coercitivo** dentro de la pareja (pregunta 14, sobre la EIPD). El modelo de amenazas lo analiza en su bloque D (documento 8) y señala cuatro funciones que la EIPD podría quitar o reducir: la cuenta atrás y el calendario, el historial de 6 ciclos, el estado «sin confirmar» y el alta sin que ella esté presente.
+4. **Riesgo de control coercitivo** dentro de la pareja (pregunta 14, sobre la EIPD). Lo analizan el modelo de amenazas (documento 8, bloque D) y la evaluación de violencia tecnológica (documento 10), que ya ha cambiado el producto: la app de él no atribuye a ella no haber confirmado ni cuenta ciclos, el calendario no marca ausencias y el historial viene desactivado. En la EIPD (documento 9) es el riesgo residual más relevante (RD-01, medio). La evaluación está pendiente de una persona experta en violencia de género o tecnológica.
 5. **Si estimar la fase convierte la app en producto sanitario** (pregunta 17, sobre producto sanitario).
 
 ## 6. Documentos que se entregan
@@ -117,15 +117,16 @@ Orden de lectura recomendado. Todos están en el repositorio público del proyec
 | 6 | [CON-007: retirada, borrado y sin conexión](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) | Qué pasa al retirar el consentimiento y qué no se puede prometer. |
 | 7 | [CON-030: arquitectura](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | Apartados 4 (inventario de datos), 9 (integridad del código) y 10 (servidor, proveedor y métricas). Los riesgos están en el documento 8. |
 | 8 | [CON-015: modelo de amenazas](../security/CON-015_MODELO_DE_AMENAZAS.md) | Borrador del 01-12-2026. Apartados 4 (actores), 5.4 (la pareja y el acceso físico), 6 (decisiones) y 7 (lo que pasa a la EIPD y lo que puede quitarse). |
-| 9 | [Taxonomía local de variables](../taxonomy/consona-local-taxonomy-v1.0.0.md) | Apartados 4 y 5: las tres categorías de la v1 y su consentimiento. Apartado 6: lo que nunca se registra. |
-| 10 | [Definición de la app](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_DEFINICION_DE_APP.md) | Alcance, público y exclusiones. |
-| 11 | [CON-008: contrato del servicio](../security/CON-008_REQUERIMIENTOS_TECNICOS_Y_API.md) | Logs y retención (apartado 7). Pendiente de actualizar con ADR-003, como dice su cabecera. |
+| 9 | [CON-013: EIPD](../security/CON-013_EIPD.md) | Borrador del 01-12-2026. Apartados 3 (proporcionalidad de cada alcance), 4 (riesgos), 5 (plazos) y 8 (conclusión). |
+| 10 | [CON-013: violencia tecnológica](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) | Borrador del 01-12-2026. Apartados 2 (escenarios), 3 (decisiones por función) y 5 (criterios de veto). |
+| 11 | [Taxonomía local de variables](../taxonomy/consona-local-taxonomy-v1.0.0.md) | Apartados 4 y 5: las tres categorías de la v1 y su consentimiento. Apartado 6: lo que nunca se registra. |
+| 12 | [Definición de la app](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_DEFINICION_DE_APP.md) | Alcance, público y exclusiones. |
+| 13 | [CON-008: contrato del servicio](../security/CON-008_REQUERIMIENTOS_TECNICOS_Y_API.md) | Logs y retención (apartado 7). Pendiente de actualizar con ADR-003, como dice su cabecera. |
 
 ## 7. Documentos pendientes
 
 | Documento | Estado | Cuándo |
 |---|---|---|
-| EIPD y evaluación de violencia tecnológica (JUA-44) | Sin empezar. El modelo de amenazas (documento 8) señala qué riesgos le pasan y qué funciones puede quitar | La pregunta 14, sobre la EIPD, pide orientación sobre su alcance. Se puede entregar después del dictamen o hacerse con la persona revisora, si se acuerda. |
 | Formulario de consentimiento (JUA-28) | Textos provisionales en el documento 2 (apartados 1.1, 4.2 y 4.3.1) | Después del dictamen, con sus condiciones. |
 | Política de privacidad de la app | Sin redactar | Después del dictamen (pregunta 12, sobre los derechos). |
 | Respuestas del proveedor de alojamiento | Preguntas preparadas en el apartado 10.3 de CON-030 | Antes de elegirlo (pregunta 1, sobre los papeles y el proveedor). |

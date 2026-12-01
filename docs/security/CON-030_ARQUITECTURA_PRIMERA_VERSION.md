@@ -121,7 +121,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 | Variables consentidas | Sí | Solo dentro del sobre | Sí, si el alcance lo permite |
 | Consentimiento por alcance | Sí | No | Lo necesario para respetarlo |
 | Fecha de aceptación de cada alcance (§2.2) | Sí | No | No |
-| Papelera ({N} días) | Sí | No | No |
+| Papelera (30 días) | Sí | No | No |
 | Fase, día, ventana, estimación | Calculadas, no guardadas | No | Calculadas, no guardadas |
 | Aplazamiento de sugerencias | Sí | No | No |
 | Claves privadas del vínculo | Sí | Nunca | Sí |
@@ -217,7 +217,7 @@ sequenceDiagram
 2. Si hay un sobre con un contador mayor que el último, la app lo verifica, lo descifra, aplica el estado completo y lo guarda. Lo que ya no está en el sobre se borra (JUA-42 §1.1).
 3. Si hay un marcador de cierre, o la respuesta es `not_available`, la app bloquea y borra los datos de ella, como en una retirada (§6.4).
 4. Si no hay red, la app sigue con lo último que tiene y lo dice (CON-007 §6).
-5. **Caducidad sin conexión (JUA-43, D-D):** si la app de él lleva más de un plazo sin poder consultar el buzón, borra los datos de ella como en una retirada y lo explica. El plazo lo fija la EIPD (propuesta: 30 días).
+5. **Caducidad sin conexión (JUA-43, D-D):** si la app de él lleva más de un plazo sin poder consultar el buzón, borra los datos de ella como en una retirada y lo explica. El plazo es de **30 días** ([EIPD](./CON-013_EIPD.md), 01-12).
 
 **Solo lo que hay (JUA-43, D-B).** La app de él muestra lo que ella comparte y nada más. No distingue entre un alcance que ella no comparte y uno sin datos.
 
@@ -233,14 +233,14 @@ Sigue JUA-42 §4.3.1:
 
 1. Desbloqueo del móvil y aviso de lo que va a pasar.
 2. La app de quien cierra envía `close` con su clave de cierre. La señal es la misma venga de quien venga.
-3. El relé borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El plazo lo fija la EIPD.
+3. El relé borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** ([EIPD](./CON-013_EIPD.md), 01-12): si la otra app se abre más tarde, el relé responde `not_available` y también borra (§6.2).
 4. Si cierra él, su app borra antes de enviar la señal los datos de ella, los derivados, la caché, la papelera de sugerencias y las claves del vínculo.
 5. La otra app, al abrirse, ve el marcador y hace lo mismo. Ella conserva sus datos y pierde solo las claves del vínculo.
 6. Si quien cierra no tiene red, el borrado local se hace igual y la señal sale en la siguiente apertura.
 
 ### 6.5. Inactividad
 
-Si el relé no ve actividad en el plazo fijado (propuesta: 90 días, JUA-42 §4.3), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
+Si el relé no ve actividad en **90 días** (JUA-42 §4.3; [EIPD](./CON-013_EIPD.md), 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
 
 ## 7. Copia de seguridad
 
@@ -318,7 +318,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | `pairing_slot` | referencia de la ranura, mensajes del emparejamiento | Minutos; se borra al terminar. |
 | `mailbox` | referencia del buzón, verificador de escritura, hash de lectura, verificadores de cierre, sobre o marcador de cierre, día de última actividad (D-06), marca de cambio del móvil de él, sin fecha (D-08) | Hasta el cierre, la inactividad o la rotación de referencia. |
 | `dedup` | `event_ref` | Corta (CON-008 §4). |
-| `weekly_metrics` | semana ISO, nombre del contador, total (§10.4) | Hasta el final del piloto (propuesta). |
+| `weekly_metrics` | semana ISO, nombre del contador, total (§10.4) | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD). |
 
 No hay tabla de usuarios, dispositivos, parejas ni historial.
 
@@ -366,7 +366,7 @@ Las respuestas se adjuntan al expediente de JUA-22.
 
 * **Solo totales.** El contador no lleva referencia del buzón, IP, hora ni día: solo la semana y el total. No se puede saber qué pareja sumó.
 * **Nunca por buzón.** No se guarda cuándo se consultó o se escribió cada buzón: ese historial seguiría el ciclo de ella (R-08, R-11).
-* **Umbral mínimo.** Las cifras no se consultan mientras haya menos buzones que el mínimo que fije la EIPD (JUA-44). Con pocas parejas, un pico semanal podría señalar a una.
+* **Umbral mínimo.** Las cifras no se consultan mientras haya menos de **10 buzones** ([EIPD](./CON-013_EIPD.md), 01-12). Con pocas parejas, un pico semanal podría señalar a una.
 * **Sin cruces.** No se combinan con los logs del alojamiento, la lista de aviso ni la lista de evaluación.
 * **Declaradas.** El «Más información» de la promesa a ella (JUA-42 §4.2) y el expediente de JUA-22 lo dicen.
 
@@ -377,7 +377,7 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | Datos de ella, alcance y contador | IndexedDB de él | Retirada, cierre, `not_available`, alcance retirado, dato ausente en el sobre. |
 | Clave de cifrado en reposo del vínculo | IndexedDB de él | Retirada o cierre. |
 | Claves del vínculo | IndexedDB de los dos | Retirada o cierre. |
-| Papelera | IndexedDB de ella | A los {N} días, o al vaciarla. |
+| Papelera | IndexedDB de ella | A los 30 días, o al vaciarla. |
 | Datos propios de ella | IndexedDB de ella | Cuando ella los borra. No se borran al cerrar el vínculo. |
 | Estado de la interfaz | Memoria de la app | Al bloquear: la app vuelve a la pantalla neutra. |
 | Caché del Service Worker | Cache Storage | Nunca tiene datos sensibles; se comprueba en JUA-17. |
@@ -395,7 +395,7 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | D-06 | Actividad en el relé | Fecha y hora. Solo el día. Solo la semana. | **Decidido (26-11): solo el día, sobrescrito.** Basta para la inactividad de 90 días y no guarda historial. |
 | D-07 | ¿Quién invita? | Él (es quien usa Consona primero). Ella. Cualquiera. | **Decidido (26-11): cualquiera de los dos.** El consentimiento y la confirmación del código siempre se hacen en la app de ella (§5.2). |
 | D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | **Decidido (26-11): sí, como hecho neutro** (§7). El relé guarda una marca sin fecha y la borra al entregarla. JUA-44 revisa el texto. |
-| D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con umbral mínimo fijado por la EIPD. Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). |
+| D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con un umbral mínimo de 10 buzones (EIPD). Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). |
 
 ## 13. Riesgos para el modelo de amenazas (JUA-43) y la EIPD (JUA-44)
 
@@ -415,7 +415,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-08 | Aperturas de ella correlacionadas con la regla. | Sobre en cada apertura y tamaño fijo (JUA-42 §4.5). | Correlación débil; lo evalúa la EIPD. |
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03); copia (§7). | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del relé borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
-| R-11 | Con pocas parejas, los totales semanales señalan a una pareja concreta. | Solo semanas, sin referencias, y umbral mínimo para consultarlos (§10.4). | El umbral lo fija la EIPD. |
+| R-11 | Con pocas parejas, los totales semanales señalan a una pareja concreta. | Solo semanas, sin referencias, y umbral mínimo para consultarlos (§10.4). | Umbral de 10 buzones (EIPD). |
 
 ## 14. Qué falta para cerrar JUA-47
 

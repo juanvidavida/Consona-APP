@@ -102,7 +102,7 @@
 | AM-09 (R-08) | Las aperturas de la app de ella siguen su ciclo, porque las sugerencias aparecen cerca de la regla. | AC-3, AC-4 | Media / medio | Sobre en cada apertura y de tamaño fijo. El relé no guarda cuándo se usa cada buzón: solo el día del último uso, sobrescrito (D-06). | Quien vea el tráfico en directo puede notar la correlación. | EIPD (pregunta 7). |
 | AM-10 | Las lecturas de él también siguen el ciclo de ella (por ejemplo, más consultas antes de la regla). | AC-3, AC-4 | Media / medio | Las mismas que AM-09: nada por buzón. | Igual que AM-09. | EIPD (pregunta 7). |
 | AM-11 | La IP en tránsito permite relacionar un buzón con una persona, a través de los logs del proveedor o de Imunify. | AC-4 | Media / medio | La app no registra IP. Logs del alojamiento a 48 horas como máximo (desde el 01-12). | Los logs propios del proveedor y de Imunify, sin respuesta todavía. Una red que oculte la IP queda como opción. | EIPD; condiciona D-05. |
-| AM-12 (R-11) | Con pocas parejas, los totales semanales señalan a una pareja. | AC-3 | Baja / bajo | Solo semanas, sin referencias y umbral mínimo para consultarlos (§10.4). | El umbral lo fija la EIPD. | EIPD. |
+| AM-12 (R-11) | Con pocas parejas, los totales semanales señalan a una pareja. | AC-3 | Baja / bajo | Solo semanas, sin referencias y umbral mínimo para consultarlos (§10.4). | Umbral de 10 buzones, fijado por la EIPD. | EIPD. |
 | AM-13 | La referencia del buzón permite seguir a la pareja a lo largo del tiempo. | AC-3, AC-4 | Baja / bajo | La referencia rota y la anterior se borra (§5.4). **Periodo de rotación: 30 días** (decidido el 01-12). | Quien guarde el tráfico puede enlazar la referencia vieja con la nueva por la IP. | Aceptado. |
 
 ### 5.4. Bloque D: la pareja y el acceso físico
@@ -147,7 +147,7 @@ Es el bloque propio de Consona. JUA-44 lo retoma en la evaluación de violencia 
 
 | # | Amenaza | Actor | Probabilidad / impacto | Mitigación | Residual | Destino |
 |---|---|---|---|---|---|---|
-| AM-35 | Tras la retirada, el móvil de él no se conecta y sigue mostrando los datos de ella. | AC-1 | Media / alto | Mensajes honestos (CON-007, O-01 a O-04). El borrado se aplica en cuanto abre la app con conexión. | Los datos de ella caducan en el móvil de él tras un plazo sin poder consultar el buzón (D-D). Hasta entonces, siguen ahí. | EIPD (fija el plazo). |
+| AM-35 | Tras la retirada, el móvil de él no se conecta y sigue mostrando los datos de ella. | AC-1 | Media / alto | Mensajes honestos (CON-007, O-01 a O-04). El borrado se aplica en cuanto abre la app con conexión. | Los datos de ella caducan en el móvil de él tras 30 días sin poder consultar el buzón (D-D). Hasta entonces, siguen ahí. | EIPD. |
 | AM-36 | Él desinstala la app sin cerrar el vínculo y los datos quedan en el navegador. | AC-1 | Media / medio | Cifrado en reposo. | Depende de si el navegador borra la base al desinstalar. Hay que comprobarlo. | Aceptado, con prueba. |
 | AM-37 | La app solo comprueba el buzón al arrancar, y la retirada tarda días en aplicarse aunque él la esté usando. | — | Media / medio | La app comprueba el buzón al arrancar y al volver a primer plano (decidido el 01-12; CON-030 §6.2). | Ninguno relevante. | Aceptado. |
 
@@ -160,7 +160,7 @@ Decididas el 01-12-2026, con la recomendación propuesta.
 | D-A (AM-04, R-02) | ¿Cómo sabe él el último contador válido tras recuperar su app en otro móvil? | Guardarlo en su copia de seguridad. Pedírselo a la app de ella en el siguiente sobre. Aceptar el riesgo. | **Guardarlo en su copia de seguridad.** No lleva datos de ella y protege hasta la fecha de la copia. |
 | D-B (AM-14) | ¿Ve él la diferencia entre «ella no comparte esto» y «no hay datos»? | Sí, con un texto neutro. No: la app de él muestra solo lo que hay. | **No.** La app de él muestra solo lo que hay. Si él no sabe qué ha decidido ella no compartir, tiene menos motivos para presionar. |
 | D-C (AM-21, AM-22) | ¿La app pide desbloqueo también para ver los datos de ella, y no solo para actuar? | No (hoy). Sí, al abrir la app. Sí, al abrir la app tras unos minutos sin usarla. | **Sí, al volver a la app tras unos minutos sin usarla.** Protege el móvil compartido sin pedirlo a cada momento. Los minutos los fija el prototipo. |
-| D-D (AM-35) | ¿Caducan los datos de ella en el móvil de él si lleva mucho tiempo sin poder consultar el buzón? | No. Sí, tras un plazo sin conexión con el relé. | **Sí, tras un plazo sin conexión que fija la EIPD** (propuesta: 30 días). Impide guardarlos indefinidamente a propósito. |
+| D-D (AM-35) | ¿Caducan los datos de ella en el móvil de él si lleva mucho tiempo sin poder consultar el buzón? | No. Sí, tras un plazo sin conexión con el relé. | **Sí, tras 30 días sin conexión** (plazo fijado por la EIPD). Impide guardarlos indefinidamente a propósito. |
 
 ## 7. Lo que pasa a la EIPD y lo que puede vetar
 
@@ -173,7 +173,7 @@ Decididas el 01-12-2026, con la recomendación propuesta.
 
 **Pasa a la EIPD** para valorar su residual: AM-02, AM-08, AM-09 a AM-12, AM-14 a AM-16, AM-19, AM-20, AM-23, AM-25 a AM-27 y AM-30 a AM-32.
 
-**Plazos decididos el 01-12:** ranura de emparejamiento, 10 minutos; rotación de la referencia del buzón, 30 días; comprobación del buzón también al volver a primer plano. **La EIPD fija:** la caducidad sin conexión (D-D, propuesta de 30 días) y el umbral de las métricas (AM-12).
+**Plazos decididos el 01-12:** ranura de emparejamiento, 10 minutos; rotación de la referencia del buzón, 30 días; comprobación del buzón también al volver a primer plano. **Fijados por la [EIPD](./CON-013_EIPD.md) el 01-12:** caducidad sin conexión (D-D), 30 días; umbral de las métricas (AM-12), 10 buzones.
 
 **Pasan también a la EIPD:** AM-21, AM-22 y AM-35, por las decisiones D-C y D-D.
 
