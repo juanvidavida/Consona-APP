@@ -73,10 +73,10 @@ La descripción completa está en el expediente (apartados 3.1 a 3.5) y en CON-0
 |---|---|---|---|---|---|
 | RD-01 | **Control o vigilancia por su pareja** con sus propios datos: presión, reproches, vigilancia de un embarazo. | CON-013 E-01 a E-05; CON-015 bloque D | Alto | Alcances opcionales; V-01, V-03 y V-04; D-B; sin avisos a él; criterios de veto; seguimiento en el piloto. | **Medio.** La presión ocurre fuera de la app. |
 | RD-02 | **Consentimiento que no es libre**, o decisiones tomadas por otra persona desde su móvil. | E-01, E-06; AM-02, AM-14, AM-23 | Alto | Consentimiento solo en su app y con desbloqueo; vista previa; indicador permanente (V-04). | **Medio.** No hay defensa técnica si él conoce su código de desbloqueo. |
-| RD-03 | **Acceso de terceros a datos de salud:** el operador, el proveedor o un atacante. | AM-01, AM-06, AM-25 a AM-27 | Alto | Cifrado de extremo a extremo; código de 6 cifras con compromiso previo; integridad del código servido y vigilancia externa. | **Medio.** Una versión distinta servida a una sola persona solo se evita con una app nativa (AM-27). |
-| RD-04 | **Supresión o retirada que no se cumplen** del todo: móvil de él sin conexión, copias, capturas. | AM-08, AM-24, AM-35, AM-36 | Alto | Borrado al abrir o volver a la app; caducidad sin conexión (D-D); copia de él sin datos de ella; información honesta a ella. | **Medio.** Capturas y apuntes quedan fuera. |
+| RD-03 | **Acceso de terceros a datos de salud:** el operador, el proveedor o un atacante. | AM-01, AM-06, AM-25 a AM-27 | Alto | Cifrado de extremo a extremo con clave encadenada por periodo; código de 6 cifras con compromiso previo; un origen por app; integridad del código servido y vigilancia externa. | **Medio.** Una versión distinta servida a una sola persona solo se evita con una app nativa (AM-27). |
+| RD-04 | **Supresión o retirada que no se cumplen** del todo: móvil de él sin conexión, copias, capturas. | AM-08, AM-24, AM-35, AM-36 | Alto | Borrado al abrir o volver a la app; caducidad sin conexión (D-D) que no se evita atrasando el reloj; contador (época, número) para que los borrados de ella lleguen también tras recuperar; copia de él sin datos de ella; información honesta a ella. | **Medio.** Capturas y apuntes quedan fuera. |
 | RD-05 | **Inferencia de datos de salud por metadatos:** cuándo se abre la app sigue el ciclo. | AM-09, AM-10, AM-12 | Medio | Sobre en cada apertura, de tamaño fijo; nada por buzón salvo el día; métricas semanales con umbral. | **Bajo.** |
-| RD-06 | **Identificación de la pareja** por la IP o los logs del proveedor. | AM-11, AM-13 | Medio | Sin IP en la app; logs del alojamiento a 48 horas; rotación del buzón. | **Medio**, hasta tener las respuestas del proveedor. |
+| RD-06 | **Identificación de la pareja** por la IP o los logs del proveedor. | AM-11, AM-13 | Medio | Sin IP en la app; logs del alojamiento a 48 horas; rotación del buzón. | **Medio**, hasta tener las respuestas del proveedor. El relé ve en directo qué dos IP forman una pareja (CON-030 R-12); un intermediario que oculte la IP queda para una versión posterior. |
 | RD-07 | **Transferencias fuera del EEE** por subencargados (por ejemplo, Imunify). | AM-11; D-05 | Medio | Criterio eliminatorio de CON-030 §10.3. | **Por valorar** con las respuestas del proveedor. |
 | RD-08 | **Uso de la estimación como método anticonceptivo** o como información médica. | Pregunta 17 | Medio | Intervalos; aviso «No sirve para evitar ni para buscar un embarazo»; sin días fértiles. | **Bajo.** |
 | RD-09 | **Estigma o estereotipos**: que la fase se use para explicar el estado de ella. | ADR-002; contenido | Medio | Sin aprendizaje local; contenido revisado clínicamente (JUA-16); la fase nunca explica conductas. | **Bajo.** |
@@ -113,7 +113,7 @@ Son los plazos que JUA-42, CON-030 y ADR-003 (condición A2) dejaron a la EIPD. 
 | Política de privacidad de la app | — | Pendiente del dictamen. |
 | Pruebas de borrado y retirada | JUA-18 | Matriz de CON-007 y CON-015. |
 | Pruebas de no salida de datos | JUA-17 | Pendiente. |
-| Pruebas del modelo de amenazas (PA-01 a PA-30) | JUA-43 | Escritas; se ejecutan con el prototipo. |
+| Pruebas del modelo de amenazas (PA-01 a PA-39) | JUA-43 | Escritas; se ejecutan con el prototipo. |
 | Plan de contingencia: desactivar funciones y avisar | JUA-46 | Pendiente. |
 | Registro de actividades de tratamiento | — | Pendiente. |
 

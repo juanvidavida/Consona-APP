@@ -1,6 +1,6 @@
 # CON-030 — Arquitectura de la primera versión del modelo E
 
-**Estado:** primer borrador, 26-11-2026. Decididas el mismo día D-01 a D-04 y D-06 a D-08 (§12), y D-09 el 01-12; D-05 espera a JUA-22. Pendiente de revisión por producto, seguridad e ingeniería.
+**Estado:** primer borrador, 26-11-2026. Decididas el mismo día D-01 a D-04 y D-06 a D-08 (§12), y D-09 el 01-12. Correcciones de la [revisión interna de seguridad](./CON-015_REVISION_INTERNA_2026-12-01.md) (H-01 a H-10) aplicadas el 01-12; D-05 espera a JUA-22. Pendiente de revisión por producto, seguridad e ingeniería.
 **Incidencia:** JUA-47. Puerta 2 de la [ruta crítica](../governance/ruta-critica-modelo-e.md).
 **Parte de:** las decisiones de la [revisión arquitectónica del modelo E](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (JUA-42), [CON-007](./CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) y [CON-008](./CON-008_REQUERIMIENTOS_TECNICOS_Y_API.md).
 **No habilita** datos reales, despliegue, emparejamiento ni piloto. Es arquitectura, no implementación (puerta 3).
@@ -11,7 +11,7 @@
 
 | Pieza | Propuesta |
 |---|---|
-| Clientes | Dos PWA estáticas (React + Vite) del mismo repositorio y con el mismo motor local: la de él y una mínima para ella (D-01, decidido el 26-11). La de ella puede mostrar, si ella lo pide, lo que ve él (§2.1). |
+| Clientes | Dos PWA estáticas (React + Vite) del mismo repositorio y con el mismo motor local: la de él y una mínima para ella (D-01, decidido el 26-11). La de ella puede mostrar, si ella lo pide, lo que ve él (§2.1). **Cada app en su propio origen** (dos subdominios), con su CSP, su Service Worker y su passkey (JUA-43, H-06). |
 | Datos locales | IndexedDB, con cifrado en reposo mediante una clave no extraíble de Web Crypto. Nada sensible en `localStorage`, cookies ni caché del Service Worker. |
 | Criptografía | Solo Web Crypto nativa, sin librerías de terceros: X25519, Ed25519, HKDF, AES-256-GCM y PBKDF2. La app exige un navegador que las tenga (D-02). |
 | Emparejamiento | Siempre por el servidor, verificado con un código de 6 cifras y un compromiso previo para que el servidor no pueda forzar el código (§5.2). |
@@ -182,6 +182,7 @@ sequenceDiagram
 ```
 
 * Cuando B se compromete, todavía no conoce la clave de A. Cuando A envía la suya, ya no puede cambiar la de B. Un atacante en medio tiene una sola oportunidad entre un millón de acertar el código.
+* **Reintentos (JUA-43, H-07):** cada app cuenta los emparejamientos fallidos o cancelados. Tras dos seguidos, avisa de que puede haber un problema y recomienda esperar o emparejar en otra red, para que un atacante no sume intentos provocando fallos.
 * **Ella confirma el código en su app, con desbloqueo.** Hasta entonces no se comparte nada. Después elige qué comparte, da su consentimiento y sale el primer sobre.
 * La ranura de emparejamiento caduca a los 10 minutos y se borra al terminar (JUA-43, decidido el 01-12).
 * El código de invitación solo localiza la ranura; no es secreto de seguridad. Lo que protege es la comparación del código de 6 cifras.
@@ -189,15 +190,16 @@ sequenceDiagram
 
 ### 5.3. Sobre
 
-* **Contenido**, antes de cifrar: versión, contador creciente, estado completo de lo que comparte (fechas, duraciones, variables y alcance vigente) y relleno hasta el tamaño fijo.
+* **Contenido**, antes de cifrar: versión, contador (época, número), estado completo de lo que comparte (fechas, duraciones, variables y alcance vigente), la referencia siguiente del buzón (§5.4) y relleno hasta el tamaño fijo.
 * **Cifrado:** AES-256-GCM con nonce aleatorio de 96 bits. Datos asociados: versión del protocolo y referencia del buzón.
+* **Clave encadenada (JUA-43, H-05):** la clave de los sobres cambia en cada rotación del buzón. La nueva se deriva de la anterior con HKDF y la anterior se borra en los dos móviles. Quien obtenga la clave actual no puede leer sobres de periodos anteriores.
 * **Firma** de ella sobre el sobre cifrado.
 * **Tamaño fijo:** el máximo para 6 ciclos y todas las variables de la taxonomía v1. Se calcula a partir del esquema de la taxonomía y se fija en el esquema del protocolo.
-* **Contador:** la app de él rechaza un sobre con un contador igual o menor que el último aceptado. Así, el servidor no puede devolverle un sobre antiguo con datos que ella ya borró (§13, R-02).
+* **Contador (época, número) (JUA-43, H-02):** la app de él acepta un sobre si su época es mayor que la del último aceptado, o si es igual y el número es mayor. Así, el servidor no puede devolverle un sobre antiguo con datos que ella ya borró (§13, R-02). Cada vez que ella recupera su app desde una copia, la época sube en uno y el número vuelve a cero: sin eso, tras recuperar, sus sobres tendrían un contador menor y la app de él los rechazaría todos, también sus borrados. Como ella firma el sobre, ni el relé ni él pueden subir la época.
 
 ### 5.4. Buzón y pruebas de posesión
 
-* **Referencia del buzón:** HKDF del secreto compartido y del periodo en curso. Rota cada 30 días (JUA-43, decidido el 01-12). Al rotar, la app de ella escribe en la referencia nueva y borra la anterior en la misma petición.
+* **Referencia del buzón (JUA-43, H-01):** la primera se deriva con HKDF del secreto compartido. Cada sobre lleva, cifrada, la **referencia siguiente**. Rota como máximo una vez cada 30 días, en la siguiente apertura de ella: su app escribe en la referencia nueva y borra la anterior en la misma petición. La app de él consulta siempre la última referencia que conoce y la actualiza al leer el sobre. Si ella no abre su app, la referencia no cambia y no se pierde nada. *(Antes se derivaba del periodo en curso, y si ella no abría la app al empezar un periodo, la app de él recibía `not_available` y borraba los datos de ella.)*
 * **`write_proof`:** en el emparejamiento, ella registra en el buzón el verificador de su secreto de escritura. Él no lo conoce, así que no puede sustituir ni borrar el sobre de ella, solo cerrar el vínculo.
 * **`read_proof`:** derivado del secreto compartido. El relé guarda solo su hash.
 * Ninguna referencia ni prueba va en la URL, en cabeceras ni en cookies (CON-008 §5.3).
@@ -217,7 +219,7 @@ sequenceDiagram
 2. Si hay un sobre con un contador mayor que el último, la app lo verifica, lo descifra, aplica el estado completo y lo guarda. Lo que ya no está en el sobre se borra (JUA-42 §1.1).
 3. Si hay un marcador de cierre, o la respuesta es `not_available`, la app bloquea y borra los datos de ella, como en una retirada (§6.4).
 4. Si no hay red, la app sigue con lo último que tiene y lo dice (CON-007 §6).
-5. **Caducidad sin conexión (JUA-43, D-D):** si la app de él lleva más de un plazo sin poder consultar el buzón, borra los datos de ella como en una retirada y lo explica. El plazo es de **30 días** ([EIPD](./CON-013_EIPD.md), 01-12).
+5. **Caducidad sin conexión (JUA-43, D-D):** si la app de él lleva más de un plazo sin poder consultar el buzón, borra los datos de ella como en una retirada y lo explica. El plazo es de **30 días** ([EIPD](./CON-013_EIPD.md), 01-12). **Reloj (JUA-43, H-03):** la app guarda la fecha más alta que ha visto. Si el reloj del móvil marca una fecha anterior, da el plazo por cumplido y borra, para que atrasar el reloj no lo evite.
 
 **Solo lo que hay (JUA-43, D-B).** La app de él muestra lo que ella comparte y nada más. No distingue entre un alcance que ella no comparte y uno sin datos.
 
@@ -249,8 +251,8 @@ Sigue JUA-42 §8. Detalles de arquitectura:
 * **El código de recuperación** lo genera la app al azar, con 128 bits de entropía en grupos legibles. Nunca lo elige la persona.
 * **Clave de la copia:** derivada del código con PBKDF2 nativo de Web Crypto (D-02). Una función más lenta, como Argon2id, solo importa si el secreto es adivinable, como una contraseña elegida por la persona. Con un código aleatorio de 128 bits no lo es, así que no hace falta ninguna librería.
 * **Contenido:** el de la tabla de JUA-42 §8. La copia de él nunca lleva datos de ella, pero sí el último contador aceptado, para rechazar sobres antiguos tras recuperar (JUA-43, D-A).
-* **Al recuperar:** la app nueva registra en el relé una `read_proof` nueva (o una `write_proof` nueva, en el caso de ella) e invalida la anterior. Así se cierra el acceso del móvil perdido.
-* **Aviso a ella si el móvil de él cambia (D-08).** Cuando él recupera la app en otro móvil, el relé deja una marca en el buzón, sin fecha. La siguiente vez que ella abre su app, la respuesta a su `put_envelope` lleva la marca, el relé la borra y la app de ella muestra un hecho neutro:
+* **Al recuperar:** la app nueva registra en el relé una `read_proof` nueva (o una `write_proof` nueva, en el caso de ella) e invalida la anterior. Así se cierra el acceso del móvil perdido. Ella, además, sube la época del contador (§5.3, H-02).
+* **Aviso a ella si el móvil de él cambia (D-08).** Cuando él recupera la app en otro móvil, el relé deja una marca en el buzón, sin fecha. La siguiente vez que ella abre su app, la respuesta a su `put_envelope` lleva la marca, el relé la borra y la app de ella muestra un hecho neutro. **La marca va autenticada (JUA-43, H-08):** la deja la app de él con un código derivado del secreto compartido, y la app de ella descarta cualquier marca sin código válido, para que el relé no pueda inventarla. El texto:
   > ES: Tu pareja ha recuperado Consona en otro móvil.
   > CA: La teva parella ha recuperat Consona en un altre mòbil.
 
@@ -262,6 +264,7 @@ Sigue JUA-42 §8. Detalles de arquitectura:
 * Antes de cada acción sensible (§0), la app pide una aserción y comprueba la firma en local con la clave pública guardada. No hay servidor de autenticación.
 * **También para ver (JUA-43, D-C):** al volver a la app tras unos minutos sin usarla, las dos apps piden desbloqueo antes de mostrar los datos de ella. Protege el móvil compartido o desbloqueado. Los minutos los fija el prototipo.
 * **Por comprobar** (JUA-42 §5): que funciona en una PWA instalada en iOS y en Android, y qué pasa si ella cambia de móvil o borra la passkey.
+* **Clave en reposo ligada al desbloqueo (JUA-43, H-04):** el desbloqueo, tal como está, protege la pantalla, no los datos: la clave de cifrado en reposo se usa sin él. El prototipo evalúa la extensión PRF de WebAuthn para derivar esa clave del propio desbloqueo, de modo que sin desbloqueo los datos no se puedan descifrar. Si una PWA instalada no la soporta en iOS o Android, se mantiene el diseño actual y se dice así.
 * **Límite:** en iOS y Android, las passkeys suelen sincronizarse con la cuenta de Apple o Google. Quien tenga otro dispositivo con esa cuenta y el código del móvil podría usarla. Va a JUA-43 y JUA-44.
 * Si el móvil no tiene bloqueo de pantalla, la app pide activarlo antes de compartir nada (JUA-42 §5).
 
@@ -308,6 +311,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 * Un origen exacto y una ruta: `POST /v1/coordination`. Sin parámetros de consulta.
 * Esquema cerrado con `additionalProperties: false` y tamaño máximo estricto. El sobre debe tener exactamente el tamaño fijado.
 * Sin cookies, sin CORS abierto, `Cache-Control: no-store` y errores genéricos que no dicen si un buzón existe.
+* **Respuestas de tamaño fijo (JUA-43, H-09):** un sobre, un marcador de cierre, `not_available` y la respuesta con la marca de D-08 tienen el mismo tamaño, con relleno. Así no se distinguen en el tráfico cifrado.
 * Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales semanales de §10.4.
 * Limitación de peticiones sin guardar IP: por ejemplo, contadores en memoria con un hash de la IP y una sal diaria, que se borran al día siguiente. Debe validarlo JUA-43.
 
@@ -394,7 +398,7 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | D-05 | Proveedor del relé | §10.3. | **Pendiente** del dictamen de JUA-22 y de las respuestas del proveedor (§10.3). |
 | D-06 | Actividad en el relé | Fecha y hora. Solo el día. Solo la semana. | **Decidido (26-11): solo el día, sobrescrito.** Basta para la inactividad de 90 días y no guarda historial. |
 | D-07 | ¿Quién invita? | Él (es quien usa Consona primero). Ella. Cualquiera. | **Decidido (26-11): cualquiera de los dos.** El consentimiento y la confirmación del código siempre se hacen en la app de ella (§5.2). |
-| D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | **Decidido (26-11): sí, como hecho neutro** (§7). El relé guarda una marca sin fecha y la borra al entregarla. JUA-44 revisa el texto. |
+| D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | **Decidido (26-11): sí, como hecho neutro** (§7). El relé guarda una marca sin fecha y la borra al entregarla. La marca va autenticada con el secreto compartido (JUA-43, H-08). JUA-44 revisa el texto. |
 | D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con un umbral mínimo de 10 buzones (EIPD). Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). |
 
 ## 13. Riesgos para el modelo de amenazas (JUA-43) y la EIPD (JUA-44)
@@ -416,13 +420,14 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03); copia (§7). | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del relé borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
 | R-11 | Con pocas parejas, los totales semanales señalan a una pareja concreta. | Solo semanas, sin referencias, y umbral mínimo para consultarlos (§10.4). | Umbral de 10 buzones (EIPD). |
+| R-12 | El relé ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10). | No se registra ninguna IP. | Lo puede ver quien observe el relé en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |
 
 ## 14. Qué falta para cerrar JUA-47
 
 * Revisión de este borrador por producto, seguridad e ingeniería.
 * Decidir D-05 con el dictamen de JUA-22 y las respuestas del proveedor (§10.3).
 * Definir la vigilancia externa (§9.3): dónde se ejecuta, cada cuánto y a quién avisa.
-* Prototipo técnico con datos ficticios: passkey en PWA en iOS y Android, X25519 y Ed25519 en Web Crypto y la versión mínima que exigen, instalación exigida en iPhone y persistencia (D-02, D-03, §8).
+* Prototipo técnico con datos ficticios: passkey en PWA en iOS y Android, X25519 y Ed25519 en Web Crypto y la versión mínima que exigen, instalación exigida en iPhone y persistencia (D-02, D-03, §8), y la extensión PRF de WebAuthn (§8, H-04).
 * Incorporar las condiciones de JUA-22, JUA-43 y JUA-44.
 * Esquema `consona-coordination-v1` ampliado con el sobre y las pruebas de posesión, con fixtures válidos e inválidos (CON-008 §9 y §12).
 * Inventario para JUA-17 (endpoints, recursos, CSP y caché) y JUA-18 (§11).

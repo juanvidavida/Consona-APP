@@ -1,6 +1,6 @@
 # CON-015 — Modelo de amenazas de la primera versión del modelo E
 
-**Estado:** primer borrador, 01-12-2026. Catálogo de amenazas, decisiones D-A a D-D y plazos (apartado 6) y pruebas PA-01 a PA-30 (apartado 8). Pendiente de revisión.
+**Estado:** primer borrador, 01-12-2026. Catálogo de amenazas, decisiones D-A a D-D y plazos (apartado 6), pruebas PA-01 a PA-39 (apartado 8) y correcciones de la [revisión interna](./CON-015_REVISION_INTERNA_2026-12-01.md) aplicadas el mismo día (bloque H). Pendiente de la revisión de seguridad independiente.
 **Incidencia:** JUA-43. Condición C7 de ADR-001 y parte de P6 de ADR-002.
 **Parte de:** la [arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030), la [revisión arquitectónica](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (JUA-42) y [CON-007](./CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md).
 **Alimenta:** la EIPD y la evaluación de violencia tecnológica (CON-013, JUA-44) y el expediente de revisión jurídica (JUA-22).
@@ -81,7 +81,7 @@
 
 | # | Amenaza | Actor | Probabilidad / impacto | Mitigación | Residual | Destino |
 |---|---|---|---|---|---|---|
-| AM-01 (R-01) | El relé sustituye las claves al emparejar y se queda en medio, leyendo los sobres. | AC-3, AC-4, AC-6 | Baja / alto | Compromiso previo y código de 6 cifras que los dos comparan (CON-030 §5.2). | Que no comparen el código de verdad. La app debe hacerlo obligatorio y claro. | Aceptado, con prueba de interfaz. |
+| AM-01 (R-01) | El relé sustituye las claves al emparejar y se queda en medio, leyendo los sobres. | AC-3, AC-4, AC-6 | Baja / alto | Compromiso previo y código de 6 cifras que los dos comparan (CON-030 §5.2). Aviso tras dos emparejamientos fallidos seguidos (H-07). | Que no comparen el código de verdad. La app debe hacerlo obligatorio y claro. | Aceptado, con prueba de interfaz. |
 | AM-02 | Él empareja su app con la de ella usando el móvil de ella, sin que ella lo sepa o sin que lo decida. | AC-1 | Media / alto | La confirmación del código y el consentimiento solo se hacen en la app de ella, con desbloqueo (§5.2 y §8). | Si él conoce el código de desbloqueo de ella, puede hacerlo él (ver AM-23). | EIPD. Puede vetar el alta sin que ella esté presente. |
 | AM-03 | Un tercero usa el código de invitación para colarse en el emparejamiento. | AC-2, AC-5 | Baja / medio | El código de invitación solo localiza la ranura. La ranura caduca en minutos y el código de 6 cifras delata a un tercero. | Que la pareja no compare el código. **Plazo de la ranura: 10 minutos** (decidido el 01-12). | Aceptado. |
 
@@ -99,11 +99,11 @@
 
 | # | Amenaza | Actor | Probabilidad / impacto | Mitigación | Residual | Destino |
 |---|---|---|---|---|---|---|
-| AM-09 (R-08) | Las aperturas de la app de ella siguen su ciclo, porque las sugerencias aparecen cerca de la regla. | AC-3, AC-4 | Media / medio | Sobre en cada apertura y de tamaño fijo. El relé no guarda cuándo se usa cada buzón: solo el día del último uso, sobrescrito (D-06). | Quien vea el tráfico en directo puede notar la correlación. | EIPD (pregunta 7). |
+| AM-09 (R-08) | Las aperturas de la app de ella siguen su ciclo, porque las sugerencias aparecen cerca de la regla. | AC-3, AC-4 | Media / medio | Sobre en cada apertura y de tamaño fijo. Respuestas del relé también de tamaño fijo (H-09). El relé no guarda cuándo se usa cada buzón: solo el día del último uso, sobrescrito (D-06). | Quien vea el tráfico en directo puede notar la correlación. | EIPD (pregunta 7). |
 | AM-10 | Las lecturas de él también siguen el ciclo de ella (por ejemplo, más consultas antes de la regla). | AC-3, AC-4 | Media / medio | Las mismas que AM-09: nada por buzón. | Igual que AM-09. | EIPD (pregunta 7). |
-| AM-11 | La IP en tránsito permite relacionar un buzón con una persona, a través de los logs del proveedor o de Imunify. | AC-4 | Media / medio | La app no registra IP. Logs del alojamiento a 48 horas como máximo (desde el 01-12). | Los logs propios del proveedor y de Imunify, sin respuesta todavía. Una red que oculte la IP queda como opción. | EIPD; condiciona D-05. |
+| AM-11 | La IP en tránsito permite relacionar un buzón con una persona, a través de los logs del proveedor o de Imunify. | AC-4 | Media / medio | La app no registra IP. Logs del alojamiento a 48 horas como máximo (desde el 01-12). | Los logs propios del proveedor y de Imunify, sin respuesta todavía. Además, el relé ve en directo qué dos IP acceden al mismo buzón: qué dos personas forman una pareja (H-10, R-12 de CON-030). Un intermediario que oculte la IP queda para una versión posterior. | EIPD; condiciona D-05. |
 | AM-12 (R-11) | Con pocas parejas, los totales semanales señalan a una pareja. | AC-3 | Baja / bajo | Solo semanas, sin referencias y umbral mínimo para consultarlos (§10.4). | Umbral de 10 buzones, fijado por la EIPD. | EIPD. |
-| AM-13 | La referencia del buzón permite seguir a la pareja a lo largo del tiempo. | AC-3, AC-4 | Baja / bajo | La referencia rota y la anterior se borra (§5.4). **Periodo de rotación: 30 días** (decidido el 01-12). | Quien guarde el tráfico puede enlazar la referencia vieja con la nueva por la IP. | Aceptado. |
+| AM-13 | La referencia del buzón permite seguir a la pareja a lo largo del tiempo. | AC-3, AC-4 | Baja / bajo | La referencia rota y la anterior se borra (§5.4). **Como máximo cada 30 días**, en la siguiente apertura de ella (decidido el 01-12; H-01). | Quien guarde el tráfico puede enlazar la referencia vieja con la nueva por la IP. | Aceptado. |
 
 ### 5.4. Bloque D: la pareja y el acceso físico
 
@@ -117,8 +117,8 @@ Es el bloque propio de Consona. JUA-44 lo retoma en la evaluación de violencia 
 | AM-17 | Uso de la cuenta atrás o del calendario para vigilar un posible embarazo. | AC-1 | Media / alto | La app nunca dice «retraso». | Una cuenta atrás que pasa de cero, o un calendario sin regla nueva, lo sugieren sin decirlo. | **Puede vetar** la cuenta atrás y el calendario, o limitar lo que muestran sin confirmación. |
 | AM-18 | El historial de 6 ciclos se usa como reproche o para controlar. | AC-1 | Media / medio | Alcance opcional; propuesta de 6 ciclos y no más (DA-10). | El historial existe mientras ella lo comparta. | **Puede vetar** o reducir el historial. |
 | AM-19 | La franja de edad revela la etapa vital a través del contenido que se destaca. | AC-1, AC-2 | Baja / bajo | Alcance opcional; solo destaca contenido educativo. | Lo que el contenido deja entrever. | EIPD. |
-| AM-20 | El aviso de cambio de móvil de él (D-08) genera desconfianza o se usa para presionar. | AC-1 | Baja / bajo | Hecho neutro, sin alarma. Lo revisa JUA-44. | Ninguno técnico. | EIPD. |
-| AM-21 | Otra persona ve los datos de ella en el móvil de él, desbloqueado o compartido. | AC-2 | Media / medio | Desbloqueo para ver al volver a la app tras unos minutos sin usarla (D-C). | Quien tenga el móvil de él con la app abierta, o conozca su código de desbloqueo. | EIPD. |
+| AM-20 | El aviso de cambio de móvil de él (D-08) genera desconfianza o se usa para presionar. | AC-1 | Baja / bajo | Hecho neutro, sin alarma. Lo revisa JUA-44. La marca va autenticada con el secreto compartido: el relé no puede inventarla (H-08). | Ninguno técnico. | EIPD. |
+| AM-21 | Otra persona ve los datos de ella en el móvil de él, desbloqueado o compartido. | AC-2 | Media / medio | Desbloqueo para ver al volver a la app tras unos minutos sin usarla (D-C). Si la plataforma lo permite, la clave en reposo se deriva del desbloqueo (PRF de WebAuthn, H-04). | Quien tenga el móvil de él con la app abierta, o conozca su código de desbloqueo. Sin PRF, el desbloqueo protege la pantalla, no los datos. | EIPD. |
 | AM-22 | Otra persona ve los datos de ella en el móvil de ella. | AC-1, AC-2 | Media / medio | Igual que AM-21 (D-C). | Igual que AM-21. | EIPD. |
 | AM-23 (R-05) | Él, u otra persona, usa el móvil de ella desbloqueado para confirmar, cambiar alcances o impedir la retirada. | AC-1, AC-2 | Media / alto | Desbloqueo con passkey antes de cada acción sensible (§8). | Si conoce el código de desbloqueo, o la obliga a desbloquear, no hay protección técnica (JUA-42 §5). | EIPD. |
 | AM-24 | Capturas de pantalla o notas fuera de la app. | AC-1 | Alta / medio | Ninguna técnica. Se dice con claridad a ella. | Todo lo que él copie queda fuera del borrado. | Aceptado, con información a ella. |
@@ -137,7 +137,7 @@ Es el bloque propio de Consona. JUA-44 lo retoma en la evaluación de violencia 
 
 | # | Amenaza | Actor | Probabilidad / impacto | Mitigación | Residual | Destino |
 |---|---|---|---|---|---|---|
-| AM-30 (R-07) | Otra persona usa la copia de él para recuperar su app y leer los sobres. | AC-2 | Baja / medio | Hace falta el código de recuperación; al recuperar, se invalida el móvil anterior y se avisa a ella (D-08). | Hasta que ella abre su app y ve el aviso. | EIPD. |
+| AM-30 (R-07) | Otra persona usa la copia de él para recuperar su app y leer los sobres. | AC-2 | Baja / medio | Hace falta el código de recuperación; al recuperar, se invalida el móvil anterior y se avisa a ella (D-08, autenticado por H-08). | Hasta que ella abre su app y ve el aviso. Quien use la copia también deja a él sin acceso (H-11). | EIPD. |
 | AM-31 | Él consigue la copia de ella y su código de recuperación, y con ellos todos sus datos. | AC-1 | Media / alto | Código aleatorio de 128 bits que genera la app. | En una relación de control, él puede encontrar el código apuntado u obligarla a dárselo. | EIPD. |
 | AM-32 (R-06) | La passkey sincronizada en la nube del sistema se usa desde otro dispositivo. | AC-7 | Baja / medio | Por evaluar (§8). | Quien tenga la cuenta de Apple o Google y el código del móvil. | EIPD. |
 | AM-33 | Copias del sistema o análisis del disco recuperan datos del navegador. | AC-2, AC-7 | Baja / medio | Cifrado en reposo con clave no extraíble (§4.2). | Depende de cada plataforma. Hay que comprobarlo en dispositivos reales. | Aceptado, con prueba. |
@@ -150,6 +150,18 @@ Es el bloque propio de Consona. JUA-44 lo retoma en la evaluación de violencia 
 | AM-35 | Tras la retirada, el móvil de él no se conecta y sigue mostrando los datos de ella. | AC-1 | Media / alto | Mensajes honestos (CON-007, O-01 a O-04). El borrado se aplica en cuanto abre la app con conexión. | Los datos de ella caducan en el móvil de él tras 30 días sin poder consultar el buzón (D-D). Hasta entonces, siguen ahí. | EIPD. |
 | AM-36 | Él desinstala la app sin cerrar el vínculo y los datos quedan en el navegador. | AC-1 | Media / medio | Cifrado en reposo. | Depende de si el navegador borra la base al desinstalar. Hay que comprobarlo. | Aceptado, con prueba. |
 | AM-37 | La app solo comprueba el buzón al arrancar, y la retirada tarda días en aplicarse aunque él la esté usando. | — | Media / medio | La app comprueba el buzón al arrancar y al volver a primer plano (decidido el 01-12; CON-030 §6.2). | Ninguno relevante. | Aceptado. |
+
+### 5.8. Bloque H: hallazgos de la revisión interna
+
+Amenazas que encontró la [revisión interna del 01-12-2026](./CON-015_REVISION_INTERNA_2026-12-01.md). Las correcciones se aplicaron en CON-030 el mismo día. Los hallazgos H-04, H-07, H-08, H-09, H-10 y H-11 mejoran amenazas que ya estaban (AM-21, AM-01, AM-20, AM-09, AM-11 y AM-30).
+
+| # | Amenaza | Actor | Probabilidad / impacto | Mitigación | Residual | Destino |
+|---|---|---|---|---|---|---|
+| AM-38 (H-01) | Si la referencia del buzón cambia con el periodo y ella no abre su app, la app de él recibe `not_available` y borra los datos de ella sin que los haya retirado. | — | Alta / medio | La referencia siguiente viaja en el sobre y solo cambia cuando ella escribe (CON-030 §5.4). | Ninguno relevante. | Aceptado, con prueba. |
+| AM-39 (H-02) | Tras recuperar ella su app, su contador vuelve atrás y la app de él rechaza todos sus sobres, también sus borrados. | — | Media / alto | Contador (época, número) firmado; cada recuperación sube la época (CON-030 §5.3). | Ninguno relevante. | Aceptado, con prueba. |
+| AM-40 (H-03) | Él atrasa el reloj del móvil para que no se cumplan los 30 días sin conexión. | AC-1 | Media / alto | La app guarda la fecha más alta vista; si el reloj retrocede, borra (CON-030 §6.2). | Detener el reloj por completo, a propósito. | EIPD. |
+| AM-41 (H-05) | Quien obtenga la clave de un móvil lee también sobres antiguos que hubiera guardado. | AC-3, AC-4 | Baja / medio | Clave encadenada en cada rotación; la anterior se borra (CON-030 §5.3). | Los sobres del periodo en curso. | Aceptado, con prueba. |
+| AM-42 (H-06) | Las dos apps en el mismo origen comparten almacenamiento, Service Worker y passkeys. | AC-6 | Baja / medio | Un origen por app (CON-030 §0). | Ninguno relevante. | Aceptado, con prueba. |
 
 ## 6. Decisiones
 
@@ -171,7 +183,7 @@ Decididas el 01-12-2026, con la recomendación propuesta.
 * Estado «sin confirmar» (AM-15).
 * Alta sin que ella esté presente (AM-02).
 
-**Pasa a la EIPD** para valorar su residual: AM-02, AM-08, AM-09 a AM-12, AM-14 a AM-16, AM-19, AM-20, AM-23, AM-25 a AM-27 y AM-30 a AM-32.
+**Pasa a la EIPD** para valorar su residual: AM-02, AM-08, AM-09 a AM-12, AM-14 a AM-16, AM-19, AM-20, AM-23, AM-25 a AM-27, AM-30 a AM-32 y AM-40.
 
 **Plazos decididos el 01-12:** ranura de emparejamiento, 10 minutos; rotación de la referencia del buzón, 30 días; comprobación del buzón también al volver a primer plano. **Fijados por la [EIPD](./CON-013_EIPD.md) el 01-12:** caducidad sin conexión (D-D), 30 días; umbral de las métricas (AM-12), 10 buzones.
 
@@ -179,7 +191,7 @@ Decididas el 01-12-2026, con la recomendación propuesta.
 
 ## 8. Pruebas
 
-Las pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) para no confundirlas con las de la [matriz de CON-007](./CON-007_MATRIZ_DE_PRUEBAS.md), que se citan como «CON-007 R-01», ni con los riesgos de CON-030 («R-01» entre paréntesis en el catálogo). La matriz de CON-007 las enlaza desde su apartado 4.
+Las 39 pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) para no confundirlas con las de la [matriz de CON-007](./CON-007_MATRIZ_DE_PRUEBAS.md), que se citan como «CON-007 R-01», ni con los riesgos de CON-030 («R-01» entre paréntesis en el catálogo). La matriz de CON-007 las enlaza desde su apartado 4.
 
 ### 8.1. Reglas
 
@@ -225,6 +237,15 @@ Las pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) para n
 | PA-28 | AM-32 | Dispositivo | Passkey creada en un móvil con sincronización activa. | Intentar usarla desde otro dispositivo de la misma cuenta. | Se documenta qué pasa en cada plataforma. | Nota por plataforma para la EIPD. |
 | PA-29 | AM-35 (D-D) | Automática | Él con datos de ella; relé inaccesible; reloj inyectado. | Superar el plazo sin poder consultar el buzón. | Borra los datos de ella y lo explica. Antes del plazo, los muestra indicando que pueden no estar al día. | Inventario y capturas. |
 | PA-30 | AM-36, AM-37 | Automática y dispositivo | Él con la app abierta en segundo plano; ella cierra el vínculo. | Volver a la app sin reiniciarla. En dispositivo: desinstalar la PWA sin cerrar el vínculo. | Al volver, se consulta el buzón y se borran los datos de ella. Tras desinstalar, se documenta si el navegador conserva la base. | Traza de red, inventario y nota por plataforma. |
+| PA-31 | AM-38 | Automática | Vínculo activo; reloj inyectado; ella no abre su app. | Avanzar 60 días y abrir la app de él varias veces. | La app de él sigue encontrando el buzón y conserva los datos de ella. Cuando ella abre su app, la referencia cambia una sola vez y la de él la sigue. | Inventario de los dos y de `mailbox`. |
+| PA-32 | AM-39 | Automática | Él ha aceptado (época 0, número 40). Ella recupera desde una copia de número 25. | Ella borra un dato y abre su app. | Su sobre lleva (época 1, número 1) y la app de él lo acepta y borra el dato. Un sobre (época 0, número 41) se rechaza. | Estado de los dos antes y después. |
+| PA-33 | AM-40 | Automática | Él con datos de ella; relé inaccesible; reloj inyectado. | Atrasar el reloj del móvil por debajo de la fecha más alta vista. | La app da el plazo por cumplido y borra. | Inventario y traza del reloj. |
+| PA-34 | AM-41 | Automática | Tres rotaciones del buzón con sobres sintéticos guardados aparte. | Con la clave actual, intentar descifrar los sobres de periodos anteriores. | Falla. Las claves anteriores no existen en ningún móvil. | Pruebas negativas e inventario de claves. |
+| PA-35 | AM-42 | Automática | Las dos apps servidas como en producción. | Inspeccionar origen, almacenamiento, Service Worker y passkey de cada una. | Orígenes distintos; ninguna puede leer el almacenamiento de la otra. | Informe del navegador. |
+| PA-36 | AM-20 (H-08) | Automática | Relé simulado que añade una marca de cambio de móvil sin código. | Ella abre su app. | La app descarta la marca y no muestra el aviso. | Captura y traza. |
+| PA-37 | AM-09 (H-09) | Automática | Relé con un buzón en cada estado posible. | Medir el tamaño de cada respuesta. | Todas tienen el mismo tamaño. | Registro de tamaños. |
+| PA-38 | AM-01 (H-07) | Automática | Relé simulado que corta el emparejamiento. | Intentar emparejar tres veces. | Tras el segundo fallo seguido, la app avisa y recomienda esperar o cambiar de red. | Captura. |
+| PA-39 | AM-21, AM-22 (H-04) | Dispositivo | Apps instaladas en iOS y Android. | Comprobar si la extensión PRF de WebAuthn está disponible y, si lo está, leer la base sin desbloqueo. | Se documenta el soporte. Con PRF, los datos no se descifran sin desbloqueo. | Nota por plataforma. |
 
 ### 8.3. Cobertura
 
@@ -240,4 +261,5 @@ Las pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) para n
 ## 9. Qué falta para cerrar JUA-43
 
 * Ejecutar las pruebas del apartado 8 cuando exista el prototipo (CON-030 §14).
+* Revisión de seguridad independiente del catálogo, de las correcciones del bloque H y de sus pruebas.
 * Revisión por seguridad y, para el bloque D, por la persona experta en violencia tecnológica de JUA-44.
