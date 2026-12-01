@@ -147,5 +147,5 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 
 * Decidir V-08 con la persona experta.
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22.
-* Llevar las decisiones a la especificación del panel, a una versión nueva de `home-prevision` (sin tocar el paquete A10) y a CON-030.
+* ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2.
 * La EIPD (`CON-013_EIPD.md`), que usa este documento para la proporcionalidad de cada alcance.

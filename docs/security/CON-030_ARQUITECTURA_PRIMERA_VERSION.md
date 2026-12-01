@@ -87,6 +87,17 @@ flowchart LR
 * Si las dos apps tienen versiones distintas, el contenido educativo puede variar un poco. La vista indica la versión con la que se ha generado.
 * Lo que él tenga apuntado fuera de la app (una captura, una nota) queda fuera.
 
+### 2.2. Indicador permanente y discreción de la app de ella (decidido el 01-12)
+
+Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_VIOLENCIA_TECNOLOGICA.md) (JUA-44).
+
+* **Indicador permanente (V-04).** La pantalla principal de la app de ella dice siempre, en una línea, qué comparte y desde cuándo, con un acceso directo a dejar de compartir:
+  > ES: Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo. · Dejar de compartir
+
+  Si alguien activó algo desde su móvil sin que ella lo supiera, lo ve la siguiente vez que abre la app. Tras una ruptura, le recuerda que sigue compartiendo. El texto final lo revisa la persona experta de JUA-44.
+* **Se calcula en local** con el consentimiento por alcance y la fecha en que aceptó cada uno (§4.1). No necesita red.
+* **Nombre e icono discretos (V-09).** El nombre y el icono de la app de ella en la pantalla de inicio no dicen «ciclo», «regla» ni «Consona» de forma visible. Así, quien vea su móvil no sabe para qué es. El nombre concreto se decide en JUA-41. Dentro de la app sí se explica qué es y quién la hace.
+
 ## 3. Qué cambia respecto a CON-008
 
 CON-008 se diseñó para un relé de estados sin contenido. Con JUA-42 (opción 3), el relé transporta además un sobre cifrado. El resto de sus reglas se mantiene: ruta única, `POST`, esquema cerrado, sin cookies, `no-store`, errores genéricos y sin listados.
@@ -109,6 +120,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 | Fechas de inicio y duraciones | Sí | Solo dentro del sobre cifrado | Sí, descifradas |
 | Variables consentidas | Sí | Solo dentro del sobre | Sí, si el alcance lo permite |
 | Consentimiento por alcance | Sí | No | Lo necesario para respetarlo |
+| Fecha de aceptación de cada alcance (§2.2) | Sí | No | No |
 | Papelera ({N} días) | Sí | No | No |
 | Fase, día, ventana, estimación | Calculadas, no guardadas | No | Calculadas, no guardadas |
 | Aplazamiento de sugerencias | Sí | No | No |

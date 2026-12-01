@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.0 · 12 nov 2026 |
+| Versión | v0.5.1 · 1 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -88,7 +88,7 @@ Fecha · bloque principal: día de ciclo, «Actualizado», fase, rueda, próxima
 **Pregunta de ejemplo (JUA-23) · P-2 validada:** «¿Cómo estás hoy? ¿Hay algo que prefieras que tenga en cuenta?» (D-14).
 
 ### 1.3 · Calendario — ESPECIFICADA (Panel v1.2.0 §3.4)
-«← Hoy» · reglas pasadas confirmadas (6 ciclos como máximo, solo con el alcance «historial de reglas») · reglas previstas como intervalos que se ensanchan (hasta 3) · «sin confirmar» cuando la ventana pasa sin confirmación · aviso «No sirve para evitar ni para buscar un embarazo» · sin días fértiles, síntomas ni exportación.
+«← Hoy» · reglas pasadas confirmadas (6 ciclos como máximo, solo con el alcance «historial de reglas») · reglas previstas como intervalos que se ensanchan (hasta 3) · una regla prevista cuya ventana pasa sin confirmación deja de mostrarse (Panel v1.4.0, CL-04) · aviso «No sirve para evitar ni para buscar un embarazo» · sin días fértiles, síntomas ni exportación.
 
 ### 1.2 · Estados excepcionales — ESPECIFICADA (Panel §5)
 Sustituyen el bloque de fase; nunca muestran una fase no vigente.
@@ -145,7 +145,7 @@ Todas las pantallas cumplen: sin nombres · sin historial (salvo el calendario 1
 | 2.3 | Progreso de lectura o insignias. |
 | 2.4 | Salir de la app sin aviso o registrar qué fuente se abre. |
 | C.1 | Fechas guardadas como historial fuera del alcance «historial de reglas». |
-| 1.3 | Leer «sin confirmar» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
+| 1.3 | Leer «sin fecha reciente» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
 | A.2 | Que el aviso revele a terceros que se espera la regla; que lo reciba otra persona. |
 | C.2 | Prometer un borrado remoto inmediato. |
 | X.1 | Lista de fechas visible como historial. |
@@ -199,3 +199,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.4.2 | 11 nov 2026 | 2.2 pasa a «Antes de la regla» (JUA-19, pantalla v0.7.0). Nueva subpantalla 2.4 «Fuentes» (D-21, JUA-31). La home pasa a tres tarjetas: «Cómo acompañar» fusiona «Qué puedes preguntarle» y «Qué te toca a ti» (D-22, especificación del panel v1.1.2). |
 | v0.4.3 | 11 nov 2026 | Orden de las tarjetas de la home: «Qué pasa en su cuerpo», «Qué no asumir» y «Cómo acompañar» (especificación del panel v1.1.3, D-22). |
 | v0.5.0 | 12 nov 2026 | Cuenta atrás de la regla y calendario 1.3 (Panel v1.2.0; D-19 resuelta; D-23). App mínima de la persona afectada: pantallas 0.2, A.1 y A.2 (JUA-41; D-24). Estimaciones sin confirmar a partir del último inicio confirmado (CA-05). Textos en `home-prevision-v0.1.0.md` (A10 de JUA-16). |
+| v0.5.1 | 1 dic 2026 | Calendario 1.3 sin marcas de reglas «sin confirmar» y estado «sin fecha reciente» (Panel v1.4.0; CON-013, decisiones V-01 y V-03 de JUA-44). |
