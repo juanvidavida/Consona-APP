@@ -63,6 +63,7 @@ Las categorías de fixtures no aprueban una captura de producto: representan el 
 | ADR-001 C6 / ADR-002 P8 | S-01 y S-02 | JUA-17; esta matriz no certifica por sí misma la ausencia de exfiltración. |
 | ADR-002 P2 | A-04 a A-06 | Tarea sucesora funcional de JUA-6. |
 | Límites permanentes | S-03 | Taxonomía, P2, P6 y revisión de contenido. |
+| ADR-001 C7 / ADR-002 P6 — modelo de amenazas | PA-01 a PA-30, en [CON-015 §8](./CON-015_MODELO_DE_AMENAZAS.md) (JUA-43, 01-12-2026) | JUA-17, JUA-18, JUA-44 y prototipo de CON-030 §14. |
 
 ## 5. Criterio de aceptación para la implementación futura
 

@@ -17,7 +17,7 @@
 | Emparejamiento | Siempre por el servidor, verificado con un código de 6 cifras y un compromiso previo para que el servidor no pueda forzar el código (§5.2). |
 | Relé | Un único origen, una ruta `POST`, un buzón por pareja con el último sobre y un marcador de cierre. Sin cuentas, correos, cookies ni logs de contenido o IP. |
 | Integridad | Proteger las cuentas y las dependencias, publicar la huella de cada versión y vigilar desde fuera que lo servido coincide con lo publicado (§9). |
-| Desbloqueo | Passkey local con verificación de usuario antes de confirmar, cambiar el consentimiento, borrar, cerrar el vínculo o crear una copia (§8). |
+| Desbloqueo | Passkey local con verificación de usuario antes de confirmar, cambiar el consentimiento, borrar, cerrar el vínculo o crear una copia, y para ver los datos de ella al volver a la app tras unos minutos sin usarla (§8). |
 
 ## 1. Punto de partida
 
@@ -171,7 +171,7 @@ sequenceDiagram
 
 * Cuando B se compromete, todavía no conoce la clave de A. Cuando A envía la suya, ya no puede cambiar la de B. Un atacante en medio tiene una sola oportunidad entre un millón de acertar el código.
 * **Ella confirma el código en su app, con desbloqueo.** Hasta entonces no se comparte nada. Después elige qué comparte, da su consentimiento y sale el primer sobre.
-* La ranura de emparejamiento caduca a los pocos minutos y se borra al terminar. El plazo lo fija JUA-43.
+* La ranura de emparejamiento caduca a los 10 minutos y se borra al terminar (JUA-43, decidido el 01-12).
 * El código de invitación solo localiza la ranura; no es secreto de seguridad. Lo que protege es la comparación del código de 6 cifras.
 * **Puede invitar cualquiera de los dos** (D-07, decidido el 26-11). Invite quien invite, la confirmación del código y el consentimiento se hacen siempre en la app de ella.
 
@@ -185,7 +185,7 @@ sequenceDiagram
 
 ### 5.4. Buzón y pruebas de posesión
 
-* **Referencia del buzón:** HKDF del secreto compartido y del periodo en curso. Rota, por ejemplo, cada 30 días. Al rotar, la app de ella escribe en la referencia nueva y borra la anterior en la misma petición. El periodo lo fija JUA-43.
+* **Referencia del buzón:** HKDF del secreto compartido y del periodo en curso. Rota cada 30 días (JUA-43, decidido el 01-12). Al rotar, la app de ella escribe en la referencia nueva y borra la anterior en la misma petición.
 * **`write_proof`:** en el emparejamiento, ella registra en el buzón el verificador de su secreto de escritura. Él no lo conoce, así que no puede sustituir ni borrar el sobre de ella, solo cerrar el vínculo.
 * **`read_proof`:** derivado del secreto compartido. El relé guarda solo su hash.
 * Ninguna referencia ni prueba va en la URL, en cabeceras ni en cookies (CON-008 §5.3).
@@ -201,10 +201,13 @@ sequenceDiagram
 
 ### 6.2. Lectura (él)
 
-1. Él abre su app y se envía `get_envelope`.
+1. Él abre su app, o vuelve a ella desde segundo plano, y se envía `get_envelope` (JUA-43, AM-37).
 2. Si hay un sobre con un contador mayor que el último, la app lo verifica, lo descifra, aplica el estado completo y lo guarda. Lo que ya no está en el sobre se borra (JUA-42 §1.1).
 3. Si hay un marcador de cierre, o la respuesta es `not_available`, la app bloquea y borra los datos de ella, como en una retirada (§6.4).
 4. Si no hay red, la app sigue con lo último que tiene y lo dice (CON-007 §6).
+5. **Caducidad sin conexión (JUA-43, D-D):** si la app de él lleva más de un plazo sin poder consultar el buzón, borra los datos de ella como en una retirada y lo explica. El plazo lo fija la EIPD (propuesta: 30 días).
+
+**Solo lo que hay (JUA-43, D-B).** La app de él muestra lo que ella comparte y nada más. No distingue entre un alcance que ella no comparte y uno sin datos.
 
 **Por qué `not_available` también borra.** Tras una inactividad larga, el relé borra el buzón (JUA-42 §4.3) y ya no puede decir que ha existido. Ante la duda, la app protege los datos de ella. El coste es de disponibilidad: si el relé pierde un buzón por error, hay que emparejar de nuevo. Debe validarlo JUA-43.
 
@@ -233,7 +236,7 @@ Sigue JUA-42 §8. Detalles de arquitectura:
 
 * **El código de recuperación** lo genera la app al azar, con 128 bits de entropía en grupos legibles. Nunca lo elige la persona.
 * **Clave de la copia:** derivada del código con PBKDF2 nativo de Web Crypto (D-02). Una función más lenta, como Argon2id, solo importa si el secreto es adivinable, como una contraseña elegida por la persona. Con un código aleatorio de 128 bits no lo es, así que no hace falta ninguna librería.
-* **Contenido:** el de la tabla de JUA-42 §8. La copia de él nunca lleva datos de ella.
+* **Contenido:** el de la tabla de JUA-42 §8. La copia de él nunca lleva datos de ella, pero sí el último contador aceptado, para rechazar sobres antiguos tras recuperar (JUA-43, D-A).
 * **Al recuperar:** la app nueva registra en el relé una `read_proof` nueva (o una `write_proof` nueva, en el caso de ella) e invalida la anterior. Así se cierra el acceso del móvil perdido.
 * **Aviso a ella si el móvil de él cambia (D-08).** Cuando él recupera la app en otro móvil, el relé deja una marca en el buzón, sin fecha. La siguiente vez que ella abre su app, la respuesta a su `put_envelope` lleva la marca, el relé la borra y la app de ella muestra un hecho neutro:
   > ES: Tu pareja ha recuperado Consona en otro móvil.
@@ -245,6 +248,7 @@ Sigue JUA-42 §8. Detalles de arquitectura:
 
 * En el alta, cada app crea una passkey con `userVerification: "required"` para el origen de Consona.
 * Antes de cada acción sensible (§0), la app pide una aserción y comprueba la firma en local con la clave pública guardada. No hay servidor de autenticación.
+* **También para ver (JUA-43, D-C):** al volver a la app tras unos minutos sin usarla, las dos apps piden desbloqueo antes de mostrar los datos de ella. Protege el móvil compartido o desbloqueado. Los minutos los fija el prototipo.
 * **Por comprobar** (JUA-42 §5): que funciona en una PWA instalada en iOS y en Android, y qué pasa si ella cambia de móvil o borra la passkey.
 * **Límite:** en iOS y Android, las passkeys suelen sincronizarse con la cuenta de Apple o Google. Quien tenga otro dispositivo con esa cuenta y el código del móvil podría usarla. Va a JUA-43 y JUA-44.
 * Si el móvil no tiene bloqueo de pantalla, la app pide activarlo antes de compartir nada (JUA-42 §5).
@@ -385,10 +389,12 @@ Las respuestas se adjuntan al expediente de JUA-22.
 
 Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni probada: lo hacen JUA-43 y el prototipo de §14.
 
+> **Desde el 01-12, el catálogo completo está en [CON-015](./CON-015_MODELO_DE_AMENAZAS.md) (JUA-43)**, que incorpora esta tabla con su número original y añade 26 amenazas más. Esta tabla se mantiene como resumen.
+
 | # | Riesgo | Medida propuesta | Residual |
 |---|---|---|---|
 | R-01 | El servidor se hace pasar por uno de los dos al emparejar. | Código de 6 cifras con compromiso previo (§5.2). | Que no lo comparen de verdad. La app debe hacerlo obligatorio y claro. |
-| R-02 | El servidor devuelve un sobre antiguo con datos ya borrados. | Contador creciente dentro del sobre (§5.3). | **Abierto:** tras recuperar el móvil, él no conoce el último contador. Opción: guardarlo en su copia, que no lleva datos de ella; protege hasta la fecha de la copia, no después. Lo decide JUA-43. |
+| R-02 | El servidor devuelve un sobre antiguo con datos ya borrados. | Contador creciente dentro del sobre (§5.3). | **Decidido (JUA-43, D-A):** su copia guarda el último contador. Protege hasta la fecha de la copia, no después. |
 | R-03 | Él escribe sobres falsos en nombre de ella. | Firma de ella y `write_proof` (§5.4). | Ninguno relevante. |
 | R-04 | Código servido o dependencia modificados para sacar claves. | Cuentas protegidas, dependencias revisadas y vigilancia externa (§9.3). | Una dependencia comprometida que pase la revisión; una versión distinta servida solo a una persona. Igual con actualización manual o automática (§9.2). |
 | R-05 | Desbloqueo forzado o código del móvil conocido. | Ninguna técnica completa. | JUA-42 §5. |
