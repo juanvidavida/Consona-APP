@@ -143,7 +143,7 @@ Es el bloque propio de Consona. JUA-44 lo retoma en la evaluación de violencia 
 | AM-31 | Él consigue la copia de ella y su código de recuperación, y con ellos todos sus datos. | AC-1 | Media / alto | Código aleatorio de 128 bits que genera la app. | En una relación de control, él puede encontrar el código apuntado u obligarla a dárselo. | EIPD. |
 | AM-32 (R-06) | La passkey sincronizada en la nube del sistema se usa desde otro dispositivo. | AC-7 | Baja / medio | Por evaluar (§8). | Quien tenga la cuenta de Apple o Google y el código del móvil. | EIPD. |
 | AM-33 | Copias del sistema o análisis del disco recuperan datos del navegador. | AC-2, AC-7 | Baja / medio | Cifrado en reposo, con PRF si hay soporte (§4.2). | Depende de cada plataforma. Hay que comprobarlo en dispositivos reales. | Aceptado, con prueba. |
-| AM-34 (R-09) | El navegador borra los datos de ella por falta de espacio o de uso. | — | Media / bajo | Persistencia e instalación exigida en iPhone (D-03); copia de seguridad. | Disponibilidad, no privacidad. | Aceptado. |
+| AM-34 (R-09) | El navegador borra los datos de ella por falta de espacio o de uso. | — | Media / bajo | Persistencia e instalación exigida en iPhone y Android (D-03); copia de seguridad. | Disponibilidad, no privacidad. | Aceptado. |
 
 ### 5.7. Bloque G: retirada, cierre y sin conexión
 
@@ -279,6 +279,8 @@ Las 51 pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) par
 | PA-49 | AM-43 | Automática | Ella cierra sin red y desinstala antes de reconectar; reloj inyectado. | Abrir la app de él cada día. | La app de ella no prometió la entrega: mostró la fecha máxima. La app de él pasa al estado neutro en la fecha de vigencia. | Capturas e inventario. |
 | PA-50 | AM-54 | Automática | Sobres, mensajes de emparejamiento y copias malformados o de otra versión. | Enviarlos a cada app. | Se rechazan sin cambiar el estado autorizado. | Pruebas negativas y estado antes y después. |
 | PA-51 | AM-49 | Automática | Vínculo cerrado. | Intentar escribir o cerrar de nuevo en esa referencia; restaurar una copia de ella. | El relé solo devuelve el marcador y rechaza escrituras. Nada reactiva el vínculo. | Respuestas del relé y estado de la app. |
+
+**Resultados en dispositivo** (PA-19, PA-23, PA-28, PA-35 y PA-39): en [`prototipo/banco-dispositivos/resultados/`](../../prototipo/banco-dispositivos/resultados/README.md). Android, 03-12-2026: PRF disponible y estable, CSP correcta y orígenes separados; la vista de apps abiertas muestra los datos aunque la página los tape (D-C, residual en AM-21 y AM-22). iPhone, pendiente.
 
 Además, el prototipo prueba la actualización del Service Worker y la compatibilidad entre versiones de las dos apps, la pérdida de la passkey o de PRF, y que la app de él rechaza cualquier operación del relé fuera del esquema (X-19, CON-030 §14).
 

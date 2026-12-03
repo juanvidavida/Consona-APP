@@ -1,0 +1,153 @@
+{
+  "banco": "1",
+  "rol": "ella",
+  "origen": "https://pruebas-ella.consonaapp.com",
+  "instalada": [
+    "navegador",
+    "instalada"
+  ],
+  "entorno": {
+    "navegador": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "contextoSeguro": true,
+    "instalada": true,
+    "webauthn": true,
+    "webLocks": true,
+    "autenticadorDelMovil": true,
+    "capacidades": {
+      "conditionalCreate": true,
+      "conditionalGet": true,
+      "extension:appid": true,
+      "extension:appidExclude": true,
+      "extension:cmtgKey": false,
+      "extension:credBlob": true,
+      "extension:credProps": true,
+      "extension:credentialProtectionPolicy": true,
+      "extension:crossDeviceFallbackUrl": false,
+      "extension:enforceCredentialProtectionPolicy": true,
+      "extension:getCredBlob": true,
+      "extension:hmacCreateSecret": true,
+      "extension:largeBlob": true,
+      "extension:minPinLength": true,
+      "extension:payment": true,
+      "extension:prf": true,
+      "hybridTransport": true,
+      "immediateGet": true,
+      "passkeyPlatformAuthenticator": true,
+      "relatedOrigins": true,
+      "signalAllAcceptedCredentials": true,
+      "signalCurrentUserDetails": true,
+      "signalUnknownCredential": true,
+      "userVerifyingPlatformAuthenticator": true
+    }
+  },
+  "cifrado": [
+    {
+      "modo": "navegador",
+      "fecha": "2026-12-03T17:12:50.774Z",
+      "pasos": [
+        { "paso": "X25519: crear claves y derivar un secreto común", "ok": true, "detalle": "los dos lados coinciden" },
+        { "paso": "Ed25519: firmar y verificar", "ok": true, "detalle": "verifica y rechaza un mensaje alterado" },
+        { "paso": "HKDF y AES-256-GCM: derivar una clave, cifrar y descifrar", "ok": true, "detalle": "ida y vuelta correcta" },
+        { "paso": "Guardar claves no extraíbles en IndexedDB y leerlas", "ok": true, "detalle": "se guardan, siguen sin ser extraíbles y se pueden usar" }
+      ]
+    },
+    {
+      "modo": "navegador",
+      "fecha": "2026-12-03T17:12:54.406Z",
+      "pasos": [
+        { "paso": "Claves de una sesión anterior siguen funcionando", "ok": true, "detalle": "guardadas el 2026-12-03T17:12:50.767Z" },
+        { "paso": "X25519: crear claves y derivar un secreto común", "ok": true, "detalle": "los dos lados coinciden" },
+        { "paso": "Ed25519: firmar y verificar", "ok": true, "detalle": "verifica y rechaza un mensaje alterado" },
+        { "paso": "HKDF y AES-256-GCM: derivar una clave, cifrar y descifrar", "ok": true, "detalle": "ida y vuelta correcta" },
+        { "paso": "Guardar claves no extraíbles en IndexedDB y leerlas", "ok": true, "detalle": "se guardan, siguen sin ser extraíbles y se pueden usar" }
+      ]
+    },
+    {
+      "modo": "instalada",
+      "fecha": "2026-12-03T17:15:06.007Z",
+      "pasos": [
+        { "paso": "Claves de una sesión anterior siguen funcionando", "ok": true, "detalle": "guardadas el 2026-12-03T17:12:56.922Z" },
+        { "paso": "X25519: crear claves y derivar un secreto común", "ok": true, "detalle": "los dos lados coinciden" },
+        { "paso": "Ed25519: firmar y verificar", "ok": true, "detalle": "verifica y rechaza un mensaje alterado" },
+        { "paso": "HKDF y AES-256-GCM: derivar una clave, cifrar y descifrar", "ok": true, "detalle": "ida y vuelta correcta" },
+        { "paso": "Guardar claves no extraíbles en IndexedDB y leerlas", "ok": true, "detalle": "se guardan, siguen sin ser extraíbles y se pueden usar" }
+      ]
+    }
+  ],
+  "_nota_cifrado": "Se omiten tres repeticiones idénticas en modo navegador (17:12:55, 17:12:56 y 17:12:56.9), todas correctas.",
+  "pbkdf2": [
+    { "modo": "navegador", "iteraciones": 600000, "tiemposMs": [101, 96, 96], "medianaMs": 96 },
+    { "modo": "instalada", "iteraciones": 600000, "tiemposMs": [101, 96, 95], "medianaMs": 96 }
+  ],
+  "almacenamiento": [
+    {
+      "modo": "navegador",
+      "instalada": false,
+      "persistenteAntes": false,
+      "persistenteConcedida": false,
+      "cuotaMB": 10737,
+      "marcaIndexedDB": "ella · 2026-12-03T17:13:08.140Z",
+      "marcaLocalStorage": "ella · 2026-12-03T17:13:08.140Z",
+      "marcaAjena": false
+    },
+    {
+      "modo": "instalada",
+      "instalada": true,
+      "persistenteAntes": false,
+      "persistenteConcedida": true,
+      "cuotaMB": 10738,
+      "marcaIndexedDB": "ella · 2026-12-03T17:15:09.259Z",
+      "marcaLocalStorage": "ella · 2026-12-03T17:15:09.259Z",
+      "marcaAjena": false
+    }
+  ],
+  "passkey": {
+    "creacion": {
+      "modo": "instalada",
+      "algoritmo": "ES256",
+      "clavePublicaDisponible": true,
+      "prfActivada": true,
+      "prfEnLaCreacion": true,
+      "credencialResidente": true
+    },
+    "desbloqueos": [
+      {
+        "modo": "instalada",
+        "fecha": "2026-12-03T17:17:10.234Z",
+        "verificacion": { "ok": true, "contador": 0 },
+        "prfDisponible": true,
+        "huellaPrf": "f8e6f150ce300d3c",
+        "registroCifrado": true
+      },
+      {
+        "modo": "instalada",
+        "fecha": "2026-12-03T17:18:41.868Z",
+        "verificacion": { "ok": true, "contador": 0 },
+        "prfDisponible": true,
+        "huellaPrf": "f8e6f150ce300d3c",
+        "mismaHuella": true,
+        "descifrado": true
+      }
+    ]
+  },
+  "csp": [
+    {
+      "modo": "navegador",
+      "conexionBloqueada": true,
+      "scriptBloqueado": true,
+      "violaciones": [
+        { "directiva": "connect-src", "bloqueado": "https://example.com/consona-prueba-csp" },
+        { "directiva": "connect-src", "bloqueado": "https://example.com/consona-prueba-csp" },
+        { "directiva": "script-src-elem", "bloqueado": "https://example.com/consona-prueba-csp.js" },
+        { "directiva": "script-src-elem", "bloqueado": "https://example.com/consona-prueba-csp.js" }
+      ]
+    }
+  ],
+  "manual": {
+    "taparActivado": true,
+    "selector-sin": "si",
+    "selector-con": "si",
+    "sincronizada": "si"
+  },
+  "actualizado": "2026-12-03T17:38:50.629Z"
+}

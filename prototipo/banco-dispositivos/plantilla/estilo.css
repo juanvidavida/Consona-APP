@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light dark;
+  --tinta: #1f2937;
+  --suave: #4b5563;
+  --fondo: #f8fafc;
+  --tarjeta: #ffffff;
+  --borde: #d1d5db;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tinta: #e5e7eb;
+    --suave: #9ca3af;
+    --fondo: #111827;
+    --tarjeta: #1f2937;
+    --borde: #374151;
+  }
+}
+
+body[data-rol='ella'] { --acento: #b45309; }
+body[data-rol='el'] { --acento: #1d4ed8; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+
+header { border-left: 4px solid var(--acento); padding-left: 0.75rem; }
+.etiqueta { color: var(--suave); font-size: 0.85rem; margin: 0; }
+h1 { font-size: 1.4rem; margin: 0.25rem 0 0.5rem; }
+h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+
+section {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.ayuda { color: var(--suave); font-size: 0.9rem; }
+
+.aviso {
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  padding: 0 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+button {
+  font: inherit;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secundario { background: transparent; color: var(--tinta); border-color: var(--borde); }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+pre.resultado {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+}
+
+pre.resultado:empty { display: none; }
+
+.dato-sintetico { font-size: 1.2rem; font-weight: 600; }
+.dato-sintetico span { font-weight: 400; font-size: 0.85rem; color: var(--suave); }
+
+fieldset { border: 1px solid var(--borde); border-radius: 6px; margin: 0.5rem 0; }
+fieldset label, .casilla { margin-right: 1rem; display: inline-flex; gap: 0.35rem; align-items: center; }
+
+textarea {
+  width: 100%;
+  font: 0.8rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--fondo);
+  color: var(--tinta);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+#cubierta {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--acento);
+  color: #fff;
+  font-size: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+body.cubierto #cubierta { display: flex; }

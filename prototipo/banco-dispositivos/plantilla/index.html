@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="{{COLOR}}">
+  <title>{{TITULO}}</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-rol="{{ROL}}">
+  <div id="cubierta" aria-hidden="true">Consona · prueba</div>
+  <main>
+    <header>
+      <p class="etiqueta">Banco de dispositivos · prototipo de Consona</p>
+      <h1>{{TITULO}}</h1>
+      <p>Esta página comprueba qué puede hacer este móvil. <strong>No contiene datos de nadie</strong>: todo lo que aparece es inventado. No envía nada a ningún servidor; los resultados solo salen de aquí si tú los copias.</p>
+      <p>Hazla dos veces: primero en el navegador y después instalada en la pantalla de inicio. Al final, copia los resultados. Versión 3 del banco.</p>
+    </header>
+
+    <section id="instalar">
+      <h2>0. Instalar</h2>
+      <p class="ayuda" id="m-instalar">Comprobando si se puede instalar…</p>
+      <button type="button" id="b-instalar" hidden>Instalar</button>
+      <ol class="ayuda" id="pasos-ios" hidden>
+        <li>Pulsa el botón de compartir de Safari (el cuadrado con una flecha hacia arriba).</li>
+        <li>Elige «Añadir a pantalla de inicio».</li>
+        <li>Abre la app desde el icono nuevo.</li>
+      </ol>
+    </section>
+
+    <section id="entorno">
+      <h2>1. Este móvil</h2>
+      <pre class="resultado" id="r-entorno">Comprobando…</pre>
+    </section>
+
+    <section id="cifrado">
+      <h2>2. Cifrado del navegador</h2>
+      <p class="ayuda">Comprueba X25519, Ed25519, HKDF y AES-GCM (CON-030, D-02). Después guarda cada tipo de clave por separado, la lee y la usa, y prueba a guardar las claves como bytes cifrados. Ciérrala, vuelve a abrirla y pulsa otra vez: así se prueba también lo guardado la vez anterior.</p>
+      <button type="button" id="b-cifrado">Comprobar el cifrado</button>
+      <pre class="resultado" id="r-cifrado"></pre>
+    </section>
+
+    <section id="pbkdf2">
+      <h2>3. Tiempo de la copia de seguridad</h2>
+      <p class="ayuda">Mide cuánto tarda derivar la clave de la copia con PBKDF2 y 600 000 iteraciones, tres veces (CON-030 §7). Puede tardar unos segundos.</p>
+      <button type="button" id="b-pbkdf2">Medir</button>
+      <pre class="resultado" id="r-pbkdf2"></pre>
+    </section>
+
+    <section id="almacenamiento">
+      <h2>4. Almacenamiento y orígenes</h2>
+      <p class="ayuda">Pide al navegador que no borre los datos de esta página (CON-030, D-03) y deja una marca para comprobar que la otra página de prueba no la ve (H-06). Pulsa también en el navegador y en la app instalada: así se ve si los dos comparten los datos.</p>
+      <button type="button" id="b-almacenamiento">Comprobar</button>
+      <pre class="resultado" id="r-almacenamiento"></pre>
+    </section>
+
+    <section id="passkey">
+      <h2>5. Passkey y PRF</h2>
+      <div class="aviso">
+        <p><strong>Si este móvil no es tuyo, lee esto antes.</strong> La passkey de prueba se guarda en el gestor de contraseñas del móvil y, si está activada la sincronización, en la cuenta de Apple o de Google de quien lo usa y en sus otros dispositivos. No lleva ningún dato personal y se llama «Prueba Consona · borrar al terminar». Al acabar, bórrala con el botón de abajo o a mano.</p>
+      </div>
+      <p class="ayuda">Crea una passkey, la usa con huella, cara o código y comprueba la firma en local (CON-030 §8). Si el móvil admite PRF, cifra un registro inventado con una clave que sale del desbloqueo (D-14). Desbloquea varias veces, también después de cerrar la app y de bloquear el móvil: la huella de PRF debe ser siempre la misma.</p>
+      <div class="botones">
+        <button type="button" id="b-crear">Crear la passkey de prueba</button>
+        <button type="button" id="b-desbloquear">Desbloquear</button>
+        <button type="button" id="b-borrar-passkey" class="secundario">Borrar la passkey de prueba</button>
+      </div>
+      <pre class="resultado" id="r-passkey"></pre>
+    </section>
+
+    <section id="csp">
+      <h2>6. Protección contra código ajeno</h2>
+      <p class="ayuda">Intenta cargar un script de otro sitio y conectar con otro servidor. El navegador debe bloquear las dos cosas (CON-030 §9.3, PA-23). No se envía nada: el bloqueo ocurre antes.</p>
+      <button type="button" id="b-csp">Comprobar</button>
+      <pre class="resultado" id="r-csp"></pre>
+    </section>
+
+    <section id="selector">
+      <h2>7. Vista de apps abiertas</h2>
+      <p class="ayuda">Comprueba qué se ve de la app en la vista de apps abiertas del móvil (D-C, PA-19). Prueba las cuatro formas, una a una: elige una, abre la vista de apps, mira la miniatura de esta app y anota si se lee el dato.</p>
+      <p class="dato-sintetico" id="dato-sintetico">Fase lútea · día 18 <span>(dato sintético)</span></p>
+      <button type="button" id="b-ver-dato" class="secundario" hidden>Tocar para ver el dato</button>
+      <fieldset>
+        <legend>Forma de protegerlo</legend>
+        <label><input type="radio" name="modo-tapar" value="ninguno" checked> Sin protección</label>
+        <label><input type="radio" name="modo-tapar" value="segundo-plano"> Taparlo al pasar a segundo plano</label>
+        <label><input type="radio" name="modo-tapar" value="perder-foco"> Taparlo en cuanto pierde el foco</label>
+        <label><input type="radio" name="modo-tapar" value="solo-al-tocar"> Mostrarlo solo 5 segundos al tocarlo</label>
+      </fieldset>
+      <p class="ayuda">Con «Mostrarlo solo 5 segundos», haz dos pruebas: cambia de app enseguida después de tocarlo, y otra vez esperando a que se oculte.</p>
+      <fieldset>
+        <legend>Sin protección, el dato se lee en la vista de apps</legend>
+        <label><input type="radio" name="selector-ninguno" value="si"> Sí</label>
+        <label><input type="radio" name="selector-ninguno" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Tapándolo al pasar a segundo plano, se lee</legend>
+        <label><input type="radio" name="selector-segundo-plano" value="si"> Sí</label>
+        <label><input type="radio" name="selector-segundo-plano" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Tapándolo al perder el foco, se lee</legend>
+        <label><input type="radio" name="selector-perder-foco" value="si"> Sí</label>
+        <label><input type="radio" name="selector-perder-foco" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Mostrándolo solo 5 segundos, se lee si cambias de app enseguida</legend>
+        <label><input type="radio" name="selector-solo-al-tocar-enseguida" value="si"> Sí</label>
+        <label><input type="radio" name="selector-solo-al-tocar-enseguida" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Mostrándolo solo 5 segundos, se lee si esperas a que se oculte</legend>
+        <label><input type="radio" name="selector-solo-al-tocar-esperando" value="si"> Sí</label>
+        <label><input type="radio" name="selector-solo-al-tocar-esperando" value="no"> No</label>
+      </fieldset>
+    </section>
+
+    <section id="sincronizacion">
+      <h2>8. Passkey sincronizada (opcional)</h2>
+      <p class="ayuda">Solo si la persona dueña del móvil está de acuerdo. Mira si la passkey de prueba aparece en otro dispositivo de la misma cuenta (un iPad, un Mac u otro móvil) y si se puede usar desde allí en esta misma página (PA-28).</p>
+      <fieldset>
+        <legend>La passkey aparece en otro dispositivo de la misma cuenta</legend>
+        <label><input type="radio" name="sincronizada" value="si"> Sí</label>
+        <label><input type="radio" name="sincronizada" value="no"> No</label>
+        <label><input type="radio" name="sincronizada" value="no-probado"> No se ha probado</label>
+      </fieldset>
+    </section>
+
+    <section id="resultados">
+      <h2>9. Resultados</h2>
+      <p class="ayuda">Copia el texto y envíalo a quien coordina las pruebas. Incluye el modelo de navegador y de sistema, pero ningún dato personal.</p>
+      <div class="botones">
+        <button type="button" id="b-copiar">Copiar los resultados</button>
+        <button type="button" id="b-borrar-todo" class="secundario">Borrar todo lo de esta página</button>
+      </div>
+      <textarea id="t-resultados" readonly rows="12" aria-label="Resultados en texto"></textarea>
+      <p class="ayuda" id="m-copiado" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

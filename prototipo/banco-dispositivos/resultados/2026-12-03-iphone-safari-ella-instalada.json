@@ -1,0 +1,93 @@
+{
+  "_nota": "Resultados de la página de ella en la app instalada desde Safari, banco versión 2. Llegaron pegados en tres trozos y falta el principio (banco, rol, origen y la lista de modos). El texto del navegador dice «iPhone OS 18_7» y «Version/27.2»: desde iOS 26, Safari congela la versión del sistema en el texto del navegador, así que la versión real de iOS hay que confirmarla en Ajustes.",
+  "instalacion": {},
+  "entorno": {
+    "navegador": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "contextoSeguro": true,
+    "instalada": true,
+    "webauthn": true,
+    "webLocks": true,
+    "autenticadorDelMovil": true,
+    "capacidades": {
+      "conditionalCreate": true,
+      "conditionalGet": true,
+      "conditionalMediation": true,
+      "extension:largeBlob": true,
+      "extension:prf": true,
+      "hybridTransport": true,
+      "passkeyPlatformAuthenticator": true,
+      "relatedOrigins": true,
+      "signalAllAcceptedCredentials": true,
+      "signalCurrentUserDetails": true,
+      "signalUnknownCredential": true,
+      "userVerifyingPlatformAuthenticator": true
+    }
+  },
+  "cifrado": [
+    {
+      "modo": "instalada",
+      "fecha": "2026-12-03T18:13:35.208Z",
+      "pasos": [
+        { "paso": "X25519: crear claves y derivar un secreto común", "ok": true, "detalle": "los dos lados coinciden" },
+        { "paso": "Ed25519: firmar y verificar", "ok": true, "detalle": "verifica y rechaza un mensaje alterado" },
+        { "paso": "HKDF y AES-256-GCM: derivar una clave, cifrar y descifrar", "ok": true, "detalle": "ida y vuelta correcta" },
+        { "paso": "Guardar claves no extraíbles en IndexedDB y leerlas", "ok": false, "detalle": "TypeError: null is not an object (evaluating 'leidas.firma')" }
+      ]
+    }
+  ],
+  "pbkdf2": [
+    { "modo": "instalada", "iteraciones": 600000, "tiemposMs": [109, 86, 85], "medianaMs": 86 }
+  ],
+  "almacenamiento": [
+    {
+      "modo": "instalada",
+      "instalada": true,
+      "persistenteAntes": false,
+      "persistenteConcedida": true,
+      "cuotaMB": 41232,
+      "marcaDelOtroModo": null,
+      "marcaIndexedDB": "ella · 2026-12-03T18:13:45.842Z",
+      "marcaLocalStorage": "ella · 2026-12-03T18:13:45.842Z",
+      "marcaAjena": false
+    }
+  ],
+  "passkey": {
+    "creacion": {
+      "modo": "instalada",
+      "algoritmo": "ES256",
+      "clavePublicaDisponible": true,
+      "prfActivada": true,
+      "prfEnLaCreacion": true,
+      "credencialResidente": null
+    },
+    "desbloqueos": [
+      {
+        "modo": "instalada",
+        "fecha": "2026-12-03T18:14:06.284Z",
+        "verificacion": { "ok": true, "contador": 0 },
+        "prfDisponible": true,
+        "huellaPrf": "53c553f96e2cf62a",
+        "registroCifrado": true
+      },
+      {
+        "modo": "instalada",
+        "fecha": "2026-12-03T18:14:50.275Z",
+        "verificacion": { "ok": true, "contador": 0 },
+        "prfDisponible": true,
+        "huellaPrf": "53c553f96e2cf62a",
+        "mismaHuella": true,
+        "descifrado": true
+      }
+    ]
+  },
+  "csp": [],
+  "manual": {
+    "ultimoModoProbado": "solo-al-tocar",
+    "selector-ninguno": "si",
+    "selector-segundo-plano": "si",
+    "selector-perder-foco": "si",
+    "selector-solo-al-tocar-enseguida": "si",
+    "selector-solo-al-tocar-esperando": "si"
+  },
+  "actualizado": "2026-12-03T18:24:22.774Z"
+}

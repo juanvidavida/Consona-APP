@@ -35,3 +35,6 @@ landing-servidor/config.php
 # Ajustes locales y worktrees de Claude Code: no van a git
 .claude/settings.local.json
 .claude/worktrees/
+
+# Páginas generadas del banco de dispositivos (se suben al alojamiento, no a git)
+prototipo/banco-dispositivos/salida/
