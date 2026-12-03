@@ -10,7 +10,7 @@ Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTU
 
 | Fase | Qué | Estado |
 |---|---|---|
-| 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Android hecho el 03-12 ([resultados](./banco-dispositivos/resultados/README.md)); falta el iPhone |
+| 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Probado el 03-12 en Android, iPhone y Mac ([resultados](./banco-dispositivos/resultados/README.md)); pendiente opcional con un segundo iPhone |
 | 2 | Núcleo del protocolo: emparejamiento, claves, sobre, vigencia, pruebas de posesión | Pendiente |
 | 3 | Relé simulado y recorrido completo | Pendiente |
 | 4 | Cierre, copia, estados y pruebas generativas | Pendiente |
