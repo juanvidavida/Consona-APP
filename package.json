@@ -9,6 +9,9 @@
     "lint": "eslint .",
     "validate:taxonomy": "node scripts/validate-taxonomy-fixtures.mjs",
     "test:motor": "node --test src/motor/",
+    "test:protocolo": "node --test prototipo/",
+    "banco:preparar": "node prototipo/banco-dispositivos/preparar.mjs",
+    "banco:servir": "node prototipo/banco-dispositivos/servir.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

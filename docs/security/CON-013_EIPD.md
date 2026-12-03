@@ -81,7 +81,7 @@ La descripción completa está en el expediente (apartados 3.1 a 3.5) y en CON-0
 | RD-08 | **Uso de la estimación como método anticonceptivo** o como información médica. | Pregunta 17 | Medio | Intervalos; aviso «No sirve para evitar ni para buscar un embarazo»; sin días fértiles. | **Medio, provisional** *(antes, bajo; 01-12)*. Una previsión en intervalos puede usarse igualmente así. Lo valoran la revisión clínica y el dictamen. |
 | RD-09 | **Estigma o estereotipos**: que la fase se use para explicar el estado de ella. | ADR-002; contenido | Medio | Sin aprendizaje local; contenido revisado clínicamente (JUA-16); la fase nunca explica conductas. | **Bajo.** |
 | RD-10 | **Personas menores de edad** en el piloto. | Pregunta 15 | Medio | Piloto solo para mayores de 18 años, con declaración. | **Medio**, pendiente del dictamen. |
-| RD-11 | **Pérdida de sus datos** por el navegador o un error del relé. | AM-07, AM-34 | Medio | Persistencia, instalación exigida en iPhone, copia de seguridad. | **Bajo.** Es disponibilidad, no confidencialidad. |
+| RD-11 | **Pérdida de sus datos** por el navegador o un error del relé. | AM-07, AM-34 | Medio | Persistencia, instalación exigida en iPhone y Android, copia de seguridad. | **Bajo.** Es disponibilidad, no confidencialidad. |
 | RD-12 | **Él pierde el acceso** por un error del relé, o al cambiar de móvil (riesgo para él). | AM-07; D-10 | Bajo | Se acepta: ante la duda, se protegen los datos de ella. Con D-10, un móvil nuevo exige emparejar de nuevo. | **Bajo.** |
 | RD-13 | **Información insuficiente** para un consentimiento informado. | Pregunta 4 | Medio | Promesa con sus límites; vista previa; indicador permanente con la fecha hasta la que lo ve él. | **Bajo**, pendiente del formulario (JUA-28). |
 

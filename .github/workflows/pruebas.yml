@@ -1,0 +1,33 @@
+# Pruebas automáticas en cada PR y en main (CON-030_PLAN_PROTOTIPO.md, decisión P-3).
+# Solo datos sintéticos. Las acciones van fijadas por commit para que no cambien sin revisarlas.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Motor local
+        run: npm run test:motor
+      - name: Protocolo del modelo E (prototipo)
+        run: npm run test:protocolo
+      - name: Banco de dispositivos se genera
+        run: npm run banco:preparar
+      - name: Estilo del código del prototipo
+        run: npx eslint prototipo src/motor

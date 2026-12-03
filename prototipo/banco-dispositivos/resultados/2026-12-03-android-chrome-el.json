@@ -1,0 +1,68 @@
+{
+  "banco": "1",
+  "rol": "el",
+  "origen": "https://pruebas-el.consonaapp.com",
+  "instalada": ["navegador"],
+  "entorno": {
+    "navegador": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "contextoSeguro": true,
+    "instalada": false,
+    "webauthn": true,
+    "webLocks": true,
+    "autenticadorDelMovil": true,
+    "_nota_capacidades": "Idénticas a las de la página de ella (2026-12-03-android-chrome-ella.json), con extension:prf = true."
+  },
+  "cifrado": [
+    {
+      "modo": "navegador",
+      "fecha": "2026-12-03T17:50:18.557Z",
+      "pasos": [
+        { "paso": "X25519: crear claves y derivar un secreto común", "ok": true, "detalle": "los dos lados coinciden" },
+        { "paso": "Ed25519: firmar y verificar", "ok": true, "detalle": "verifica y rechaza un mensaje alterado" },
+        { "paso": "HKDF y AES-256-GCM: derivar una clave, cifrar y descifrar", "ok": true, "detalle": "ida y vuelta correcta" },
+        { "paso": "Guardar claves no extraíbles en IndexedDB y leerlas", "ok": true, "detalle": "se guardan, siguen sin ser extraíbles y se pueden usar" }
+      ]
+    }
+  ],
+  "pbkdf2": [
+    { "modo": "navegador", "iteraciones": 600000, "tiemposMs": [100, 95, 96], "medianaMs": 96 }
+  ],
+  "almacenamiento": [
+    {
+      "modo": "navegador",
+      "instalada": false,
+      "persistenteAntes": false,
+      "persistenteConcedida": true,
+      "cuotaMB": 10737,
+      "marcaIndexedDB": "el · 2026-12-03T17:50:24.023Z",
+      "marcaLocalStorage": "el · 2026-12-03T17:50:24.023Z",
+      "marcaAjena": false
+    }
+  ],
+  "passkey": {
+    "creacion": {
+      "modo": "navegador",
+      "algoritmo": "ES256",
+      "clavePublicaDisponible": true,
+      "prfActivada": true,
+      "prfEnLaCreacion": true,
+      "credencialResidente": true
+    },
+    "desbloqueos": []
+  },
+  "csp": [
+    {
+      "modo": "navegador",
+      "conexionBloqueada": true,
+      "scriptBloqueado": true,
+      "violaciones": [
+        { "directiva": "connect-src", "bloqueado": "https://example.com/consona-prueba-csp" },
+        { "directiva": "connect-src", "bloqueado": "https://example.com/consona-prueba-csp" },
+        { "directiva": "script-src-elem", "bloqueado": "https://example.com/consona-prueba-csp.js" },
+        { "directiva": "script-src-elem", "bloqueado": "https://example.com/consona-prueba-csp.js" }
+      ]
+    }
+  ],
+  "manual": { "taparActivado": true, "selector-sin": "si", "selector-con": "si", "sincronizada": "si" },
+  "actualizado": "2026-12-03T17:51:03.936Z"
+}
