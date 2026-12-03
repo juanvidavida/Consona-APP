@@ -190,6 +190,8 @@ Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de o
 | Clave de los datos en reposo (AES-GCM) | Cada app | Al instalar | Cifrar el almacén local (§4.2). | No | Al borrar los datos de la app. |
 | Clave de la copia | Quien hace la copia | Derivada del código de recuperación (§7) | Cifrar la copia. | — | No se guarda: se deriva cada vez. |
 
+**Las claves X25519 no se guardan nunca (03-12-2026).** Solo existen en memoria mientras dura el emparejamiento; si la app se cierra a mitad, se empieza de nuevo. Además de ser lo que pide el inventario, es obligado: Safari (WebKit, en iOS 27.2.1 y en macOS) guarda las claves X25519 en IndexedDB sin dar error, pero al leerlas devuelve `null`. Las Ed25519, AES-GCM, HMAC y ECDSA sí se conservan ([banco de dispositivos](../../prototipo/banco-dispositivos/resultados/README.md)).
+
 **Ninguna clave del vínculo va en la copia de seguridad** (D-10). Por eso todas se crean como no extraíbles cuando Web Crypto lo permite, y desaparece la excepción de las claves extraíbles para la copia que antes tenía que revisar JUA-43. La cadena de claves de los sobres puede obligar a tener sus bytes en memoria un instante al derivar la siguiente: lo comprueba el prototipo.
 
 **Algoritmos (D-02):** X25519 para el intercambio y Ed25519 para las firmas, de Web Crypto. Al abrirse, la app comprueba que el navegador los tiene. Si no, pide actualizar el móvil antes de emparejar y no ofrece otra vía: un solo código que mantener y probar.

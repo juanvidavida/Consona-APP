@@ -20,7 +20,7 @@
       <p class="etiqueta">Banco de dispositivos · prototipo de Consona</p>
       <h1>{{TITULO}}</h1>
       <p>Esta página comprueba qué puede hacer este móvil. <strong>No contiene datos de nadie</strong>: todo lo que aparece es inventado. No envía nada a ningún servidor; los resultados solo salen de aquí si tú los copias.</p>
-      <p>Hazla dos veces: primero en el navegador y después instalada en la pantalla de inicio. Al final, copia los resultados. Versión 2 del banco.</p>
+      <p>Hazla dos veces: primero en el navegador y después instalada en la pantalla de inicio. Al final, copia los resultados. Versión 3 del banco.</p>
     </header>
 
     <section id="instalar">
@@ -41,7 +41,7 @@
 
     <section id="cifrado">
       <h2>2. Cifrado del navegador</h2>
-      <p class="ayuda">Comprueba X25519, Ed25519, HKDF y AES-GCM, y que las claves no extraíbles se pueden guardar y usar después (CON-030, D-02). Si la pulsas otra vez tras cerrar la app, prueba también las claves guardadas la vez anterior.</p>
+      <p class="ayuda">Comprueba X25519, Ed25519, HKDF y AES-GCM (CON-030, D-02). Después guarda cada tipo de clave por separado, la lee y la usa, y prueba a guardar las claves como bytes cifrados. Ciérrala, vuelve a abrirla y pulsa otra vez: así se prueba también lo guardado la vez anterior.</p>
       <button type="button" id="b-cifrado">Comprobar el cifrado</button>
       <pre class="resultado" id="r-cifrado"></pre>
     </section>

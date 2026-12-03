@@ -1,0 +1,28 @@
+{
+  "_nota": "Safari 26.6.2 en macOS, banco versión 3 servido en localhost:4301. Dos pasadas, la segunda tras cerrar y volver a abrir la pestaña. Copiado de la pantalla.",
+  "banco": "3",
+  "navegador": "Safari 26.6.2 (macOS)",
+  "pasada1": {
+    "X25519: crear claves y derivar un secreto común": "ok",
+    "Ed25519: firmar y verificar": "ok",
+    "HKDF y AES-256-GCM": "ok",
+    "Guardar y leer · AES-GCM no extraíble": "ok",
+    "Guardar y leer · HMAC no extraíble": "ok",
+    "Guardar y leer · ECDSA P-256 privada no extraíble": "ok",
+    "Guardar y leer · Ed25519 privada no extraíble": "ok",
+    "Guardar y leer · Ed25519 pública": "ok",
+    "Guardar y leer · X25519 privada no extraíble": "fallo: la lectura devuelve null",
+    "Guardar y leer · X25519 pública": "fallo: la lectura devuelve null",
+    "Alternativa · claves envueltas en bytes": "ok"
+  },
+  "pasada2_sesion_anterior": {
+    "AES-GCM": "ok",
+    "HMAC": "ok",
+    "ECDSA P-256": "ok",
+    "Ed25519 privada": "ok",
+    "Ed25519 pública": "ok",
+    "X25519 privada": "fallo: la lectura devuelve null",
+    "X25519 pública": "fallo: la lectura devuelve null",
+    "claves envueltas en bytes": "ok"
+  }
+}

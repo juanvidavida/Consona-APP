@@ -10,6 +10,11 @@
  * (CON-030 §4.2), tres formas de proteger el dato en la vista de apps y
  * marcas por modo para ver si el navegador y la app instalada comparten datos.
  *
+ * Versión 3 (03-12-2026), tras las pruebas en iPhone y en Safari del Mac: en
+ * Safari, las claves no extraíbles guardadas en IndexedDB volvían como null.
+ * Se prueba cada tipo de clave por separado y la alternativa de guardarlas
+ * como bytes cifrados con la clave de PRF.
+ *
  * Solo datos inventados. No hay ninguna llamada de red: la CSP lo impide
  * (connect-src 'none'). Los resultados solo salen si la persona los copia.
  */
@@ -18,7 +23,7 @@ import { aBase64url, aBytes, aleatorios, deBase64url, deUtf8, huella, utf8 } fro
 import { ALGORITMOS, SAL_PRF, derivarClaveReposo, importarClavePublica, verificarAsercion } from './lib/webauthn.js'
 import { borrar, borrarBase, guardar, leer } from './almacen.js'
 
-const VERSION_BANCO = '2'
+const VERSION_BANCO = '3'
 const ROL = document.body.dataset.rol
 const MARCA_LOCAL = 'consona-banco-marca'
 
@@ -206,23 +211,139 @@ async function comprobarEntorno() {
 // 2. Cifrado
 // ---------------------------------------------------------------------------
 
+/**
+ * Tipos de clave que se prueban por separado (versión 3). En Safari, un objeto
+ * con varias claves no extraíbles se guardaba sin error pero volvía como null.
+ * `otra` lleva, si hace falta, un dato auxiliar en bytes para poder usar la clave.
+ */
+const TIPOS_CLAVE = [
+  {
+    id: 'aes',
+    nombre: 'AES-GCM no extraíble',
+    crear: async () => ({ clave: await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']) }),
+    usar: (k) => crypto.subtle.encrypt({ name: 'AES-GCM', iv: aleatorios(12) }, k, utf8('prueba')),
+  },
+  {
+    id: 'hmac',
+    nombre: 'HMAC no extraíble',
+    crear: async () => ({ clave: await crypto.subtle.generateKey({ name: 'HMAC', hash: 'SHA-256' }, false, ['sign']) }),
+    usar: (k) => crypto.subtle.sign('HMAC', k, utf8('prueba')),
+  },
+  {
+    id: 'ecdsa',
+    nombre: 'ECDSA P-256 privada no extraíble',
+    crear: async () => ({
+      clave: (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify'])).privateKey,
+    }),
+    usar: (k) => crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k, utf8('prueba')),
+  },
+  {
+    id: 'ed25519-privada',
+    nombre: 'Ed25519 privada no extraíble',
+    crear: async () => ({ clave: (await crypto.subtle.generateKey({ name: 'Ed25519' }, false, ['sign', 'verify'])).privateKey }),
+    usar: (k) => crypto.subtle.sign('Ed25519', k, utf8('prueba')),
+  },
+  {
+    id: 'ed25519-publica',
+    nombre: 'Ed25519 pública',
+    crear: async () => {
+      const par = await crypto.subtle.generateKey({ name: 'Ed25519' }, false, ['sign', 'verify'])
+      return { clave: par.publicKey, otra: new Uint8Array(await crypto.subtle.sign('Ed25519', par.privateKey, utf8('prueba'))) }
+    },
+    usar: async (k, firma) => {
+      if (!(await crypto.subtle.verify('Ed25519', k, firma, utf8('prueba')))) throw new Error('La firma no verifica')
+    },
+  },
+  {
+    id: 'x25519-privada',
+    nombre: 'X25519 privada no extraíble',
+    crear: async () => {
+      const par = await crypto.subtle.generateKey({ name: 'X25519' }, false, ['deriveBits'])
+      const otro = await crypto.subtle.generateKey({ name: 'X25519' }, true, ['deriveBits'])
+      return { clave: par.privateKey, otra: new Uint8Array(await crypto.subtle.exportKey('raw', otro.publicKey)) }
+    },
+    usar: async (k, publicaOtro) => {
+      const publica = await crypto.subtle.importKey('raw', publicaOtro, { name: 'X25519' }, true, [])
+      await crypto.subtle.deriveBits({ name: 'X25519', public: publica }, k, 256)
+    },
+  },
+  {
+    id: 'x25519-publica',
+    nombre: 'X25519 pública',
+    crear: async () => ({ clave: (await crypto.subtle.generateKey({ name: 'X25519' }, false, ['deriveBits'])).publicKey }),
+    usar: async (k) => {
+      if (aBytes(await crypto.subtle.exportKey('raw', k)).length !== 32) throw new Error('Longitud inesperada')
+    },
+  },
+]
+
+/**
+ * Alternativa propuesta: las claves privadas se guardan como bytes (PKCS#8)
+ * cifrados con la clave que sale de PRF, y al desbloquear se cargan en memoria
+ * como no extraíbles. Aquí la salida de PRF se simula con bytes aleatorios y se
+ * guarda para poder repetir la prueba en otra sesión; en la app real no se
+ * guarda nunca: sale de cada desbloqueo.
+ */
+async function guardarEnvueltas() {
+  const s = crypto.subtle
+  const salidaSimulada = aleatorios(32)
+  const envoltorio = await derivarClaveReposo(salidaSimulada)
+  const firma = await s.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])
+  const intercambio = await s.generateKey({ name: 'X25519' }, true, ['deriveBits'])
+  const cifrar = async (bytes) => {
+    const nonce = aleatorios(12)
+    return { nonce, cifrado: new Uint8Array(await s.encrypt({ name: 'AES-GCM', iv: nonce }, envoltorio, bytes)) }
+  }
+  await guardar('diagnostico-envueltas', {
+    salidaSimulada,
+    firma: await cifrar(await s.exportKey('pkcs8', firma.privateKey)),
+    intercambio: await cifrar(await s.exportKey('pkcs8', intercambio.privateKey)),
+    publicaFirma: new Uint8Array(await s.exportKey('raw', firma.publicKey)),
+  })
+  return recuperarEnvueltas()
+}
+
+async function recuperarEnvueltas() {
+  const s = crypto.subtle
+  const g = await leer('diagnostico-envueltas')
+  if (!g) throw new Error('No vuelve de IndexedDB')
+  const envoltorio = await derivarClaveReposo(g.salidaSimulada)
+  const descifrar = (sobre) => s.decrypt({ name: 'AES-GCM', iv: sobre.nonce }, envoltorio, sobre.cifrado)
+
+  const privadaFirma = await s.importKey('pkcs8', await descifrar(g.firma), { name: 'Ed25519' }, false, ['sign'])
+  const publicaFirma = await s.importKey('raw', g.publicaFirma, { name: 'Ed25519' }, true, ['verify'])
+  const f = await s.sign('Ed25519', privadaFirma, utf8('prueba'))
+  if (!(await s.verify('Ed25519', publicaFirma, f, utf8('prueba')))) throw new Error('La firma no verifica')
+
+  const privadaIntercambio = await s.importKey('pkcs8', await descifrar(g.intercambio), { name: 'X25519' }, false, ['deriveBits'])
+  const otro = await s.generateKey({ name: 'X25519' }, true, ['deriveBits'])
+  await s.deriveBits({ name: 'X25519', public: otro.publicKey }, privadaIntercambio, 256)
+
+  if (privadaFirma.extractable || privadaIntercambio.extractable) throw new Error('Se cargan como extraíbles')
+  return 'se recuperan como bytes y se cargan en memoria como no extraíbles'
+}
+
 async function comprobarCifrado() {
   const s = crypto.subtle
   const pasos = []
 
-  // Claves guardadas en una sesión anterior: ¿se pueden seguir usando?
-  const anteriores = await leer('claves-cifrado')
+  // Lo guardado en una sesión anterior (versión 3): ¿se puede seguir usando?
+  const anteriores = await leer('diagnostico-fecha')
   if (anteriores) {
-    pasos.push(
-      await paso('Claves de una sesión anterior siguen funcionando', async () => {
-        const firma = await s.sign('Ed25519', anteriores.firma.privateKey, utf8('prueba'))
-        const ok = await s.verify('Ed25519', anteriores.firma.publicKey, firma, utf8('prueba'))
-        if (!ok) throw new Error('La firma no verifica')
-        const comun = await s.deriveBits({ name: 'X25519', public: anteriores.otraPublica }, anteriores.intercambio.privateKey, 256)
-        if (aBytes(comun).length !== 32) throw new Error('Secreto de longitud inesperada')
-        return `guardadas el ${anteriores.fecha}`
-      }),
-    )
+    for (const tipo of TIPOS_CLAVE) {
+      if ((await leer(`diagnostico-${tipo.id}`)) === undefined) continue
+      pasos.push(
+        await paso(`Sesión anterior · ${tipo.nombre}: se lee y se usa`, async () => {
+          const guardado = await leer(`diagnostico-${tipo.id}`)
+          if (!guardado?.clave) throw new Error(`La lectura devuelve ${guardado === null ? 'null' : typeof guardado?.clave}`)
+          await tipo.usar(guardado.clave, guardado.otra)
+          return `guardada el ${anteriores}`
+        }),
+      )
+    }
+    if (await leer('diagnostico-envueltas')) {
+      pasos.push(await paso('Sesión anterior · claves envueltas en bytes: se recuperan y se usan', () => recuperarEnvueltas()))
+    }
   }
 
   let intercambio, otro, firma, claveAes
@@ -263,22 +384,25 @@ async function comprobarCifrado() {
       return 'ida y vuelta correcta'
     }),
   )
-  pasos.push(
-    await paso('Guardar claves no extraíbles en IndexedDB y leerlas', async () => {
-      if (!intercambio || !firma || !claveAes) throw new Error('Faltan claves de los pasos anteriores')
-      await guardar('claves-cifrado', {
-        fecha: new Date().toISOString(),
-        intercambio,
-        otraPublica: otro.publicKey,
-        firma,
-        aes: claveAes,
-      })
-      const leidas = await leer('claves-cifrado')
-      if (leidas.firma.privateKey.extractable) throw new Error('La clave privada se ha vuelto extraíble')
-      await s.sign('Ed25519', leidas.firma.privateKey, utf8('uso tras leer'))
-      return 'se guardan, siguen sin ser extraíbles y se pueden usar'
-    }),
-  )
+  // Versión 3: cada tipo de clave por separado, para saber cuál no vuelve de IndexedDB
+  await guardar('diagnostico-fecha', new Date().toISOString())
+  for (const tipo of TIPOS_CLAVE) {
+    pasos.push(
+      await paso(`Guardar en IndexedDB y leer · ${tipo.nombre}`, async () => {
+        const { clave, otra } = await tipo.crear()
+        await guardar(`diagnostico-${tipo.id}`, { clave, otra })
+        const leida = await leer(`diagnostico-${tipo.id}`)
+        if (!leida?.clave) throw new Error(`La lectura devuelve ${leida === null ? 'null' : typeof leida?.clave}`)
+        if (leida.clave.extractable !== clave.extractable) throw new Error('Cambia si es extraíble')
+        await tipo.usar(leida.clave, leida.otra)
+        return 'vuelve igual y se puede usar'
+      }),
+    )
+  }
+
+  // La alternativa propuesta: guardar las claves como bytes cifrados con la
+  // clave que sale de PRF, y cargarlas en memoria como no extraíbles al abrir.
+  pasos.push(await paso('Alternativa · claves envueltas en bytes: guardar, recuperar y usar', () => guardarEnvueltas()))
 
   await anotar((r) => r.cifrado.push({ modo: modo(), fecha: new Date().toISOString(), pasos }))
   mostrar('r-cifrado', [

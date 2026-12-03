@@ -1,0 +1,90 @@
+{
+  "_nota": "Chrome 158 en macOS (el Mac del equipo), banco versión 2. Se hizo por error en Chrome en lugar de Safari; sirve como dato de Chrome de escritorio. Capacidades idénticas a las de Chrome en Android.",
+  "banco": "2",
+  "rol": "ella",
+  "origen": "https://pruebas-ella.consonaapp.com",
+  "instalada": [
+    "navegador"
+  ],
+  "instalacion": {
+    "dialogoDisponible": true
+  },
+  "entorno": {
+    "navegador": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "contextoSeguro": true,
+    "instalada": false,
+    "webauthn": true,
+    "webLocks": true,
+    "autenticadorDelMovil": true
+  },
+  "cifrado": [
+    {
+      "modo": "navegador",
+      "fecha": "2026-12-03T18:29:49.060Z",
+      "pasos": [
+        {
+          "paso": "Claves de una sesión anterior siguen funcionando",
+          "ok": true,
+          "detalle": "guardadas el 2026-12-03T18:29:28.179Z"
+        },
+        {
+          "paso": "X25519: crear claves y derivar un secreto común",
+          "ok": true,
+          "detalle": "los dos lados coinciden"
+        },
+        {
+          "paso": "Ed25519: firmar y verificar",
+          "ok": true,
+          "detalle": "verifica y rechaza un mensaje alterado"
+        },
+        {
+          "paso": "HKDF y AES-256-GCM: derivar una clave, cifrar y descifrar",
+          "ok": true,
+          "detalle": "ida y vuelta correcta"
+        },
+        {
+          "paso": "Guardar claves no extraíbles en IndexedDB y leerlas",
+          "ok": true,
+          "detalle": "se guardan, siguen sin ser extraíbles y se pueden usar"
+        }
+      ]
+    }
+  ],
+  "almacenamiento": [
+    {
+      "modo": "navegador",
+      "persistenteConcedida": false,
+      "cuotaMB": 10737,
+      "marcaAjena": false
+    }
+  ],
+  "passkey": {
+    "creacion": {
+      "algoritmo": "ES256",
+      "clavePublicaDisponible": true,
+      "prfActivada": true,
+      "prfEnLaCreacion": true,
+      "credencialResidente": true
+    },
+    "desbloqueos": [
+      {
+        "fecha": "2026-12-03T18:30:47.717Z",
+        "verificacion": {
+          "ok": true,
+          "contador": 0
+        },
+        "prfDisponible": true,
+        "huellaPrf": "691af6f46f23f544",
+        "registroCifrado": true
+      }
+    ]
+  },
+  "csp": [
+    {
+      "modo": "navegador",
+      "conexionBloqueada": true,
+      "scriptBloqueado": true
+    }
+  ],
+  "actualizado": "2026-12-03T18:30:53.397Z"
+}

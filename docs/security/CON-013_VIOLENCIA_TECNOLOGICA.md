@@ -105,6 +105,8 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 
 **Decidido:** un nombre y un icono que no digan «ciclo», «regla» ni «Consona» de forma visible en la pantalla de inicio. El nombre concreto queda para JUA-41.
 
+**Hallazgo del banco de dispositivos (03-12-2026).** La passkey de la app de ella aparece en el gestor de contraseñas del sistema, con la dirección de la web y el nombre de usuario, y se sincroniza con los demás dispositivos de la cuenta: en la prueba, el Mac la mostraba como «Consona», con la dirección `pruebas-ella.consonaapp.com`. Para que V-09 sirva de algo, la app de ella necesita también una dirección (dominio o subdominio) y un nombre de usuario de passkey que no digan «Consona», «ciclo» ni «regla». Lo decide JUA-41, con la persona experta.
+
 ## 4. Qué ve ella cuando él consulta, y qué no
 
 | | Ella lo ve | Por qué |
