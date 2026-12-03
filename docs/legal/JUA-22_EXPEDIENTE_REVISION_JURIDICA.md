@@ -1,7 +1,7 @@
 # Consona — Expediente para la revisión jurídica del modelo E
 
 **Para:** la persona o entidad que haga la revisión jurídica independiente.
-**Fecha:** 26 de noviembre de 2026; actualizado el 1 de diciembre de 2026. **Estado:** expediente preparado. Faltan tres documentos, que se enumeran en el apartado 7.
+**Fecha:** 26 de noviembre de 2026; actualizado el 1 y el 3 de diciembre de 2026. **Estado:** expediente preparado. Faltan tres documentos, que se enumeran en el apartado 7.
 **Incidencia interna:** JUA-22 (CON-010).
 
 > Este expediente presenta el proyecto y ordena la documentación. No contiene asesoramiento jurídico: es lo que se somete a revisión. Ningún tratamiento descrito aquí está en marcha. No hay datos reales, servidor desplegado ni piloto.
@@ -23,7 +23,7 @@ En la documentación se usan dos términos:
 
 Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 
-1. Respuesta a las **18 preguntas** del [apartado 4.6](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md#46-preguntas-para-la-revisi%C3%B3n-jur%C3%ADdica-jua-22) de la [revisión arquitectónica del modelo E](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (documento 2 de la lista del apartado 6), en ocho bloques: papeles y proveedor; consentimiento e información; datos cifrados y metadatos; conservación y supresión; derechos sin identificación; seguridad, EIPD y edad; evaluación del piloto; calificación del producto y minimización.
+1. Respuesta a las **18 preguntas** del [apartado 4.6](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md#46-preguntas-para-la-revisi%C3%B3n-jur%C3%ADdica-jua-22) de la [revisión arquitectónica del modelo E](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (documento 2 de la lista del apartado 6), en ocho bloques: papeles y proveedor; consentimiento e información; datos cifrados y metadatos; conservación y supresión; derechos sin identificación; seguridad, EIPD y edad; evaluación del piloto; calificación del producto y minimización. Y a la **pregunta 19**, sobre la consulta previa a la autoridad, del apartado 9 de este expediente.
 2. Una **conclusión explícita**: si el diseño es viable, si lo es con condiciones o si no lo es.
 3. Las **condiciones y cambios** necesarios antes de tratar datos reales o empezar el piloto.
 4. Los **riesgos que queden** después de aplicarlos.
@@ -46,19 +46,20 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 
 | Datos | Móvil de ella | Servidor de Consona | Móvil de él | Conservación |
 |---|---|---|---|---|
-| Fechas de inicio de la regla y duraciones (datos de salud, art. 9 RGPD) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Historial de 6 ciclos |
+| Fechas de inicio de la regla y duraciones (datos de salud, art. 9 RGPD) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Solo si ella comparte el calendario o el historial | Historial de 6 ciclos |
+| Resultado de lo que ella comparte: fase de cada día y previsión de 35 días, con sus rótulos, calculados en su móvil | Se calcula al enviar, no se guarda | Solo cifrado de extremo a extremo; no puede leerlo | Sí, si ella lo consiente | Cada mensaje vale 30 días; lo sustituye el siguiente |
 | Variables consentidas (previstas, sin aprobar): tres categorías físicas candidatas (dolor o calambres, hinchazón y cansancio), con intensidad simple y registradas solo por ella. La app actual no las registra | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Historial de 6 ciclos, como las fechas (EIPD; CON-009 puede reducirlo) |
 | Franja de edad (opcional; solo para destacar contenido educativo) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Mientras esté vigente el consentimiento |
-| Consentimiento por alcance: qué acepta compartir ella, cada cosa por separado (fase, cuenta atrás, calendario, franja de edad y cada variable) | Sí | No | Lo necesario para respetarlo | Mientras esté vigente |
-| Datos de él: el vínculo (claves y referencia del buzón) y ajustes de la app (por definir) | — | Solo la referencia del buzón; nada que lo identifique | Sí | El vínculo, mientras exista; los ajustes, por definir |
-| Fase y estimaciones | Calculadas, no guardadas | Nunca | Calculadas, no guardadas | — |
+| Consentimiento por alcance: qué acepta compartir ella, cada cosa por separado (fase, cuenta atrás, calendario, franja de edad y cada variable) | Sí | No | No: solo recibe el resultado de lo que ella comparte | Mientras esté vigente |
+| Datos de él: el vínculo (claves y referencia del buzón) y ajustes de la app (por definir) | — | Solo la referencia del buzón, que no cambia mientras dure el vínculo; nada que lo identifique | Sí | El vínculo, mientras exista; los ajustes, por definir |
+| Fase y estimaciones | Calculadas, no guardadas | Solo cifradas, dentro del mensaje | Las recibe calculadas | Como el resultado |
 | Datos borrados por ella | En una papelera local | No | No | 30 días (EIPD) |
 | Último mensaje cifrado de cada pareja («sobre») | — | Sí, solo el último | — | Hasta que llega otro o se cierra el vínculo; se borra tras 90 días sin uso (EIPD) |
 | Marcador de cierre del vínculo | — | Sí, sin indicar quién lo cerró | — | 30 días (EIPD) |
 | Material de emparejamiento | — | Sí | — | 10 minutos |
 | Día del último uso del buzón | — | Sí, solo el día | — | Se sobrescribe |
-| Totales semanales de uso (sobres enviados y consultados, altas, cierres y buzones activos) | — | Sí, sin relación con ninguna pareja | — | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD) |
-| Copia de seguridad | La crea ella y la guarda donde quiere | Nunca | La de él no lleva datos de ella | Fuera del alcance de Consona |
+| Totales de uso: por semana, sobres enviados y consultados, altas y buzones activos; vínculos cerrados y buzones borrados por inactividad, solo como total de todo el piloto | — | Sí, sin relación con ninguna pareja | — | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD) |
+| Copia de seguridad | La crea ella y la guarda donde quiere; solo sus datos | Nunca | La de él, solo sus ajustes. Ninguna lleva el vínculo ni el consentimiento | Fuera del alcance de Consona |
 
 **Nota sobre las variables.** El diseño las incluye, pero la [taxonomía que las define](../taxonomy/consona-local-taxonomy-v1.0.0.md) es un candidato sin aprobar. Dependen del consentimiento por categoría (JUA-6) y del borrado verificable (JUA-18). La pregunta 18, sobre minimización, enumera lo que ve él y no las menciona: se pide que la respuesta las incluya.
 
@@ -76,12 +77,12 @@ No tiene cuentas, ni correo, teléfono o nombres. No usa cookies, analítica, te
 
 ### 3.5. Flujo, en cuatro pasos
 
-1. **Emparejamiento.** Los dos móviles intercambian claves a través del servidor y comparan un código de 6 cifras, en persona o por teléfono, para descartar que alguien se interponga.
+1. **Emparejamiento.** Los dos móviles intercambian claves a través del servidor y comparan un código de 6 cifras, en persona o por teléfono, para descartar que alguien se interponga. Un móvil nuevo, de ella o de él, exige emparejar de nuevo: el vínculo no se recupera desde una copia.
 2. **Consentimiento.** Ella elige en su app qué comparte, tras desbloquear el móvil. Puede ver antes, en su móvil, lo que vería él. La app de él muestra solo lo que ella comparte, sin indicar qué ha decidido no compartir.
-3. **Envío.** Cada vez que ella abre su app, sale un mensaje cifrado con el estado completo de lo que comparte. Lo que corrige o borra se corrige o se borra en el móvil de él la próxima vez que abre la app o vuelve a ella.
-4. **Retirada.** Cualquiera de los dos puede deshacer el vínculo. Se borran los datos de ella en el móvil de él, el mensaje y el vínculo en el servidor, y las claves. Si el móvil de él pasa un plazo sin poder consultar el servidor, los datos de ella se borran igualmente (30 días, según la EIPD).
+3. **Envío.** Cada vez que ella abre su app, su móvil calcula el resultado de lo que comparte (la fase y una previsión de algo más de un mes) y lo envía en un mensaje cifrado. Las fechas de sus reglas solo viajan si comparte el calendario o el historial. Lo que corrige o borra se corrige o se borra en el móvil de él la próxima vez que abre la app o vuelve a ella.
+4. **Retirada.** Cualquiera de los dos puede deshacer el vínculo; ella, sin más requisito que tener el móvil desbloqueado. Se borran los datos de ella en el móvil de él, el mensaje y el vínculo en el servidor, y las claves. Además, **cada mensaje vale 30 días**: si no llega uno nuevo, porque ella no abre su app o porque el servidor no lo entrega, la app de él deja de mostrar los datos. Ella ve en su app hasta qué fecha los ve él.
 
-**Protección dentro del móvil.** Las dos apps piden desbloquear el móvil antes de las acciones sensibles y para volver a mostrar los datos de ella tras unos minutos sin usarlas. Así se protege un móvil compartido o que se queda desbloqueado.
+**Protección dentro del móvil.** Las dos apps piden desbloquear el móvil antes de las acciones sensibles y para volver a mostrar los datos de ella tras unos minutos sin usarlas. Así se protege un móvil compartido o que se queda desbloqueado. Si las pruebas confirman que funciona, en el piloto los datos guardados se cifran con una clave que depende de ese desbloqueo, y solo participan móviles compatibles.
 
 ## 4. Estado de las decisiones
 
@@ -100,7 +101,7 @@ Para orientar la lectura, estos son los puntos en los que el diseño tiene menos
 1. **El servidor transmite y guarda datos de salud cifrados.** Partimos de que es tratamiento de datos de salud, aunque no pueda leerlos (preguntas 6, sobre los datos cifrados, y 8, sobre la conservación del buzón).
 2. **Los momentos de apertura pueden revelar la regla** (pregunta 7, sobre las aperturas de la app).
 3. **Consentimiento y derechos sin identificar a nadie** (preguntas 3, sobre el consentimiento; 10, sobre la desvinculación, y 12, sobre los derechos).
-4. **Riesgo de control coercitivo** dentro de la pareja (pregunta 14, sobre la EIPD). Lo analizan el modelo de amenazas (documento 8, bloque D) y la evaluación de violencia tecnológica (documento 10), que ya ha cambiado el producto: la app de él no atribuye a ella no haber confirmado ni cuenta ciclos, el calendario no marca ausencias y el historial viene desactivado. En la EIPD (documento 9) es el riesgo residual más relevante (RD-01, medio). La evaluación está pendiente de una persona experta en violencia de género o tecnológica.
+4. **Riesgo de control coercitivo** dentro de la pareja (pregunta 14, sobre la EIPD). Lo analizan el modelo de amenazas (documento 8, bloque D) y la evaluación de violencia tecnológica (documento 10), que ya ha cambiado el producto: la app de él no atribuye a ella no haber confirmado ni cuenta ciclos, el calendario no marca ausencias, el historial viene desactivado y, sin calendario ni historial, las fechas de sus reglas no llegan al móvil de él. **La EIPD (documento 9) deja tres riesgos residuales en nivel alto:** el control por la pareja (RD-01), el consentimiento que no es libre (RD-02) y la retirada que no se cumple del todo (RD-04). Por eso la consulta previa a la autoridad no está descartada (pregunta 19). La evaluación está pendiente de una persona experta en violencia de género o tecnológica.
 5. **Si estimar la fase convierte la app en producto sanitario** (pregunta 17, sobre producto sanitario).
 
 ## 6. Documentos que se entregan
@@ -116,12 +117,13 @@ Orden de lectura recomendado. Todos están en el repositorio público del proyec
 | 5 | [ADR-002: aprendizaje local](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ADR-002_APRENDIZAJE_LOCAL_Y_VARIABILIDAD_PREMENSTRUAL.md) | Apartados 3 (datos) y 7 (condiciones). |
 | 6 | [CON-007: retirada, borrado y sin conexión](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) | Qué pasa al retirar el consentimiento y qué no se puede prometer. |
 | 7 | [CON-030: arquitectura](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | Apartados 4 (inventario de datos), 9 (integridad del código) y 10 (servidor, proveedor y métricas). Los riesgos están en el documento 8. |
-| 8 | [CON-015: modelo de amenazas](../security/CON-015_MODELO_DE_AMENAZAS.md) | Borrador del 01-12-2026. Apartados 4 (actores), 5.4 (la pareja y el acceso físico), 6 (decisiones) y 7 (lo que pasa a la EIPD y lo que puede quitarse). |
-| 9 | [CON-013: EIPD](../security/CON-013_EIPD.md) | Borrador del 01-12-2026. Apartados 3 (proporcionalidad de cada alcance), 4 (riesgos), 5 (plazos) y 8 (conclusión). |
-| 10 | [CON-013: violencia tecnológica](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) | Borrador del 01-12-2026. Apartados 2 (escenarios), 3 (decisiones por función) y 5 (criterios de veto). |
+| 8 | [CON-015: modelo de amenazas](../security/CON-015_MODELO_DE_AMENAZAS.md) | Borrador del 01-12-2026, actualizado el 03-12. Apartados 4 (actores), 5.4 (la pareja y el acceso físico), 6 (decisiones) y 7 (lo que pasa a la EIPD y lo que puede quitarse). |
+| 9 | [CON-013: EIPD](../security/CON-013_EIPD.md) | Borrador del 01-12-2026, revisado el 03-12. Apartados 3 (proporcionalidad de cada alcance), 4 (riesgos), 5 (plazos), 7 (consultas) y 8 (conclusión). |
+| 10 | [CON-013: violencia tecnológica](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) | Borrador del 01-12-2026, actualizado el 03-12. Apartados 2 (escenarios), 3 (decisiones por función) y 5 (criterios de veto). |
 | 11 | [Taxonomía local de variables](../taxonomy/consona-local-taxonomy-v1.0.0.md) | Apartados 4 y 5: las tres categorías de la v1 y su consentimiento. Apartado 6: lo que nunca se registra. |
 | 12 | [Definición de la app](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_DEFINICION_DE_APP.md) | Alcance, público y exclusiones. |
 | 13 | [CON-008: contrato del servicio](../security/CON-008_REQUERIMIENTOS_TECNICOS_Y_API.md) | Logs y retención (apartado 7). Pendiente de actualizar con ADR-003, como dice su cabecera. |
+| 14 | [Revisión externa de seguridad](../security/CON-015_REVISION_EXTERNA_2026-12-01.md) | Opcional. La hizo otro sistema de IA el 01-12-2026, no una persona: no sustituye la revisión de seguridad independiente. La nota inicial resume las decisiones que se tomaron a partir de ella. |
 
 ## 7. Documentos pendientes
 
@@ -140,6 +142,12 @@ La política de privacidad de la lista de aviso de la web, que ya funciona, est�
 * **Alcance y presupuesto acordados por escrito** antes de empezar.
 * **Idioma:** castellano.
 
+## 9. Pregunta añadida el 3 de diciembre de 2026
+
+La [revisión arquitectónica](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) cerró sus 18 preguntas el 26 de noviembre. Tras la reevaluación de la EIPD del 1 de diciembre, se añade una:
+
+19. **Consulta previa a la autoridad (art. 36 RGPD).** La EIPD (documento 9, apartado 4) deja tres riesgos residuales en nivel alto: el control por la pareja (RD-01), el consentimiento que no es libre (RD-02) y la retirada que no se cumple del todo (RD-04). El último puede bajar cuando las medidas estén implementadas y probadas; los dos primeros dependen sobre todo de la revisión de la persona experta en violencia de género o tecnológica. ¿Con qué criterio debe valorarse si el riesgo residual sigue siendo alto? Si lo sigue siendo, ¿es obligatoria la consulta previa a la AEPD antes del piloto? ¿Qué debería acompañarla?
+
 ## Anexo. Texto para solicitar presupuesto
 
 > Hola:
@@ -148,7 +156,7 @@ La política de privacidad de la lista de aviso de la web, que ya funciona, est�
 >
 > La app trata datos de salud de una persona (fechas de la regla y, más adelante, algunos síntomas físicos) que ella comparte, con su consentimiento, con el móvil de su pareja. Los datos pasan por nuestro servidor cifrados de extremo a extremo, sin que podamos leerlos, y no hay cuentas ni correo.
 >
-> Necesitaría un dictamen escrito sobre 18 preguntas concretas: papeles en el tratamiento, base jurídica y consentimiento, datos cifrados y metadatos, conservación y supresión, derechos sin identificación, EIPD, edad, una lista para evaluar el piloto y si la app podría considerarse producto sanitario. Tengo preparado un expediente de unas pocas páginas y la documentación técnica.
+> Necesitaría un dictamen escrito sobre 19 preguntas concretas: papeles en el tratamiento, base jurídica y consentimiento, datos cifrados y metadatos, conservación y supresión, derechos sin identificación, EIPD y una posible consulta previa a la AEPD, edad, una lista para evaluar el piloto y si la app podría considerarse producto sanitario. Tengo preparado un expediente de unas pocas páginas y la documentación técnica.
 >
 > ¿Podríais indicarme si os encaja, en qué plazo y con qué presupuesto?
 >

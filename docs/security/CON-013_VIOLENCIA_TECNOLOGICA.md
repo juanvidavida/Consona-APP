@@ -1,6 +1,6 @@
 # CON-013 — Evaluación de violencia tecnológica del modelo E
 
-**Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44).
+**Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md): a él solo le llega el resultado de lo que ella comparte (D-12), vigencia de 30 días con la fecha visible para ella (D-11), dejar de compartir sin passkey (D-15) y sin recuperación del vínculo (D-10). V-01 se ajusta y V-07 desaparece; el resto de decisiones V se mantiene.
 **Incidencia:** JUA-44. Núcleo de P6 de ADR-002 y parte de C8 de ADR-001.
 **Parte de:** el [modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) (CON-015), sobre todo su bloque D, y la [arquitectura](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030).
 **Alimenta:** la EIPD (`CON-013_EIPD.md`, pendiente) y el expediente de revisión jurídica (JUA-22).
@@ -21,18 +21,18 @@
 | # | Escenario | Qué hace hoy el diseño | Lo que queda | Amenaza |
 |---|---|---|---|---|
 | E-01 | **Presión para consentir** o para ampliar los alcances. | Alcances opcionales y por separado. El consentimiento solo se da en la app de ella, con desbloqueo. Vista previa de lo que verá él. La app de él no muestra qué no comparte ella (D-B). | La presión ocurre fuera de la app. | AM-14 |
-| E-02 | **Presión para confirmar la regla**, o «sin confirmar» usado para pedirle explicaciones. | Las sugerencias solo aparecen en la app de ella, sin avisos a él. | La app de él dice «tu pareja no ha confirmado el inicio de la regla» (PRV-04): atribuye una omisión a ella. | AM-15 |
-| E-03 | **Vigilancia de un posible embarazo.** | Cuenta atrás en intervalo; nunca «retraso»; aviso de que no sirve para evitar ni buscar un embarazo (CA-06). | Cuando pasa la ventana sin confirmación, la app de él lo marca («sin confirmar») y cuenta los ciclos («hace {N} ciclos», PRV-05). Es exactamente la señal que busca quien vigila. | AM-17 |
+| E-02 | **Presión para confirmar la regla**, o «sin confirmar» usado para pedirle explicaciones. | Las sugerencias solo aparecen en la app de ella, sin avisos a él. La app de él dice «estimación sin fecha reciente», sin atribuir nada a ella (V-01). | Que él pregunte igualmente. *(Antes: «tu pareja no ha confirmado el inicio de la regla», PRV-04 de la v0.1.0.)* | AM-15 |
+| E-03 | **Vigilancia de un posible embarazo.** | Cuenta atrás en intervalo; nunca «retraso»; aviso de que no sirve para evitar ni buscar un embarazo (CA-06). Sin contar ciclos ni mostrar la fecha de la última regla (V-01). Sin calendario ni historial, las fechas de sus reglas no llegan al móvil de él (D-12). | Una estimación «sin fecha reciente» lo sugiere sin decirlo. *(Antes, la app de él contaba los ciclos, «hace {N} ciclos», y tenía las fechas aunque no las mostrara.)* | AM-17, AM-48 |
 | E-04 | **El historial como reproche** («siempre te pasa lo mismo», «este mes no me lo has dicho»). | Alcance propio y opcional (DA-10); 6 ciclos como máximo; sin valoraciones de regularidad ni comparaciones (CL-06). | El calendario marca las reglas previstas que pasaron «sin confirmar» (CL-04). | AM-18 |
-| E-05 | **Presión para no retirar el consentimiento**, o **represalia** después. | Retirar es inmediato en su móvil. La señal de cierre es igual venga de quien venga. | Si él no ha cerrado, sabe que ha sido ella. | AM-16 |
+| E-05 | **Presión para no retirar el consentimiento**, o **represalia** después. | Retirar es inmediato en su móvil y no pide passkey (D-15). La señal de cierre es igual venga de quien venga. | Si él no ha cerrado, sabe que ha sido ella. | AM-16, AM-51 |
 | E-06 | **Él actúa desde el móvil de ella:** empareja, confirma o amplía alcances. | Desbloqueo con passkey antes de cada acción sensible. | Si conoce su código de desbloqueo o la obliga a desbloquear, no hay protección técnica. Ella podría no darse cuenta de lo que se ha activado. | AM-02, AM-23 |
-| E-07 | **Retirada que no se cumple:** él deja su móvil sin conexión para conservar los datos. | Los datos caducan tras un plazo sin conexión (D-D). | Hasta que se cumple el plazo. | AM-35 |
+| E-07 | **Retirada que no se cumple:** él deja su móvil sin conexión para conservar los datos, o el relé oculta el cierre. | Vigencia de 30 días firmada por ella en cada sobre: pasada esa fecha, su app deja de mostrarlos aunque el relé responda (D-11). Ella ve en su app hasta qué fecha (V-04). | Hasta esa fecha. Una app modificada. | AM-35, AM-45 |
 | E-08 | **Él consigue la copia de seguridad de ella** y su código. | Código aleatorio de 128 bits generado por la app. | En una relación de control puede encontrarlo apuntado u obligarla a dárselo. | AM-31 |
 | E-09 | **Otra persona ve los datos** en un móvil desbloqueado o compartido. | Desbloqueo para ver tras unos minutos sin usar la app (D-C). | Mientras la app está abierta. | AM-21, AM-22 |
 | E-10 | **La franja de edad revela la etapa vital** por el contenido que se destaca. | Opcional; solo destaca contenido educativo. | Lo que el contenido deja entrever. | AM-19 |
-| E-11 | **El aviso de cambio de móvil** genera desconfianza o se usa para presionar. | Hecho neutro, sin alarma (D-08). | Ninguno técnico. | AM-20 |
+| E-11 | ~~**El aviso de cambio de móvil** genera desconfianza o se usa para presionar.~~ | **Desaparece (D-10):** ya no hay aviso. Un móvil nuevo exige emparejar de nuevo, y ella lo confirma. | — | AM-20 |
 | E-12 | **Capturas o apuntes fuera de la app.** | Ninguno técnico. | Todo lo que él copie queda fuera del borrado. | AM-24 |
-| E-13 | **Ruptura de la pareja.** Él conserva el acceso mientras ella no cierre. | Cualquiera de los dos puede cerrar. Caducidad sin conexión (D-D). | Si ella no se acuerda de cerrar, él sigue recibiendo datos. | — |
+| E-13 | **Ruptura de la pareja.** Él conserva el acceso mientras ella no cierre. | Cualquiera de los dos puede cerrar. Indicador permanente con la fecha hasta la que lo ve él (V-04). Si ella deja de abrir su app, él deja de ver a los 30 días (D-11). | Si ella no se acuerda de cerrar y sigue abriendo su app, él sigue recibiendo datos. | — |
 | E-14 | **Terceros ven que ella usa la app** (icono o nombre en su móvil). | La app de ella no tiene por qué llamarse «Consona» (D-01). | Por decidir el nombre y el icono. | — |
 
 ## 3. Decisiones por función
@@ -44,18 +44,20 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 | Opción | Qué ve él cuando pasa la ventana sin confirmación |
 |---|---|
 | A. Mantener (hoy) | «Menstruación estimada · sin confirmar. Es una estimación: tu pareja no ha confirmado el inicio de la regla». Después, «hace {N} ciclos». |
-| **B. Neutralizar (decidida)** | Sigue viendo la estimación con su rótulo, pero el texto no atribuye nada a ella ni cuenta ciclos: «Estimación sin una fecha reciente. Consona estima a partir de la última regla confirmada ({fecha})». Sin «tu pareja no ha confirmado» y sin «hace {N} ciclos». |
+| **B. Neutralizar (decidida; ajustada el 01-12)** | Sigue viendo la estimación con su rótulo, pero el texto no atribuye nada a ella, no cuenta ciclos y **no muestra la fecha de la última regla confirmada**: «Estimación sin una fecha reciente». Sin «tu pareja no ha confirmado» y sin «hace {N} ciclos». |
 | C. Retirar la estimación | Pasada la ventana, la app de él deja de mostrar fase y cuenta atrás y dice solo «Sin una fecha reciente, Consona no puede estimar el ciclo». |
 
-**Decidido: B.** Mantiene la información con su rótulo (principio 5), pero quita lo que la convierte en reproche (la atribución a ella) y en contador de vigilancia (los ciclos). La señal de fondo no desaparece: si él conoce las fechas, puede calcularlo. Pero la app deja de subrayarla.
+**Decidido: B.** Mantiene la información con su rótulo (principio 5), pero quita lo que la convierte en reproche (la atribución a ella) y en contador de vigilancia (los ciclos). La señal de fondo no desaparece, pero la app deja de subrayarla.
+
+**Ajuste del 01-12, tras la revisión externa.** La revisión prefería C, porque B seguía mostrando la fecha de la última regla. Producto mantiene B y quita esa fecha: con D-12, la fecha de la última regla ya no llega al móvil de él si ella no comparte el calendario o el historial, así que el texto queda en «Estimación sin una fecha reciente». Se aplica en [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md) y en la especificación del panel v1.5.0.
 
 **Criterio de veto hacia C:** si la persona experta lo considera insuficiente, o si en el piloto aparece algún caso de uso para vigilar (apartado 6).
 
-**Importante:** los textos de PRV-04 y PRV-05 están en el paquete A10 de la revisión clínica (JUA-16), que está congelado. El cambio iría en una versión nueva de `home-prevision`, no en los archivos en revisión.
+**Importante:** los textos de PRV-04 y PRV-05 están en el paquete A10 de la revisión clínica (JUA-16), que está congelado. Los cambios van en versiones nuevas de `home-prevision` (v0.1.2 y v0.1.3), no en los archivos en revisión.
 
 ### V-02. Cuenta atrás (E-03)
 
-**Decidido: mantener**, con V-01 aplicada. Dentro de la ventana es información útil y ya va en intervalo y con el aviso de CA-06. El riesgo está en lo que pasa al superarla, que lo trata V-01.
+**Decidido: mantener**, con V-01 aplicada. Dentro de la ventana es información útil y ya va en intervalo y con el aviso de CA-06. El riesgo está en lo que pasa al superarla, que lo trata V-01. *La revisión externa proponía posponerla en el piloto; producto la mantiene (01-12).*
 
 ### V-03. Calendario e historial de 6 ciclos (E-03, E-04)
 
@@ -65,7 +67,7 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 | **B. Sin marcas de ausencia (decidida)** | El calendario muestra solo reglas confirmadas (pasadas) y estimadas (futuras). Una regla prevista que pasó sin confirmación desaparece, en lugar de quedar marcada. |
 | C. Quitar el historial | Solo previsión futura. |
 
-**Decidido: B**, y el alcance «historial de reglas» viene **desactivado por defecto**. Un calendario de huecos sin confirmar es un registro de lo que ella no ha hecho.
+**Decidido: B**, y el alcance «historial de reglas» viene **desactivado por defecto**. Un calendario de huecos sin confirmar es un registro de lo que ella no ha hecho. *La revisión externa proponía no compartirlos al principio; producto mantiene B (01-12). Con D-12, si ella no los comparte, las fechas de sus reglas no llegan al móvil de él, tampoco ocultas.*
 
 ### V-04. Indicador permanente en la app de ella (E-06, E-13)
 
@@ -73,18 +75,19 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 
 * Si alguien activó algo desde su móvil sin que lo supiera, lo ve la siguiente vez que abre la app.
 * Tras una ruptura, le recuerda que sigue compartiendo.
+* **Hasta cuándo lo ve él (D-11, 01-12).** Debajo, la fecha de vigencia del último sobre aceptado: «Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión». Si el envío falla: «No se ha podido actualizar. Tu pareja lo ve hasta el 28 de diciembre». Él no ve ningún contador (CON-030 §2.2). La revisión externa pedía, además, mostrar si hay un cierre pendiente de enviar: lo hace el texto de CON-030 §6.4.
 
 ### V-05. Alta a distancia (E-06)
 
-**Decidido: mantener.** El riesgo de E-06 no depende de que estén juntos o no, sino de quién tiene el móvil de ella desbloqueado. Lo mitigan la passkey y V-04.
+**Decidido: mantener.** El riesgo de E-06 no depende de que estén juntos o no, sino de quién tiene el móvil de ella desbloqueado. Lo mitigan la passkey y V-04. El emparejamiento a distancia queda especificado entero en CON-030 §5.2 (X-04).
 
 ### V-06. Franja de edad (E-10)
 
-**Decidido: mantener**, opcional y desactivada por defecto.
+**Decidido: mantener**, opcional y desactivada por defecto. *La revisión externa proponía prescindir de ella al principio; producto la mantiene (01-12).*
 
 ### V-07. Aviso de cambio de móvil (E-11)
 
-**Decidido: mantener** como hecho neutro (D-08). La experta revisa el texto.
+~~**Decidido: mantener** como hecho neutro (D-08). La experta revisa el texto.~~ **Desaparece (01-12, D-10):** el vínculo no se recupera, y un móvil nuevo exige un emparejamiento que ella confirma.
 
 ### V-08. Salida discreta (E-05)
 
@@ -93,7 +96,10 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 * **A favor:** reduce el riesgo de represalia en el momento de salir.
 * **En contra:** la app de él mostraría datos cada vez más antiguos, y eso también se nota. Además, prolonga el tiempo en que él tiene sus datos.
 
-**Sin decidir:** lo decide la revisión.
+**Sin decidir:** lo decide la revisión. Desde el 01-12 hay dos datos nuevos para la persona experta:
+
+* **La vigencia ya da una salida lenta.** Si ella deja de abrir su app, la de él pasa al estado neutro a los 30 días, sin explicar por qué. Ese estado es el mismo que tras una retirada (D-11). La experta decide si el texto de él debe distinguir una retirada de una caducidad, y si eso protege o expone a ella.
+* **Dejar de compartir no pide passkey** (D-15). La experta valida que eso ayuda a salir más de lo que facilita que otra persona corte la compartición desde su móvil.
 
 ### V-09. Nombre e icono de la app de ella (E-14)
 
@@ -105,7 +111,8 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 |---|---|---|
 | Qué comparte y desde cuándo | **Sí, siempre** (V-04). | Saber qué sale de su móvil. |
 | Qué ve él con lo que comparte | **Sí, cuando quiera** (CON-030 §2.1). | Consentimiento informado. |
-| Que él ha recuperado su app en otro móvil | **Sí, una vez** (D-08). | Detectar que otra persona use su copia. |
+| Hasta cuándo lo ve él | **Sí, siempre** (V-04, D-11). | Saber cuánto dura lo que ya ha compartido si deja de abrir la app o cierra sin conexión. |
+| Que él quiere compartir desde otro móvil | **Sí: tiene que confirmarlo ella** (D-10). | Sustituye al aviso de cambio de móvil (D-08), que desaparece. |
 | Cuándo abre él la app o mira sus datos | **No.** | El servidor no lo guarda por buzón (D-09), y mostrarlo crearía un control en sentido contrario. |
 | Si él ha hecho capturas | **No.** | La app no puede saberlo. Se le dice en el consentimiento (E-12). |
 
@@ -123,6 +130,8 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 * **Un contacto para avisar** de un uso indebido, fuera de la app.
 * **Procedimiento de contingencia** (JUA-46): desactivar una función para todo el piloto con una actualización.
 * Recursos de ayuda (016 y equivalentes) accesibles desde la app de ella, sin que aparezcan en la de él.
+* **Los casos pueden no comunicarse**, y una actualización no borra lo que él ya haya copiado. El veto ante un caso es necesario, pero no sustituye a compartir poco desde el principio (revisión externa, apartado 6). Las variables no se activan en el piloto inicial.
+* El contacto para avisar tiene que ser seguro para ella: que no deje rastro visible en su móvil ni en la app de él. Lo revisa la persona experta.
 
 ## 7. Riesgos residuales y decisión
 
@@ -130,22 +139,22 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 |---|---|---|
 | E-01 Presión para consentir | Fuera de la app | Se mitiga (D-B, vista previa, V-04) y se acepta |
 | E-02 Presión para confirmar | Fuera de la app | Se mitiga (V-01) |
-| E-03 Vigilancia de un embarazo | Él puede calcularlo con las fechas | Se mitiga (V-01, V-03); **veto a C si la experta o el piloto lo piden** |
+| E-03 Vigilancia de un embarazo | La previsión lo sugiere; sin calendario ni historial, las fechas no le llegan (D-12) | Se mitiga (V-01, V-03, D-12); **veto a C si la experta o el piloto lo piden** |
 | E-04 Historial como reproche | Reglas confirmadas visibles | Se mitiga (V-03) |
-| E-05 Represalia tras retirar | Él sabe que fue ella | Se acepta; V-08 para la experta |
+| E-05 Represalia tras retirar | Él sabe que fue ella | Se mitiga (D-15: salir sin passkey) y se acepta; V-08 para la experta |
 | E-06 Acciones desde el móvil de ella | Con su código de desbloqueo | Se mitiga (passkey, V-04) y se acepta |
-| E-07 Retirada sin conexión | Hasta el plazo de D-D | Se mitiga (D-D) |
+| E-07 Retirada sin conexión | Hasta la vigencia, que ella ve | Se mitiga (D-11, V-04) |
 | E-08 Copia de ella | Si él obtiene el código | Se acepta, con información a ella |
 | E-09 Móvil compartido | Con la app abierta | Se mitiga (D-C) |
 | E-10 Franja de edad | Bajo | Se acepta (V-06) |
-| E-11 Aviso de cambio de móvil | Bajo | Se acepta (V-07) |
+| E-11 Aviso de cambio de móvil | — | Desaparece (D-10) |
 | E-12 Capturas | No evitable | Se acepta, con información a ella |
-| E-13 Ruptura | Si ella no cierra | Se mitiga (V-04, D-D) |
+| E-13 Ruptura | Si ella no cierra y sigue abriendo la app | Se mitiga (V-04, D-11) |
 | E-14 Terceros ven la app | Por decidir | Se mitiga (V-09) |
 
 ## 8. Qué falta
 
-* Decidir V-08 con la persona experta.
+* Decidir V-08 con la persona experta, y validar con ella D-15 (salir sin passkey), el texto del estado neutro de él y los textos del indicador con la fecha de vigencia.
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22.
-* ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2.
+* ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2. Ajustes del 03-12: panel v1.5.0 y [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md).
 * La EIPD (`CON-013_EIPD.md`), que usa este documento para la proporcionalidad de cada alcance.
