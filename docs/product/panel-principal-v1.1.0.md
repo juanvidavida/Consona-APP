@@ -1,11 +1,11 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.4.0
+# Consona — Especificación UX del panel principal «Hoy» v1.5.0
 
-**Versión:** 1.4.0
-**Fecha:** 1 de diciembre de 2026 (v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.5.0
+**Fecha:** 3 de diciembre de 2026 (v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
-> La numeración de las secciones 1 a 8 se mantiene igual que en la v1.0, porque otros documentos citan esas secciones. Lo nuevo de la v1.1 está en las secciones 3.1, 3.2 y 4.3; lo de la v1.2.0, en 3.3 y 3.4; lo de la v1.3.0, en 3.5. El resto son filas añadidas o modificadas en las tablas. Los cambios se resumen en la sección 9.
+> La numeración de las secciones 1 a 8 se mantiene igual que en la v1.0, porque otros documentos citan esas secciones. Lo nuevo de la v1.1 está en las secciones 3.1, 3.2 y 4.3; lo de la v1.2.0, en 3.3 y 3.4; lo de la v1.3.0, en 3.5; lo de la v1.5.0, en 3.6. El resto son filas añadidas o modificadas en las tablas. Los cambios se resumen en la sección 9.
 
 ## 1. Decisión
 
@@ -31,7 +31,7 @@ El diseño usa **transparencia progresiva**. La información imprescindible para
 | Estado del ciclo | `Fase lútea` y `Ciclo · día 18`. | El nombre de fase es directo y breve. «Día 18» es el resultado del cálculo local desde un inicio de sangrado confirmado, no una afirmación sobre síntomas. *(v1.3.0)* En los estados sin confirmar (CA-04, CA-05) no se muestra el día del ciclo: no debe parecer un dato observado. |
 | Indicación temporal *(nuevo)* | Solo cuando corresponde: `Días previos a la menstruación · estimación`. | Línea secundaria bajo el estado del ciclo. Reglas completas en 3.2. |
 | Rueda del ciclo *(nuevo)* | Rueda con la secuencia de fases, la fase estimada destacada y, en el centro, la fase y el día de ciclo. | Visualización estática de la secuencia, no un historial. Reglas completas en 3.1. |
-| Ventana y última regla confirmada *(v1.3.0)* | Una ventana compacta con su rótulo, por ejemplo `Fechas estimadas de esta fase: 15–24 sept.`, y `Última regla confirmada: hace 18 días (1 sept.)`. | La ventana comunica variación sin repetir una advertencia extensa. Un control etiquetado `Cómo se calcula` abre la explicación completa. Se distinguen cuatro momentos (FE-01) y nunca se muestra «Actualizado hoy» por un recálculo. En los estados sin fecha reciente, la última regla confirmada pasa a primer plano, solo con su fecha: `Última regla confirmada: 1 sept.` *(v1.4.0, CON-013 V-01: sin «hace N ciclos»)*. |
+| Ventana y última regla confirmada *(v1.3.0)* | Una ventana compacta con su rótulo, por ejemplo `Fechas estimadas de esta fase: 15–24 sept.`, y `Última regla confirmada: hace 18 días (1 sept.)`. | La ventana comunica variación sin repetir una advertencia extensa. Un control etiquetado `Cómo se calcula` abre la explicación completa. Se distinguen cuatro momentos (FE-01) y nunca se muestra «Actualizado hoy» por un recálculo. En los estados sin fecha reciente no se muestra la última regla confirmada ni su fecha: solo `Estimación sin una fecha reciente` *(v1.5.0, CON-013 V-01, ajuste del 01-12; en la v1.4.0 se mostraba la fecha)*. |
 | Qué pasa en su cuerpo | Tarjeta con una explicación corporal general, breve y revisada, relacionada con la fase. | Describe conocimiento general, no afirma que esté ocurriendo en la persona concreta. |
 | Qué no asumir | Un antiestereotipo explícito sobre atribuir emociones o conducta al ciclo. | Previene que la fase active una interpretación automática antes de conversar. |
 | Cómo acompañar *(v1.1.2; orden y antetítulo en v1.1.3)* | Tarjeta con una pregunta literal, abierta y adecuada para hoy, y una acción concreta propia relacionada con tareas, logística, planes o escucha. Antetítulo «Comunicación y tu parte». Es la última tarjeta. | Invita a preguntar en vez de suponer; no aconseja confirmar una hipótesis sobre un estado emocional. La acción no se presenta como una corrección o una gestión de la otra persona, y no depende del estado de ella. Fusiona las antiguas «Qué puedes preguntarle» y «Qué te toca a ti». |
@@ -147,8 +147,8 @@ La rueda **no** es la «gráfica local limitada» de CON-036, que sigue bloquead
 | CA-01 | Junto a la marca del día actual de la rueda (RU-04), el panel muestra: «La regla podría empezar **dentro de X a Y días**». X e Y son los extremos de la ventana del siguiente inicio de sangrado que calcula el motor (CON-032). Nunca un número único. |
 | CA-02 | Cuando hoy está dentro de esa ventana: «La regla podría empezar **estos días**». |
 | CA-03 | La anchura de la ventana expresa la confianza: es más ancha con pocos ciclos confirmados o con ciclos más variables. La variación de referencia dentro de una misma persona está en JUA-27 §2 (desviación típica de unos 2,6 días). No se muestran porcentajes de probabilidad. |
-| CA-04 | **Ventana superada sin confirmación.** Desde el día siguiente al final de la ventana, si la persona afectada no ha confirmado el inicio, el panel y la rueda muestran `Menstruación estimada · sin fecha reciente` durante la duración declarada del sangrado o, si no la hay, 5 días (ME-01). El aviso, siempre visible, dice: «Consona estima a partir de la última regla confirmada ({fecha})». Se muestran las tarjetas de la menstruación, con la misma etiqueta encima para que quede claro que es una estimación. *(v1.4.0, CON-013 V-01)* Ningún texto atribuye a ella no haber confirmado. |
-| CA-05 | **Ciclos estimados sin confirmar.** Si termina esa duración y sigue sin confirmación, Consona sigue estimando el ciclo a partir del **último inicio confirmado**, encadenando ciclos con la duración que use el motor (RU-05). La fase, la rueda y la cuenta atrás llevan la etiqueta `estimación sin fecha reciente` y el aviso «Consona estima a partir de la última regla confirmada ({fecha}). Cuanto más tiempo pasa, menos fiable es». Nunca se usan «retraso», «tarde», «falta la regla» ni ninguna expresión que sugiera un embarazo. *(v1.3.0)* No se muestra el día del ciclo, y en primer plano va la última regla confirmada con su fecha. *(v1.4.0, CON-013 V-01)* Nunca se cuentan los ciclos ni el tiempo sin confirmación: ni «hace N ciclos» ni «sin confirmaciones nuevas desde entonces». |
+| CA-04 | **Ventana superada sin confirmación.** Desde el día siguiente al final de la ventana, si la persona afectada no ha confirmado el inicio, el panel y la rueda muestran `Menstruación estimada · sin fecha reciente` durante la duración declarada del sangrado o, si no la hay, 5 días (ME-01). El aviso, siempre visible, dice: «Estimación sin una fecha reciente», sin la fecha de la última regla *(v1.5.0)*. Se muestran las tarjetas de la menstruación, con la misma etiqueta encima para que quede claro que es una estimación. *(v1.4.0, CON-013 V-01)* Ningún texto atribuye a ella no haber confirmado. |
+| CA-05 | **Ciclos estimados sin confirmar.** Si termina esa duración y sigue sin confirmación, Consona sigue estimando el ciclo a partir del **último inicio confirmado**, encadenando ciclos con la duración que use el motor (RU-05). La fase, la rueda y la cuenta atrás llevan la etiqueta `estimación sin fecha reciente` y el aviso «Estimación sin una fecha reciente. Cuanto más tiempo pasa, menos fiable es» *(v1.5.0)*. Nunca se usan «retraso», «tarde», «falta la regla» ni ninguna expresión que sugiera un embarazo. *(v1.3.0)* No se muestra el día del ciclo *(v1.5.0: ni la fecha de la última regla confirmada)*. *(v1.4.0, CON-013 V-01)* Nunca se cuentan los ciclos ni el tiempo sin confirmación: ni «hace N ciclos» ni «sin confirmaciones nuevas desde entonces». |
 | CA-05b | **Incertidumbre creciente.** Con cada ciclo sin confirmar, la ventana del siguiente inicio se ensancha, porque la variación entre ciclos se acumula (aproximadamente con la raíz cuadrada del número de ciclos encadenados; con la variación de referencia de JUA-27, unos ±5, ±7 y ±9 días tras uno, dos y tres ciclos). El cálculo exacto lo fija y audita el motor (CON-032). |
 | CA-05c | **Ajuste al confirmar.** Cuando ella confirma un inicio, el motor recalcula todo desde esa fecha. Los inicios que solo se estimaron no se guardan como datos ni pasan al calendario como reglas pasadas (CL-02). |
 | CA-05d | **Límite.** Si la incertidumbre llega a un umbral que fija CON-032 (por ejemplo, que la ventana del siguiente inicio ocupe más de media duración de ciclo), Consona deja de mostrar fase, rueda y cuenta atrás y pasa al estado `Datos antiguos` (sección 5). |
@@ -157,7 +157,7 @@ La rueda **no** es la «gráfica local limitada» de CON-036, que sigue bloquead
 | CA-08 | Sin iconos de aviso, colores de alarma, sonidos, notificaciones ni recordatorios en el dispositivo de quien consulta. La cuenta atrás no cambia el color ni el tono del panel (RU-09). |
 | CA-09 | No se muestra en ningún estado excepcional de la sección 5 ni con anticoncepción que impida estimar fase (igual que IT-03). |
 | CA-10 | La descripción accesible de la rueda (RU-12) incluye la cuenta atrás, por ejemplo: «La regla podría empezar dentro de 3 a 7 días». |
-| CA-11 | El texto exacto de la cuenta atrás, de las estimaciones sin confirmar, del calendario y de sus avisos está en [`home-prevision-v0.1.0.md`](../education/home-prevision-v0.1.0.md), incluido en la revisión clínica de JUA-16 como artefacto A10. La versión de trabajo para la segunda ronda es [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) *(v1.4.0)*. |
+| CA-11 | El texto exacto de la cuenta atrás, de las estimaciones sin confirmar, del calendario y de sus avisos está en [`home-prevision-v0.1.0.md`](../education/home-prevision-v0.1.0.md), incluido en la revisión clínica de JUA-16 como artefacto A10. La versión de trabajo para la segunda ronda es [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md) *(v1.5.0; antes, v0.1.2)*. |
 
 ### 3.4. Calendario de reglas pasadas y previstas *(v1.2.0)*
 
@@ -191,9 +191,27 @@ Pantalla 1.3, con acceso desde «Hoy». Muestra las reglas pasadas que ella ha c
 | SU-08 | **Lo que no significa.** La falta de registro significa que falta información. No confirma la ausencia de regla, un retraso ni ninguna otra circunstancia (SUG-08). Las sugerencias nunca mencionan a la pareja como motivo, nunca hablan de embarazo y nunca piden ampliar el consentimiento ni compartir más (DA-08). |
 | SU-09 | **Datos locales.** La evaluación y el aplazamiento se hacen y se guardan en el dispositivo de ella. El aplazamiento deja ver cuándo esperaba la regla, así que se borra con sus datos y al retirar el alcance «fechas» (CON-007, invariantes 3 a 5). |
 | SU-10 | **Sin rastro de uso.** No hay telemetría, registro de aperturas ni indicadores de «leído». Las sugerencias no usan la edad ni otras variables. |
-| SU-11 | **Lo que ve ella.** Primero su información y sus acciones, incluida la próxima regla estimada (SUG-09). En segundo término, «Esto es lo que ve tu pareja», como **previsualización** de los datos autorizados (SUG-07). Sin evidencia técnica de recepción, la app dice «Última información enviada» o «Pendiente de enviar» (SUG-06), nunca que él la ha recibido o leído. |
+| SU-11 | **Lo que ve ella.** Primero su información y sus acciones, incluida la próxima regla estimada (SUG-09). En segundo término, «Esto es lo que ve tu pareja», como **previsualización** de los datos autorizados (SUG-07). Sin evidencia técnica de recepción, la app dice hasta qué fecha lo ve él, como máximo (SUG-06 de [`app-ella-sugerencias-v0.1.1.md`](../education/app-ella-sugerencias-v0.1.1.md); 3.6), nunca que él la ha recibido o leído. *(v1.5.0; antes, «Última información enviada» o «Pendiente de enviar».)* |
 | SU-12 | **Idiomas.** Todos los textos existen en castellano y catalán. |
 | SU-13 | **Pruebas.** Se prueban con fechas ficticias y un reloj controlable, sin datos reales. |
+
+### 3.6. Indicador permanente y vigencia en la app de ella *(v1.5.0)*
+
+**Decisiones del 1 de diciembre de 2026** (CON-013 V-04; CON-030 D-11 y D-15, tras la revisión externa de seguridad). La pantalla principal de la app de ella dice siempre qué comparte, desde cuándo y hasta cuándo lo ve su pareja. Arquitectura en [CON-030 §2.2](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md).
+
+| ID | Regla |
+|---|---|
+| IV-01 | **Qué comparte.** Una línea fija en la pantalla principal: «Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo», con un acceso directo a «Dejar de compartir» (V-04). Se calcula en local, sin red. |
+| IV-02 | **Hasta cuándo.** Debajo, la fecha de vigencia del último sobre que el relé ha aceptado: «Tu pareja lo ve hasta el {fecha}. Se renueva cada vez que abres Consona con conexión» (SUG-06). La fecha cuenta desde el último sobre aceptado, no desde la última apertura. |
+| IV-03 | **Si no se ha podido actualizar.** Si el último envío ha fallado, o ella abrió la app sin conexión, la fecha no se renueva y el texto lo dice: «No se ha podido actualizar. Tu pareja lo ve hasta el {fecha}». |
+| IV-04 | **Una fecha, no una cuenta atrás.** Se entiende de un vistazo y no cambia mientras la app está abierta. Sin colores de alarma ni iconos de aviso. |
+| IV-05 | **Es un máximo.** «Hasta» no afirma que él lo esté viendo ni que lo haya recibido (S-05). Si ella deja de compartir antes, la app de él lo borra en cuanto se abre con conexión. El «Más información» explica que es la app de Consona de él la que deja de mostrarlo en esa fecha, y que lo que él haya copiado fuera de la app, o una app modificada, queda fuera. |
+| IV-06 | **Dejar de compartir, sin passkey.** El acceso de IV-01 solo pide confirmar; no pide passkey (D-15). Si no hay conexión, la app lo dice: «Se enviará cuando tengas conexión. Hasta entonces, tu pareja lo ve como máximo hasta el {fecha}» (texto aprobado por producto el 03-12, CON-030 §6.4). |
+| IV-07 | **Solo en la app de ella.** La app de él no muestra ninguna fecha de vigencia ni cuándo llegó el último dato; al caducar, pasa al estado neutro de la sección 5. |
+| IV-08 | **También al consentir.** El formulario de consentimiento (JUA-28) explica la vigencia de 30 días antes de que ella acepte. |
+| IV-09 | **Sin avisos fuera de la app.** Ni notificaciones ni recordatorios de que la fecha se acerca. |
+
+Los textos de IV-01 a IV-03 y IV-06, en castellano y catalán, los revisan JUA-28 y la persona experta de JUA-44.
 
 #### Fechas e instantes
 
@@ -245,7 +263,7 @@ La limpieza del panel aplica al estado normal. Cuando el resultado no es apto pa
 | Datos insuficientes | «Falta información confirmada para mostrar el ciclo.» | Explicar qué fecha pasada puede añadirse, según el consentimiento vigente. |
 | Datos antiguos | «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora.» *(texto de `home-prevision-v0.1.1.md`, para la segunda ronda de revisión clínica; en A10 v0.1.0, que está en revisión: «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»; antes: «Actualiza el último inicio de sangrado confirmado para continuar»)* | Solo ella añade o confirma una fecha, desde su app (DA-11, JUA-41). También se llega aquí por el límite de CA-05d. |
 | Anticoncepción que impide estimar fase | «Con este método no mostramos fases.» | Abrir contenido educativo específico, sin forzar una fase. |
-| Consentimiento retirado o no vigente | «El seguimiento no está disponible.» | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. |
+| Consentimiento retirado o no vigente | «El seguimiento no está disponible.» | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. *(v1.5.0, CON-030 D-11)* En la app de él es también el estado cuando caduca la vigencia del último sobre: el mismo texto, sin motivo ni fecha del último dato. Si debe distinguirse de una retirada lo decide la persona experta (CON-013, V-08). |
 | Patrón local sin evidencia suficiente | No mostrar una conclusión ni una tarjeta de patrón. | Permitir revisar consentimiento y registros solo a quien corresponda, sin sugerir que hay o no síntomas. |
 | Resultado o algoritmo fuera de vigencia | «No podemos mostrar el ciclo con la información disponible.» | Explicar el motivo y no conservar una visualización engañosa como si fuera actual. |
 
@@ -294,6 +312,15 @@ El prototipo de JUA-5 (`src/App.jsx`, `src/App.css`) usa datos ficticios. Frente
 Estas diferencias se registran como tareas de implementación y se recogen en el mapa de pantallas (JUA-26).
 
 ## 9. Historial
+
+### [1.5.0] — 3 de diciembre de 2026
+
+Decisiones del 1 de diciembre tras la [revisión externa de seguridad](../security/CON-015_REVISION_EXTERNA_2026-12-01.md) (JUA-43):
+
+- **V-01, ajuste:** los estados sin fecha reciente ya no muestran la fecha de la última regla confirmada (bloque «Ventana y última regla confirmada», CA-04, CA-05). Con D-12, esa fecha no llega a la app de él si ella no comparte el calendario o el historial.
+- **Nueva sección 3.6:** indicador permanente de la app de ella con la fecha hasta la que lo ve él (D-11) y salida sin passkey (D-15). SU-11 remite a SUG-06 de `app-ella-sugerencias-v0.1.1.md`.
+- **Sección 5:** la caducidad de la vigencia lleva a la app de él al estado «Consentimiento retirado o no vigente».
+- Los textos exactos pasan a `home-prevision-v0.1.3.md` (CA-11).
 
 ### [1.4.0] — 1 de diciembre de 2026
 

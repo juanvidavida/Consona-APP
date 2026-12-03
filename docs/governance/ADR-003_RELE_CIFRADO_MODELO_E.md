@@ -6,6 +6,7 @@
 **Incidencia:** JUA-29. Amplía su alcance original, limitado al alta a distancia.
 **Modifica:** ADR-001 §2, §3, §4 y §6; ADR-002 §3, §5 (punto 7) y §7 (P8); línea base §3 y §5; CON-008 §0 y §2 (detalle en §5).
 **Se apoya en:** [revisión arquitectónica del modelo E](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (JUA-42) y [arquitectura de la primera versión](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030, JUA-47).
+**Notas del 03-12-2026:** las decisiones D-10 a D-15 de CON-030, tomadas el 01-12 tras la [revisión externa de seguridad](../security/CON-015_REVISION_EXTERNA_2026-12-01.md), cambian el detalle de §2.1, §2.2, R3, R10 y A2. Cada punto lleva su nota. No cambian la excepción ni el estado de este ADR: lo que viaja sigue yendo solo cifrado de extremo a extremo.
 
 > En este ADR, **ella** es la persona afectada, titular de los datos de ciclo, y **él** es la persona que acompaña y usa el dispositivo receptor, como en JUA-42. Este documento no es asesoramiento jurídico.
 
@@ -27,17 +28,17 @@ Se autoriza una **segunda excepción** a ADR-001 §2: el servicio de Consona pue
 
 | Categoría | Finalidad exclusiva | Prohibiciones expresas |
 |---|---|---|
-| Sobre cifrado de extremo a extremo, de tamaño fijo | Llevar al dispositivo de él el estado completo de lo que ella comparte | El servicio no tiene claves, no puede descifrarlo ni intentarlo, y no lo indexa, analiza ni copia. |
+| Sobre cifrado de extremo a extremo, de tamaño fijo | Llevar al dispositivo de él el estado completo de lo que ella comparte *(desde el 03-12: el resultado de cada alcance, calculado en el móvil de ella, con una vigencia de 30 días; CON-030, D-11 y D-12)* | El servicio no tiene claves, no puede descifrarlo ni intentarlo, y no lo indexa, analiza ni copia. |
 | Buzón con solo el último sobre de cada pareja | Que él reciba el estado al abrir su app, aunque ella no la tenga abierta en ese momento | Un sobre como máximo por pareja. Sin historial de sobres. |
 | Marcador de cierre | Que la otra app sepa que el vínculo se ha cerrado | No dice quién lo cerró. Caduca a los 30 días ([EIPD](../security/CON-013_EIPD.md), 01-12-2026). |
 | Material temporal de emparejamiento | Intercambiar claves públicas y compromisos | Se borra al terminar el emparejamiento o a los pocos minutos. |
 | Verificadores de las pruebas de posesión | Que solo ella pueda escribir el sobre, solo la pareja pueda leerlo y cualquiera de los dos pueda cerrar | Nunca un secreto que permita descifrar. |
 | Día de la última actividad del buzón | Borrar los vínculos inactivos | Solo el día, sobrescrito, sin historial (CON-030, D-06). |
-| Marca de cambio del móvil de él | Avisar a ella si él recupera Consona en otro móvil | Sin fecha. Se borra al entregarla (CON-030, D-08). |
+| ~~Marca de cambio del móvil de él~~ | ~~Avisar a ella si él recupera Consona en otro móvil~~ | **Desaparece (03-12; CON-030, D-10):** el vínculo ya no se recupera desde una copia, y un móvil nuevo exige un emparejamiento que ella confirma. |
 
 ### 2.2. Qué no cambia
 
-* El servicio sigue sin poder **leer, inferir, indexar ni registrar** fechas, fases, variables ni derivados. La fase, el día, la ventana y las estimaciones se calculan solo en los dispositivos, y nunca viajan.
+* El servicio sigue sin poder **leer, inferir, indexar ni registrar** fechas, fases, variables ni derivados. La fase, el día, la ventana y las estimaciones se calculan solo en los dispositivos, y nunca viajan. *Nota del 03-12 (CON-030, D-12):* se calculan solo en el móvil de ella y viajan **dentro del sobre cifrado**, en lugar de las fechas de seis ciclos; las fechas solo viajan si ella comparte el calendario o el historial. El servicio sigue sin poder leerlas.
 * Sin cuentas, correo, teléfono, nombres, cookies, analítica, telemetría, informes remotos de errores ni logs de contenido o de IP.
 * **Un solo destino:** del móvil de ella al de él. Ningún otro dispositivo, persona o servicio, ni copias de seguridad hechas por Consona.
 * El consentimiento de ella sigue siendo directo, granular, revocable y dado en su propia app (ADR-001 §3, CON-007).
@@ -60,14 +61,14 @@ Son acumulativas, se añaden a las condiciones C1 a C10 de ADR-001 y las detalla
 |---|---|---|
 | R1 | **Claves solo en los dispositivos.** El servicio no tiene claves, ni copia de ellas. | JUA-42 §4.4, punto 1; CON-030 §5.1 |
 | R2 | **Emparejamiento verificado** con un código corto que los dos comparan, y un compromiso previo para que el servidor no pueda forzarlo. La confirmación del código y el consentimiento se hacen siempre en la app de ella. | JUA-42 §4.4, punto 2; CON-030 §5.2 |
-| R3 | **Sobre autenticado y firmado por ella**, con un contador creciente para que no se pueda devolver un sobre antiguo con datos ya borrados. Solo ella puede escribir. | CON-030 §5.3 y §5.4 |
+| R3 | **Sobre autenticado y firmado por ella**, con un contador creciente para que no se pueda devolver un sobre antiguo con datos ya borrados. Solo ella puede escribir. *Desde el 03-12, además, con una vigencia de 30 días firmada por ella (CON-030, D-11).* | CON-030 §5.3 y §5.4 |
 | R4 | **Tamaño fijo y estado completo**, para que una confirmación, una corrección y un sobre sin cambios sean indistinguibles. | JUA-42 §4.4, puntos 4 y 5 |
 | R5 | **Un sobre en cada apertura de la app de ella**, para que el servidor vea aperturas, no confirmaciones. | JUA-42 §4.5 |
 | R6 | **Solo el alcance consentido.** El sobre lleva solo lo que ella ha aceptado compartir, y la app de él rechaza lo demás. | JUA-42 §4.4, punto 6 |
 | R7 | **Conservación mínima:** solo el último sobre, que se borra al llegar otro, al deshacerse el vínculo (lo deshaga quien lo deshaga) o tras 90 días de inactividad ([EIPD](../security/CON-013_EIPD.md), 01-12-2026). | JUA-42 §4.3 y §4.3.1 |
 | R8 | **Sin IP ni logs**, y proveedor europeo que permita desactivar los logs de acceso. Si no lo permite, queda descartado. | CON-008 §7.2; CON-030 §10 |
 | R9 | **Integridad del código servido:** cuentas protegidas, dependencias revisadas, huellas publicadas y vigilancia externa. | CON-030 §9 |
-| R10 | **Desbloqueo del dispositivo** antes de confirmar, cambiar el consentimiento, borrar, cerrar el vínculo o crear una copia. | JUA-42 §5; CON-030 §8 |
+| R10 | **Desbloqueo del dispositivo** antes de confirmar, cambiar el consentimiento, borrar, cerrar el vínculo o crear una copia. *Nota del 03-12 (CON-030, D-15):* para dejar de compartir, a ella no se le pide passkey; basta con tener el móvil desbloqueado. Lo valida la persona experta de JUA-44. | JUA-42 §5; CON-030 §8 |
 
 ## 5. Cambios en los documentos vigentes
 
@@ -103,7 +104,7 @@ Como en ADR-001 §5, la aceptación no autoriza implementar con datos reales, de
 | ID | Condición | Evidencia |
 |---|---|---|
 | A1 | Revisión jurídica (JUA-22) | Dictamen sobre las preguntas de JUA-42 §4.6, sin objeciones que impidan el relé o con las condiciones que imponga. |
-| A2 | EIPD y evaluación de violencia tecnológica (JUA-44) | Plazos fijados ({N} días de papelera, inactividad, marcador de cierre) y evaluación de la correlación entre aperturas y regla. **01-12-2026: plazos fijados en el primer borrador de la [EIPD](../security/CON-013_EIPD.md)** (papelera, 30 días; inactividad, 90; marcador de cierre, 30) y correlación valorada como riesgo residual bajo (RD-05). La condición se cumple cuando la EIPD esté revisada. |
+| A2 | EIPD y evaluación de violencia tecnológica (JUA-44) | Plazos fijados ({N} días de papelera, inactividad, marcador de cierre) y evaluación de la correlación entre aperturas y regla. **01-12-2026: plazos fijados en el primer borrador de la [EIPD](../security/CON-013_EIPD.md)** (papelera, 30 días; inactividad, 90; marcador de cierre, 30) y correlación valorada como riesgo residual bajo (RD-05). La condición se cumple cuando la EIPD esté revisada. **03-12-2026:** la EIPD revisada sube RD-05 a medio y deja RD-01, RD-02 y RD-04 en alto; la vigencia del sobre (30 días) sustituye a la caducidad sin conexión. |
 | A3 | Modelo de amenazas (JUA-43) | Evaluación de los riesgos R-01 a R-10 de CON-030 §13, con R-02 resuelto. |
 | A4 | Arquitectura revisada (JUA-47) | CON-030 revisado por producto, seguridad e ingeniería, con D-05 decidido. |
 | A5 | Contrato verificable (CON-008) | Esquema cerrado ampliado con el sobre y las pruebas de posesión, con fixtures válidos e inválidos. |

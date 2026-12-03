@@ -8,13 +8,15 @@
 
 ## 1. Resultado
 
-**Conforme con condiciones.** *Actualización del 01-12-2026: producto aprobó todas las correcciones y se aplicaron el mismo día en CON-030 (H-01 a H-10), en CON-015 (bloque H, amenazas AM-38 a AM-42 y pruebas PA-31 a PA-39) y en la EIPD (RD-03, RD-04 y RD-06).* El diseño general se sostiene: el cifrado de extremo a extremo, el emparejamiento con compromiso previo, las pruebas de posesión y la ausencia de datos por buzón están bien planteados. Pero hay **dos fallos de diseño de severidad alta** que hay que corregir en CON-030 antes del prototipo. Los dos hacen que la retirada o el borrado de ella no lleguen al móvil de él, o que él pierda los datos sin motivo.
+**Conforme con condiciones.** *Actualización del 01-12-2026: producto aprobó todas las correcciones y se aplicaron el mismo día en CON-030 (H-01 a H-10), en CON-015 (bloque H, amenazas AM-38 a AM-42 y pruebas PA-31 a PA-39) y en la EIPD (RD-03, RD-04 y RD-06).* *Actualización del 03-12-2026: la [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) mostró que varias correcciones solo cubrían el caso sencillo. H-01, H-02 y H-11 ya no están resueltos tal como se propuso aquí: los sustituyen las decisiones D-10 y D-13 de CON-030. El estado de cada hallazgo está en el apartado 6.* El diseño general se sostiene: el cifrado de extremo a extremo, el emparejamiento con compromiso previo, las pruebas de posesión y la ausencia de datos por buzón están bien planteados. Pero hay **dos fallos de diseño de severidad alta** que hay que corregir en CON-030 antes del prototipo. Los dos hacen que la retirada o el borrado de ella no lleguen al móvil de él, o que él pierda los datos sin motivo.
 
 | Severidad | Hallazgos |
 |---|---|
 | Alta | H-01, H-02 |
-| Media | H-03, H-04, H-05, H-06 |
-| Baja | H-07 a H-11 |
+| Media | H-03, H-04, H-05, H-06, H-10 |
+| Baja | H-07, H-08, H-09, H-11 |
+
+*Corregido el 03-12-2026 (X-22): H-10 figuraba como baja en esta tabla y como media en su detalle. Vale la media.*
 
 ## 2. Hallazgos
 
@@ -130,4 +132,20 @@
 
 ## 5. Lo que sigue pendiente
 
-La revisión de seguridad independiente que exige JUA-43. Esta revisión interna no la sustituye.
+La revisión de seguridad independiente que exige JUA-43. Esta revisión interna no la sustituye, y la revisión externa del 01-12, hecha por otra IA, tampoco.
+
+## 6. Estado tras la revisión externa (03-12-2026)
+
+| H | Estado | Por qué |
+|---|---|---|
+| H-01 | **Sustituido por D-13.** | La referencia siguiente en el sobre resolvía el caso inicial, pero no las rotaciones perdidas ni las respuestas que no llegan (X-07). La referencia pasa a ser fija durante el vínculo. |
+| H-02 | **Sustituido por D-10.** | La época se repetía si ella restauraba dos veces la misma copia, y una copia antigua podía reactivar un permiso retirado (X-02, X-03). El vínculo ya no se recupera: móvil nuevo, emparejamiento nuevo. |
+| H-03 | Se mantiene, con la vigencia de D-11. | La fecha más alta vista ahora protege la vigencia firmada. No detecta un reloj detenido ni una restauración del almacenamiento (X-15). |
+| H-04 | **Reforzado por D-14.** | PRF pasa de evaluarse a ser obligatoria en el piloto si el prototipo confirma soporte; verificación WebAuthn completa (X-08). |
+| H-05 | Se mantiene, ampliado. | La clave se encadena en cada sobre, no en cada rotación; el secreto compartido se borra tras el emparejamiento; inventario de claves en CON-030 §5.1 (X-12). |
+| H-06 | Conforme. | — |
+| H-07 | **Reforzado.** | El aviso no limitaba los intentos. Ahora, tras tres fallos, la app no deja emparejar durante un tiempo, y el emparejamiento está especificado entero (X-04). |
+| H-08 | **Sin efecto.** | La marca de cambio de móvil desaparece con D-10. |
+| H-09 | Conforme, como mitigación parcial. | El tamaño fijo no oculta tiempos, frecuencia ni códigos de estado. |
+| H-10 | Residual, en la EIPD (RD-06). | Severidad media (X-22). Ahora con referencia fija (D-13). |
+| H-11 | **Sin efecto.** | La copia de él ya no lleva el vínculo (D-10), y el móvil anterior no conserva acceso a un vínculo nuevo (X-06). |

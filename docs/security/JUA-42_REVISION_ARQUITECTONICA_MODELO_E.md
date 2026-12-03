@@ -1,6 +1,6 @@
 # JUA-42 — Revisión arquitectónica del modelo E
 
-**Estado:** borrador de decisión. Respuestas de producto del 17-11-2026 y revisión del 19-11-2026. Preguntas para la revisión jurídica (§4.6) actualizadas el 24-11-2026. Revisión de producto del 25-11-2026: §4.2 y §8. Decisiones del 26-11-2026: quién puede deshacer el vínculo (§4.3.1, JUA-55) y correo de la §7 (descartado). §4.6 cerrada el 26-11-2026 para la revisión jurídica (JUA-22).
+**Estado:** borrador de decisión. Respuestas de producto del 17-11-2026 y revisión del 19-11-2026. Preguntas para la revisión jurídica (§4.6) actualizadas el 24-11-2026. Revisión de producto del 25-11-2026: §4.2 y §8. Decisiones del 26-11-2026: quién puede deshacer el vínculo (§4.3.1, JUA-55) y correo de la §7 (descartado). §4.6 cerrada el 26-11-2026 para la revisión jurídica (JUA-22). Correcciones del 03-12-2026, por las decisiones D-10 a D-15 de CON-030 tras la revisión externa de seguridad: tabla y diagrama del §2 (qué ve el servidor y qué recibe él) y copia de seguridad del §8 (el vínculo ya no se recupera).
 El relé cifrado que propone este documento se formalizó en **ADR-003, aceptada con condiciones el 26-11-2026** ([docs/governance/ADR-003_RELE_CIFRADO_MODELO_E.md](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md)), que modifica ADR-001, ADR-002 y la línea base. CON-008 queda pendiente de reescribir. **No habilita** datos reales, persistencia, emparejamiento ni piloto.
 **Relacionado:** JUA-13 (puerta del modelo E), JUA-28 (formulario de consentimiento), JUA-29 (ADR-003, excepción a ADR-001), JUA-41 (app de ella), JUA-43 (modelo de amenazas), JUA-44 (EIPD y violencia tecnológica), JUA-22 (revisión jurídica), JUA-47 (arquitectura definitiva).
 
@@ -55,18 +55,18 @@ flowchart LR
 
   E -->|"en cada apertura: sobre cifrado<br/>de tamaño fijo con el estado completo"| S
   S -->|"al abrir su app: lee el último sobre;<br/>se conserva hasta que llega otro"| R
-  E -->|"revocación genérica"| S
-  S -->|"señal de revocación"| R
+  E -->|"cierre del vínculo"| S
+  S -->|"marcador de cierre"| R
   S -.-x X
 ```
 
 | Dato | Dispositivo de ella | Servicio | Dispositivo de él |
 |---|---|---|---|
-| Consentimiento por alcance | Sí, en claro | Solo el estado técnico `granted` / `revoked` (ya permitido) | Sí, lo que necesita para respetarlo |
-| Fechas y duraciones | Sí | Solo cifradas: el último sobre, hasta que llega otro o se cierra el vínculo (**excepción nueva**) | Sí |
+| Consentimiento por alcance | Sí, en claro | No. Solo ve si el buzón tiene un sobre o un marcador de cierre, sin saber qué se comparte *(corregido el 03-12; antes decía «solo el estado técnico `granted` / `revoked`»)* | No: recibe solo el resultado de los alcances que ella comparte (CON-030 §5.3, D-12) |
+| Fechas y duraciones | Sí | Solo cifradas: el último sobre, hasta que llega otro o se cierra el vínculo (**excepción nueva**) | Solo si ella comparte el calendario o el historial; si no, solo el resultado: fase y previsión (CON-030 D-12, 01-12) |
 | Variables consentidas | Sí | Solo cifradas, igual que las fechas (**excepción nueva**) | Sí, si el alcance lo permite |
 | Datos borrados por ella | En la papelera, {N} días | No | No |
-| Fase, día, ventana, estimaciones | Las calcula su motor | Nunca | Las calcula su motor |
+| Fase, día, ventana, estimaciones | Las calcula su motor | Solo cifradas, dentro del sobre (CON-030 D-12) | Las recibe calculadas en el sobre |
 | Claves de cifrado | Sí | Nunca | Sí |
 
 ## 3. Avisos en el dispositivo de ella
@@ -337,15 +337,17 @@ Fuera del piloto, un recordatorio fuera de la app solo sería una notificación 
 
 Sin cuenta ni correo. Cada persona puede hacer una copia cifrada que guarda donde quiera. Consona no la guarda y no puede relacionarla con ninguna pareja.
 
+> **Cambio del 01-12-2026 (CON-030, D-10), tras la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md).** **El vínculo ya no se recupera desde una copia.** La copia de ella restaura solo sus propios datos, sin consentimiento ni credencial del vínculo; la de él, solo sus ajustes. Un móvil nuevo, de ella o de él, exige emparejar de nuevo, con el código de 6 cifras y la confirmación de ella. Recuperar el vínculo permitía que una copia antigua reactivara un permiso retirado o que los borrados de ella dejaran de llegar. La tabla siguiente ya está corregida; el «riesgo residual de la copia de él» y el aviso de D-08 desaparecen. Detalle en CON-030 §7.
+
 | | Copia de ella | Copia de él |
 |---|---|---|
-| Contenido | Sus datos, su consentimiento y la credencial del vínculo | Solo la credencial del vínculo y sus ajustes. **Nunca datos de ella** |
-| Al recuperar | Recupera todo y cierra el acceso del móvil perdido | Se reconecta al buzón, lee el último sobre (§4.3) y cierra el acceso del móvil perdido |
-| ¿Necesita a la otra persona? | No | No |
+| Contenido | Sus datos y sus preferencias. **Ni consentimiento ni credencial del vínculo** | Solo sus ajustes, cuando se definan. **Nunca datos de ella ni del vínculo** |
+| Al recuperar | Recupera sus datos. Para volver a compartir, emparejamiento nuevo y consentimiento nuevo | Recupera sus ajustes. Para volver a ver lo que ella comparte, emparejamiento nuevo |
+| ¿Necesita a la otra persona? | Para sus datos, no. Para volver a compartir, sí | Sí, para emparejar de nuevo |
 
 **Por qué la copia de él no lleva datos de ella.** Una copia en su nube quedaría fuera del alcance de los borrados y de la retirada del consentimiento de ella (CON-007). Si ella ha retirado el consentimiento, la app de él lo ve al reconectarse y no recibe nada.
 
-**Riesgo residual de la copia de él.** No lleva datos de ella, pero sí la credencial del vínculo. Mientras el vínculo esté activo, quien tenga la copia y su código puede reconectarse y leer el último sobre, es decir, los datos que ella comparte en ese momento. Al recuperar se cierra el acceso del móvil anterior (tabla de arriba): él lo notaría, porque su móvil pierde el acceso; ella, no. Va al modelo de amenazas (JUA-43) y a la evaluación de violencia tecnológica (JUA-44). **Decidido el 26-11 (CON-030, D-08):** la app de ella avisa, como hecho neutro, cuando él recupera Consona en otro móvil.
+**Riesgo residual de la copia de él** *(superado el 01-12 por D-10: la copia de él ya no lleva la credencial del vínculo)*. No lleva datos de ella, pero sí la credencial del vínculo. Mientras el vínculo esté activo, quien tenga la copia y su código puede reconectarse y leer el último sobre, es decir, los datos que ella comparte en ese momento. Al recuperar se cierra el acceso del móvil anterior (tabla de arriba): él lo notaría, porque su móvil pierde el acceso; ella, no. Va al modelo de amenazas (JUA-43) y a la evaluación de violencia tecnológica (JUA-44). **Decidido el 26-11 (CON-030, D-08):** la app de ella avisa, como hecho neutro, cuando él recupera Consona en otro móvil.
 
 **Flujo de copia:**
 
