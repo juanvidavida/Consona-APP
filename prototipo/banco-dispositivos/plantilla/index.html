@@ -20,8 +20,19 @@
       <p class="etiqueta">Banco de dispositivos · prototipo de Consona</p>
       <h1>{{TITULO}}</h1>
       <p>Esta página comprueba qué puede hacer este móvil. <strong>No contiene datos de nadie</strong>: todo lo que aparece es inventado. No envía nada a ningún servidor; los resultados solo salen de aquí si tú los copias.</p>
-      <p>Hazla dos veces: primero en el navegador y después instalada en la pantalla de inicio. Al final, copia los resultados.</p>
+      <p>Hazla dos veces: primero en el navegador y después instalada en la pantalla de inicio. Al final, copia los resultados. Versión 2 del banco.</p>
     </header>
+
+    <section id="instalar">
+      <h2>0. Instalar</h2>
+      <p class="ayuda" id="m-instalar">Comprobando si se puede instalar…</p>
+      <button type="button" id="b-instalar" hidden>Instalar</button>
+      <ol class="ayuda" id="pasos-ios" hidden>
+        <li>Pulsa el botón de compartir de Safari (el cuadrado con una flecha hacia arriba).</li>
+        <li>Elige «Añadir a pantalla de inicio».</li>
+        <li>Abre la app desde el icono nuevo.</li>
+      </ol>
+    </section>
 
     <section id="entorno">
       <h2>1. Este móvil</h2>
@@ -44,7 +55,7 @@
 
     <section id="almacenamiento">
       <h2>4. Almacenamiento y orígenes</h2>
-      <p class="ayuda">Pide al navegador que no borre los datos de esta página (CON-030, D-03) y deja una marca para comprobar que la otra página de prueba no la ve (H-06).</p>
+      <p class="ayuda">Pide al navegador que no borre los datos de esta página (CON-030, D-03) y deja una marca para comprobar que la otra página de prueba no la ve (H-06). Pulsa también en el navegador y en la app instalada: así se ve si los dos comparten los datos.</p>
       <button type="button" id="b-almacenamiento">Comprobar</button>
       <pre class="resultado" id="r-almacenamiento"></pre>
     </section>
@@ -71,23 +82,42 @@
     </section>
 
     <section id="selector">
-      <h2>7. Selector de apps</h2>
-      <p class="ayuda">Comprueba qué se ve de la app en la vista de apps abiertas del móvil (D-C, PA-19). Este dato es inventado:</p>
-      <p class="dato-sintetico">Fase lútea · día 18 <span>(dato sintético)</span></p>
-      <label class="casilla"><input type="checkbox" id="c-ocultar"> Taparlo al pasar a segundo plano</label>
-      <ol class="ayuda">
-        <li>Con la casilla sin marcar, abre la vista de apps abiertas. ¿Se lee el dato?</li>
-        <li>Marca la casilla y repítelo. ¿Se lee ahora?</li>
-      </ol>
+      <h2>7. Vista de apps abiertas</h2>
+      <p class="ayuda">Comprueba qué se ve de la app en la vista de apps abiertas del móvil (D-C, PA-19). Prueba las cuatro formas, una a una: elige una, abre la vista de apps, mira la miniatura de esta app y anota si se lee el dato.</p>
+      <p class="dato-sintetico" id="dato-sintetico">Fase lútea · día 18 <span>(dato sintético)</span></p>
+      <button type="button" id="b-ver-dato" class="secundario" hidden>Tocar para ver el dato</button>
       <fieldset>
-        <legend>Sin taparlo, el dato se lee en la vista de apps</legend>
-        <label><input type="radio" name="selector-sin" value="si"> Sí</label>
-        <label><input type="radio" name="selector-sin" value="no"> No</label>
+        <legend>Forma de protegerlo</legend>
+        <label><input type="radio" name="modo-tapar" value="ninguno" checked> Sin protección</label>
+        <label><input type="radio" name="modo-tapar" value="segundo-plano"> Taparlo al pasar a segundo plano</label>
+        <label><input type="radio" name="modo-tapar" value="perder-foco"> Taparlo en cuanto pierde el foco</label>
+        <label><input type="radio" name="modo-tapar" value="solo-al-tocar"> Mostrarlo solo 5 segundos al tocarlo</label>
+      </fieldset>
+      <p class="ayuda">Con «Mostrarlo solo 5 segundos», haz dos pruebas: cambia de app enseguida después de tocarlo, y otra vez esperando a que se oculte.</p>
+      <fieldset>
+        <legend>Sin protección, el dato se lee en la vista de apps</legend>
+        <label><input type="radio" name="selector-ninguno" value="si"> Sí</label>
+        <label><input type="radio" name="selector-ninguno" value="no"> No</label>
       </fieldset>
       <fieldset>
-        <legend>Tapándolo, el dato se lee en la vista de apps</legend>
-        <label><input type="radio" name="selector-con" value="si"> Sí</label>
-        <label><input type="radio" name="selector-con" value="no"> No</label>
+        <legend>Tapándolo al pasar a segundo plano, se lee</legend>
+        <label><input type="radio" name="selector-segundo-plano" value="si"> Sí</label>
+        <label><input type="radio" name="selector-segundo-plano" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Tapándolo al perder el foco, se lee</legend>
+        <label><input type="radio" name="selector-perder-foco" value="si"> Sí</label>
+        <label><input type="radio" name="selector-perder-foco" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Mostrándolo solo 5 segundos, se lee si cambias de app enseguida</legend>
+        <label><input type="radio" name="selector-solo-al-tocar-enseguida" value="si"> Sí</label>
+        <label><input type="radio" name="selector-solo-al-tocar-enseguida" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Mostrándolo solo 5 segundos, se lee si esperas a que se oculte</legend>
+        <label><input type="radio" name="selector-solo-al-tocar-esperando" value="si"> Sí</label>
+        <label><input type="radio" name="selector-solo-al-tocar-esperando" value="no"> No</label>
       </fieldset>
     </section>
 

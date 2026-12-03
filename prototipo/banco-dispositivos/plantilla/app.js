@@ -6,6 +6,10 @@
  * la separación de orígenes (H-06), las passkeys y PRF (§8, D-14), la CSP
  * (§9.3) y la vista de apps abiertas (D-C).
  *
+ * Versión 2 (03-12-2026), tras las pruebas en Android: botón de instalación
+ * (CON-030 §4.2), tres formas de proteger el dato en la vista de apps y
+ * marcas por modo para ver si el navegador y la app instalada comparten datos.
+ *
  * Solo datos inventados. No hay ninguna llamada de red: la CSP lo impide
  * (connect-src 'none'). Los resultados solo salen si la persona los copia.
  */
@@ -14,7 +18,7 @@ import { aBase64url, aBytes, aleatorios, deBase64url, deUtf8, huella, utf8 } fro
 import { ALGORITMOS, SAL_PRF, derivarClaveReposo, importarClavePublica, verificarAsercion } from './lib/webauthn.js'
 import { borrar, borrarBase, guardar, leer } from './almacen.js'
 
-const VERSION_BANCO = '1'
+const VERSION_BANCO = '2'
 const ROL = document.body.dataset.rol
 const MARCA_LOCAL = 'consona-banco-marca'
 
@@ -27,6 +31,7 @@ let resultados = {
   rol: ROL,
   origen: location.origin,
   instalada: [],
+  instalacion: {},
   entorno: {},
   cifrado: [],
   pbkdf2: [],
@@ -93,6 +98,72 @@ function estaInstalada() {
 }
 
 const modo = () => (estaInstalada() ? 'instalada' : 'navegador')
+
+// ---------------------------------------------------------------------------
+// 0. Instalar (CON-030 §4.2: botón visible en las dos apps)
+// ---------------------------------------------------------------------------
+
+let eventoInstalar = null
+let paginaLista = false
+
+// Se escucha desde el primer momento: Chrome puede ofrecer la instalación
+// antes de que la página termine de arrancar.
+window.addEventListener('beforeinstallprompt', (evento) => {
+  evento.preventDefault()
+  eventoInstalar = evento
+  if (paginaLista) {
+    anotar((r) => (r.instalacion.dialogoDisponible = true))
+    pintarInstalar()
+  }
+})
+
+function esIos() {
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+}
+
+function pintarInstalar() {
+  const mensaje = document.getElementById('m-instalar')
+  const boton = document.getElementById('b-instalar')
+  const pasos = document.getElementById('pasos-ios')
+  boton.hidden = true
+  pasos.hidden = true
+  if (estaInstalada()) {
+    mensaje.textContent = '✓ Ya está abierta como app instalada.'
+  } else if (eventoInstalar) {
+    mensaje.textContent = 'El navegador permite instalarla desde aquí.'
+    boton.textContent = 'Instalar'
+    boton.hidden = false
+  } else if (esIos()) {
+    mensaje.textContent = 'En iPhone, Safari no deja instalar desde la página. Pulsa el botón para ver los pasos.'
+    boton.textContent = 'Cómo instalarla'
+    boton.hidden = false
+  } else {
+    mensaje.textContent = 'El navegador no ofrece la instalación desde la página (puede que ya esté instalada). Usa su menú: «Instalar aplicación» o «Añadir a pantalla de inicio».'
+  }
+}
+
+function prepararInstalar() {
+  paginaLista = true
+  if (eventoInstalar) anotar((r) => (r.instalacion.dialogoDisponible = true))
+  window.addEventListener('appinstalled', () => {
+    eventoInstalar = null
+    anotar((r) => (r.instalacion.instaladaDesdeLaPagina = true))
+    pintarInstalar()
+  })
+  alPulsar('b-instalar', async () => {
+    if (eventoInstalar) {
+      await eventoInstalar.prompt()
+      const { outcome } = await eventoInstalar.userChoice
+      await anotar((r) => (r.instalacion.respuestaAlDialogo = outcome))
+      eventoInstalar = null
+      pintarInstalar()
+    } else if (esIos()) {
+      document.getElementById('pasos-ios').hidden = false
+      await anotar((r) => (r.instalacion.pasosIosMostrados = true))
+    }
+  })
+  pintarInstalar()
+}
 
 // ---------------------------------------------------------------------------
 // 1. Entorno
@@ -258,12 +329,23 @@ async function comprobarAlmacenamiento() {
   const marcaPropia = `${ROL} · ${new Date().toISOString()}`
   await guardar('marca-origen', marcaPropia)
   localStorage.setItem(MARCA_LOCAL, marcaPropia)
+
+  // Marca por modo: si la app instalada ve la del navegador, comparten datos
+  await guardar(`marca-${modo()}`, marcaPropia)
+  const otroModo = modo() === 'instalada' ? 'navegador' : 'instalada'
+  dato.marcaDelOtroModo = (await leer(`marca-${otroModo}`)) ?? null
   dato.marcaIndexedDB = await leer('marca-origen')
   dato.marcaLocalStorage = localStorage.getItem(MARCA_LOCAL)
   const ajena = [dato.marcaIndexedDB, dato.marcaLocalStorage].some((m) => m && !m.startsWith(`${ROL} ·`))
   dato.marcaAjena = ajena
   lineas.push(`Marca de este origen: «${marcaPropia}»`)
   lineas.push(`${marca(!ajena)} Este origen no ve marcas de la otra página de prueba`)
+  const nombreOtro = otroModo === 'instalada' ? 'la app instalada' : 'la página del navegador'
+  lineas.push(
+    dato.marcaDelOtroModo
+      ? `· Aquí se ve la marca de ${nombreOtro}: los dos comparten los datos.`
+      : `· No hay marca de ${nombreOtro}. Si ya pulsaste este botón allí, no comparten los datos.`,
+  )
   lineas.push('Abre ahora la otra página de prueba en este mismo móvil y pulsa este botón allí: no debe aparecer esta marca.')
 
   await anotar((r) => r.almacenamiento.push(dato))
@@ -477,19 +559,78 @@ async function comprobarCsp() {
 // 7 y 8. Observaciones manuales
 // ---------------------------------------------------------------------------
 
+let modoTapar = 'ninguno'
+let temporizadorDato = null
+
+/** Aplica la forma de proteger el dato elegida en la sección 7. */
+function aplicarModoTapar() {
+  const dato = document.getElementById('dato-sintetico')
+  const botonVer = document.getElementById('b-ver-dato')
+  clearTimeout(temporizadorDato)
+  document.body.classList.remove('cubierto')
+  const soloAlTocar = modoTapar === 'solo-al-tocar'
+  dato.hidden = soloAlTocar
+  botonVer.hidden = !soloAlTocar
+}
+
+function tapar() {
+  if (modoTapar === 'segundo-plano' || modoTapar === 'perder-foco') document.body.classList.add('cubierto')
+}
+
+function destapar() {
+  document.body.classList.remove('cubierto')
+}
+
 function prepararObservaciones() {
-  const casilla = document.getElementById('c-ocultar')
-  casilla.addEventListener('change', () => anotar((r) => (r.manual.taparActivado = casilla.checked)))
+  for (const opcion of document.querySelectorAll('input[name="modo-tapar"]')) {
+    opcion.addEventListener('change', () => {
+      modoTapar = opcion.value
+      aplicarModoTapar()
+      anotar((r) => (r.manual.ultimoModoProbado = modoTapar))
+    })
+  }
+
+  // Al pasar a segundo plano (versión 1): solo visibilitychange
   document.addEventListener('visibilitychange', () => {
-    document.body.classList.toggle('cubierto', document.visibilityState === 'hidden' && casilla.checked)
+    if (document.visibilityState === 'hidden') tapar()
+    else if (modoTapar !== 'perder-foco') destapar()
+  })
+  // Al perder el foco: blur y pagehide pueden llegar antes que visibilitychange
+  window.addEventListener('blur', () => {
+    if (modoTapar === 'perder-foco') tapar()
+  })
+  window.addEventListener('pagehide', () => {
+    if (modoTapar === 'perder-foco') tapar()
+  })
+  window.addEventListener('focus', () => {
+    if (modoTapar === 'perder-foco') destapar()
   })
 
-  for (const nombre of ['selector-sin', 'selector-con', 'sincronizada']) {
+  // Mostrarlo solo 5 segundos al tocarlo
+  document.getElementById('b-ver-dato').addEventListener('click', () => {
+    const dato = document.getElementById('dato-sintetico')
+    dato.hidden = false
+    clearTimeout(temporizadorDato)
+    temporizadorDato = setTimeout(() => {
+      if (modoTapar === 'solo-al-tocar') dato.hidden = true
+    }, 5000)
+  })
+
+  const nombres = [
+    'selector-ninguno',
+    'selector-segundo-plano',
+    'selector-perder-foco',
+    'selector-solo-al-tocar-enseguida',
+    'selector-solo-al-tocar-esperando',
+    'sincronizada',
+  ]
+  for (const nombre of nombres) {
     for (const opcion of document.querySelectorAll(`input[name="${nombre}"]`)) {
       if (resultados.manual[nombre] === opcion.value) opcion.checked = true
       opcion.addEventListener('change', () => anotar((r) => (r.manual[nombre] = opcion.value)))
     }
   }
+  aplicarModoTapar()
 }
 
 // ---------------------------------------------------------------------------
@@ -525,6 +666,7 @@ async function iniciar() {
   await cargarResultados()
   pintarResultados()
   prepararObservaciones()
+  prepararInstalar()
   alPulsar('b-cifrado', comprobarCifrado)
   alPulsar('b-pbkdf2', medirPbkdf2)
   alPulsar('b-almacenamiento', comprobarAlmacenamiento)

@@ -13,15 +13,18 @@ Las dos hacen lo mismo. Son dos para comprobar que dos orígenes no comparten al
 
 ## Qué comprueba
 
+**Versión 2** (03-12-2026), tras las pruebas en Android: botón de instalación, cuatro formas de proteger el dato en la vista de apps y comprobación de si el navegador y la app instalada comparten los datos.
+
 | Sección | Qué | Decide | Prueba |
 |---|---|---|---|
+| 0. Instalar | Botón «Instalar»: en Android abre el diálogo del navegador; en iPhone muestra los pasos | §4.2, D-03 | — |
 | 1. Este móvil | HTTPS, passkeys, desbloqueo del móvil, si anuncia PRF, Web Locks | — | — |
 | 2. Cifrado | X25519, Ed25519, HKDF, AES-GCM; claves no extraíbles guardadas y usadas tras cerrar la app | D-02 | — |
 | 3. Tiempo de la copia | PBKDF2 con 600 000 iteraciones, tres veces | §7 | — |
-| 4. Almacenamiento | `persist()`, cuota y una marca que la otra página no debe ver | D-03, H-06 | PA-35 |
+| 4. Almacenamiento | `persist()`, cuota, una marca que la otra página no debe ver y si el navegador y la app instalada comparten los datos | D-03, H-06 | PA-35 |
 | 5. Passkey y PRF | Crear, desbloquear, verificar en local; con PRF, cifrar y volver a descifrar en otro desbloqueo | §8, D-14 | PA-19, PA-20, PA-39 |
 | 6. Código ajeno | La CSP bloquea un script y una conexión de otro sitio | §9.3 | PA-23 |
-| 7. Selector de apps | Si el dato se ve en la vista de apps abiertas, tapándolo o no | D-C | PA-19 |
+| 7. Vista de apps abiertas | Si el dato se ve en la miniatura, con cuatro formas de protegerlo: ninguna, taparlo al pasar a segundo plano, taparlo al perder el foco y mostrarlo solo 5 segundos al tocarlo | D-C | PA-19 |
 | 8. Passkey sincronizada | Si aparece en otro dispositivo de la misma cuenta (opcional) | §8 | PA-28 |
 
 ## Archivos
@@ -74,14 +77,20 @@ Hace falta el móvil desbloqueado con huella, cara o código, y unos 15 minutos 
 4. **Sección 4:** pulsa «Comprobar».
 5. **Sección 5:** lee el aviso, «Crear la passkey de prueba» y después «Desbloquear».
 6. **Sección 6:** pulsa «Comprobar».
-7. **Instálala:** en Android, menú de Chrome > «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone, botón de compartir de Safari > «Añadir a pantalla de inicio».
-8. **Abre la app instalada** desde la pantalla de inicio y repite los pasos 2 a 6. En la sección 5, crea otra passkey: la del navegador puede no servir en la app instalada.
+7. **Instálala con el botón de la sección 0.** En Android abre el diálogo de Chrome; si no aparece, menú de Chrome > «Instalar aplicación». En iPhone, el botón muestra los pasos: compartir de Safari > «Añadir a pantalla de inicio».
+8. **Abre la app instalada** desde la pantalla de inicio y repite los pasos 2 a 6. En la sección 4, mira si aparece la marca del navegador: en iPhone se espera que no, porque Safari y la app instalada guardan los datos por separado. En la sección 5, crea otra passkey: la del navegador puede no servir en la app instalada.
 9. **PRF estable:** cierra la app, bloquea el móvil, vuelve a abrirla y pulsa «Desbloquear» otra vez. Repítelo al día siguiente si se puede.
-10. **Sección 7:** sigue las instrucciones y marca lo que ves.
+10. **Sección 7, en la app instalada:** prueba las cuatro formas una a una. Elige una, abre la vista de apps abiertas, mira la miniatura y marca si se lee el dato. Con «Mostrarlo solo 5 segundos», haz las dos pruebas que indica.
 11. **La otra página:** abre la página de él en el mismo móvil, pulsa la sección 4 y comprueba que no aparece la marca de ella. Haz también la sección 5: la passkey de una página no debe aparecer en la otra.
 12. **Qué queda guardado (opcional, PA-27, solo Android con el ordenador):** conecta el móvil por USB con la depuración activada, abre `chrome://inspect` en el Chrome del ordenador, inspecciona la página y mira Application > IndexedDB > `consona-banco`. El registro de PRF (`registro-prf`) debe ser solo bytes cifrados, y no debe haber ninguna clave derivada de PRF. Anota lo que ves.
 13. **Resultados:** en cada página, «Copiar los resultados» y envíalos.
 14. **Limpieza:** «Borrar la passkey de prueba» en cada página y en cada modo (navegador e instalada) y, después, «Borrar todo lo de esta página». Comprueba en el gestor de contraseñas que no queda ninguna «Prueba Consona».
+
+### En iPhone
+
+* Usa **Safari**: en iPhone, solo Safari puede instalar una app web en la pantalla de inicio.
+* PRF necesita una versión reciente de iOS. Anota la versión (Ajustes > General > Información) y el modelo: Safari no los da completos.
+* Lo más importante: si PRF aparece como disponible en la app instalada (sección 5) y si el dato se ve en la vista de apps con cada forma de protegerlo (sección 7).
 
 ### Si el iPhone es prestado
 
