@@ -88,7 +88,7 @@ Hace falta el móvil desbloqueado con huella, cara o código, y unos 15 minutos 
 
 ### En iPhone
 
-* Usa **Safari**: en iPhone, solo Safari puede instalar una app web en la pantalla de inicio.
+* Usa **Safari** para la prueba principal. Desde iOS 16.4, Chrome y otros navegadores también pueden añadir una web a la pantalla de inicio, y todos usan por dentro el motor de Safari (WebKit). Pero en Chrome la passkey puede guardarse en el Gestor de contraseñas de Google en lugar del llavero de iCloud, y eso mezclaría dos variables. Una pasada con Chrome, si se hace, va aparte.
 * PRF necesita una versión reciente de iOS. Anota la versión (Ajustes > General > Información) y el modelo: Safari no los da completos.
 * Lo más importante: si PRF aparece como disponible en la app instalada (sección 5) y si el dato se ve en la vista de apps con cada forma de protegerlo (sección 7).
 
