@@ -14,6 +14,7 @@
  *   ella unos minutos tras desbloquear; desbloquear consulta el buzón.
  * - Cerrar el vínculo y crear una copia piden passkey (§8).
  * - Un emparejamiento nuevo cierra el vínculo anterior (§5.2).
+ * - Límite de intentos (§5.2, H-07), igual que en la app de ella.
  * - La copia solo lleva sus ajustes (D-10).
  *
  * `this.d` es lo que la app guardaría de forma persistente.
@@ -23,6 +24,7 @@
 
 import { deBase64url } from '../protocolo/codificacion.js'
 import { abrirCopia, crearCopia } from '../protocolo/copia.js'
+import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { aceptarSobre, estadoLectorInicial, vistaActual } from '../protocolo/lector.js'
 import { firmarCierre } from '../protocolo/pruebas-posesion.js'
@@ -33,10 +35,12 @@ import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 const ESTADO_DE_VISTA = { mostrando: 'mostrando', neutro: 'neutro', 'sin-datos': 'sin_datos' }
 
 export class AppEl {
-  constructor({ red, desbloqueo }) {
+  constructor({ red, desbloqueo, reloj = () => Date.now() }) {
     this.red = red
     this.desbloqueo = desbloqueo
+    this.reloj = reloj
     this.d = { estado: 'sin_vinculo', cierresPendientes: [] }
+    this.intentos = intentosIniciales() // persistente, fuera del vínculo (H-07)
     this.ajustes = {}
     this.sesion = null
     this.vistaHastaMs = null // solo en memoria: al cerrar la app, hay que desbloquear otra vez
@@ -49,10 +53,27 @@ export class AppEl {
 
   // --- Emparejamiento -------------------------------------------------------
 
+  /** Como en la app de ella: una sesión sin terminar cuenta como fallo; durante el bloqueo, error (H-07). */
   nuevaSesion() {
+    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    const intentos = evaluarIntentos(this.intentos, this.reloj())
+    if (!intentos.permitido) {
+      this.sesion = null
+      if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+      throw new Error('Demasiados intentos de emparejamiento seguidos: espera una hora')
+    }
     this.sesion = new SesionEmparejamiento({ papel: 'el', red: this.red })
+    this.sesion.aviso = intentos.aviso
     if (this.d.estado === 'sin_vinculo') this.cambiar({ estado: 'emparejando' })
     return this.sesion
+  }
+
+  /** El código no coincide o él cancela: cuenta como fallo (H-07). */
+  cancelarEmparejamiento() {
+    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    this.sesion?.cancelar()
+    this.sesion = null
+    if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
   }
 
   /** Tras verificar la prueba de posesión de ella: guarda el vínculo nuevo y cierra el anterior. */
@@ -77,6 +98,7 @@ export class AppEl {
       buzonVisto: false,
     })
     this.sesion = null
+    this.intentos = registrarExito()
     await this.enviarCierresPendientes()
   }
 
@@ -164,8 +186,10 @@ export class AppEl {
   }
 
   async reintentarCierre() {
-    if (await this.enviarCierre(this.d.referencia, this.d.privadaCierre)) {
-      this.cambiar({ estado: 'sin_vinculo' })
+    const { referencia } = this.d
+    if (await this.enviarCierre(referencia, this.d.privadaCierre)) {
+      // Otro reintento a la vez pudo terminar antes (RC-03)
+      if (this.d.estado === 'cierre_pendiente' && this.d.referencia === referencia) this.cambiar({ estado: 'sin_vinculo' })
       return { enviado: true }
     }
     return { enviado: false }

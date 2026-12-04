@@ -11,5 +11,11 @@ Este directorio conserva artefactos de diseño y evidencia para los controles pr
 | [CON-008 — Requerimientos técnicos y de API](./CON-008_REQUERIMIENTOS_TECNICOS_Y_API.md) | Delimita contrato remoto mínimo, referencias opacas, API lógica, retención, logs, PWA y evidencia de no exfiltración. | Análisis de diseño; no habilita ni despliega un servicio. |
 | [JUA-42 — Revisión arquitectónica del modelo E](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) | Datos en el dispositivo de ella, paso de datos al de él por un relé cifrado, metadatos, avisos y quién confirma. | Borrador de decisión; no modifica ADR-001 ni CON-008. |
 | [CON-030 — Arquitectura de la primera versión del modelo E](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | Componentes, datos locales, claves, emparejamiento verificado, relé, integridad del código y borrado (JUA-47). | Primer borrador; no habilita implementación ni despliegue. |
+| [CON-030 — Garantías declaradas](./CON-030_GARANTIAS_DECLARADAS.md) | Lo que el diseño afirma (G-01 a G-26): frente a quién, mecanismo, código, pruebas y supuestos. | 04-12-2026; para la revisión independiente (JUA-64). |
+| [CON-030 — Plan del prototipo](./CON-030_PLAN_PROTOTIPO.md) | Plan y fases del prototipo técnico del protocolo (JUA-65). | Aprobado; las cinco fases, hechas. |
+| [CON-015 — Modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) | Actores, amenazas AM-01 a AM-54 y pruebas PA-01 a PA-51 (JUA-43). | Borrador; pruebas ejecutadas en el [prototipo](../../prototipo/README.md). |
+| [CON-015 — Revisión interna](./CON-015_REVISION_INTERNA_2026-12-01.md) y [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) | Hallazgos H-01 a H-11 y X-01 a X-25 del 01-12, y cómo se resolvieron. | Revisiones asistidas por IA; no independientes. |
+| [CON-015 — Revisión del código del prototipo](./CON-015_REVISION_CODIGO_2026-12-04.md) | Hallazgos RC-01 a RC-13; cobertura y CodeQL. | 04-12-2026; RC-01 a RC-04 corregidos. No independiente. |
+| [JUA-64 — Encargo de la revisión independiente](./JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md) | Qué se pide a la persona revisora: alcance, preguntas, material, entregable y condiciones. | Borrador; condiciones por acordar. |
 
 > Los documentos no habilitan calendario, historial, aprendizaje, inferencias, emparejamiento ni piloto. Las condiciones de ADR-001 y ADR-002 son acumulativas.

@@ -141,13 +141,25 @@ export async function descifrarSobre({ sobre, referencia, claveSobre }) {
  * pestañas (bloqueo.js, PA-46): dos envíos nunca usan el mismo número ni la
  * misma clave.
  *
- * Quien llama guarda el estado nuevo de forma persistente **antes** de enviar el
- * sobre. Si la app se cerrara entre emitir y guardar, al volver reutilizaría el
- * número y la clave.
+ * Para que el bloqueo sirva, el estado se lee y se guarda **dentro** del
+ * bloqueo, con `leerEstado` y `guardarEstado`: en el navegador, del
+ * almacenamiento persistente que comparten las pestañas. Si cada pestaña
+ * partiera de una copia leída antes de entrar, las dos emitirían el mismo
+ * número con la misma clave (revisión del código del 04-12, RC-01).
+ *
+ * El estado nuevo se guarda antes de devolver el sobre, así que quien llama
+ * solo envía sobres cuyo estado ya está guardado. Si la app se cerrara entre
+ * emitir y guardar, al volver reutilizaría el número y la clave.
+ *
+ * Sin `leerEstado` ni `guardarEstado`, el estado vive en `this.estado` (pruebas).
  */
 export class EmisorSobres {
-  constructor({ estado, referencia, privadaFirma, bloqueo }) {
-    this.estado = { numero: estado.numero, clave: aBytes(estado.clave) }
+  constructor({ estado, leerEstado, guardarEstado, referencia, privadaFirma, bloqueo }) {
+    this.estado = estado ? { numero: estado.numero, clave: aBytes(estado.clave) } : null
+    this.leerEstado = leerEstado ?? (() => this.estado)
+    this.guardarEstado = guardarEstado ?? ((nuevo) => {
+      this.estado = nuevo
+    })
     this.referencia = aBytes(referencia)
     this.privadaFirma = privadaFirma
     this.bloqueo = bloqueo
@@ -156,11 +168,12 @@ export class EmisorSobres {
   /** Emite el siguiente sobre con los alcances dados. Devuelve { numero, sobre, vigencia }. */
   emitir({ alcances, ahora }) {
     return this.bloqueo(async () => {
-      const numero = this.estado.numero + 1
-      const clave = await avanzarClave(this.estado.clave)
+      const actual = await this.leerEstado()
+      const numero = actual.numero + 1
+      const clave = await avanzarClave(actual.clave)
       const emision = new Date(ahora).toISOString()
       const sobre = await crearSobre({ claveSobre: clave, numero, referencia: this.referencia, privadaFirma: this.privadaFirma, emision, alcances })
-      this.estado = { numero, clave }
+      await this.guardarEstado({ numero, clave })
       return { numero, sobre, vigencia: calcularVigencia(emision) }
     })
   }

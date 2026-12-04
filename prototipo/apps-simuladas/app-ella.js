@@ -14,6 +14,9 @@
  * - Dejar de compartir no pide passkey (D-15). Pasa a cierre pendiente: borra al
  *   momento lo que sirve para leer o escribir y reintenta el cierre (X-01).
  * - Un emparejamiento nuevo cierra el vínculo anterior (§5.2).
+ * - Límite de intentos (§5.2, H-07): un emparejamiento cancelado, fallido o
+ *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
+ *   abrir otra sesión durante una hora.
  * - La copia solo lleva sus datos; restaurarla no comparte nada (D-10).
  *
  * `this.d` es lo que la app guardaría de forma persistente; las pruebas lo
@@ -24,6 +27,7 @@
 
 import { crearColaLocal } from '../protocolo/bloqueo.js'
 import { abrirCopia, crearCopia } from '../protocolo/copia.js'
+import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { firmarCierre, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
@@ -34,11 +38,14 @@ import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 
 export class AppElla {
-  constructor({ red, desbloqueo, bloqueo = crearColaLocal() }) {
+  constructor({ red, desbloqueo, bloqueo = crearColaLocal(), reloj = () => Date.now() }) {
     this.red = red
     this.desbloqueo = desbloqueo
     this.bloqueo = bloqueo
+    this.reloj = reloj
     this.d = { estado: 'sin_vinculo', cierresPendientes: [] }
+    // Persistente, fuera del vínculo: sobrevive a los cambios de estado (H-07)
+    this.intentos = intentosIniciales()
     // Sus datos propios: siguen en su móvil aunque cierre el vínculo
     this.datos = { reglas: [], compartidos: {}, franjaEdad: undefined }
     this.sesion = null
@@ -52,13 +59,28 @@ export class AppElla {
 
   // --- Emparejamiento -------------------------------------------------------
 
+  /**
+   * Abre una sesión de emparejamiento. Si había otra sin terminar, cuenta como
+   * fallo (un relé que corta el emparejamiento deja sesiones a medias). Lanza un
+   * error durante el bloqueo; `sesion.aviso` indica si hay que avisar (H-07).
+   */
   nuevaSesion() {
+    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    const intentos = evaluarIntentos(this.intentos, this.reloj())
+    if (!intentos.permitido) {
+      this.sesion = null
+      if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+      throw new Error('Demasiados intentos de emparejamiento seguidos: espera una hora')
+    }
     this.sesion = new SesionEmparejamiento({ papel: 'ella', red: this.red })
+    this.sesion.aviso = intentos.aviso
     if (this.d.estado === 'sin_vinculo') this.cambiar({ estado: 'emparejando' })
     return this.sesion
   }
 
+  /** El código no coincide o ella cancela: cuenta como fallo (H-07). */
   cancelarEmparejamiento() {
+    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
     this.sesion?.cancelar()
     this.sesion = null
     if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
@@ -105,6 +127,7 @@ export class AppElla {
       ultimoEnvioFallido: false,
     })
     this.sesion = null
+    this.intentos = registrarExito()
     await this.enviarCierresPendientes()
   }
 
@@ -137,15 +160,39 @@ export class AppElla {
     if (this.d.estado !== 'compartiendo') return null
 
     const alcances = calcularAlcances({ hoy: dia(ahoraMs), ...this.datos })
-    const emisor = new EmisorSobres({ estado: this.d.emisor, referencia: this.d.referencia, privadaFirma: this.d.privadas.firma, bloqueo: this.bloqueo })
-    const { numero, sobre, vigencia } = await emisor.emitir({ alcances, ahora: ahoraMs })
-    this.d.emisor = emisor.estado // se guarda antes de enviar
-
-    const pruebaEscritura = await firmarEscritura(this.d.privadas.escritura, { referencia: this.d.referencia, numero, sobre })
+    const referencia = this.d.referencia
+    // El estado del emisor se lee y se guarda dentro del bloqueo (RC-01, PA-46)
+    const emisor = new EmisorSobres({
+      leerEstado: () => {
+        if (this.d.estado !== 'compartiendo' || this.d.referencia !== referencia) throw new Error('El vínculo ha cambiado')
+        return this.d.emisor
+      },
+      guardarEstado: (nuevo) => {
+        this.d.emisor = nuevo
+      },
+      referencia,
+      privadaFirma: this.d.privadas.firma,
+      bloqueo: this.bloqueo,
+    })
+    let emitido
     try {
-      const r = await this.red('put_envelope', { referencia: this.d.referencia, numero, sobre, pruebaEscritura })
+      emitido = await emisor.emitir({ alcances, ahora: ahoraMs })
+    } catch (error) {
+      // Ella dejó de compartir mientras tanto: no se envía nada
+      if (this.d.estado !== 'compartiendo' || this.d.referencia !== referencia) return null
+      throw error
+    }
+    const { numero, sobre, vigencia } = emitido
+    const privadaEscritura = this.d.privadas.escritura
+
+    const pruebaEscritura = await firmarEscritura(privadaEscritura, { referencia, numero, sobre })
+    // Si mientras tanto dejó de compartir, el sobre no sale
+    if (this.d.estado !== 'compartiendo' || this.d.referencia !== referencia) return null
+    try {
+      const r = await this.red('put_envelope', { referencia, numero, sobre, pruebaEscritura })
       if (r.estado === 'ok') {
-        this.d.vigenciaHasta = vigencia
+        // Con dos envíos a la vez, la vigencia que se muestra es la más lejana
+        if (!this.d.vigenciaHasta || vigencia > this.d.vigenciaHasta) this.d.vigenciaHasta = vigencia
         this.d.ultimoEnvioFallido = false
         return { enviado: true, numero }
       }
@@ -193,8 +240,10 @@ export class AppElla {
   }
 
   async reintentarCierre() {
-    if (await this.enviarCierre(this.d.referencia, this.d.privadaCierre)) {
-      this.cambiar({ estado: 'sin_vinculo' })
+    const { referencia } = this.d
+    if (await this.enviarCierre(referencia, this.d.privadaCierre)) {
+      // Otro reintento a la vez pudo terminar antes (RC-03)
+      if (this.d.estado === 'cierre_pendiente' && this.d.referencia === referencia) this.cambiar({ estado: 'sin_vinculo' })
       return { enviado: true }
     }
     // «Se enviará cuando tengas conexión. Hasta entonces, tu pareja lo ve como máximo hasta el {fecha}»
