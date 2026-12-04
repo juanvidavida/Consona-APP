@@ -1,4 +1,6 @@
-# Prototipo técnico del protocolo del modelo E
+# Prototipo técnico del envío cifrado de la app de ella a la de él (modelo E)
+
+Hay dos apps, una para cada persona. Los datos de ella (las fechas de su regla) solo se guardan en su móvil. Al de él solo llega el resultado de lo que ella decide compartir, cifrado de extremo a extremo, a través de un relé que no puede leerlo. Los documentos internos llaman a este diseño «modelo E».
 
 Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md), con las pruebas del [modelo de amenazas](../docs/security/CON-015_MODELO_DE_AMENAZAS.md) (CON-015) y de la [matriz de CON-007](../docs/security/CON-007_MATRIZ_DE_PRUEBAS.md). Sigue el [plan del prototipo](../docs/security/CON-030_PLAN_PROTOTIPO.md). Seguimiento en JUA-65; la revisión independiente, en JUA-64.
 
@@ -66,7 +68,7 @@ Hace falta Node 24 o posterior. Son 189 pruebas y tardan unos segundos, sin red 
 | §8 Passkey antes de cada acción sensible; dejar de compartir sin ella (D-15) | [`apps-simuladas/desbloqueo.js`](./apps-simuladas/desbloqueo.js) | PA-03, PA-20, PA-30 |
 | CON-007 §10.3 Máquina de estados del vínculo | [`protocolo/estados.js`](./protocolo/estados.js) | [`estados.test.js`](./pruebas/estados.test.js) y las generativas |
 | §5.2 Un emparejamiento nuevo cierra el vínculo anterior (D-10) | `completarVinculo` en las dos apps | PA-25, PA-47 |
-| CON-007 §10 Escenarios del modelo E | Las dos apps y el relé | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
+| CON-007 §10 Escenarios propios de este diseño (modelo E) | Las dos apps y el relé | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
 | CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
 ## Las 51 pruebas de CON-015

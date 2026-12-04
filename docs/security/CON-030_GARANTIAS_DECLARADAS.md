@@ -1,4 +1,6 @@
-# CON-030 — Garantías declaradas del modelo E
+# CON-030 — Garantías declaradas del envío cifrado de la app de ella a la de él (modelo E)
+
+**El diseño:** hay dos apps, una para cada persona. Los datos de ella (las fechas de su regla) solo se guardan en su móvil. Al de él solo llega el resultado de lo que ella decide compartir, cifrado de extremo a extremo, a través de un relé que no puede leerlo. Los documentos internos lo llaman «modelo E».
 
 **Para qué sirve:** reúne en un solo sitio todo lo que el diseño afirma que garantiza. De cada garantía dice frente a quién, con qué mecanismo, en qué código, con qué prueba y con qué supuestos. Así la revisión independiente (JUA-64) puede comprobarlas una a una y responder si el protocolo «demuestra las garantías que se le atribuyen».
 
