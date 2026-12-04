@@ -1,0 +1,14 @@
+# Configuración de CodeQL (flujo .github/workflows/codeql.yml).
+#
+# Se excluyen las maquetas de diseño exportadas como HTML (Claude Design). No son
+# código de la app: llevan dentro un empaquetador que desempaqueta la maqueta en
+# el navegador. Sus alertas (envío a otra ventana sin origen fijo y HTML
+# interpretado desde el DOM) corresponden a su uso previsto: el contenido es el
+# del propio archivo, ya público, y el destino solo queda abierto cuando se abre
+# desde el disco, donde el navegador no da un origen con el que restringirlo.
+# Corregirlas impediría ver la maqueta abierta en local. BOCETO.html y MAQUETA.html
+# pertenecen además al paquete congelado de JUA-16, que no se edita.
+# Detalle: docs/security/CON-015_REVISION_CODIGO_2026-12-04.md, apartado 1.
+paths-ignore:
+  - docs/product/*.html
+  - docs/review/**
