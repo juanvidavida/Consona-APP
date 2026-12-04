@@ -1,20 +1,22 @@
 # Prototipo técnico del protocolo del modelo E
 
-Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md), con las pruebas del [modelo de amenazas](../docs/security/CON-015_MODELO_DE_AMENAZAS.md) (CON-015). Sigue el [plan del prototipo](../docs/security/CON-030_PLAN_PROTOTIPO.md). Seguimiento en JUA-65.
+Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md), con las pruebas del [modelo de amenazas](../docs/security/CON-015_MODELO_DE_AMENAZAS.md) (CON-015) y de la [matriz de CON-007](../docs/security/CON-007_MATRIZ_DE_PRUEBAS.md). Sigue el [plan del prototipo](../docs/security/CON-030_PLAN_PROTOTIPO.md). Seguimiento en JUA-65; la revisión independiente, en JUA-64.
 
 > **Prototipo con datos sintéticos.** No habilita datos reales, relé desplegado ni piloto. No está integrado en las apps de Consona, y no se integra hasta la puerta 3 de la [ruta crítica](../docs/governance/ruta-critica-modelo-e.md).
 
-> **Para quien revise.** El diseño, el código y las pruebas los escribe el mismo equipo. Que las pruebas pasen no demuestra que el diseño sea seguro: muestra que el código hace lo que el diseño dice. Por eso hace falta la revisión independiente (JUA-64).
+> **Para quien revise.** El diseño, el código y las pruebas los escribe el mismo equipo. Que las pruebas pasen no demuestra que el diseño sea seguro: muestra que el código hace lo que el diseño dice. Por eso hace falta la revisión independiente.
 
-## Estado
+## Por dónde empezar
 
-| Fase | Qué | Estado |
-|---|---|---|
-| 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Probado el 03-12 en Android, iPhone y Mac ([resultados](./banco-dispositivos/resultados/README.md)); pendiente opcional con un segundo iPhone |
-| 2 | Núcleo del protocolo: emparejamiento, claves, sobre, vigencia, pruebas de posesión | Hecho el 04-12: 96 pruebas automáticas |
-| 3 | Relé simulado y recorrido completo | Hecho el 04-12: 121 pruebas automáticas en total |
-| 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12: 182 pruebas automáticas en total |
-| 5 | Entrega para la revisión | Pendiente |
+Unas 4 800 líneas de JavaScript sin dependencias: unas 2 400 de código y otras tantas de pruebas. Orden de lectura recomendado:
+
+1. **CON-030, apartados 5 a 8 y 10**, con el **§5.5**, que recoge lo que el código ha concretado o corregido del documento.
+2. [`protocolo/emparejamiento.js`](./protocolo/emparejamiento.js): registro, compromiso, código de 6 cifras y prueba de posesión. Es donde más pesa la revisión criptográfica (preguntas 1 y 2 del paquete de JUA-64).
+3. [`protocolo/claves.js`](./protocolo/claves.js) y [`protocolo/sobre.js`](./protocolo/sobre.js): derivación, cadena de claves, formato y firma del sobre.
+4. [`protocolo/lector.js`](./protocolo/lector.js) y [`protocolo/vigencia.js`](./protocolo/vigencia.js): qué acepta la app de él y cuándo deja de mostrar nada.
+5. [`rele-simulado/rele.js`](./rele-simulado/rele.js) y [`rele-simulado/esquema.js`](./rele-simulado/esquema.js): lo que el relé guarda y comprueba, y nada más.
+6. [`apps-simuladas/`](./apps-simuladas/): las dos apps, con el cierre pendiente, la copia y la passkey.
+7. [`pruebas/generativas.test.js`](./pruebas/generativas.test.js): los invariantes que se comprueban con secuencias al azar.
 
 ## Ejecutar las pruebas
 
@@ -23,7 +25,17 @@ npm ci
 npm run test:protocolo
 ```
 
-Sin red ni datos externos. Se ejecutan también en cada PR (`.github/workflows/pruebas.yml`).
+Hace falta Node 24 o posterior. Son 182 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan también en cada PR (`.github/workflows/pruebas.yml`).
+
+## Estado
+
+| Fase | Qué | Estado |
+|---|---|---|
+| 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Probado el 03-12 en Android, iPhone y Mac ([resultados](./banco-dispositivos/resultados/README.md)) |
+| 2 | Núcleo del protocolo: emparejamiento, claves, sobre, vigencia, pruebas de posesión | Hecho el 04-12 |
+| 3 | Relé simulado y recorrido completo | Hecho el 04-12 |
+| 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12 |
+| 5 | Entrega para la revisión: esta guía y el paquete de JUA-64 | Hecho el 04-12 |
 
 ## Del diseño al código
 
@@ -53,17 +65,81 @@ Sin red ni datos externos. Se ejecutan también en cada PR (`.github/workflows/p
 | CON-007 §10 Escenarios del modelo E | Las dos apps y el relé | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
 | CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
-**Pruebas de CON-015 que ya se ejecutan:** las 40 automáticas del plan (todas salvo las de dispositivo, las de revisión, PA-22, PA-24 y la retirada PA-36), más M-01 a M-06 de la matriz de CON-007 y las pruebas generativas. PA-20 y PA-30 tienen además una parte en dispositivo (banco de dispositivos).
+## Las 51 pruebas de CON-015
 
-**Las pruebas generativas detectan fallos de verdad:** al estropear a propósito la vigencia en la app de él, falla el invariante I1; al hacer que ignore el marcador de cierre, falla I5 en 6 de las 25 semillas (comprobado el 04-12).
+| PA | Cómo | Dónde | Estado |
+|---|---|---|---|
+| PA-01 | Automática | [`pa-01-sustitucion-tras-compromiso.test.js`](./pruebas/pa-01-sustitucion-tras-compromiso.test.js) | Pasa |
+| PA-02 | Automática | [`pa-02-sustitucion-antes-del-compromiso.test.js`](./pruebas/pa-02-sustitucion-antes-del-compromiso.test.js) | Pasa |
+| PA-03 | Automática | [`pa-03-20-passkey.test.js`](./pruebas/pa-03-20-passkey.test.js) | Pasa |
+| PA-04 | Automática | [`pa-04-ranura-caducada.test.js`](./pruebas/pa-04-ranura-caducada.test.js) | Pasa |
+| PA-05 | Automática | [`pa-05-sobre-antiguo-o-repetido.test.js`](./pruebas/pa-05-sobre-antiguo-o-repetido.test.js) | Pasa |
+| PA-06 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
+| PA-07 | Automática | [`pa-07-sobre-falso-de-el.test.js`](./pruebas/pa-07-sobre-falso-de-el.test.js) | Pasa |
+| PA-08 | Automática | [`pa-08-sobre-alterado-y-opaco.test.js`](./pruebas/pa-08-sobre-alterado-y-opaco.test.js) | Pasa |
+| PA-09 | Automática | [`pa-09-not-available.test.js`](./pruebas/pa-09-not-available.test.js) | Pasa |
+| PA-10 | Automática | [`pa-10-tamano-fijo.test.js`](./pruebas/pa-10-tamano-fijo.test.js) | Pasa |
+| PA-11, PA-12 | Automática | [`pa-11-12-metricas-y-metadatos.test.js`](./pruebas/pa-11-12-metricas-y-metadatos.test.js) | Pasa |
+| PA-13 | Automática | [`pa-13-21-referencia-fija-y-movil-nuevo.test.js`](./pruebas/pa-13-21-referencia-fija-y-movil-nuevo.test.js) | Pasa |
+| PA-14 | Revisión | Respuestas del proveedor del relé (CON-030 §10.3) | Pendiente de las respuestas de IONOS |
+| PA-15 | Automática | [`pa-15-no-compartido-igual-a-sin-datos.test.js`](./pruebas/pa-15-no-compartido-igual-a-sin-datos.test.js) | Pasa |
+| PA-16 | Revisión | Textos de la app de él | Pendiente: no hay textos definitivos |
+| PA-17 | Automática | [`pa-17-cuenta-atras-sin-negativos.test.js`](./pruebas/pa-17-cuenta-atras-sin-negativos.test.js) | Pasa |
+| PA-18 | Automática | [`pa-18-historial-maximo.test.js`](./pruebas/pa-18-historial-maximo.test.js) | Pasa |
+| PA-19 | Dispositivo | [Banco de dispositivos](./banco-dispositivos/resultados/README.md), sección 7 | Hecho en Android e iPhone: la vista de apps muestra el dato aunque se tape |
+| PA-20 | Automática y dispositivo | [`pa-03-20-passkey.test.js`](./pruebas/pa-03-20-passkey.test.js), [`webauthn.test.js`](./pruebas/webauthn.test.js) y banco, sección 5 | Pasa; en dispositivo, verificación local correcta en Android, iPhone y Mac |
+| PA-21 | Automática | [`pa-13-21-referencia-fija-y-movil-nuevo.test.js`](./pruebas/pa-13-21-referencia-fija-y-movil-nuevo.test.js) | Pasa |
+| PA-22 | Fuera del prototipo | Compilación reproducible de las apps publicadas | Pendiente de las apps reales |
+| PA-23 | Dispositivo | Banco, sección 6 | Hecho en Android y en Safari y Chrome del Mac |
+| PA-24 | Fuera del prototipo | Vigilancia externa del código servido | Pendiente de definir (CON-030 §9.3) |
+| PA-25 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
+| PA-26 | Automática | [`pa-26-copia.test.js`](./pruebas/pa-26-copia.test.js) | Pasa |
+| PA-27 | Dispositivo | Banco, paso opcional del README | Sin hacer |
+| PA-28 | Dispositivo | Banco, sección 8 | Hecho: la passkey se sincroniza en Android (Google) e iPhone (iCloud, visible en el Mac) |
+| PA-29 | Automática | [`pa-29-31-44-vigencia-con-rele.test.js`](./pruebas/pa-29-31-44-vigencia-con-rele.test.js) y [`pa-33-reloj-atrasado.test.js`](./pruebas/pa-33-reloj-atrasado.test.js) | Pasa |
+| PA-30 | Automática y dispositivo | [`pa-30-sesion-de-visualizacion.test.js`](./pruebas/pa-30-sesion-de-visualizacion.test.js) | Pasa la parte automática; falta comprobar en dispositivo qué queda al desinstalar |
+| PA-31 | Automática | [`pa-29-31-44-vigencia-con-rele.test.js`](./pruebas/pa-29-31-44-vigencia-con-rele.test.js) | Pasa |
+| PA-32 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
+| PA-33 | Automática | [`pa-33-reloj-atrasado.test.js`](./pruebas/pa-33-reloj-atrasado.test.js) | Pasa |
+| PA-34 | Automática | [`pa-34-secreto-hacia-delante.test.js`](./pruebas/pa-34-secreto-hacia-delante.test.js) | Pasa |
+| PA-35 | Dispositivo | Banco, secciones 4 y 5 | Hecho en Android (almacenamiento y passkeys separados); en iPhone, sin probar |
+| PA-36 | — | — | Retirada (la marca de cambio de móvil desapareció con D-10) |
+| PA-37 | Automática | [`pa-37-respuestas-tamano-fijo.test.js`](./pruebas/pa-37-respuestas-tamano-fijo.test.js) | Pasa |
+| PA-38 | Automática | [`pa-38-limite-de-intentos.test.js`](./pruebas/pa-38-limite-de-intentos.test.js) | Pasa |
+| PA-39 | Dispositivo | Banco, sección 5 | Hecho: PRF disponible y estable en Android e iPhone |
+| PA-40 | Automática | [`pa-40-49-cierre-pendiente.test.js`](./pruebas/pa-40-49-cierre-pendiente.test.js) | Pasa |
+| PA-41, PA-42 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
+| PA-43 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
+| PA-44 | Automática | [`pa-29-31-44-vigencia-con-rele.test.js`](./pruebas/pa-29-31-44-vigencia-con-rele.test.js) | Pasa |
+| PA-45 | Automática | [`pa-45-retirada-parcial.test.js`](./pruebas/pa-45-retirada-parcial.test.js) | Pasa |
+| PA-46 | Automática | [`pa-46-dos-pestanas.test.js`](./pruebas/pa-46-dos-pestanas.test.js) | Pasa con la cola local; falta probar Web Locks en un navegador |
+| PA-47 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
+| PA-48 | Automática | [`pa-48-solo-el-resultado.test.js`](./pruebas/pa-48-solo-el-resultado.test.js) | Pasa |
+| PA-49 | Automática | [`pa-40-49-cierre-pendiente.test.js`](./pruebas/pa-40-49-cierre-pendiente.test.js) | Pasa |
+| PA-50 | Automática | [`pa-50-datos-malformados.test.js`](./pruebas/pa-50-datos-malformados.test.js) | Pasa |
+| PA-51 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
 
-**Lo que el código ha concretado** (CON-030 lo describía sin fijarlo; se recoge en su §5):
+Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban seis invariantes tras cada paso. Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas.
 
-* El sobre mide 8 293 bytes: 1 de versión, 8 de número, 12 de nonce, 8 192 de contenido más 16 de autenticación, y 64 de firma. Los 8 192 bytes de contenido son provisionales: los fija el esquema del protocolo.
-* Los sobres se numeran desde 1. La clave del sobre 0 sale del emparejamiento y la del sobre n, de la del n−1.
-* La app de él no avanza la cadena más de 10 000 pasos de una vez.
-* La `write_proof` firma el hash del sobre, no el sobre entero.
-* El código de 6 cifras sale del hash del registro, no del secreto compartido: así las dos apps pueden mostrarlo antes de la prueba de posesión.
+## Lo que el código ha cambiado en el diseño
+
+CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante para la revisión:
+
+* **Hueco corregido en el cierre (§6.4):** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el relé responde «cerrado» a un `put_envelope` con una `write_proof` válida.
+* **El compromiso del emparejamiento es obligatorio en el código:** la app que invita no puede completar el emparejamiento sin comprobarlo.
+* **Safari no guarda claves X25519** en IndexedDB (banco de dispositivos). El diseño ya no las guardaba; ahora es una regla explícita (§5.1).
+* El sobre mide 8 293 bytes, con 8 192 de contenido provisionales; los sobres se numeran desde 1; la app de él no avanza la cadena más de 10 000 pasos de una vez; el código de 6 cifras sale del hash del registro.
+
+## Lo que el prototipo no hace
+
+* **No hay relé real** ni servicio desplegado, y falta el esquema formal `consona-coordination-v1` (CON-030 §14).
+* **Las apps simuladas no tienen interfaz** ni guardan nada en IndexedDB: su estado vive en memoria. El almacenamiento cifrado con PRF solo se ha probado en el banco de dispositivos.
+* **La forma interna de cada alcance no se valida en detalle**; solo qué alcances llegan.
+* **El cálculo de la fase es provisional** (P-5), no el motor auditado (JUA-48).
+* **La passkey de las pruebas es sintética.** La verificación con passkeys de verdad se ha hecho en el banco de dispositivos.
+* **JavaScript no garantiza tiempo constante** ni permite borrar de forma fiable un secreto de la memoria; el código lo intenta donde puede (comparaciones sin salida temprana, `fill(0)` del secreto compartido).
+* **Pendiente en dispositivo:** PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone y PA-46 con Web Locks reales.
+* **Fuera del prototipo:** PA-14 y PA-16, que son revisiones, y PA-22 y PA-24, que dependen de las apps publicadas.
 
 ## Reglas del código
 
