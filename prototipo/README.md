@@ -22,6 +22,24 @@ Unas 4 800 líneas de JavaScript sin dependencias: unas 2 400 de código y otras
 6. [`apps-simuladas/`](./apps-simuladas/): las dos apps, con el cierre pendiente, la copia y la passkey.
 7. [`pruebas/generativas.test.js`](./pruebas/generativas.test.js): los invariantes que se comprueban con secuencias al azar.
 
+## Verlo funcionar: el laboratorio
+
+Solo hace falta Node 24 o posterior, sin instalar dependencias. Desde la carpeta del proyecto (con `git clone` o con **Code → Download ZIP** en GitHub):
+
+```
+node prototipo/laboratorio/servir.mjs     # o npm run laboratorio; abre http://localhost:4310
+```
+
+El [laboratorio](./laboratorio/) es una página que hace funcionar este mismo código en el navegador, sin reescribir nada del protocolo. Muestra lado a lado:
+
+* **la app de ella:** su indicador, sus datos y lo que guarda del vínculo;
+* **el relé:** lo único que guarda, un buzón con bytes cifrados de tamaño fijo;
+* **la app de él:** lo que vería en pantalla, el motivo con el que acepta o descarta cada sobre y lo que guarda.
+
+Se puede emparejar, compartir, dejar de compartir, cerrar, pasar días, atrasar el reloj de él y hacer que el relé se porte mal. Cinco **guiones** muestran un caso de principio a fin; `?guion=N` (del 1 al 5) abre la página ejecutando uno, útil para enlazarlo. Un registro anota cada mensaje.
+
+Usa datos sintéticos de 2001 y la passkey sintética de las pruebas, y no guarda nada al cerrar la página. Hace falta un navegador reciente con X25519 y Ed25519 en Web Crypto. La lógica está en [`laboratorio/escenario.js`](./laboratorio/escenario.js) y la prueba [`laboratorio.test.js`](./pruebas/laboratorio.test.js) ejecuta sus guiones, para que no se desvíe del protocolo.
+
 ## Ejecutar las pruebas
 
 ```
@@ -30,7 +48,7 @@ npm run test:protocolo
 npm run test:cobertura   # las mismas, con informe de cobertura
 ```
 
-Hace falta Node 24 o posterior. Son 199 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 04-12 estaba en 98,7 %, 89,0 % y 99,0 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
+Hace falta Node 24 o posterior. Son 205 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 04-12 estaba en 98,7 %, 89,2 % y 99,0 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
 
 ## Estado
 
@@ -42,6 +60,7 @@ Hace falta Node 24 o posterior. Son 199 pruebas y tardan unos segundos, sin red 
 | 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12 |
 | 5 | Entrega para la revisión: esta guía y el paquete de JUA-64 | Hecho el 04-12 |
 | — | [Revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md), cobertura mínima y CodeQL | Hecho el 04-12: RC-01 a RC-10 y RC-14 corregidos o aplicados |
+| — | [Laboratorio del protocolo](./laboratorio/) | Hecho el 04-12 |
 
 ## Del diseño al código
 
