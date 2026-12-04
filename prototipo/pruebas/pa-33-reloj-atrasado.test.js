@@ -53,3 +53,17 @@ test('PA-33: un sobre recibido con el reloj atrasado tampoco se acepta', async (
   const r2 = await aceptarSobre(r1.estado, segundo, { ...opciones, ahoraMs: AHORA + 1 * MS_DIA })
   assert.deepEqual([r2.aceptado, r2.motivo], [false, 'reloj-atrasado'])
 })
+
+test('PA-29: tras caducar, sigue en neutro (no vuelve a «sin datos») hasta que llega un sobre nuevo', async () => {
+  const v = await vinculo()
+  const opciones = { referencia: v.referencia, publicaFirma: v.publicaFirma }
+  const primero = await aceptarSobre(v.lector, (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre, { ...opciones, ahoraMs: AHORA })
+  const caducado = vistaActual(primero.estado, AHORA + 31 * MS_DIA)
+  assert.equal(caducado.vista, 'neutro')
+  assert.equal(vistaActual(caducado.estado, AHORA + 32 * MS_DIA).vista, 'neutro')
+
+  const nuevo = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA + 32 * MS_DIA })).sobre
+  const r = await aceptarSobre(caducado.estado, nuevo, { ...opciones, ahoraMs: AHORA + 32 * MS_DIA })
+  assert.equal(r.aceptado, true)
+  assert.equal(vistaActual(r.estado, AHORA + 32 * MS_DIA).vista, 'mostrando')
+})

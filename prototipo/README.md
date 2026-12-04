@@ -12,7 +12,7 @@ Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTU
 |---|---|---|
 | 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Probado el 03-12 en Android, iPhone y Mac ([resultados](./banco-dispositivos/resultados/README.md)); pendiente opcional con un segundo iPhone |
 | 2 | Núcleo del protocolo: emparejamiento, claves, sobre, vigencia, pruebas de posesión | Hecho el 04-12: 96 pruebas automáticas |
-| 3 | Relé simulado y recorrido completo | Pendiente |
+| 3 | Relé simulado y recorrido completo | Hecho el 04-12: 121 pruebas automáticas en total |
 | 4 | Cierre, copia, estados y pruebas generativas | Pendiente |
 | 5 | Entrega para la revisión | Pendiente |
 
@@ -40,8 +40,14 @@ Sin red ni datos externos. Se ejecutan también en cada PR (`.github/workflows/p
 | §8 Verificación local de cada aserción (X-08) | [`protocolo/webauthn.js`](./protocolo/webauthn.js) · `verificarAsercion` | [`webauthn.test.js`](./pruebas/webauthn.test.js) (parte automática de PA-20) |
 | §4.2 y D-14 Clave en reposo derivada de PRF | [`protocolo/webauthn.js`](./protocolo/webauthn.js) · `derivarClaveReposo` | [`webauthn.test.js`](./pruebas/webauthn.test.js); en dispositivo, PA-39 |
 | Codificación de bytes | [`protocolo/codificacion.js`](./protocolo/codificacion.js) | Cubierta por las anteriores |
+| §10.1 Esquema cerrado de `POST /v1/coordination` y respuestas de tamaño fijo (H-09) | [`rele-simulado/esquema.js`](./rele-simulado/esquema.js) | PA-37 |
+| §10 Relé: ranuras, buzones, cierre, inactividad y métricas (D-06, D-09) | [`rele-simulado/rele.js`](./rele-simulado/rele.js) | PA-04, PA-11, PA-12, PA-13, PA-51 |
+| CON-015 §8.1 Relé malicioso: inaccesible, respuestas perdidas, `not_available`, sobre repetido, cierre oculto | [`rele-simulado/modos-maliciosos.js`](./rele-simulado/modos-maliciosos.js) | PA-09, PA-29, PA-43, PA-44 |
+| §5.2 Emparejamiento a través del relé | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
+| §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
+| §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-31, PA-44, PA-49 |
 
-**Pruebas de CON-015 que ya se ejecutan:** PA-01, PA-02, PA-05, PA-07, PA-08, PA-10, PA-15, PA-17, PA-18, PA-33, PA-34, PA-38, PA-45, PA-46, PA-48, PA-50, la parte sin relé de PA-29 y la parte automática de PA-20. Las del relé y el recorrido completo llegan en la fase 3.
+**Pruebas de CON-015 que ya se ejecutan (30):** PA-01, PA-02, PA-04, PA-05, PA-07, PA-08, PA-09, PA-10, PA-11, PA-12, PA-13, PA-15, PA-17, PA-18, PA-21, PA-29, PA-31, PA-33, PA-34, PA-37, PA-38, PA-40, PA-43, PA-44, PA-45, PA-46, PA-48, PA-49, PA-50, PA-51, más la parte automática de PA-20. Quedan para la fase 4: PA-03, PA-06, PA-20 (entera), PA-25, PA-26, PA-30, PA-32, PA-41, PA-42, PA-47, M-01 a M-06 y las pruebas generativas.
 
 **Lo que el código ha concretado** (CON-030 lo describía sin fijarlo; se recoge en su §5):
 

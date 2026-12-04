@@ -73,13 +73,15 @@ export async function aceptarSobre(estado, sobre, { referencia, publicaFirma, ah
  * - 'sin-datos': aún no ha aceptado ningún sobre.
  * - 'mostrando': el último sobre aceptado sigue vigente.
  * - 'neutro': su vigencia ha pasado, o el reloj ha ido hacia atrás. Es el mismo
- *   estado que tras una retirada, sin motivo ni fecha (D-11). El resultado se borra.
+ *   estado que tras una retirada, sin motivo ni fecha (D-11). El resultado se borra
+ *   y la vista sigue neutra hasta que se acepte un sobre nuevo.
  *
  * Devuelve también el estado actualizado (fecha más alta vista y, en neutro, sin contenido).
  */
 export function vistaActual(estado, ahoraMs) {
-  if (!estado.contenido) return { vista: 'sin-datos', alcances: null, estado }
+  // Tras caducar, sigue en neutro hasta que llegue un sobre nuevo
+  if (!estado.contenido) return { vista: estado.caducado ? 'neutro' : 'sin-datos', alcances: null, estado }
   const v = evaluarVigencia({ vigencia: estado.contenido.vigencia, ahoraMs, maxVistoMs: estado.maxVistoMs })
-  if (!v.vigente) return { vista: 'neutro', alcances: null, estado: { ...estado, maxVistoMs: v.maxVistoMs, contenido: null } }
+  if (!v.vigente) return { vista: 'neutro', alcances: null, estado: { ...estado, maxVistoMs: v.maxVistoMs, contenido: null, caducado: true } }
   return { vista: 'mostrando', alcances: estado.contenido.alcances, estado: { ...estado, maxVistoMs: v.maxVistoMs } }
 }
