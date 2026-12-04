@@ -1,4 +1,4 @@
-# Encargo de revisión de seguridad independiente — Consona, modelo E
+# Encargo de revisión de seguridad independiente — Consona: envío cifrado de la app de ella a la de él (modelo E)
 
 **Para:** la persona o el equipo que haga la revisión de seguridad independiente.
 **Estado:** borrador del 04-12-2026. Los puntos marcados con **[a acordar]** se cierran con quien acepte el encargo.
@@ -7,6 +7,15 @@
 ## 1. En pocas líneas
 
 Consona es una app en piloto para parejas. Ella registra su ciclo menstrual en su móvil y decide qué parte comparte con él: la fase del día, una cuenta atrás hasta la próxima regla y, si quiere, su calendario. Lo que comparte viaja cifrado de extremo a extremo a través de un relé que no puede leerlo. Ella puede dejar de compartir cuando quiera.
+
+En resumen, el diseño que se revisa es este:
+
+* **Dos apps, una para cada persona.** No hay cuentas, correo ni teléfono.
+* **Los datos de ella** (las fechas de su regla) solo se guardan en su móvil.
+* **Al móvil de él** solo llega el resultado de lo que ella decide compartir, ya calculado en el móvil de ella.
+* **El relé** guarda únicamente el último envío cifrado. No tiene ninguna clave.
+
+Los documentos internos del proyecto llaman a este diseño **«modelo E»**. Aquí se describe por lo que hace, pero la etiqueta aparece en los títulos de los documentos enlazados.
 
 Pedimos una revisión independiente del **diseño criptográfico y del protocolo**, y del **prototipo que lo implementa**, antes de tratar datos reales de salud. Sin un informe favorable, o con condiciones que cumplamos, el piloto no empieza.
 
