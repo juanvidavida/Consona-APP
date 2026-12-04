@@ -167,6 +167,8 @@ export class AppEl {
   /** Él cierra el vínculo, con passkey. Borra los datos de ella antes de enviar nada. */
   async cerrar() {
     if (!this.d.referencia) return null
+    // Ya pidió cerrar y el cierre no ha llegado: se reintenta, sin volver a pedir passkey (RC-14)
+    if (this.d.estado === 'cierre_pendiente') return this.reintentarCierre()
     await this.desbloqueo.exigir()
     const { referencia, privadaCierre } = this.d
     this.cambiar({ estado: 'cierre_pendiente', referencia, privadaCierre })

@@ -30,7 +30,7 @@ npm run test:protocolo
 npm run test:cobertura   # las mismas, con informe de cobertura
 ```
 
-Hace falta Node 24 o posterior. Son 189 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 04-12 estaba en 98,6 %, 88,8 % y 99,0 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
+Hace falta Node 24 o posterior. Son 199 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 04-12 estaba en 98,7 %, 89,0 % y 99,0 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
 
 ## Estado
 
@@ -41,7 +41,7 @@ Hace falta Node 24 o posterior. Son 189 pruebas y tardan unos segundos, sin red 
 | 3 | Relé simulado y recorrido completo | Hecho el 04-12 |
 | 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12 |
 | 5 | Entrega para la revisión: esta guía y el paquete de JUA-64 | Hecho el 04-12 |
-| — | [Revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md), cobertura mínima y CodeQL | Hecho el 04-12: RC-01 a RC-04 corregidos; RC-05 a RC-10, pendientes de decisión |
+| — | [Revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md), cobertura mínima y CodeQL | Hecho el 04-12: RC-01 a RC-10 y RC-14 corregidos o aplicados |
 
 ## Del diseño al código
 
@@ -50,7 +50,7 @@ Hace falta Node 24 o posterior. Son 189 pruebas y tardan unos segundos, sin red 
 | §5.1 Inventario y derivación de claves (HKDF con etiqueta por uso) | [`protocolo/claves.js`](./protocolo/claves.js) | [`claves.test.js`](./pruebas/claves.test.js) |
 | §5.2 Emparejamiento: registro, compromiso, código de 6 cifras, prueba de posesión, límite de intentos | [`protocolo/emparejamiento.js`](./protocolo/emparejamiento.js) | [`emparejamiento.test.js`](./pruebas/emparejamiento.test.js), PA-01, PA-02, PA-38, PA-50 |
 | §5.3 Sobre: formato fijo, cifrado, firma, cadena de claves, número | [`protocolo/sobre.js`](./protocolo/sobre.js) | PA-07, PA-08, PA-10, PA-46, PA-50 |
-| §5.3, §6.2 Vigencia de 30 días y fecha más alta vista (D-11, H-03) | [`protocolo/vigencia.js`](./protocolo/vigencia.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), PA-29, PA-33 |
+| §5.3, §6.2 Vigencia de 30 días, fecha más alta vista y coherencia de fechas (D-11, H-03, RC-05, RC-06) | [`protocolo/vigencia.js`](./protocolo/vigencia.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), [`rc-05-06-relojes.test.js`](./pruebas/rc-05-06-relojes.test.js), PA-29, PA-33 |
 | §6.2 Qué acepta la app de él y cuándo pasa al estado neutro | [`protocolo/lector.js`](./protocolo/lector.js) | PA-05, PA-29, PA-33, PA-34, PA-45, PA-50 |
 | §5.3 Emisión de sobres de uno en uno entre pestañas | [`protocolo/bloqueo.js`](./protocolo/bloqueo.js) y `EmisorSobres` en `sobre.js` | PA-46 |
 | §5.4 Pruebas de posesión ante el relé | [`protocolo/pruebas-posesion.js`](./protocolo/pruebas-posesion.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), PA-07 |
@@ -59,7 +59,7 @@ Hace falta Node 24 o posterior. Son 189 pruebas y tardan unos segundos, sin red 
 | §4.2 y D-14 Clave en reposo derivada de PRF | [`protocolo/webauthn.js`](./protocolo/webauthn.js) · `derivarClaveReposo` | [`webauthn.test.js`](./pruebas/webauthn.test.js); en dispositivo, PA-39 |
 | Codificación de bytes | [`protocolo/codificacion.js`](./protocolo/codificacion.js) | Cubierta por las anteriores |
 | §10.1 Esquema cerrado de `POST /v1/coordination` y respuestas de tamaño fijo (H-09) | [`rele-simulado/esquema.js`](./rele-simulado/esquema.js) | PA-37 |
-| §10 Relé: ranuras, buzones, cierre, inactividad y métricas (D-06, D-09) | [`rele-simulado/rele.js`](./rele-simulado/rele.js) | PA-04, PA-11, PA-12, PA-13, PA-51 |
+| §10 Relé: ranuras, buzones, cierre, inactividad y métricas (D-06, D-09); creación del buzón firmada y repetible (RC-07, RC-08) | [`rele-simulado/rele.js`](./rele-simulado/rele.js) | PA-04, PA-11, PA-12, PA-13, PA-51, [`rc-07-08-crear-buzon.test.js`](./pruebas/rc-07-08-crear-buzon.test.js) |
 | CON-015 §8.1 Relé malicioso: inaccesible, respuestas perdidas, `not_available`, sobre repetido, cierre oculto | [`rele-simulado/modos-maliciosos.js`](./rele-simulado/modos-maliciosos.js) | PA-09, PA-29, PA-43, PA-44 |
 | §5.2 Emparejamiento a través del relé | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
@@ -134,6 +134,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **Hueco corregido en el cierre (§6.4):** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el relé responde «cerrado» a un `put_envelope` con una `write_proof` válida.
 * **El compromiso del emparejamiento es obligatorio en el código:** la app que invita no puede completar el emparejamiento sin comprobarlo.
 * **Safari no guarda claves X25519** en IndexedDB (banco de dispositivos). El diseño ya no las guardaba; ahora es una regla explícita (§5.1).
+* **Fechas, creación del buzón e indicador (RC-05 a RC-10, aprobadas el 04-12):** la app de él descarta sobres con fechas incoherentes o emitidos más de 24 horas por delante de su reloj, y tolera 5 minutos de retroceso; crear el buzón exige la firma de ella y se puede repetir; tras un cierre, el indicador de ella dice hasta cuándo pudo verlo él. Detalle en CON-030 §5.5.
 * **Concurrencia (revisión del código del 04-12):** el emisor de sobres lee y guarda su estado dentro del bloqueo (RC-01); las dos apps aplican el límite de intentos de emparejamiento (RC-02); un reintento de cierre solo cambia el estado si el cierre sigue pendiente (RC-03).
 * El sobre mide 8 293 bytes, con 8 192 de contenido provisionales; los sobres se numeran desde 1; la app de él no avanza la cadena más de 10 000 pasos de una vez; el código de 6 cifras sale del hash del registro.
 
@@ -146,7 +147,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **La passkey de las pruebas es sintética.** La verificación con passkeys de verdad se ha hecho en el banco de dispositivos.
 * **JavaScript no garantiza tiempo constante** ni permite borrar de forma fiable un secreto de la memoria; el código lo intenta donde puede (comparaciones sin salida temprana, `fill(0)` del secreto compartido).
 * **Pendiente en dispositivo:** PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone y PA-46 con Web Locks reales.
-* **Propuestas pendientes de decisión:** RC-05 a RC-10 de la [revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md). La más relevante es RC-05: la app de él no comprueba que la vigencia sea coherente con la emisión, así que un reloj adelantado en el móvil de ella alarga la cota de 30 días.
+* **Relojes desfasados:** la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo.
 * **Fuera del prototipo:** PA-14 y PA-16, que son revisiones, y PA-22 y PA-24, que dependen de las apps publicadas.
 
 ## Reglas del código

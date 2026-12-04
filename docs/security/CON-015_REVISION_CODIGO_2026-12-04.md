@@ -6,11 +6,12 @@
 
 **Alcance:** `prototipo/protocolo/`, `prototipo/rele-simulado/` y `prototipo/apps-simuladas/` (unas 2 400 líneas), y las pruebas que los cubren. Se ha leído todo el código, se han comprobado los fallos con pruebas y se ha medido la cobertura. El banco de dispositivos no entra.
 
-**Resultado:** 13 hallazgos.
+**Resultado:** 14 hallazgos.
 
 * **Corregidos en el mismo cambio (RC-01 a RC-04).** Dos son de severidad media y muestran que dos pruebas del modelo de amenazas, PA-38 y PA-46, se daban por buenas sin probar lo que dicen.
-* **Propuestas que necesitan una decisión de producto o de seguridad (RC-05 a RC-10).**
+* **Propuestas aprobadas y aplicadas el mismo día (RC-05 a RC-10),** con un cambio en RC-05 que se explica en el apartado 3.
 * **Informativos (RC-11 a RC-13).**
+* **Uno más encontrado al aplicar las propuestas (RC-14),** corregido.
 
 ## 1. Cómo se ha revisado
 
@@ -21,7 +22,8 @@
   | Momento | Líneas | Ramas | Funciones |
   |---|---|---|---|
   | Antes de los cambios | 98,2 % | 88,1 % | 97,9 % |
-  | Después de los cambios | 98,6 % | 88,8 % | 99,0 % |
+  | Después de RC-01 a RC-04 | 98,6 % | 88,8 % | 99,0 % |
+  | Después de RC-05 a RC-14 | 98,7 % | 89,0 % | 99,0 % |
 
   Las líneas sin cubrir se han revisado una a una. Desde ahora, GitHub Actions falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones (`npm run test:cobertura`).
 * **Análisis estático con CodeQL** (consultas `security-extended`) sobre el JavaScript y los flujos de GitHub Actions, en cada PR y cada lunes (`.github/workflows/codeql.yml`). Sus resultados se ven en la pestaña *Security* del repositorio.
@@ -35,18 +37,22 @@
 | RC-03 | Baja | **Dos reintentos de cierre a la vez rompían la máquina de estados.** Si ella dejaba de compartir mientras la app se abría, los dos caminos enviaban el cierre y el segundo intentaba pasar de `sin_vinculo` a `sin_vinculo`. El cierre llegaba, pero la app lanzaba un error. | Tras enviar el cierre, la app solo cambia de estado si sigue en cierre pendiente con el mismo buzón. Igual en la app de él. | `pa-46-dos-pestanas.test.js`, «dos reintentos de cierre a la vez». |
 | RC-04 | Baja | **Faltaba una prueba:** ninguna probaba un sobre con la firma de ella que no se descifra con la clave de su número (motivo `cifrado-o-contenido`). | Prueba nueva. Ese sobre se descarta sin tocar el estado, y el sobre bueno con el mismo número entra después. | [`pa-50-datos-malformados.test.js`](../../prototipo/pruebas/pa-50-datos-malformados.test.js). |
 
-## 3. Propuestas pendientes de decisión
+## 3. Propuestas aprobadas y aplicadas el 04-12
 
-Ninguna permite leer los datos de ella ni hacerse pasar por ella. Afectan a cuánto dura lo que él ve, a la disponibilidad o a la coherencia de los mensajes.
+El usuario aprobó las seis el mismo día. Ninguna permitía leer los datos de ella ni hacerse pasar por ella: afectaban a cuánto dura lo que él ve, a la disponibilidad o a la coherencia de los mensajes.
 
-| # | Severidad | Hallazgo | Propuesta | Decide |
+| # | Severidad | Hallazgo | Qué se ha hecho | Prueba |
 |---|---|---|---|---|
-| RC-05 | Media | **La app de él no comprueba que la vigencia sea coherente.** Acepta cualquier fecha de vigencia firmada por ella. Si el reloj del móvil de ella va adelantado, el sobre dura en el móvil de él más de 30 días: un año de adelanto, un año más. El reloj puede ir adelantado por error o porque alguien lo cambia con el móvil de ella desbloqueado, ya que enviar un sobre no pide passkey. El indicador de ella mostraría esa fecha lejana, así que no lo oculta, pero la cota de 30 días (D-11) deja de valer. | La app de él rechaza el sobre si la vigencia no es exactamente la emisión más 30 días, o si la emisión va por delante de su reloj más de un margen (propuesta: 24 horas). La app de ella no emite si su reloj marca una fecha anterior a la de su último sobre. | Seguridad y producto: el margen. |
-| RC-06 | Baja | **Cualquier retroceso del reloj de él deja la vista en neutro**, aunque sean segundos de un ajuste automático de hora. La vista vuelve con el siguiente sobre de ella, pero entre tanto él no ve nada. | Admitir un margen pequeño (propuesta: 5 minutos). Como la fecha más alta vista solo crece, retrasar el reloj una y otra vez no suma más que ese margen. | Producto. |
-| RC-07 | Baja | **Crear el buzón y confirmar el código no exigen ninguna prueba de quién lo pide.** Quien conozca la ranura puede adelantarse: crear el buzón con sus propias claves o dejar una prueba falsa. Conocen la ranura las dos apps, el relé y quien vea la invitación. Hoy solo consigue que el emparejamiento falle, porque la app de ella exige que el relé acepte su `crear_buzon` y comprueba la prueba de él. | El relé comprueba que la clave de escritura y las de cierre de `crear_buzon` son las que se publicaron en la ranura, y `crear_buzon` lleva una firma con la clave de escritura de ella. | Seguridad. |
-| RC-08 | Baja | **Si se pierde la respuesta a `crear_buzon`**, el reintento falla porque el relé ya borró la ranura. El buzón queda huérfano hasta que se borra por inactividad (90 días), la app de ella se queda emparejando y hay que empezar de nuevo. Tiene la misma familia que PA-43, para otra operación. | Que el relé responda «ok» a un `crear_buzon` repetido con los mismos datos. | Seguridad. |
-| RC-09 | Baja | **`put_envelope` y `close` distinguen «no existe» de «prueba no válida»** (`not_available` frente a `error`). El comentario de `rele.js` dice que los errores no revelan si un buzón existe. En la práctica solo lo aprovecha quien ya conoce la referencia de 256 bits, es decir, él o el relé, y ellos ya pueden saberlo con `get_envelope`. | Aceptarlo y corregir el comentario, o unificar las dos respuestas revisando qué hace cada app con ellas. Recomendación: aceptarlo. | Seguridad. |
-| RC-10 | Baja | **El indicador de ella desaparece en cuanto el relé dice que el buzón está cerrado o no existe.** Si es verdad, la app de él ya lo ha borrado todo. Si el relé miente, él sigue viendo el último sobre hasta su vigencia, y ella ya no ve hasta cuándo. | Mantener «pudo verlo como máximo hasta el {fecha}» hasta que pase esa fecha, como en el cierre pendiente. | Producto. |
+| RC-05 | Media | **La app de él no comprobaba que la vigencia fuera coherente.** Aceptaba cualquier fecha de vigencia firmada por ella. Con el reloj de ella adelantado, o con el de él atrasado antes de recibir nada, el sobre duraba más de 30 días: un año de desfase, un año más. | La app de él descarta el sobre si la vigencia no es exactamente la emisión más 30 días (`fechas-incoherentes`), o si la emisión va más de **24 horas** por delante de su reloj (`emision-futura`). La cota real se alarga, como mucho, esas 24 horas. **Cambio sobre la propuesta:** la app de ella no deja de enviar cuando su reloj va hacia atrás, sino que lo avisa en el indicador (`relojDudoso`). Bloquear el envío le habría impedido hacer llegar una retirada parcial durante tanto tiempo como hubiera ido adelantado el reloj, y no protegía nada que la regla de la app de él no proteja ya. | [`rc-05-06-relojes.test.js`](../../prototipo/pruebas/rc-05-06-relojes.test.js) |
+| RC-06 | Baja | **Cualquier retroceso del reloj de él dejaba la vista en neutro,** aunque fueran segundos de un ajuste automático de hora. | Se toleran **5 minutos** de retroceso. La vigencia se compara con la fecha más alta vista, no con el reloj atrasado, así que retrasarlo dentro de la tolerancia no gana nada. | `rc-05-06-relojes.test.js` |
+| RC-07 | Baja | **Crear el buzón no exigía ninguna prueba de quién lo pedía.** Quien conociera la ranura podía adelantarse y hacer fallar el emparejamiento. | El relé comprueba que la clave de escritura y las de cierre son las publicadas en la ranura, y `crear_buzon` lleva una firma con la clave de escritura de ella (`pruebaCreacion`). Confirmar el código sigue sin prueba, porque adelantarse ahí solo hace fallar el emparejamiento y la app de ella comprueba la prueba de posesión de él. | [`rc-07-08-crear-buzon.test.js`](../../prototipo/pruebas/rc-07-08-crear-buzon.test.js) |
+| RC-08 | Baja | **Si se perdía la respuesta a `crear_buzon`,** el reintento fallaba y había que emparejar de nuevo. | Si el buzón ya existe con los mismos datos y la firma es válida, el relé responde «ok» sin cambiar nada. Con otros datos, error. | `rc-07-08-crear-buzon.test.js` |
+| RC-09 | Baja | **`put_envelope` y `close` distinguen «no existe» de «prueba no válida».** Solo lo aprovecha quien ya conoce la referencia de 256 bits (él o el relé), que puede saberlo igualmente. | **Aceptado.** Se corrige el comentario de `rele.js`, que decía que ningún error revela si un buzón existe. | — |
+| RC-10 | Baja | **El indicador de ella desaparecía en cuanto el relé decía que el buzón estaba cerrado o no existía.** Si el relé mentía, él seguía viendo el último sobre hasta su vigencia y ella ya no sabía hasta cuándo. | La app de ella conserva solo la fecha de vigencia y el indicador dice «pudo verlo como máximo hasta el {fecha}» hasta que pasa. | [`recorrido-completo.test.js`](../../prototipo/pruebas/recorrido-completo.test.js) |
+
+**Hallazgo nuevo al aplicarlas (RC-14, baja, corregido).** Para probar RC-05 hubo que corregir las pruebas generativas: atrasaban un único reloj para las dos apps, cuando la amenaza (AM-40) es que él atrase el suyo. Ahora el reloj de él va por separado, puede atrasarse y corregirse, y el invariante I1 comprueba también la cota en la hora real. Las secuencias nuevas encontraron un fallo: si él pedía cerrar dos veces sin conexión, la segunda rompía la máquina de estados. Ahora la segunda petición reintenta el cierre. Prueba: [`pa-40-49-cierre-pendiente.test.js`](../../prototipo/pruebas/pa-40-49-cierre-pendiente.test.js).
+
+**Límite que queda:** si el reloj de ella va adelantado más de 24 horas, la app de él descarta sus sobres, pero la de ella no puede saberlo y su indicador sigue diciendo hasta cuándo los ve él. El error va en el sentido prudente: ella cree que él ve más de lo que ve.
 
 ## 4. Informativos
 
@@ -90,5 +96,5 @@ Sirve para que la persona revisora sepa qué se ha mirado. No sustituye a su rev
   * las dos apps aplican el límite de intentos;
   * un reintento de cierre solo cambia el estado si sigue pendiente.
 * **[Prototipo](../../prototipo/README.md):** PA-38 y PA-46 actualizadas, 189 pruebas, cobertura y CodeQL.
-* **[Garantías declaradas](./CON-030_GARANTIAS_DECLARADAS.md):** recoge RC-05 a RC-10 como límites de las garantías afectadas.
-* **[Encargo de la revisión independiente](./JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md):** pide a la persona revisora una opinión sobre RC-05 a RC-10.
+* **[Garantías declaradas](./CON-030_GARANTIAS_DECLARADAS.md):** recoge RC-05 a RC-10 en las garantías afectadas.
+* **[Paquete de la revisión independiente](./JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md):** pide a la persona revisora una opinión sobre RC-05 a RC-10, ya aplicadas.

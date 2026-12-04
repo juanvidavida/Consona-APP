@@ -9,6 +9,9 @@
  *   guarda solo su hash. Leer no cambia nada en el buzón.
  * - close_proof: firma, con la clave de cierre de quien cierra, de la operación
  *   y la referencia del buzón. Cerrar es idempotente.
+ * - Prueba de creación (RC-07): al crear el buzón, la app de ella firma con su
+ *   clave de escritura la ranura, la referencia, el hash de lectura y las dos
+ *   claves de cierre. Quien solo conoce la ranura no puede crearlo.
  *
  * No hay operación para sustituir estas credenciales (D-10).
  *
@@ -21,6 +24,7 @@ import { aBytes, concatenar, iguales, sha256, utf8 } from './codificacion.js'
 
 const ETIQUETA_ESCRITURA = utf8('consona/v1/escritura')
 const ETIQUETA_CIERRE = utf8('consona/v1/cierre')
+const ETIQUETA_CREACION = utf8('consona/v1/crear-buzon')
 
 function numeroABytes(numero) {
   const b = new Uint8Array(8)
@@ -59,6 +63,20 @@ export function hashLectura(secretoLectura) {
 /** Lo que comprueba el relé en un get_envelope. */
 export async function verificarLectura(hashGuardado, secretoLectura) {
   return iguales(await sha256(secretoLectura), hashGuardado)
+}
+
+function mensajeCreacion({ ranura, referencia, hashLectura, cierreElla, cierreEl }) {
+  return concatenar(ETIQUETA_CREACION, ranura, referencia, hashLectura, cierreElla, cierreEl)
+}
+
+/** Prueba de creación del buzón, firmada por la app de ella (RC-07). */
+export async function firmarCreacion(privadaEscritura, datos) {
+  return new Uint8Array(await crypto.subtle.sign('Ed25519', privadaEscritura, mensajeCreacion(datos)))
+}
+
+/** Lo que comprueba el relé en un crear_buzon. */
+export function verificarCreacion(publicaEscritura, firma, datos) {
+  return verificarEd25519(publicaEscritura, firma, mensajeCreacion(datos))
 }
 
 /** close_proof. */

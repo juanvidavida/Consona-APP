@@ -290,6 +290,14 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
   * Si ella deja de compartir mientras se emite un sobre, ese sobre no sale.
   * Un reintento de cierre solo cambia el estado si el cierre sigue pendiente (RC-03).
 * **Límite de intentos en las apps (RC-02):** cuentan como fallo cancelar, que el código no coincida y abrir una sesión nueva con otra a medias.
+* **Fechas del sobre (RC-05 y RC-06, aprobadas el 04-12):**
+  * La app de él descarta un sobre si su vigencia no es exactamente la emisión más 30 días, o si la emisión va más de 24 horas por delante de su reloj. Así un reloj adelantado en el móvil de ella, o atrasado en el de él antes de recibir nada, alarga la cota como mucho 24 horas.
+  * Un retroceso del reloj de él de hasta 5 minutos no deja la vista en neutro. La vigencia se compara con la fecha más alta vista, así que tampoco alarga nada.
+  * La app de ella avisa en el indicador si su reloj marca una hora anterior a la de su último envío, pero sigue enviando: bloquearlo le impediría hacer llegar una retirada parcial.
+* **Creación del buzón (RC-07 y RC-08):** el relé exige que la clave de escritura y las de cierre sean las publicadas en la ranura, y una firma de la app de ella con su clave de escritura. Repetir la misma petición, por una respuesta perdida, responde «ok».
+* **Respuestas del relé (RC-09, aceptado):** `put_envelope` y `close` distinguen «no existe» de «prueba no válida». Solo lo aprovecha quien ya conoce la referencia, que puede saberlo igualmente con `get_envelope`.
+* **Indicador tras un cierre (RC-10):** cuando el relé responde que el buzón está cerrado o no existe, la app de ella conserva solo la fecha de vigencia y muestra «pudo verlo como máximo hasta el {fecha}» hasta que pasa.
+* **Doble cierre de él (RC-14):** si él pide cerrar y el cierre está pendiente, la app lo reintenta sin volver a pedir passkey.
 
 ## 6. Flujos
 
@@ -547,7 +555,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 * Especificación formal de los mensajes del protocolo (emparejamiento, sobre, pruebas de posesión y cierre) en el esquema `consona-coordination-v1`, con una máquina de estados de cada app (X-07, X-09).
 * Decidir D-05 con el dictamen de JUA-22 y las respuestas del proveedor (§10.3).
 * Definir la vigilancia externa (§9.3): dónde se ejecuta, cada cuánto y a quién avisa.
-* Prototipo técnico con datos ficticios: passkey en PWA en iOS y Android, X25519 y Ed25519 en Web Crypto y la versión mínima que exigen, instalación exigida y persistencia (D-02, D-03, §8), la extensión PRF de WebAuthn (§8, H-04, D-14), el tiempo de PBKDF2 con 600 000 iteraciones y los minutos de la sesión de visualización. *Hecho en buena parte el 04-12 ([prototipo](../../prototipo/README.md), JUA-65): el protocolo de §5 a §8 y §10 como código con 182 pruebas, y el banco de dispositivos probado en Android e iPhone. Quedan el esquema formal y las pruebas en dispositivo que faltan (prototipo/README.md, «Lo que el prototipo no hace»). El mismo día, la [revisión del código](./CON-015_REVISION_CODIGO_2026-12-04.md) corrigió RC-01 a RC-04 (189 pruebas) y dejó pendientes de decisión RC-05 a RC-10.*
+* Prototipo técnico con datos ficticios: passkey en PWA en iOS y Android, X25519 y Ed25519 en Web Crypto y la versión mínima que exigen, instalación exigida y persistencia (D-02, D-03, §8), la extensión PRF de WebAuthn (§8, H-04, D-14), el tiempo de PBKDF2 con 600 000 iteraciones y los minutos de la sesión de visualización. *Hecho en buena parte el 04-12 ([prototipo](../../prototipo/README.md), JUA-65): el protocolo de §5 a §8 y §10 como código con 182 pruebas, y el banco de dispositivos probado en Android e iPhone. Quedan el esquema formal y las pruebas en dispositivo que faltan (prototipo/README.md, «Lo que el prototipo no hace»). El mismo día, la [revisión del código](./CON-015_REVISION_CODIGO_2026-12-04.md) corrigió RC-01 a RC-04 (189 pruebas); RC-05 a RC-10 se aprobaron y aplicaron después, con RC-14 (199 pruebas).*
 * Incorporar las condiciones de JUA-22, JUA-43 y JUA-44.
 * Esquema `consona-coordination-v1` ampliado con el sobre y las pruebas de posesión, con fixtures válidos e inválidos (CON-008 §9 y §12).
 * Inventario para JUA-17 (endpoints, recursos, CSP y caché) y JUA-18 (§11).

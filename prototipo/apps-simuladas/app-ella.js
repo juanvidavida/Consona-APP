@@ -29,9 +29,10 @@ import { crearColaLocal } from '../protocolo/bloqueo.js'
 import { abrirCopia, crearCopia } from '../protocolo/copia.js'
 import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
-import { firmarCierre, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
+import { firmarCierre, firmarCreacion, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
 import { EmisorSobres } from '../protocolo/sobre.js'
+import { TOLERANCIA_RELOJ_MS } from '../protocolo/vigencia.js'
 import { ErrorDeRed } from '../rele-simulado/red.js'
 import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 
@@ -97,13 +98,18 @@ export class AppElla {
     const s = this.sesion
     if (s?.paso !== 'verificado') throw new Error('El emparejamiento no está verificado')
     const { claves, otro } = s.resultado
-    const r = await this.red('crear_buzon', {
+    const datosBuzon = {
       ranura: s.ranura,
       referencia: claves.referenciaBuzon,
-      publicaEscritura: s.participante.publicas.escritura,
       hashLectura: await hashLectura(claves.secretoLectura),
       cierreElla: s.participante.publicas.cierre,
       cierreEl: otro.cierre,
+    }
+    // Firmada con su clave de escritura (RC-07). Si la respuesta se pierde, repetir es seguro (RC-08)
+    const r = await this.red('crear_buzon', {
+      ...datosBuzon,
+      publicaEscritura: s.participante.publicas.escritura,
+      pruebaCreacion: await firmarCreacion(s.participante.privadas.escritura, datosBuzon),
     })
     if (r.estado !== 'ok') throw new Error('El relé no crea el buzón')
 
@@ -125,6 +131,8 @@ export class AppElla {
       emisor: { numero: 0, clave: claves.claveSobreInicial },
       vigenciaHasta: null,
       ultimoEnvioFallido: false,
+      ultimaEmisionMs: null,
+      relojDudoso: false,
     })
     this.sesion = null
     this.intentos = registrarExito()
@@ -161,6 +169,9 @@ export class AppElla {
 
     const alcances = calcularAlcances({ hoy: dia(ahoraMs), ...this.datos })
     const referencia = this.d.referencia
+    // Si su reloj marca una hora anterior a la de su último envío, se avisa, pero se envía igual:
+    // bloquear el envío le impediría hacer llegar una retirada parcial (RC-05)
+    const relojDudoso = this.d.ultimaEmisionMs != null && ahoraMs < this.d.ultimaEmisionMs - TOLERANCIA_RELOJ_MS
     // El estado del emisor se lee y se guarda dentro del bloqueo (RC-01, PA-46)
     const emisor = new EmisorSobres({
       leerEstado: () => {
@@ -183,6 +194,8 @@ export class AppElla {
       throw error
     }
     const { numero, sobre, vigencia } = emitido
+    this.d.ultimaEmisionMs = Math.max(this.d.ultimaEmisionMs ?? ahoraMs, ahoraMs)
+    this.d.relojDudoso = relojDudoso
     const privadaEscritura = this.d.privadas.escritura
 
     const pruebaEscritura = await firmarEscritura(privadaEscritura, { referencia, numero, sobre })
@@ -197,7 +210,9 @@ export class AppElla {
         return { enviado: true, numero }
       }
       if (r.estado === 'cerrado' || r.estado === 'not_available') {
-        this.cambiar({ estado: 'sin_vinculo' })
+        // Si el relé mintiera, él podría seguir viendo el último sobre hasta su vigencia:
+        // ella conserva esa fecha para que el indicador lo diga (RC-10)
+        this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
         return { enviado: false, cerrado: true }
       }
     } catch (error) {
@@ -207,14 +222,23 @@ export class AppElla {
     return { enviado: false, numero }
   }
 
-  /** El indicador permanente (CON-030 §2.2): qué comparte y hasta cuándo lo ve él. */
-  indicador() {
+  /**
+   * El indicador permanente (CON-030 §2.2): qué comparte y hasta cuándo lo ve él.
+   * Tras un cierre que llegó por el relé, «pudo verlo como máximo hasta el {fecha}»
+   * hasta que pase esa fecha (RC-10).
+   */
+  indicador(ahoraMs = this.reloj()) {
     if (this.d.estado === 'cierre_pendiente') return { cierrePendiente: true, hasta: this.d.vigenciaHasta }
+    if (this.d.estado === 'sin_vinculo') {
+      const hasta = this.d.vigenciaHasta
+      return hasta && ahoraMs < Date.parse(hasta) ? { cerrado: true, hasta } : null
+    }
     if (this.d.estado !== 'compartiendo') return null
     return {
       compartes: Object.keys(this.datos.compartidos).filter((k) => this.datos.compartidos[k]),
       hasta: this.d.vigenciaHasta,
       noActualizado: this.d.ultimoEnvioFallido,
+      ...(this.d.relojDudoso ? { relojDudoso: true } : {}),
     }
   }
 

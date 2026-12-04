@@ -5,12 +5,19 @@
  * relé que se porta mal de todas las formas que sabe.
  *
  * Tras cada paso se comprueban los invariantes:
- *   I1. Si él muestra datos, el sobre del que salen sigue vigente.
+ *   I1. Si él muestra datos, el sobre del que salen sigue vigente en su reloj, y
+ *       como mucho 24 horas y 5 minutos más allá de su vigencia en la hora real
+ *       (RC-05 y RC-06), aunque él haya atrasado su reloj.
  *   I2. Dentro de un mismo vínculo, el número del último sobre aceptado por él nunca baja.
  *   I3. Si él muestra datos, son exactamente los alcances que ella compartía al emitir ese sobre.
  *   I4. En cierre pendiente, ella solo conserva la referencia, la clave de cierre y la fecha de vigencia.
  *   I5. Si ella ha cerrado y el relé se porta bien, en cuanto él abre la app no muestra nada de ella.
  *   I6. Ninguna transición de estado prohibida (las apps lanzarían un error).
+ *
+ * El reloj de él puede ir atrasado respecto a la hora real, que es la de ella y
+ * la del relé (AM-40): «el reloj se atrasa» lo atrasa y «él corrige su reloj»
+ * lo pone en hora. Hasta el 04-12 se atrasaba un único reloj para todos, lo que
+ * no se corresponde con la amenaza.
  *
  * Si una semilla falla, el mensaje dice cuál y en qué paso, para reproducirlo.
  */
@@ -20,6 +27,7 @@ import assert from 'node:assert/strict'
 
 import { emparejarPorRele, mundoEmparejado, reglasSinteticas } from './ayudas-rele.js'
 import { MS_DIA } from './ayudas.js'
+import { MARGEN_EMISION_MS, TOLERANCIA_RELOJ_MS } from '../protocolo/vigencia.js'
 
 const SEMILLAS = Array.from({ length: 25 }, (_, i) => 1000 + i)
 const PASOS = 60
@@ -61,6 +69,8 @@ async function ejecutar(semilla) {
   let referenciaEl = m.el.d.referencia
   let ultimoNumeroVisto = 0
   let ellaCerro = false
+  let atrasoEl = 0 // cuánto va atrasado el reloj de él respecto a la hora real
+  const relojEl = () => m.reloj.ahora - atrasoEl
 
   const compartidosActuales = () => ALCANCES.filter((a) => m.ella.datos.compartidos[a]).sort()
 
@@ -71,7 +81,7 @@ async function ejecutar(semilla) {
       if (m.ella.d.emisor && m.ella.d.emisor.numero !== antes) emitidos.set(m.ella.d.emisor.numero, compartidosActuales())
       if (r?.enviado && m.ella.d.estado === 'sin_vinculo') ellaCerro = true // se envió un cierre pendiente
     }],
-    ['él abre', 6, () => m.el.abrir(m.reloj.ahora)],
+    ['él abre', 6, () => m.el.abrir(relojEl())],
     ['pasan días', 4, () => m.reloj.avanzar(Math.floor(azar() * 9))],
     ['ella cambia lo que comparte', 2, () => m.ella.compartir({ compartidos: Object.fromEntries(ALCANCES.filter(() => azar() < 0.5).map((a) => [a, true])) })],
     ['el relé cambia de modo', 3, () => {
@@ -89,8 +99,11 @@ async function ejecutar(semilla) {
       if (await m.el.cerrar()) cobertura.cierresEl += 1
     }],
     ['el reloj se atrasa', 0.5, () => {
-      m.reloj.ahora -= (1 + Math.floor(azar() * 3)) * MS_DIA
+      atrasoEl += (1 + Math.floor(azar() * 3)) * MS_DIA
       cobertura.relojAtrasado += 1
+    }],
+    ['él corrige su reloj', 0.5, () => {
+      atrasoEl = 0
     }],
     ['nuevo emparejamiento', 0.4, async () => {
       if (m.ella.d.estado !== 'sin_vinculo' || m.el.d.estado !== 'sin_vinculo') return
@@ -125,13 +138,15 @@ async function ejecutar(semilla) {
       ultimoNumeroVisto = 0
     }
     const lector = m.el.d.lector
-    const vista = m.el.vista(m.reloj.ahora)
+    const vista = m.el.vista(relojEl())
 
     if (vista.vista === 'neutro') cobertura.neutro += 1
     if (nombre === 'él abre' && m.el.d.ultimoMotivo && m.el.d.ultimoMotivo !== 'aceptado') cobertura.rechazados += 1
     if (vista.vista === 'mostrando') {
       cobertura.mostrando += 1
-      assert.ok(Date.parse(m.el.d.lector.contenido.vigencia) > m.reloj.ahora, `I1 en ${donde}`)
+      const vigencia = Date.parse(m.el.d.lector.contenido.vigencia)
+      assert.ok(vigencia > relojEl(), `I1 (reloj de él) en ${donde}`)
+      assert.ok(vigencia + MARGEN_EMISION_MS + TOLERANCIA_RELOJ_MS > m.reloj.ahora, `I1 (hora real) en ${donde}`)
       const esperados = emitidos.get(m.el.d.lector.ultimoNumero)
       assert.deepEqual(Object.keys(vista.alcances).sort(), esperados, `I3 en ${donde}`)
     }
