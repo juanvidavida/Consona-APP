@@ -13,8 +13,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { AppElla } from '../apps-simuladas/app-ella.js'
-import { mundoEmparejado } from './ayudas-rele.js'
+import { mundoEmparejado, nuevaAppElla } from './ayudas-rele.js'
 
 test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cierre; con red, se envía', async () => {
   const m = await mundoEmparejado()
@@ -23,11 +22,11 @@ test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cier
 
   m.malicioso.modos.inaccesible = true
   assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: false, hasta })
-  assert.deepEqual(Object.keys(m.ella.d).sort(), ['estado', 'privadaCierre', 'referencia', 'vigenciaHasta'])
+  assert.deepEqual(Object.keys(m.ella.d).sort(), ['cierresPendientes', 'estado', 'privadaCierre', 'referencia', 'vigenciaHasta'])
   assert.equal(m.ella.d.estado, 'cierre_pendiente')
 
   // «Reinicio»: una app nueva que carga lo guardado
-  const reiniciada = new AppElla({ red: m.red })
+  const reiniciada = await nuevaAppElla(m.red)
   reiniciada.d = m.ella.d
   reiniciada.datos = m.ella.datos
   assert.deepEqual(await reiniciada.abrir(m.reloj.ahora), { enviado: false, hasta }, 'sin red, sigue pendiente y no emite sobres')
@@ -35,7 +34,7 @@ test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cier
 
   m.malicioso.modos.inaccesible = false
   assert.deepEqual(await reiniciada.abrir(m.reloj.ahora), { enviado: true })
-  assert.deepEqual(reiniciada.d, { estado: 'sin_vinculo' })
+  assert.deepEqual(reiniciada.d, { estado: 'sin_vinculo', cierresPendientes: [] })
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'sin-vinculo', 'él ve el cierre y lo borra todo')
 })
 

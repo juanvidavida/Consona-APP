@@ -1,17 +1,20 @@
 /**
- * La app de ella, simulada (CON-030 §2.2, §6.1, §6.4; CON-007 §10.3).
+ * La app de ella, simulada (CON-030 §2.2, §5.2, §6.1, §6.4, §7, §8; CON-007 §10.3).
  *
  * Estados del vínculo: sin_vinculo → emparejando → compartiendo → cierre_pendiente → sin_vinculo.
+ * Cada cambio se comprueba contra la máquina de estados (estados.js).
  *
  * - Al abrir, calcula el resultado de lo que comparte, emite un sobre y lo envía.
- *   El estado del emisor se guarda antes de enviar (sobre.js).
- * - El indicador dice qué comparte y hasta cuándo lo ve él: la vigencia del
- *   último sobre que el relé aceptó (D-11). Si el envío falla, lo dice.
- * - Si el relé responde que el buzón está cerrado (lo cerró él) o ya no existe,
- *   pierde las claves del vínculo y conserva sus datos (§6.4).
+ *   El estado del emisor se guarda antes de enviar.
+ * - El indicador dice qué comparte y hasta cuándo lo ve él (D-11).
+ * - Si el relé responde que el buzón está cerrado o ya no existe, pierde las
+ *   claves del vínculo y conserva sus datos (§6.4).
+ * - Acciones sensibles, con passkey (§8): confirmar el código, cambiar lo que
+ *   comparte, registrar o borrar una regla y crear una copia.
  * - Dejar de compartir no pide passkey (D-15). Pasa a cierre pendiente: borra al
- *   momento lo que sirve para leer o escribir y conserva solo la referencia y la
- *   clave de cierre, que reintenta en cada apertura (X-01).
+ *   momento lo que sirve para leer o escribir y reintenta el cierre (X-01).
+ * - Un emparejamiento nuevo cierra el vínculo anterior (§5.2).
+ * - La copia solo lleva sus datos; restaurarla no comparte nada (D-10).
  *
  * `this.d` es lo que la app guardaría de forma persistente; las pruebas lo
  * inspeccionan para comprobar qué queda en cada estado.
@@ -20,6 +23,8 @@
  */
 
 import { crearColaLocal } from '../protocolo/bloqueo.js'
+import { abrirCopia, crearCopia } from '../protocolo/copia.js'
+import { exigirTransicion } from '../protocolo/estados.js'
 import { firmarCierre, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
 import { EmisorSobres } from '../protocolo/sobre.js'
@@ -29,22 +34,43 @@ import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 
 export class AppElla {
-  constructor({ red, bloqueo = crearColaLocal() }) {
+  constructor({ red, desbloqueo, bloqueo = crearColaLocal() }) {
     this.red = red
+    this.desbloqueo = desbloqueo
     this.bloqueo = bloqueo
-    this.d = { estado: 'sin_vinculo' }
+    this.d = { estado: 'sin_vinculo', cierresPendientes: [] }
     // Sus datos propios: siguen en su móvil aunque cierre el vínculo
     this.datos = { reglas: [], compartidos: {}, franjaEdad: undefined }
     this.sesion = null
   }
 
+  /** Cambio de estado comprobado contra la máquina de estados. Los cierres pendientes se conservan. */
+  cambiar(nuevo) {
+    exigirTransicion('ella', this.d.estado, nuevo.estado)
+    this.d = { cierresPendientes: this.d.cierresPendientes, ...nuevo }
+  }
+
+  // --- Emparejamiento -------------------------------------------------------
+
   nuevaSesion() {
     this.sesion = new SesionEmparejamiento({ papel: 'ella', red: this.red })
-    this.d = { estado: 'emparejando' }
+    if (this.d.estado === 'sin_vinculo') this.cambiar({ estado: 'emparejando' })
     return this.sesion
   }
 
-  /** Tras verificar la prueba de posesión de él: crea el buzón y guarda el vínculo. */
+  cancelarEmparejamiento() {
+    this.sesion?.cancelar()
+    this.sesion = null
+    if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+  }
+
+  /** Ella confirma que el código coincide: con passkey (§5.2, §8). */
+  async confirmarCodigo() {
+    await this.desbloqueo.exigir()
+    await this.sesion.confirmar()
+  }
+
+  /** Tras verificar la prueba de posesión de él: crea el buzón y guarda el vínculo nuevo. */
   async completarVinculo() {
     const s = this.sesion
     if (s?.paso !== 'verificado') throw new Error('El emparejamiento no está verificado')
@@ -58,26 +84,55 @@ export class AppElla {
       cierreEl: otro.cierre,
     })
     if (r.estado !== 'ok') throw new Error('El relé no crea el buzón')
+
+    // El vínculo anterior, si lo hay, se cierra (§5.2)
+    if (this.d.estado === 'compartiendo') {
+      this.d.cierresPendientes.push({ referencia: this.d.referencia, privadaCierre: this.d.privadas.cierre })
+    } else if (this.d.estado === 'cierre_pendiente') {
+      this.d.cierresPendientes.push({ referencia: this.d.referencia, privadaCierre: this.d.privadaCierre })
+      this.cambiar({ estado: 'sin_vinculo' })
+      this.cambiar({ estado: 'emparejando' })
+    }
+
     const { firma, escritura, cierre } = s.participante.privadas
     // El secreto de lectura solo lo necesita él: aquí no se guarda
-    this.d = {
+    this.cambiar({
       estado: 'compartiendo',
       referencia: claves.referenciaBuzon,
       privadas: { firma, escritura, cierre },
       emisor: { numero: 0, clave: claves.claveSobreInicial },
       vigenciaHasta: null,
       ultimoEnvioFallido: false,
-    }
+    })
     this.sesion = null
+    await this.enviarCierresPendientes()
   }
 
-  /** Lo que ella decide compartir y sus fechas (en la app real, con passkey). */
-  compartir({ reglas = this.datos.reglas, compartidos = this.datos.compartidos, franjaEdad = this.datos.franjaEdad } = {}) {
+  // --- Sus datos y lo que comparte (con passkey) ----------------------------
+
+  /** Cambia lo que comparte o sus datos. Con passkey (§8). */
+  async compartir({ reglas = this.datos.reglas, compartidos = this.datos.compartidos, franjaEdad = this.datos.franjaEdad } = {}) {
+    await this.desbloqueo.exigir()
     this.datos = { reglas, compartidos, franjaEdad }
   }
 
-  /** Cada apertura: un sobre con el estado completo, haya cambios o no (§6.1). */
+  /** Confirma el inicio de una regla. Con passkey. */
+  async registrarRegla(regla) {
+    await this.desbloqueo.exigir()
+    this.datos.reglas = [...this.datos.reglas.filter((r) => r.inicio !== regla.inicio), regla]
+  }
+
+  /** Borra una regla. Con passkey. El sobre siguiente ya no la incluye (§6.3). */
+  async borrarRegla(inicio) {
+    await this.desbloqueo.exigir()
+    this.datos.reglas = this.datos.reglas.filter((r) => r.inicio !== inicio)
+  }
+
+  // --- Envío ----------------------------------------------------------------
+
+  /** Cada apertura: cierres pendientes y, si comparte, un sobre con el estado completo (§6.1). */
   async abrir(ahoraMs) {
+    await this.enviarCierresPendientes()
     if (this.d.estado === 'cierre_pendiente') return this.reintentarCierre()
     if (this.d.estado !== 'compartiendo') return null
 
@@ -95,8 +150,7 @@ export class AppElla {
         return { enviado: true, numero }
       }
       if (r.estado === 'cerrado' || r.estado === 'not_available') {
-        // Él cerró el vínculo, o el buzón ya no existe: pierde las claves del vínculo y conserva sus datos
-        this.d = { estado: 'sin_vinculo' }
+        this.cambiar({ estado: 'sin_vinculo' })
         return { enviado: false, cerrado: true }
       }
     } catch (error) {
@@ -117,26 +171,58 @@ export class AppElla {
     }
   }
 
+  // --- Salir ----------------------------------------------------------------
+
   /** Dejar de compartir: sin passkey (D-15). Cierre pendiente hasta que el relé lo acepte (X-01). */
   async dejarDeCompartir() {
     if (this.d.estado !== 'compartiendo') return null
     const { referencia, privadas, vigenciaHasta } = this.d
-    this.d = { estado: 'cierre_pendiente', referencia, privadaCierre: privadas.cierre, vigenciaHasta }
+    this.cambiar({ estado: 'cierre_pendiente', referencia, privadaCierre: privadas.cierre, vigenciaHasta })
     return this.reintentarCierre()
   }
 
-  async reintentarCierre() {
-    const pruebaCierre = await firmarCierre(this.d.privadaCierre, this.d.referencia)
+  async enviarCierre(referencia, privadaCierre) {
+    const pruebaCierre = await firmarCierre(privadaCierre, referencia)
     try {
-      const r = await this.red('close', { referencia: this.d.referencia, pruebaCierre })
-      if (r.estado === 'ok' || r.estado === 'not_available') {
-        this.d = { estado: 'sin_vinculo' }
-        return { enviado: true }
-      }
+      const r = await this.red('close', { referencia, pruebaCierre })
+      return r.estado === 'ok' || r.estado === 'not_available'
     } catch (error) {
       if (!(error instanceof ErrorDeRed)) throw error
+      return false
+    }
+  }
+
+  async reintentarCierre() {
+    if (await this.enviarCierre(this.d.referencia, this.d.privadaCierre)) {
+      this.cambiar({ estado: 'sin_vinculo' })
+      return { enviado: true }
     }
     // «Se enviará cuando tengas conexión. Hasta entonces, tu pareja lo ve como máximo hasta el {fecha}»
     return { enviado: false, hasta: this.d.vigenciaHasta }
+  }
+
+  /** Cierres de vínculos anteriores que aún no llegaron al relé (§5.2). */
+  async enviarCierresPendientes() {
+    const quedan = []
+    for (const c of this.d.cierresPendientes) if (!(await this.enviarCierre(c.referencia, c.privadaCierre))) quedan.push(c)
+    this.d.cierresPendientes = quedan
+  }
+
+  // --- Copia de seguridad (§7, D-10) ----------------------------------------
+
+  /** Crea una copia de sus datos. Con passkey. No lleva consentimientos ni nada del vínculo. */
+  async crearCopia({ codigo, ahora }) {
+    await this.desbloqueo.exigir()
+    const datos = { reglas: this.datos.reglas, preferencias: {} }
+    if (this.datos.franjaEdad !== undefined) datos.franjaEdad = this.datos.franjaEdad
+    return crearCopia({ papel: 'ella', datos, codigo, ahora })
+  }
+
+  /** Restaura sus datos en una app vacía. No comparte nada: para compartir, emparejamiento y consentimiento nuevos. */
+  async restaurarCopia(copia, codigo) {
+    if (this.d.estado !== 'sin_vinculo' || this.datos.reglas.length > 0) throw new Error('Solo se restaura en una app vacía')
+    const { papel, datos } = await abrirCopia(copia, codigo)
+    if (papel !== 'ella') throw new Error('Esta copia no es de la app de ella')
+    this.datos = { reglas: datos.reglas ?? [], compartidos: {}, franjaEdad: datos.franjaEdad }
   }
 }

@@ -13,7 +13,7 @@ Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTU
 | 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Probado el 03-12 en Android, iPhone y Mac ([resultados](./banco-dispositivos/resultados/README.md)); pendiente opcional con un segundo iPhone |
 | 2 | Núcleo del protocolo: emparejamiento, claves, sobre, vigencia, pruebas de posesión | Hecho el 04-12: 96 pruebas automáticas |
 | 3 | Relé simulado y recorrido completo | Hecho el 04-12: 121 pruebas automáticas en total |
-| 4 | Cierre, copia, estados y pruebas generativas | Pendiente |
+| 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12: 182 pruebas automáticas en total |
 | 5 | Entrega para la revisión | Pendiente |
 
 ## Ejecutar las pruebas
@@ -45,9 +45,17 @@ Sin red ni datos externos. Se ejecutan también en cada PR (`.github/workflows/p
 | CON-015 §8.1 Relé malicioso: inaccesible, respuestas perdidas, `not_available`, sobre repetido, cierre oculto | [`rele-simulado/modos-maliciosos.js`](./rele-simulado/modos-maliciosos.js) | PA-09, PA-29, PA-43, PA-44 |
 | §5.2 Emparejamiento a través del relé | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
-| §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-31, PA-44, PA-49 |
+| §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre, sesión de visualización (D-C, X-15) | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-30, PA-31, PA-44, PA-49 |
+| §7 Copia de seguridad: código de 128 bits, cabecera autenticada, solo datos propios (D-10, X-20) | [`protocolo/copia.js`](./protocolo/copia.js) | PA-06, PA-26, PA-32, PA-41, PA-42 |
+| §8 Passkey antes de cada acción sensible; dejar de compartir sin ella (D-15) | [`apps-simuladas/desbloqueo.js`](./apps-simuladas/desbloqueo.js) | PA-03, PA-20, PA-30 |
+| CON-007 §10.3 Máquina de estados del vínculo | [`protocolo/estados.js`](./protocolo/estados.js) | [`estados.test.js`](./pruebas/estados.test.js) y las generativas |
+| §5.2 Un emparejamiento nuevo cierra el vínculo anterior (D-10) | `completarVinculo` en las dos apps | PA-25, PA-47 |
+| CON-007 §10 Escenarios del modelo E | Las dos apps y el relé | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
+| CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
-**Pruebas de CON-015 que ya se ejecutan (30):** PA-01, PA-02, PA-04, PA-05, PA-07, PA-08, PA-09, PA-10, PA-11, PA-12, PA-13, PA-15, PA-17, PA-18, PA-21, PA-29, PA-31, PA-33, PA-34, PA-37, PA-38, PA-40, PA-43, PA-44, PA-45, PA-46, PA-48, PA-49, PA-50, PA-51, más la parte automática de PA-20. Quedan para la fase 4: PA-03, PA-06, PA-20 (entera), PA-25, PA-26, PA-30, PA-32, PA-41, PA-42, PA-47, M-01 a M-06 y las pruebas generativas.
+**Pruebas de CON-015 que ya se ejecutan:** las 40 automáticas del plan (todas salvo las de dispositivo, las de revisión, PA-22, PA-24 y la retirada PA-36), más M-01 a M-06 de la matriz de CON-007 y las pruebas generativas. PA-20 y PA-30 tienen además una parte en dispositivo (banco de dispositivos).
+
+**Las pruebas generativas detectan fallos de verdad:** al estropear a propósito la vigencia en la app de él, falla el invariante I1; al hacer que ignore el marcador de cierre, falla I5 en 6 de las 25 semillas (comprobado el 04-12).
 
 **Lo que el código ha concretado** (CON-030 lo describía sin fijarlo; se recoge en su §5):
 

@@ -10,14 +10,14 @@ import { AHORA, emparejarPorRele, mundo, mundoEmparejado, reglasSinteticas } fro
 
 for (const invita of ['ella', 'el']) {
   test(`recorrido: invita ${invita}; ella comparte; él ve la fase; ella cierra; él lo borra todo`, async () => {
-    const m = mundo()
+    const m = await mundo()
     const codigos = await emparejarPorRele(m, { invita })
     assert.equal(codigos.codigoElla, codigos.codigoEl)
     assert.equal(m.ella.d.estado, 'compartiendo')
     assert.equal(m.el.d.estado, 'sin_datos')
     assert.equal(m.rele.ranuras.size, 0, 'la ranura se borra al crear el buzón')
 
-    m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true } })
+    await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true } })
     assert.deepEqual(await m.ella.abrir(AHORA), { enviado: true, numero: 1 })
     const vista = await m.el.abrir(AHORA)
     assert.equal(vista.vista, 'mostrando')
@@ -28,7 +28,7 @@ for (const invita of ['ella', 'el']) {
     assert.equal(m.ella.datos.reglas.length, 4, 'ella conserva sus datos')
 
     assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo')
-    assert.deepEqual(m.el.d, { estado: 'sin_vinculo' }, 'él no conserva nada de ella ni del vínculo')
+    assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] }, 'él no conserva nada de ella ni del vínculo')
   })
 }
 
@@ -47,9 +47,9 @@ test('recorrido: él cierra; ella lo ve al abrir y conserva sus datos', async ()
   await m.ella.abrir(AHORA)
   await m.el.abrir(AHORA)
   assert.deepEqual(await m.el.cerrar(), { enviado: true })
-  assert.deepEqual(m.el.d, { estado: 'sin_vinculo' })
+  assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] })
 
   assert.deepEqual(await m.ella.abrir(AHORA), { enviado: false, cerrado: true })
-  assert.deepEqual(m.ella.d, { estado: 'sin_vinculo' }, 'ella pierde las claves del vínculo')
+  assert.deepEqual(m.ella.d, { estado: 'sin_vinculo', cierresPendientes: [] }, 'ella pierde las claves del vínculo')
   assert.equal(m.ella.datos.reglas.length, 4, 'y conserva sus datos')
 })

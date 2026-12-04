@@ -269,7 +269,7 @@ sequenceDiagram
 
 ### 5.5. Concreción en el prototipo (04-12-2026)
 
-El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 y 3) implementa los apartados 5.1 a 5.4, 6 y 10 y fija lo que aquí quedaba abierto. Mientras no exista el esquema formal (§14), el código de `prototipo/protocolo/` es la referencia del detalle:
+El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) implementa los apartados 5 a 8 y 10 y fija lo que aquí quedaba abierto. Mientras no exista el esquema formal (§14), el código de `prototipo/protocolo/` es la referencia del detalle:
 
 * **Sobre:** 8 293 bytes: versión (1), número (8), nonce (12), contenido cifrado (8 192 + 16 de autenticación) y firma (64). Los 8 192 bytes de contenido son provisionales.
 * **Numeración:** los sobres se numeran desde 1. La clave del sobre 0 sale del emparejamiento y la del sobre n, de la del n−1. La app de él no avanza la cadena más de 10 000 pasos de una vez.
@@ -281,6 +281,10 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 y 3) impleme
 * **Primer contacto de él:** antes de ver el buzón por primera vez, un `not_available` no borra nada en la app de él: todavía no hay datos de ella que proteger.
 * **Estado neutro:** tras caducar la vigencia, la app de él sigue en neutro hasta que acepta un sobre nuevo.
 * **Respuestas del relé:** todas miden 12 288 caracteres, con un sobre en base64url y relleno.
+* **Copia:** cabecera de 47 bytes («CONSONA-COPIA», versión, papel, sal de 16 bytes, iteraciones y nonce), autenticada como datos asociados; 256 KiB como máximo; solo se aceptan entre 100 000 y 10 millones de iteraciones, para que una copia manipulada no bloquee la app. El código de recuperación va en base32 de Crockford, 26 caracteres en grupos de 4, y admite las confusiones habituales (O por 0, I y L por 1). Se restaura solo en una app sin datos.
+* **Vínculo anterior:** al completar un emparejamiento nuevo, la app guarda el cierre del vínculo anterior en una lista de cierres pendientes y lo reintenta en cada apertura hasta que el relé lo acepta.
+* **Sesión de visualización (D-C):** 5 minutos, provisional. La vista de los datos de ella se cierra sola y, para volver a verla, hay que desbloquear; al desbloquear se consulta el buzón.
+* **Passkey:** la piden confirmar el código, cambiar lo que se comparte, registrar o borrar una regla, crear una copia y, en la app de él, cerrar el vínculo y desbloquear la vista. Dejar de compartir no la pide (D-15).
 
 ## 6. Flujos
 

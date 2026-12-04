@@ -1,0 +1,165 @@
+/**
+ * Pruebas generativas (CON-015 §8.1): secuencias al azar, con semilla fija para
+ * poder repetirlas, de aperturas de las dos apps, días que pasan, cambios de lo
+ * que ella comparte, cierres, relojes atrasados, nuevos emparejamientos y un
+ * relé que se porta mal de todas las formas que sabe.
+ *
+ * Tras cada paso se comprueban los invariantes:
+ *   I1. Si él muestra datos, el sobre del que salen sigue vigente.
+ *   I2. Dentro de un mismo vínculo, el número del último sobre aceptado por él nunca baja.
+ *   I3. Si él muestra datos, son exactamente los alcances que ella compartía al emitir ese sobre.
+ *   I4. En cierre pendiente, ella solo conserva la referencia, la clave de cierre y la fecha de vigencia.
+ *   I5. Si ella ha cerrado y el relé se porta bien, en cuanto él abre la app no muestra nada de ella.
+ *   I6. Ninguna transición de estado prohibida (las apps lanzarían un error).
+ *
+ * Si una semilla falla, el mensaje dice cuál y en qué paso, para reproducirlo.
+ */
+
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+import { emparejarPorRele, mundoEmparejado, reglasSinteticas } from './ayudas-rele.js'
+import { MS_DIA } from './ayudas.js'
+
+const SEMILLAS = Array.from({ length: 25 }, (_, i) => 1000 + i)
+const PASOS = 60
+const ALCANCES = ['fase', 'cuentaAtras', 'calendario']
+
+/** Cuántas veces se comprobó cada cosa, para no dar por buena una prueba que no ha probado nada. */
+const cobertura = { mostrando: 0, neutro: 0, i5: 0, cierresElla: 0, cierresEl: 0, emparejamientos: 0, relojAtrasado: 0, rechazados: 0 }
+
+/** Generador pseudoaleatorio determinista (mulberry32). */
+function generador(semilla) {
+  let a = semilla >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function apagarModos(malicioso) {
+  Object.assign(malicioso.modos, { inaccesible: false, noDisponible: false, repetirSobre: false, ocultarCierre: false })
+  malicioso.modos.perderRespuestas.clear()
+}
+
+function modosApagados(malicioso) {
+  const m = malicioso.modos
+  return !m.inaccesible && !m.noDisponible && !m.repetirSobre && !m.ocultarCierre && m.perderRespuestas.size === 0
+}
+
+async function ejecutar(semilla) {
+  const azar = generador(semilla)
+  const elegir = (lista) => lista[Math.floor(azar() * lista.length)]
+  const m = await mundoEmparejado()
+  const traza = []
+
+  // Lo que ella compartía al emitir cada número de sobre, por vínculo
+  let emitidos = new Map()
+  let referenciaEl = m.el.d.referencia
+  let ultimoNumeroVisto = 0
+  let ellaCerro = false
+
+  const compartidosActuales = () => ALCANCES.filter((a) => m.ella.datos.compartidos[a]).sort()
+
+  const operaciones = [
+    ['ella abre', 6, async () => {
+      const antes = m.ella.d.emisor?.numero
+      const r = await m.ella.abrir(m.reloj.ahora)
+      if (m.ella.d.emisor && m.ella.d.emisor.numero !== antes) emitidos.set(m.ella.d.emisor.numero, compartidosActuales())
+      if (r?.enviado && m.ella.d.estado === 'sin_vinculo') ellaCerro = true // se envió un cierre pendiente
+    }],
+    ['él abre', 6, () => m.el.abrir(m.reloj.ahora)],
+    ['pasan días', 4, () => m.reloj.avanzar(Math.floor(azar() * 9))],
+    ['ella cambia lo que comparte', 2, () => m.ella.compartir({ compartidos: Object.fromEntries(ALCANCES.filter(() => azar() < 0.5).map((a) => [a, true])) })],
+    ['el relé cambia de modo', 3, () => {
+      const modo = elegir(['inaccesible', 'perderPut', 'perderGet', 'perderClose', 'repetirSobre', 'ocultarCierre', 'noDisponible', 'honesto', 'honesto'])
+      if (modo === 'honesto') return apagarModos(m.malicioso)
+      if (modo.startsWith('perder')) return m.malicioso.modos.perderRespuestas.add({ perderPut: 'put_envelope', perderGet: 'get_envelope', perderClose: 'close' }[modo])
+      m.malicioso.modos[modo] = !m.malicioso.modos[modo]
+    }],
+    ['ella deja de compartir', 0.4, async () => {
+      const r = await m.ella.dejarDeCompartir()
+      if (r?.enviado) ellaCerro = true
+      if (r) cobertura.cierresElla += 1
+    }],
+    ['él cierra', 0.3, async () => {
+      if (await m.el.cerrar()) cobertura.cierresEl += 1
+    }],
+    ['el reloj se atrasa', 0.5, () => {
+      m.reloj.ahora -= (1 + Math.floor(azar() * 3)) * MS_DIA
+      cobertura.relojAtrasado += 1
+    }],
+    ['nuevo emparejamiento', 0.4, async () => {
+      if (m.ella.d.estado !== 'sin_vinculo' || m.el.d.estado !== 'sin_vinculo') return
+      apagarModos(m.malicioso)
+      await emparejarPorRele(m)
+      await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
+      emitidos = new Map()
+      ellaCerro = false
+      cobertura.emparejamientos += 1
+    }],
+  ]
+  const pesoTotal = operaciones.reduce((s, [, p]) => s + p, 0)
+  const sortear = () => {
+    let r = azar() * pesoTotal
+    for (const op of operaciones) if ((r -= op[1]) < 0) return op
+    return operaciones[0]
+  }
+
+  for (let paso = 0; paso < PASOS; paso++) {
+    const [nombre, , accion] = sortear()
+    traza.push(nombre)
+    const donde = `semilla ${semilla}, paso ${paso} (${nombre}); traza: ${traza.slice(-6).join(' → ')}`
+    try {
+      await accion()
+    } catch (error) {
+      assert.fail(`Error inesperado en ${donde}: ${error.message}`) // I6 y cualquier fallo
+    }
+
+    // Vínculo de él: si cambia, se reinicia la cuenta de I2
+    if (m.el.d.referencia !== referenciaEl) {
+      referenciaEl = m.el.d.referencia
+      ultimoNumeroVisto = 0
+    }
+    const lector = m.el.d.lector
+    const vista = m.el.vista(m.reloj.ahora)
+
+    if (vista.vista === 'neutro') cobertura.neutro += 1
+    if (nombre === 'él abre' && m.el.d.ultimoMotivo && m.el.d.ultimoMotivo !== 'aceptado') cobertura.rechazados += 1
+    if (vista.vista === 'mostrando') {
+      cobertura.mostrando += 1
+      assert.ok(Date.parse(m.el.d.lector.contenido.vigencia) > m.reloj.ahora, `I1 en ${donde}`)
+      const esperados = emitidos.get(m.el.d.lector.ultimoNumero)
+      assert.deepEqual(Object.keys(vista.alcances).sort(), esperados, `I3 en ${donde}`)
+    }
+    if (lector) {
+      assert.ok(lector.ultimoNumero >= ultimoNumeroVisto, `I2 en ${donde}`)
+      ultimoNumeroVisto = lector.ultimoNumero
+    }
+    if (m.ella.d.estado === 'cierre_pendiente') {
+      assert.deepEqual(Object.keys(m.ella.d).sort(), ['cierresPendientes', 'estado', 'privadaCierre', 'referencia', 'vigenciaHasta'], `I4 en ${donde}`)
+    }
+    if (ellaCerro && nombre === 'él abre' && modosApagados(m.malicioso)) {
+      cobertura.i5 += 1
+      assert.notEqual(vista.vista, 'mostrando', `I5 en ${donde}`)
+    }
+  }
+}
+
+for (const semilla of SEMILLAS) {
+  test(`generativa: semilla ${semilla}, ${PASOS} pasos, invariantes I1 a I6`, () => ejecutar(semilla))
+}
+
+test('generativa: las secuencias cubren de verdad cada caso', (t) => {
+  t.diagnostic(`cobertura: ${JSON.stringify(cobertura)}`)
+  assert.ok(cobertura.mostrando >= 250, 'él muestra datos a menudo (I1, I3)')
+  assert.ok(cobertura.neutro >= 30, 'y a veces pasa a neutro')
+  assert.ok(cobertura.rechazados >= 10, 'y descarta sobres antiguos, caducados o repetidos')
+  assert.ok(cobertura.i5 >= 3, 'I5 se comprueba alguna vez')
+  assert.ok(cobertura.cierresElla >= 3 && cobertura.cierresEl >= 1, 'hay cierres de los dos')
+  assert.ok(cobertura.emparejamientos >= 1, 'y algún emparejamiento nuevo')
+  assert.ok(cobertura.relojAtrasado >= 5, 'y relojes atrasados')
+})

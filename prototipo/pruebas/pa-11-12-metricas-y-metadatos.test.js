@@ -12,14 +12,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { AHORA, emparejarPorRele, mundo, reglasSinteticas } from './ayudas-rele.js'
-import { AppEl } from '../apps-simuladas/app-el.js'
-import { AppElla } from '../apps-simuladas/app-ella.js'
+import { AHORA, emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
 
 test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y el día de actividad', async () => {
-  const m = mundo()
+  const m = await mundo()
   await emparejarPorRele(m)
-  m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
+  await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
   for (let d = 0; d < 7; d++) {
     await m.ella.abrir(m.reloj.ahora)
     await m.el.abrir(m.reloj.ahora)
@@ -34,9 +32,9 @@ test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y e
 })
 
 test('PA-11: los totales semanales no llevan referencias ni cierres; los cierres solo van en el total', async () => {
-  const m = mundo()
+  const m = await mundo()
   await emparejarPorRele(m)
-  m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
+  await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
   await m.ella.abrir(AHORA)
   await m.el.abrir(AHORA)
   await m.ella.dejarDeCompartir()
@@ -52,10 +50,10 @@ test('PA-11: los totales semanales no llevan referencias ni cierres; los cierres
 })
 
 test('PA-12: con 9 buzones no hay cifras; con 10, sí', async () => {
-  const m = mundo()
+  const m = await mundo()
   for (let i = 0; i < 10; i++) {
     if (i === 9) assert.equal(m.rele.consultarMetricas(), null, 'con 9 buzones, nada')
-    await emparejarPorRele({ ella: new AppElla({ red: m.red }), el: new AppEl({ red: m.red }) })
+    await emparejarPorRele({ ella: await nuevaAppElla(m.red), el: await nuevaAppEl(m.red) })
   }
   const metricas = m.rele.consultarMetricas()
   assert.ok(metricas)
