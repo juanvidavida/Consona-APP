@@ -26,7 +26,14 @@
   | Después de RC-05 a RC-14 | 98,7 % | 89,0 % | 99,0 % |
 
   Las líneas sin cubrir se han revisado una a una. Desde ahora, GitHub Actions falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones (`npm run test:cobertura`).
-* **Análisis estático con CodeQL** (consultas `security-extended`) sobre el JavaScript y los flujos de GitHub Actions, en cada PR y cada lunes (`.github/workflows/codeql.yml`). Sus resultados se ven en la pestaña *Security* del repositorio. El 04-12 no había alertas en el código del protocolo ni de las apps simuladas. La del servidor local del banco de dispositivos (carrera entre comprobar y leer un archivo) se corrigió con el laboratorio. Quedan 7 en dos maquetas de diseño en HTML, fuera del prototipo: `docs/review/jua-16/BOCETO.html`, que pertenece al paquete congelado de JUA-16, y `docs/product/mapa-de-pantallas.html`.
+* **Análisis estático con CodeQL** (consultas `security-extended`) sobre el JavaScript y los flujos de GitHub Actions, en cada PR y cada lunes (`.github/workflows/codeql.yml`). Sus resultados se ven en la pestaña *Security* del repositorio. El 04-12 no había alertas en el código del protocolo ni de las apps simuladas. La del servidor local del banco de dispositivos (carrera entre comprobar y leer un archivo) se corrigió con el laboratorio. Había otras 7 en dos maquetas de diseño en HTML, fuera del prototipo: `docs/review/jua-16/BOCETO.html`, que pertenece al paquete congelado de JUA-16, y `docs/product/mapa-de-pantallas.html`.
+
+  Son exportaciones de Claude Design, con un empaquetador que desempaqueta la maqueta en el navegador. Sus alertas corresponden a su uso previsto:
+  * Lo que se envía a otra ventana es el texto de la propia maqueta, ya público.
+  * El destino solo queda abierto cuando el archivo se abre desde el disco, donde el navegador no da un origen con el que restringirlo.
+  * El HTML que se interpreta sale del propio archivo.
+
+  Corregirlas impediría ver la maqueta abierta en local. Por eso, desde el 04-12, las exportaciones de diseño (`docs/product/*.html` y `docs/review/**`) se excluyen del análisis (`.github/codeql/codeql-config.yml`), y esas alertas se cerraron en GitHub como «no se corregirá», con esta explicación.
 
 ## 2. Hallazgos corregidos
 

@@ -181,7 +181,7 @@ npm run test:cobertura     # las mismas, con cobertura mínima
 
 ## Pruebas, límites y supuestos
 
-**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 205 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,7 % de líneas y 89,2 % de ramas) y CodeQL analiza el código en cada cambio: el 04-12 no tiene alertas en el código del protocolo; las 7 que quedan están en dos maquetas de diseño en HTML, fuera del prototipo.
+**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 205 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,7 % de líneas y 89,2 % de ramas) y CodeQL analiza el código en cada cambio: el 04-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
 
 | Conjunto | Qué cubre | Estado (04-12) |
 | --- | --- | --- |
