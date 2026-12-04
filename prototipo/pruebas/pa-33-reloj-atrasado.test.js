@@ -1,0 +1,55 @@
+/**
+ * PA-33 (AM-40, H-03) y PA-29 (AM-35, D-11), la parte sin relé.
+ *
+ * PA-33: él atrasa el reloj del móvil por debajo de la fecha más alta vista.
+ * Resultado exigido: la app da la vigencia por cumplida.
+ *
+ * PA-29: sin poder consultar el buzón, al llegar la fecha de vigencia del
+ * último sobre la app pasa al estado neutro y borra el resultado; antes, lo
+ * muestra.
+ */
+
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+import { aceptarSobre, vistaActual } from '../protocolo/lector.js'
+import { VIGENCIA_DIAS } from '../protocolo/vigencia.js'
+import { AHORA, ALCANCES_MINIMOS, MS_DIA, vinculo } from './ayudas.js'
+
+async function aceptado() {
+  const v = await vinculo()
+  const { sobre } = await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })
+  const r = await aceptarSobre(v.lector, sobre, { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA })
+  assert.equal(r.aceptado, true)
+  return r.estado
+}
+
+test('PA-29: se muestra mientras está vigente y pasa a neutro al cumplirse, sin red', async () => {
+  let estado = await aceptado()
+  const casiAlFinal = vistaActual(estado, AHORA + VIGENCIA_DIAS * MS_DIA - 1)
+  assert.equal(casiAlFinal.vista, 'mostrando')
+  estado = casiAlFinal.estado
+
+  const cumplida = vistaActual(estado, AHORA + VIGENCIA_DIAS * MS_DIA)
+  assert.equal(cumplida.vista, 'neutro')
+  assert.equal(cumplida.alcances, null)
+  assert.equal(cumplida.estado.contenido, null, 'el resultado se borra')
+})
+
+test('PA-33: atrasar el reloj por debajo de la fecha más alta vista da la vigencia por cumplida', async () => {
+  let estado = await aceptado()
+  estado = vistaActual(estado, AHORA + 10 * MS_DIA).estado // la app ha visto el día 10
+  const atrasado = vistaActual(estado, AHORA + 2 * MS_DIA)
+  assert.equal(atrasado.vista, 'neutro')
+  assert.equal(atrasado.estado.contenido, null)
+})
+
+test('PA-33: un sobre recibido con el reloj atrasado tampoco se acepta', async () => {
+  const v = await vinculo()
+  const primero = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre
+  const segundo = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre
+  const opciones = { referencia: v.referencia, publicaFirma: v.publicaFirma }
+  const r1 = await aceptarSobre(v.lector, primero, { ...opciones, ahoraMs: AHORA + 5 * MS_DIA })
+  const r2 = await aceptarSobre(r1.estado, segundo, { ...opciones, ahoraMs: AHORA + 1 * MS_DIA })
+  assert.deepEqual([r2.aceptado, r2.motivo], [false, 'reloj-atrasado'])
+})
