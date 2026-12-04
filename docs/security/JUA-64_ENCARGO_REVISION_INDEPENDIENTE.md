@@ -4,7 +4,7 @@
 
 ## Qué se pide
 
-Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 199 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
+Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 205 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
 
 **Copia con versión:** este texto es el mismo que el del paquete que se comparte con la persona revisora. Esta copia queda fijada en cada commit del repositorio, para que el informe pueda citar exactamente la versión que se revisó.
 
@@ -162,7 +162,7 @@ Todos están en el repositorio público del proyecto. En esta copia, los enlaces
 | 9 | [EIPD](./CON-013_EIPD.md) | Contexto. Apartado 4: riesgos, en especial RD-03 (acceso de terceros) y RD-04 (retirada). |
 | 10 | [Revisión arquitectónica JUA-42](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) | Opcional. Por qué se eligió este diseño (modelo E): §4.4 (cifrado) y §4.5 (lo que ve el servidor). |
 | 11 | [ADR-003: relé cifrado](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md) | Opcional. La excepción que permite el relé y sus salvaguardas (§4). |
-| 12 | [Prototipo técnico](../../prototipo/README.md) | Su README es la guía: orden de lectura del código, cómo ejecutar las pruebas, dónde está cada una de las 51 PA y lo que el prototipo no hace. |
+| 12 | [Prototipo técnico](../../prototipo/README.md) | Su README es la guía: orden de lectura del código, cómo ejecutar las pruebas y el laboratorio, dónde está cada una de las 51 PA y lo que el prototipo no hace. |
 | 13 | [Resultados en dispositivos](../../prototipo/banco-dispositivos/resultados/README.md) | PRF, passkeys, protección contra código ajeno y almacenamiento, en un Android, un iPhone y un Mac. |
 
 Con los documentos 1 y 2 basta para empezar; el 4 dice lo que ya se encontró en el código y el 12 lleva al código.
@@ -173,13 +173,15 @@ Con los documentos 1 y 2 basta para empezar; el 4 dice lo que ya se encontró en
 git clone https://github.com/juanvidavida/Consona-APP.git
 cd Consona-APP
 npm ci
-npm run test:protocolo     # 199 pruebas, unos segundos
+npm run test:protocolo     # 205 pruebas, unos segundos
 npm run test:cobertura     # las mismas, con cobertura mínima
 ```
 
+**Para verlo funcionar** (opcional; solo hace falta Node 24 o posterior, sin instalar nada más): descargar el proyecto con `git clone` o con **Code → Download ZIP** en GitHub, ejecutar `node prototipo/laboratorio/servir.mjs` en su carpeta y abrir http://localhost:4310 en un navegador reciente. Es el laboratorio del protocolo: una página que hace funcionar el mismo código del prototipo y muestra lado a lado la app de ella, el relé y la app de él: qué guarda cada uno, qué ve cada persona y por qué la app de él acepta o descarta cada sobre. Se pueden provocar casos (cortar la red, atrasar el reloj de él, un relé que repite sobres u oculta un cierre) o ejecutar uno de sus cinco guiones. Datos sintéticos; no guarda nada y solo funciona en el propio ordenador.
+
 ## Pruebas, límites y supuestos
 
-**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 199 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,7 % de líneas y 89,0 % de ramas) y CodeQL analiza el código en cada cambio, sin alertas el 04-12.
+**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 205 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,7 % de líneas y 89,2 % de ramas) y CodeQL analiza el código en cada cambio, sin alertas el 04-12.
 
 | Conjunto | Qué cubre | Estado (04-12) |
 | --- | --- | --- |

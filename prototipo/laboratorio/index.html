@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consona · laboratorio del protocolo</title>
+    <link rel="stylesheet" href="./estilo.css" />
+    <script type="module" src="./lab.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div>
+        <h1>Laboratorio del protocolo</h1>
+        <p class="subtitulo">
+          Dos apps, una para cada persona, y un relé que no puede leer nada. Todo lo que pasa aquí lo hace el mismo código que las pruebas del
+          prototipo, con datos sintéticos de 2001 y una passkey sintética.
+        </p>
+      </div>
+      <div class="relojes" id="relojes" aria-live="polite"></div>
+    </header>
+
+    <section class="guiones" aria-labelledby="titulo-guiones">
+      <h2 id="titulo-guiones">Guiones</h2>
+      <p class="ayuda">Cada guion empieza de cero y muestra un caso de principio a fin.</p>
+      <div id="lista-guiones" class="lista-guiones"></div>
+    </section>
+
+    <main class="tablero">
+      <section class="panel panel-ella" aria-labelledby="titulo-ella">
+        <h2 id="titulo-ella">App de ella</h2>
+        <div id="ella"></div>
+        <div class="acciones" id="acciones-ella"></div>
+      </section>
+
+      <section class="panel panel-rele" aria-labelledby="titulo-rele">
+        <h2 id="titulo-rele">Relé</h2>
+        <div id="rele"></div>
+        <div class="acciones" id="acciones-rele"></div>
+      </section>
+
+      <section class="panel panel-el" aria-labelledby="titulo-el">
+        <h2 id="titulo-el">App de él</h2>
+        <div id="el"></div>
+        <div class="acciones" id="acciones-el"></div>
+      </section>
+    </main>
+
+    <section class="tiempo" aria-labelledby="titulo-tiempo">
+      <h2 id="titulo-tiempo">Tiempo</h2>
+      <div class="acciones fila" id="acciones-tiempo"></div>
+    </section>
+
+    <section class="registro-seccion" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Qué ha pasado</h2>
+      <ol id="registro" class="registro" aria-live="polite"></ol>
+    </section>
+  </body>
+</html>
