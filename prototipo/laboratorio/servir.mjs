@@ -12,7 +12,7 @@
  */
 
 import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { dirname, extname, join, normalize, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -40,9 +40,10 @@ async function atender(peticion, respuesta) {
     }
     const archivo = normalize(join(RAIZ, ruta.endsWith('/') ? `${ruta}index.html` : ruta))
     if (!PERMITIDAS.some((p) => archivo.startsWith(p)) || !TIPOS[extname(archivo)]) throw new Error('fuera')
-    await stat(archivo)
+    // Se lee directamente, sin comprobar antes si existe: así no hay carrera entre comprobar y leer
+    const contenido = await readFile(archivo)
     respuesta.writeHead(200, { ...CABECERAS, 'Content-Type': TIPOS[extname(archivo)] })
-    respuesta.end(await readFile(archivo))
+    respuesta.end(contenido)
   } catch {
     respuesta.writeHead(404, CABECERAS)
     respuesta.end('No encontrado')

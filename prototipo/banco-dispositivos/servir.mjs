@@ -14,7 +14,7 @@
  */
 
 import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { dirname, extname, join, normalize, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -36,9 +36,10 @@ function servir(rol, puerto) {
       const ruta = decodeURIComponent(new URL(peticion.url, 'http://localhost').pathname)
       const archivo = normalize(join(raiz, ruta.endsWith('/') ? `${ruta}index.html` : ruta))
       if (!archivo.startsWith(raiz + sep) || !TIPOS[extname(archivo)]) throw new Error('fuera')
-      await stat(archivo)
+      // Se lee directamente, sin comprobar antes si existe: así no hay carrera entre comprobar y leer
+      const contenido = await readFile(archivo)
       respuesta.writeHead(200, { ...CABECERAS, 'Content-Type': TIPOS[extname(archivo)] })
-      respuesta.end(await readFile(archivo))
+      respuesta.end(contenido)
     } catch {
       respuesta.writeHead(404, CABECERAS)
       respuesta.end('No encontrado')
