@@ -269,13 +269,18 @@ sequenceDiagram
 
 ### 5.5. Concreción en el prototipo (04-12-2026)
 
-El [prototipo técnico](../../prototipo/README.md) (JUA-65, fase 2) implementa los apartados 5.1 a 5.4 y fija lo que aquí quedaba abierto. Mientras no exista el esquema formal (§14), el código de `prototipo/protocolo/` es la referencia del detalle:
+El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 y 3) implementa los apartados 5.1 a 5.4, 6 y 10 y fija lo que aquí quedaba abierto. Mientras no exista el esquema formal (§14), el código de `prototipo/protocolo/` es la referencia del detalle:
 
 * **Sobre:** 8 293 bytes: versión (1), número (8), nonce (12), contenido cifrado (8 192 + 16 de autenticación) y firma (64). Los 8 192 bytes de contenido son provisionales.
 * **Numeración:** los sobres se numeran desde 1. La clave del sobre 0 sale del emparejamiento y la del sobre n, de la del n−1. La app de él no avanza la cadena más de 10 000 pasos de una vez.
 * **Registro del emparejamiento:** etiqueta, ranura (16 bytes), nonce de B (32 bytes) y las claves públicas de A y de B, cada una con su versión y su papel. El código de 6 cifras sale del hash del registro, no del secreto compartido, para que las dos apps puedan mostrarlo antes de la prueba de posesión. Su seguridad descansa en el compromiso previo.
 * **`write_proof`** firma el hash del sobre, no el sobre entero.
 * **Contenido:** se rechaza cualquier campo o alcance que no esté previsto, aunque llegue cifrado y firmado (CON-007 §10.1).
+* **Creación del buzón:** al terminar el emparejamiento, la app de ella pide `crear_buzon` con los verificadores: su clave pública de escritura, el hash del secreto de lectura y las claves públicas de cierre de los dos. El relé borra la ranura en ese momento. Ella deriva el secreto de lectura solo para calcular ese hash y no lo guarda.
+* **Cierre visto por ella (corrige un hueco de §6.4):** cuando él cierra, la app de ella no consulta el buzón, solo escribe. Si el buzón está cerrado y la `write_proof` es válida, el relé responde «cerrado» al `put_envelope`; si no existe, `not_available`. En los dos casos, la app de ella pierde las claves del vínculo y conserva sus datos. Solo quien tiene la clave de escritura de ella se entera del cierre.
+* **Primer contacto de él:** antes de ver el buzón por primera vez, un `not_available` no borra nada en la app de él: todavía no hay datos de ella que proteger.
+* **Estado neutro:** tras caducar la vigencia, la app de él sigue en neutro hasta que acepta un sobre nuevo.
+* **Respuestas del relé:** todas miden 12 288 caracteres, con un sobre en base64url y relleno.
 
 ## 6. Flujos
 

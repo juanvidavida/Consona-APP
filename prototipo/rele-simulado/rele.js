@@ -1,0 +1,232 @@
+/**
+ * Relé simulado de Consona (CON-030 §10). Nunca se despliega: vive en memoria,
+ * para las pruebas.
+ *
+ * Hace lo que el relé real debe hacer, y nada más:
+ * - una sola entrada, `atender(texto)`, con el esquema cerrado de esquema.js;
+ * - ranuras de emparejamiento que caducan a los 10 minutos y se borran al terminar;
+ * - un buzón por pareja, con referencia fija (D-13), que guarda solo el último
+ *   sobre, el número del último aceptado y los verificadores de las pruebas de
+ *   posesión, fijados al crear el buzón (D-10);
+ * - marcador de cierre durante 30 días; borrado tras 90 días sin actividad;
+ * - del uso, solo el día de la última actividad de cada buzón, sobrescrito (D-06),
+ *   y totales sin referencias (§10.4): por semana, salvo cierres y borrados por
+ *   inactividad, que solo se cuentan en total. No se consultan con menos de 10 buzones.
+ * - respuestas de tamaño fijo y errores genéricos que no dicen si un buzón existe.
+ *
+ * No recibe ni guarda IP, cabeceras ni horas por buzón. El reloj se inyecta.
+ *
+ * Pruebas: PA-04, PA-09, PA-11, PA-12, PA-13, PA-37, PA-51 y las del recorrido completo.
+ *
+ * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
+ */
+
+import { aBase64url, aleatorios } from '../protocolo/codificacion.js'
+import { verificarCierre, verificarEscritura, verificarLectura } from '../protocolo/pruebas-posesion.js'
+import { respuesta, validarPeticion } from './esquema.js'
+
+export const PLAZOS = Object.freeze({
+  ranuraMs: 10 * 60 * 1000,
+  marcadorCierreDias: 30,
+  inactividadDias: 90,
+  umbralMetricas: 10,
+})
+
+const MS_DIA = 86_400_000
+const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
+
+/** Semana ISO 8601 de un instante, como «2001-W09». */
+export function semanaIso(ms) {
+  const d = new Date(Math.floor(ms / MS_DIA) * MS_DIA)
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)) // el jueves de esa semana
+  const inicioAno = Date.UTC(d.getUTCFullYear(), 0, 1)
+  const semana = Math.ceil(((d - inicioAno) / MS_DIA + 1) / 7)
+  return `${d.getUTCFullYear()}-W${String(semana).padStart(2, '0')}`
+}
+
+const ERROR = { estado: 'error' }
+const NO_DISPONIBLE = { estado: 'not_available' }
+
+export class Rele {
+  /** @param {{ reloj: () => number }} opciones el reloj, en milisegundos, inyectado */
+  constructor({ reloj }) {
+    this.reloj = reloj
+    this.ranuras = new Map() // clave: ranura en base64url
+    this.buzones = new Map() // clave: referencia en base64url
+    this.semanales = new Map() // clave: semana ISO → contadores
+    this.totales = { cierres: 0, borradosInactividad: 0 }
+  }
+
+  /** La única entrada: texto JSON de la petición → texto JSON de tamaño fijo. */
+  async atender(texto) {
+    this.mantenimiento()
+    const p = validarPeticion(texto)
+    if (!p) return respuesta(ERROR)
+    try {
+      return respuesta(await this[`op_${p.op}`](p.campos))
+    } catch {
+      return respuesta(ERROR)
+    }
+  }
+
+  // --- Emparejamiento -------------------------------------------------------
+
+  ranuraViva(ranura) {
+    const r = this.ranuras.get(aBase64url(ranura))
+    return r && this.reloj() - r.creadaMs < PLAZOS.ranuraMs ? r : null
+  }
+
+  op_pair_open() {
+    const ranura = aleatorios(16)
+    this.ranuras.set(aBase64url(ranura), { creadaMs: this.reloj(), compromiso: null, publicasA: null, publicasB: null, nonce: null, pruebas: {} })
+    return { estado: 'ok', ranura }
+  }
+
+  op_pair_commit({ ranura, compromiso }) {
+    const r = this.ranuraViva(ranura)
+    if (!r || r.compromiso) return ERROR
+    r.compromiso = compromiso
+    return { estado: 'ok' }
+  }
+
+  op_pair_key({ ranura, publicas }) {
+    const r = this.ranuraViva(ranura)
+    if (!r || !r.compromiso || r.publicasA) return ERROR
+    r.publicasA = publicas
+    return { estado: 'ok' }
+  }
+
+  op_pair_reveal({ ranura, publicas, nonce }) {
+    const r = this.ranuraViva(ranura)
+    if (!r || !r.publicasA || r.publicasB) return ERROR
+    r.publicasB = publicas
+    r.nonce = nonce
+    return { estado: 'ok' }
+  }
+
+  op_pair_poll({ ranura }) {
+    const r = this.ranuraViva(ranura)
+    if (!r) return ERROR
+    const salida = { estado: 'ok' }
+    for (const campo of ['compromiso', 'publicasA', 'publicasB', 'nonce']) if (r[campo]) salida[campo] = r[campo]
+    for (const papel of ['ella', 'el']) if (r.pruebas[papel]) salida[`prueba_${papel}`] = r.pruebas[papel]
+    return salida
+  }
+
+  op_pair_confirm({ ranura, papel, prueba }) {
+    const r = this.ranuraViva(ranura)
+    if (!r || !r.publicasB || r.pruebas[papel]) return ERROR
+    r.pruebas[papel] = prueba
+    return { estado: 'ok' }
+  }
+
+  /** Lo pide la app de ella al terminar el emparejamiento. Borra la ranura. */
+  op_crear_buzon({ ranura, referencia, publicaEscritura, hashLectura, cierreElla, cierreEl }) {
+    const r = this.ranuraViva(ranura)
+    if (!r || !r.pruebas.ella || !r.pruebas.el) return ERROR
+    const clave = aBase64url(referencia)
+    if (this.buzones.has(clave)) return ERROR
+    this.buzones.set(clave, {
+      publicaEscritura,
+      hashLectura,
+      cierres: [cierreElla, cierreEl],
+      ultimoNumero: 0,
+      sobre: null,
+      cerradoMs: null,
+      diaActividad: dia(this.reloj()),
+    })
+    this.ranuras.delete(aBase64url(ranura))
+    this.contar('emparejamientos')
+    return { estado: 'ok' }
+  }
+
+  // --- Buzón ----------------------------------------------------------------
+
+  async op_put_envelope({ referencia, numero, sobre, pruebaEscritura }) {
+    const b = this.buzones.get(aBase64url(referencia))
+    if (!b) return NO_DISPONIBLE
+    if (!(await verificarEscritura(b.publicaEscritura, pruebaEscritura, { referencia, numero, sobre }))) return ERROR
+    // Solo quien tiene la clave de escritura de ella se entera del cierre (CON-030 §6.4)
+    if (b.cerradoMs !== null) return { estado: 'cerrado' }
+    if (numero <= b.ultimoNumero) return ERROR
+    b.sobre = sobre
+    b.ultimoNumero = numero
+    b.diaActividad = dia(this.reloj())
+    this.contar('sobresEnviados')
+    return { estado: 'ok' }
+  }
+
+  async op_get_envelope({ referencia, lectura }) {
+    const b = this.buzones.get(aBase64url(referencia))
+    // Sin buzón o con una prueba que no vale, la misma respuesta: no se revela si existe
+    if (!b || !(await verificarLectura(b.hashLectura, lectura))) return NO_DISPONIBLE
+    this.contar('sobresConsultados')
+    if (b.cerradoMs !== null) return { estado: 'cerrado' }
+    b.diaActividad = dia(this.reloj())
+    return b.sobre ? { estado: 'sobre', sobre: b.sobre } : { estado: 'vacio' }
+  }
+
+  async op_close({ referencia, pruebaCierre }) {
+    const b = this.buzones.get(aBase64url(referencia))
+    if (!b) return NO_DISPONIBLE
+    const valida = (await Promise.all(b.cierres.map((c) => verificarCierre(c, pruebaCierre, referencia)))).some(Boolean)
+    if (!valida) return ERROR
+    if (b.cerradoMs === null) {
+      b.cerradoMs = this.reloj()
+      b.sobre = null
+      this.totales.cierres += 1
+    }
+    return { estado: 'ok' }
+  }
+
+  // --- Plazos y métricas ----------------------------------------------------
+
+  /** Borra ranuras caducadas, marcadores de cierre de más de 30 días y buzones inactivos 90 días. */
+  mantenimiento() {
+    const ahora = this.reloj()
+    for (const [k, r] of this.ranuras) if (ahora - r.creadaMs >= PLAZOS.ranuraMs) this.ranuras.delete(k)
+    for (const [k, b] of this.buzones) {
+      if (b.cerradoMs !== null) {
+        if (ahora - b.cerradoMs >= PLAZOS.marcadorCierreDias * MS_DIA) this.buzones.delete(k)
+      } else if (ahora - Date.parse(b.diaActividad) >= PLAZOS.inactividadDias * MS_DIA) {
+        this.buzones.delete(k)
+        this.totales.borradosInactividad += 1
+      }
+    }
+  }
+
+  contar(nombre) {
+    const semana = semanaIso(this.reloj())
+    const c = this.semanales.get(semana) ?? { sobresEnviados: 0, sobresConsultados: 0, emparejamientos: 0 }
+    c[nombre] += 1
+    this.semanales.set(semana, c)
+  }
+
+  /** Recuentos al cerrar la semana: buzones existentes y con actividad en los últimos 30 días. */
+  cerrarSemana() {
+    const ahora = this.reloj()
+    const semana = semanaIso(ahora)
+    const c = this.semanales.get(semana) ?? { sobresEnviados: 0, sobresConsultados: 0, emparejamientos: 0 }
+    const abiertos = [...this.buzones.values()].filter((b) => b.cerradoMs === null)
+    c.buzonesExistentes = abiertos.length
+    c.activos30 = abiertos.filter((b) => ahora - Date.parse(b.diaActividad) < 30 * MS_DIA).length
+    this.semanales.set(semana, c)
+  }
+
+  /** Las métricas, solo si hay al menos 10 buzones (EIPD). */
+  consultarMetricas() {
+    const abiertos = [...this.buzones.values()].filter((b) => b.cerradoMs === null).length
+    if (abiertos < PLAZOS.umbralMetricas) return null
+    return { semanales: Object.fromEntries(this.semanales), totales: { ...this.totales } }
+  }
+
+  /** Copia de todo lo que guarda el relé, para inspeccionarlo en las pruebas (PA-08, PA-11). */
+  volcar() {
+    return structuredClone({
+      ranuras: Object.fromEntries(this.ranuras),
+      buzones: Object.fromEntries(this.buzones),
+      semanales: Object.fromEntries(this.semanales),
+      totales: this.totales,
+    })
+  }
+}

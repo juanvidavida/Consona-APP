@@ -1,0 +1,45 @@
+/**
+ * Un relé que se porta mal (CON-015 §8.1). Envuelve al relé honesto y altera lo
+ * que pasa por él, sin poder descifrar ni firmar nada: es lo que podría hacer
+ * quien opera el relé, el proveedor o un atacante que lo controle.
+ *
+ * Modos, que se pueden activar y desactivar en cualquier momento:
+ * - `inaccesible`: no responde a nada (sin conexión).
+ * - `perderRespuestas`: un conjunto de operaciones que el relé aplica, pero cuya
+ *   respuesta se pierde por el camino.
+ * - `noDisponible`: responde `not_available` a toda lectura.
+ * - `repetirSobre`: entrega siempre el primer sobre que vio, aunque haya otros.
+ * - `ocultarCierre`: tras un cierre, sigue entregando el último sobre que vio.
+ *
+ * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
+ */
+
+import { leerRespuesta, respuesta } from './esquema.js'
+import { ErrorDeRed } from './red.js'
+
+export class ReleMalicioso {
+  constructor(rele, modos = {}) {
+    this.rele = rele
+    this.modos = { inaccesible: false, perderRespuestas: new Set(), noDisponible: false, repetirSobre: false, ocultarCierre: false, ...modos }
+    this.primerSobre = null
+    this.ultimoSobre = null
+  }
+
+  async atender(texto) {
+    if (this.modos.inaccesible) throw new ErrorDeRed()
+    const op = JSON.parse(texto).op
+    const real = await this.rele.atender(texto)
+    if (this.modos.perderRespuestas.has(op)) throw new ErrorDeRed('Respuesta perdida')
+    if (op !== 'get_envelope') return real
+
+    const datos = leerRespuesta(real)
+    if (datos.estado === 'sobre') {
+      this.primerSobre ??= real
+      this.ultimoSobre = real
+    }
+    if (this.modos.noDisponible) return respuesta({ estado: 'not_available' })
+    if (this.modos.repetirSobre && this.primerSobre) return this.primerSobre
+    if (this.modos.ocultarCierre && this.ultimoSobre && (datos.estado === 'cerrado' || datos.estado === 'not_available')) return this.ultimoSobre
+    return real
+  }
+}
