@@ -16,7 +16,7 @@ test('PA-09: not_available tras haber visto el buzón borra los datos de ella y 
 
   m.malicioso.modos.noDisponible = true
   assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo')
-  assert.deepEqual(m.el.d, { estado: 'sin_vinculo' })
+  assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] })
 
   m.malicioso.modos.noDisponible = false
   assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo', 'no vuelve a mostrarlos aunque el relé se arregle')

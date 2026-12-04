@@ -11,8 +11,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { aleatorios } from '../protocolo/codificacion.js'
-import { AppEl } from '../apps-simuladas/app-el.js'
-import { AHORA, emparejarPorRele, mundoEmparejado } from './ayudas-rele.js'
+import { AHORA, emparejarPorRele, mundoEmparejado, nuevaAppEl } from './ayudas-rele.js'
 
 test('PA-13: 60 días de aperturas, un solo buzón y la misma referencia', async () => {
   const m = await mundoEmparejado()
@@ -30,7 +29,7 @@ test('PA-21: una app de él recién instalada no recibe nada sin un emparejamien
   const m = await mundoEmparejado()
   await m.ella.abrir(AHORA)
 
-  const nueva = new AppEl({ red: m.red })
+  const nueva = await nuevaAppEl(m.red)
   assert.equal((await nueva.abrir(AHORA)).vista, 'sin-vinculo')
   // Ni adivinando: sin el secreto de lectura, el relé no entrega el sobre
   assert.deepEqual(await m.red('get_envelope', { referencia: m.ella.d.referencia, lectura: aleatorios(32) }), { estado: 'not_available' })
@@ -38,7 +37,7 @@ test('PA-21: una app de él recién instalada no recibe nada sin un emparejamien
 
 test('PA-21: el emparejamiento nuevo exige que la app de ella participe y confirme', async () => {
   const m = await mundoEmparejado()
-  const nueva = new AppEl({ red: m.red })
+  const nueva = await nuevaAppEl(m.red)
   // La app de él puede invitar, pero sin la app de ella nadie confirma: la ranura caduca sin vínculo
   const sesion = nueva.nuevaSesion()
   await sesion.invitar()

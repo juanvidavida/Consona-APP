@@ -10,6 +10,8 @@ import assert from 'node:assert/strict'
 
 import { AppEl } from '../apps-simuladas/app-el.js'
 import { AppElla } from '../apps-simuladas/app-ella.js'
+import { Desbloqueo } from '../apps-simuladas/desbloqueo.js'
+import { crearAutenticadorSintetico } from './autenticador-sintetico.js'
 import { ReleMalicioso } from '../rele-simulado/modos-maliciosos.js'
 import { crearRed } from '../rele-simulado/red.js'
 import { Rele } from '../rele-simulado/rele.js'
@@ -18,13 +20,33 @@ import { AHORA, HOY, MS_DIA } from './ayudas.js'
 
 export { AHORA, HOY, MS_DIA }
 
-/** Un mundo de prueba: reloj, relé, relé malicioso y las dos apps. */
-export function mundo() {
+const ORIGENES = { ella: 'https://pruebas-ella.consonaapp.com', el: 'https://pruebas-el.consonaapp.com' }
+
+/** Un desbloqueo con passkey sintética, ya dado de alta. `autenticador.alteracion` lo estropea a propósito. */
+export async function crearDesbloqueo(papel) {
+  const origen = ORIGENES[papel]
+  const rpId = new URL(origen).hostname
+  const autenticador = await crearAutenticadorSintetico({ origen, rpId })
+  const desbloqueo = new Desbloqueo({ autenticador, origen, rpId })
+  await desbloqueo.alta()
+  return desbloqueo
+}
+
+export async function nuevaAppElla(red) {
+  return new AppElla({ red, desbloqueo: await crearDesbloqueo('ella') })
+}
+
+export async function nuevaAppEl(red) {
+  return new AppEl({ red, desbloqueo: await crearDesbloqueo('el') })
+}
+
+/** Un mundo de prueba: reloj, relé, relé malicioso y las dos apps, cada una con su passkey. */
+export async function mundo() {
   const reloj = { ahora: AHORA, avanzar(dias) { this.ahora += dias * MS_DIA } }
   const rele = new Rele({ reloj: () => reloj.ahora })
   const malicioso = new ReleMalicioso(rele)
   const red = crearRed(malicioso)
-  return { reloj, rele, malicioso, red, ella: new AppElla({ red }), el: new AppEl({ red }) }
+  return { reloj, rele, malicioso, red, ella: await nuevaAppElla(red), el: await nuevaAppEl(red) }
 }
 
 /** Emparejamiento completo a través del relé. Devuelve los dos códigos, que deben coincidir. */
@@ -39,14 +61,15 @@ export async function emparejarPorRele({ ella, el }, { invita = 'ella' } = {}) {
   assert.equal(await a.avanzar(), 'codigo')
   assert.equal(a.codigo, b.codigo, 'las dos apps muestran el mismo código')
 
-  await a.confirmar()
-  await b.confirmar()
+  // Ella confirma desde su app, con passkey; él, desde su sesión
+  await ella.confirmarCodigo()
+  await sEl.confirmar()
   assert.equal(await a.verificarOtro(), true)
   assert.equal(await b.verificarOtro(), true)
 
   // La app de ella crea el buzón; después, él guarda el vínculo
   await ella.completarVinculo()
-  el.completarVinculo()
+  await el.completarVinculo()
   return { codigoElla: sElla.codigo, codigoEl: sEl.codigo }
 }
 
@@ -57,8 +80,8 @@ export function reglasSinteticas(hace = 10) {
 
 /** Mundo emparejado, con ella compartiendo fase y cuenta atrás. */
 export async function mundoEmparejado(opciones) {
-  const m = mundo()
+  const m = await mundo()
   await emparejarPorRele(m, opciones)
-  m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true } })
+  await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true } })
   return m
 }
