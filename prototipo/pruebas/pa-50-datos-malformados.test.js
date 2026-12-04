@@ -55,3 +55,25 @@ test('PA-50: mensajes de emparejamiento malformados se rechazan', async () => {
   await assert.rejects(completarEmparejamiento({ participante: ella, soyInvitante: false, ranura, publicasOtro: aleatorios(66), nonceB: aleatorios(32) }))
   await assert.rejects(completarEmparejamiento({ participante: ella, soyInvitante: false, ranura, publicasOtro: aleatorios(66), nonceB: aleatorios(5) }))
 })
+
+test('PA-50: un sobre con la firma de ella que no se descifra con la clave de su número se descarta sin tocar el estado', async () => {
+  const v = await vinculo()
+  const opciones = { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA }
+  // Firmado por ella, pero cifrado con otra clave (una app de ella con el estado del emisor estropeado)
+  const sobre = await crearSobre({
+    claveSobre: aleatorios(32),
+    numero: 1,
+    referencia: v.referencia,
+    privadaFirma: v.ella.privadas.firma,
+    emision: new Date(AHORA).toISOString(),
+    alcances: ALCANCES_MINIMOS,
+  })
+  const r = await aceptarSobre(v.lector, sobre, opciones)
+  assert.equal(r.aceptado, false)
+  assert.equal(r.motivo, 'cifrado-o-contenido')
+  assert.equal(r.estado, v.lector, 'el estado no cambia')
+
+  // El sobre bueno con el mismo número sigue entrando después
+  const bueno = await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })
+  assert.equal((await aceptarSobre(v.lector, bueno.sobre, opciones)).aceptado, true)
+})

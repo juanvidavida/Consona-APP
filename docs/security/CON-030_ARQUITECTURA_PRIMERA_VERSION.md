@@ -285,6 +285,11 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 * **Vínculo anterior:** al completar un emparejamiento nuevo, la app guarda el cierre del vínculo anterior en una lista de cierres pendientes y lo reintenta en cada apertura hasta que el relé lo acepta.
 * **Sesión de visualización (D-C):** 5 minutos, provisional. La vista de los datos de ella se cierra sola y, para volver a verla, hay que desbloquear; al desbloquear se consulta el buzón.
 * **Passkey:** la piden confirmar el código, cambiar lo que se comparte, registrar o borrar una regla, crear una copia y, en la app de él, cerrar el vínculo y desbloquear la vista. Dejar de compartir no la pide (D-15).
+* **Concurrencia** ([revisión del código del 04-12](./CON-015_REVISION_CODIGO_2026-12-04.md)):
+  * La app de ella lee y guarda el estado del emisor de sobres (número y clave) **dentro** del bloqueo entre pestañas. Si lo leyera antes, dos pestañas emitirían el mismo número con la misma clave (RC-01).
+  * Si ella deja de compartir mientras se emite un sobre, ese sobre no sale.
+  * Un reintento de cierre solo cambia el estado si el cierre sigue pendiente (RC-03).
+* **Límite de intentos en las apps (RC-02):** cuentan como fallo cancelar, que el código no coincida y abrir una sesión nueva con otra a medias.
 
 ## 6. Flujos
 
@@ -542,7 +547,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 * Especificación formal de los mensajes del protocolo (emparejamiento, sobre, pruebas de posesión y cierre) en el esquema `consona-coordination-v1`, con una máquina de estados de cada app (X-07, X-09).
 * Decidir D-05 con el dictamen de JUA-22 y las respuestas del proveedor (§10.3).
 * Definir la vigilancia externa (§9.3): dónde se ejecuta, cada cuánto y a quién avisa.
-* Prototipo técnico con datos ficticios: passkey en PWA en iOS y Android, X25519 y Ed25519 en Web Crypto y la versión mínima que exigen, instalación exigida y persistencia (D-02, D-03, §8), la extensión PRF de WebAuthn (§8, H-04, D-14), el tiempo de PBKDF2 con 600 000 iteraciones y los minutos de la sesión de visualización. *Hecho en buena parte el 04-12 ([prototipo](../../prototipo/README.md), JUA-65): el protocolo de §5 a §8 y §10 como código con 182 pruebas, y el banco de dispositivos probado en Android e iPhone. Quedan el esquema formal y las pruebas en dispositivo que faltan (prototipo/README.md, «Lo que el prototipo no hace»).*
+* Prototipo técnico con datos ficticios: passkey en PWA en iOS y Android, X25519 y Ed25519 en Web Crypto y la versión mínima que exigen, instalación exigida y persistencia (D-02, D-03, §8), la extensión PRF de WebAuthn (§8, H-04, D-14), el tiempo de PBKDF2 con 600 000 iteraciones y los minutos de la sesión de visualización. *Hecho en buena parte el 04-12 ([prototipo](../../prototipo/README.md), JUA-65): el protocolo de §5 a §8 y §10 como código con 182 pruebas, y el banco de dispositivos probado en Android e iPhone. Quedan el esquema formal y las pruebas en dispositivo que faltan (prototipo/README.md, «Lo que el prototipo no hace»). El mismo día, la [revisión del código](./CON-015_REVISION_CODIGO_2026-12-04.md) corrigió RC-01 a RC-04 (189 pruebas) y dejó pendientes de decisión RC-05 a RC-10.*
 * Incorporar las condiciones de JUA-22, JUA-43 y JUA-44.
 * Esquema `consona-coordination-v1` ampliado con el sobre y las pruebas de posesión, con fixtures válidos e inválidos (CON-008 §9 y §12).
 * Inventario para JUA-17 (endpoints, recursos, CSP y caché) y JUA-18 (§11).

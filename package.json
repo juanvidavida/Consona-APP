@@ -10,6 +10,7 @@
     "validate:taxonomy": "node scripts/validate-taxonomy-fixtures.mjs",
     "test:motor": "node --test \"src/motor/*.test.js\"",
     "test:protocolo": "node --test \"prototipo/**/*.test.js\"",
+    "test:cobertura": "node --test --experimental-test-coverage --test-coverage-include=\"prototipo/protocolo/**\" --test-coverage-include=\"prototipo/rele-simulado/**\" --test-coverage-include=\"prototipo/apps-simuladas/**\" --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=95 \"prototipo/**/*.test.js\"",
     "banco:preparar": "node prototipo/banco-dispositivos/preparar.mjs",
     "banco:servir": "node prototipo/banco-dispositivos/servir.mjs",
     "preview": "vite preview"

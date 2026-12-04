@@ -32,12 +32,12 @@ export async function crearDesbloqueo(papel) {
   return desbloqueo
 }
 
-export async function nuevaAppElla(red) {
-  return new AppElla({ red, desbloqueo: await crearDesbloqueo('ella') })
+export async function nuevaAppElla(red, reloj) {
+  return new AppElla({ red, desbloqueo: await crearDesbloqueo('ella'), reloj })
 }
 
-export async function nuevaAppEl(red) {
-  return new AppEl({ red, desbloqueo: await crearDesbloqueo('el') })
+export async function nuevaAppEl(red, reloj) {
+  return new AppEl({ red, desbloqueo: await crearDesbloqueo('el'), reloj })
 }
 
 /** Un mundo de prueba: reloj, relé, relé malicioso y las dos apps, cada una con su passkey. */
@@ -46,7 +46,8 @@ export async function mundo() {
   const rele = new Rele({ reloj: () => reloj.ahora })
   const malicioso = new ReleMalicioso(rele)
   const red = crearRed(malicioso)
-  return { reloj, rele, malicioso, red, ella: await nuevaAppElla(red), el: await nuevaAppEl(red) }
+  const ahora = () => reloj.ahora
+  return { reloj, rele, malicioso, red, ella: await nuevaAppElla(red, ahora), el: await nuevaAppEl(red, ahora) }
 }
 
 /** Emparejamiento completo a través del relé. Devuelve los dos códigos, que deben coincidir. */

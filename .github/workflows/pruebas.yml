@@ -25,8 +25,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Motor local
         run: npm run test:motor
-      - name: Protocolo del modelo E (prototipo)
-        run: npm run test:protocolo
+      # Ejecuta las pruebas del protocolo y falla si la cobertura baja de 95 % de
+      # líneas, 85 % de ramas o 95 % de funciones (revisión del código del 04-12)
+      - name: Protocolo del modelo E (prototipo), con cobertura mínima
+        run: npm run test:cobertura
       - name: Banco de dispositivos se genera
         run: npm run banco:preparar
       - name: Estilo del código del prototipo

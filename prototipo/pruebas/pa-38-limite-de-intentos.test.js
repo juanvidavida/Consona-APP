@@ -9,7 +9,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { INTENTOS, evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
+import { aHex } from '../protocolo/codificacion.js'
 import { AHORA } from './ayudas.js'
+import { emparejarPorRele, mundo } from './ayudas-rele.js'
 
 test('PA-38: aviso tras dos fallos, bloqueo de una hora tras tres', () => {
   let estado = intentosIniciales()
@@ -39,4 +41,46 @@ test('PA-38: un emparejamiento correcto reinicia la cuenta', () => {
 test('PA-38: el estado es serializable (se guarda tal cual en el móvil)', () => {
   const estado = registrarFallo(registrarFallo(registrarFallo(intentosIniciales(), AHORA), AHORA), AHORA)
   assert.deepEqual(JSON.parse(JSON.stringify(estado)), estado)
+})
+
+// --- Con las apps y un relé que corta el emparejamiento (revisión del código del 04-12, RC-02) ---
+
+test('PA-38 con las apps: el relé corta cuatro veces; aviso tras dos fallos y bloqueo de una hora tras tres', async () => {
+  const m = await mundo()
+  m.malicioso.modos.inaccesible = true
+  const sesiones = []
+
+  for (const avisoEsperado of [false, false, true]) {
+    const s = m.ella.nuevaSesion()
+    assert.equal(s.aviso, avisoEsperado)
+    await assert.rejects(s.invitar())
+    sesiones.push(s)
+  }
+  // Cada intento usa claves nuevas
+  const claves = new Set(sesiones.map((s) => aHex(s.participante.publicas.intercambio)))
+  assert.equal(claves.size, 3)
+
+  // Cuarto intento: el tercero ha quedado a medias y es el tercer fallo seguido
+  assert.throws(() => m.ella.nuevaSesion(), /espera una hora/)
+  assert.equal(m.ella.d.estado, 'sin_vinculo')
+  m.reloj.ahora += INTENTOS.bloqueoMs - 1
+  assert.throws(() => m.ella.nuevaSesion(), /espera una hora/)
+
+  // Pasada la hora, con el relé ya bien, empareja y la cuenta vuelve a cero
+  m.reloj.ahora += 1
+  m.malicioso.modos.inaccesible = false
+  await emparejarPorRele(m)
+  assert.deepEqual(m.ella.intentos, intentosIniciales())
+})
+
+test('PA-38 con las apps: cancelar porque el código no coincide también cuenta, en las dos apps', async () => {
+  const m = await mundo()
+  for (let i = 0; i < 3; i++) {
+    m.ella.nuevaSesion()
+    m.el.nuevaSesion()
+    m.ella.cancelarEmparejamiento()
+    m.el.cancelarEmparejamiento()
+  }
+  assert.throws(() => m.ella.nuevaSesion(), /espera una hora/)
+  assert.throws(() => m.el.nuevaSesion(), /espera una hora/)
 })

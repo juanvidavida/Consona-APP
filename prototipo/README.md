@@ -5,6 +5,8 @@ Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTU
 > **Prototipo con datos sintéticos.** No habilita datos reales, relé desplegado ni piloto. No está integrado en las apps de Consona, y no se integra hasta la puerta 3 de la [ruta crítica](../docs/governance/ruta-critica-modelo-e.md).
 
 > **Para quien revise.** El diseño, el código y las pruebas los escribe el mismo equipo. Que las pruebas pasen no demuestra que el diseño sea seguro: muestra que el código hace lo que el diseño dice. Por eso hace falta la revisión independiente.
+>
+> Qué se pide y en qué orden leerlo, en el [encargo de la revisión](../docs/security/JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md). Qué afirma el diseño, garantía por garantía, en las [garantías declaradas](../docs/security/CON-030_GARANTIAS_DECLARADAS.md). Lo que ya se encontró al revisar este código, en la [revisión del código del 04-12](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md).
 
 ## Por dónde empezar
 
@@ -23,9 +25,10 @@ Unas 4 800 líneas de JavaScript sin dependencias: unas 2 400 de código y otras
 ```
 npm ci
 npm run test:protocolo
+npm run test:cobertura   # las mismas, con informe de cobertura
 ```
 
-Hace falta Node 24 o posterior. Son 182 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan también en cada PR (`.github/workflows/pruebas.yml`).
+Hace falta Node 24 o posterior. Son 189 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 04-12 estaba en 98,6 %, 88,8 % y 99,0 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
 
 ## Estado
 
@@ -36,6 +39,7 @@ Hace falta Node 24 o posterior. Son 182 pruebas y tardan unos segundos, sin red 
 | 3 | Relé simulado y recorrido completo | Hecho el 04-12 |
 | 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12 |
 | 5 | Entrega para la revisión: esta guía y el paquete de JUA-64 | Hecho el 04-12 |
+| — | [Revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md), cobertura mínima y CodeQL | Hecho el 04-12: RC-01 a RC-04 corregidos; RC-05 a RC-10, pendientes de decisión |
 
 ## Del diseño al código
 
@@ -105,14 +109,14 @@ Hace falta Node 24 o posterior. Son 182 pruebas y tardan unos segundos, sin red 
 | PA-35 | Dispositivo | Banco, secciones 4 y 5 | Hecho en Android (almacenamiento y passkeys separados); en iPhone, sin probar |
 | PA-36 | — | — | Retirada (la marca de cambio de móvil desapareció con D-10) |
 | PA-37 | Automática | [`pa-37-respuestas-tamano-fijo.test.js`](./pruebas/pa-37-respuestas-tamano-fijo.test.js) | Pasa |
-| PA-38 | Automática | [`pa-38-limite-de-intentos.test.js`](./pruebas/pa-38-limite-de-intentos.test.js) | Pasa |
+| PA-38 | Automática | [`pa-38-limite-de-intentos.test.js`](./pruebas/pa-38-limite-de-intentos.test.js) | Pasa, con las dos apps y un relé que corta. Hasta el 04-12 solo se probaba la función y las apps no aplicaban el límite (RC-02) |
 | PA-39 | Dispositivo | Banco, sección 5 | Hecho: PRF disponible y estable en Android e iPhone |
 | PA-40 | Automática | [`pa-40-49-cierre-pendiente.test.js`](./pruebas/pa-40-49-cierre-pendiente.test.js) | Pasa |
 | PA-41, PA-42 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
 | PA-43 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
 | PA-44 | Automática | [`pa-29-31-44-vigencia-con-rele.test.js`](./pruebas/pa-29-31-44-vigencia-con-rele.test.js) | Pasa |
 | PA-45 | Automática | [`pa-45-retirada-parcial.test.js`](./pruebas/pa-45-retirada-parcial.test.js) | Pasa |
-| PA-46 | Automática | [`pa-46-dos-pestanas.test.js`](./pruebas/pa-46-dos-pestanas.test.js) | Pasa con la cola local; falta probar Web Locks en un navegador |
+| PA-46 | Automática | [`pa-46-dos-pestanas.test.js`](./pruebas/pa-46-dos-pestanas.test.js) | Pasa con la cola local y con la app de ella. Hasta el 04-12 la app podía emitir dos veces el mismo sobre (RC-01). Falta probar Web Locks en un navegador |
 | PA-47 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
 | PA-48 | Automática | [`pa-48-solo-el-resultado.test.js`](./pruebas/pa-48-solo-el-resultado.test.js) | Pasa |
 | PA-49 | Automática | [`pa-40-49-cierre-pendiente.test.js`](./pruebas/pa-40-49-cierre-pendiente.test.js) | Pasa |
@@ -128,6 +132,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **Hueco corregido en el cierre (§6.4):** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el relé responde «cerrado» a un `put_envelope` con una `write_proof` válida.
 * **El compromiso del emparejamiento es obligatorio en el código:** la app que invita no puede completar el emparejamiento sin comprobarlo.
 * **Safari no guarda claves X25519** en IndexedDB (banco de dispositivos). El diseño ya no las guardaba; ahora es una regla explícita (§5.1).
+* **Concurrencia (revisión del código del 04-12):** el emisor de sobres lee y guarda su estado dentro del bloqueo (RC-01); las dos apps aplican el límite de intentos de emparejamiento (RC-02); un reintento de cierre solo cambia el estado si el cierre sigue pendiente (RC-03).
 * El sobre mide 8 293 bytes, con 8 192 de contenido provisionales; los sobres se numeran desde 1; la app de él no avanza la cadena más de 10 000 pasos de una vez; el código de 6 cifras sale del hash del registro.
 
 ## Lo que el prototipo no hace
@@ -139,6 +144,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **La passkey de las pruebas es sintética.** La verificación con passkeys de verdad se ha hecho en el banco de dispositivos.
 * **JavaScript no garantiza tiempo constante** ni permite borrar de forma fiable un secreto de la memoria; el código lo intenta donde puede (comparaciones sin salida temprana, `fill(0)` del secreto compartido).
 * **Pendiente en dispositivo:** PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone y PA-46 con Web Locks reales.
+* **Propuestas pendientes de decisión:** RC-05 a RC-10 de la [revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md). La más relevante es RC-05: la app de él no comprueba que la vigencia sea coherente con la emisión, así que un reloj adelantado en el móvil de ella alarga la cota de 30 días.
 * **Fuera del prototipo:** PA-14 y PA-16, que son revisiones, y PA-22 y PA-24, que dependen de las apps publicadas.
 
 ## Reglas del código
