@@ -4,7 +4,7 @@
 
 ## Qué se pide
 
-Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 189 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
+Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 199 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
 
 **Copia con versión:** este texto es el mismo que el del paquete que se comparte con la persona revisora. Esta copia queda fijada en cada commit del repositorio, para que el informe pueda citar exactamente la versión que se revisó.
 
@@ -102,12 +102,12 @@ Los hallazgos que no requerían decisión de producto (X-01, X-04, X-11, X-12, X
 - **Compromiso obligatorio:** la app que invita no puede completar el emparejamiento sin comprobar el compromiso.
 - **Claves X25519 solo en memoria:** Safari no las guarda en IndexedDB (devuelve `null`), y el diseño ya no las guardaba; ahora es una regla explícita.
 
-**Revisión del código del prototipo (04-12, no independiente):** encontró 13 hallazgos ([RC-01 a RC-13](./CON-015_REVISION_CODIGO_2026-12-04.md)). Dos muestran que dos pruebas se daban por buenas sin probar lo que dicen; los cuatro primeros ya están corregidos:
+**Revisión del código del prototipo (04-12, no independiente):** encontró 14 hallazgos ([RC-01 a RC-14](./CON-015_REVISION_CODIGO_2026-12-04.md)). Dos muestran que dos pruebas se daban por buenas sin probar lo que dicen; todos los que pedían cambios están corregidos o aplicados:
 
 - **RC-01 (PA-46):** dos aperturas a la vez de la app de ella emitían el mismo sobre con la misma clave, porque el estado se leía fuera del bloqueo.
 - **RC-02 (PA-38):** las apps no aplicaban el límite de intentos de emparejamiento; solo existía como función.
 - **RC-03 y RC-04:** dos reintentos de cierre a la vez rompían la máquina de estados, y faltaba una prueba de un sobre firmado que no se descifra.
-- **Pendientes de decisión, RC-05 a RC-10:** la más relevante, RC-05, es que la app de él no comprueba que la vigencia sea coherente con la emisión.
+- **Aprobadas y aplicadas el 04-12, RC-05 a RC-10:** la app de él descarta sobres con fechas incoherentes o emitidos más de 24 horas por delante de su reloj (RC-05) y tolera 5 minutos de retroceso (RC-06); crear el buzón exige la firma de ella y se puede repetir (RC-07, RC-08); se acepta RC-09; y tras un cierre el indicador de ella dice hasta cuándo pudo verlo él (RC-10). Al aplicarlas, las pruebas generativas ampliadas encontraron otro fallo, RC-14, ya corregido.
 
 ## Preguntas para la persona revisora
 
@@ -143,7 +143,7 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 14. ¿Faltan amenazas o actores? ¿Las severidades y los residuales son razonables?
 15. ¿Las 51 pruebas (PA-01 a PA-51) demuestran lo que dicen? ¿Qué prueba falta? Las escribió el mismo equipo que el código, y la revisión del 04-12 ya encontró dos que no lo hacían (RC-01 y RC-02).
 16. ¿El código del prototipo hace lo que dice CON-030? ¿Hay algo en él que contradiga el diseño o lo debilite, en especial en el emparejamiento, en lo que acepta la app de él y en el relé?
-17. ¿Qué opinan de las propuestas abiertas RC-05 a RC-10 de la revisión del código? En especial RC-05: si el reloj del móvil de ella va adelantado, la cota de 30 días se alarga. Se propone que la app de él rechace sobres emitidos más de 24 horas por delante de su reloj.
+17. ¿Son adecuadas las decisiones RC-05 a RC-10 de la revisión del código, ya aplicadas? En especial el margen de 24 horas de RC-05, la tolerancia de 5 minutos de RC-06 y que la app de ella avise de un reloj atrasado en lugar de dejar de enviar.
 
 ## Documentos, en orden de lectura
 
@@ -154,7 +154,7 @@ Todos están en el repositorio público del proyecto. En esta copia, los enlaces
 | 1 | [Garantías declaradas](./CON-030_GARANTIAS_DECLARADAS.md) | Todo: las 26 garantías (G-01 a G-26), frente a quién, con qué código, con qué prueba y con qué límites, y lo que el diseño no garantiza. |
 | 2 | [CON-030: arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | El documento principal: §4 (datos), §5 (claves, emparejamiento, sobre y buzón), §5.5 (lo que concretó el prototipo), §6 (flujos), §7 (copia), §8 (desbloqueo), §9 (código servido) y §12 (decisiones). |
 | 3 | [CON-015: modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) | Todo: activos, fronteras, actores, 54 amenazas en 9 bloques y 51 pruebas. |
-| 4 | [Revisión del código del prototipo](./CON-015_REVISION_CODIGO_2026-12-04.md) | Hallazgos RC-01 a RC-13 y lo que ya se ha comprobado. |
+| 4 | [Revisión del código del prototipo](./CON-015_REVISION_CODIGO_2026-12-04.md) | Hallazgos RC-01 a RC-14, qué se hizo con cada uno y lo que ya se ha comprobado. |
 | 5 | [Revisión externa por IA](./CON-015_REVISION_EXTERNA_2026-12-01.md) | Los hallazgos X-01 a X-25, para contrastar las decisiones D-10 a D-15. La nota inicial resume qué se decidió. |
 | 6 | [Revisión interna](./CON-015_REVISION_INTERNA_2026-12-01.md) | Apartado 6: estado de H-01 a H-11. |
 | 7 | [CON-007: autorización, retirada y sin conexión](./CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) | Apartados 3 (invariantes) y 10 (datos, estados y plazos del envío cifrado entre las dos apps, el modelo E). |
@@ -173,13 +173,13 @@ Con los documentos 1 y 2 basta para empezar; el 4 dice lo que ya se encontró en
 git clone https://github.com/juanvidavida/Consona-APP.git
 cd Consona-APP
 npm ci
-npm run test:protocolo     # 189 pruebas, unos segundos
+npm run test:protocolo     # 199 pruebas, unos segundos
 npm run test:cobertura     # las mismas, con cobertura mínima
 ```
 
 ## Pruebas, límites y supuestos
 
-**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 189 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,6 % de líneas y 88,8 % de ramas) y CodeQL analiza el código en cada cambio, sin alertas el 04-12.
+**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 199 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,7 % de líneas y 89,0 % de ramas) y CodeQL analiza el código en cada cambio, sin alertas el 04-12.
 
 | Conjunto | Qué cubre | Estado (04-12) |
 | --- | --- | --- |
@@ -204,7 +204,7 @@ Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierre
 - Lo que él copie fuera de la app (capturas, notas) queda fuera de cualquier borrado.
 - La vista de apps abiertas del móvil muestra los datos aunque la página los tape: una web no puede impedir esa captura (banco de dispositivos).
 - La passkey se sincroniza con la cuenta de Google o de iCloud, y el gestor de contraseñas muestra la dirección de la web.
-- La app de él no comprueba que la vigencia sea coherente con la emisión: un reloj adelantado en el móvil de ella alarga la cota de 30 días (RC-05, pendiente de decisión).
+- Con relojes desfasados, la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo: su indicador sigue diciendo hasta cuándo los ve él.
 - JavaScript no garantiza tiempo constante ni permite borrar un secreto de la memoria.
 - El relé es simulado: no hay servicio desplegado, y el esquema formal de los mensajes (`consona-coordination-v1`) está por escribir.
 - No se valida la forma interna de cada alcance, solo qué alcances llegan (RC-13).

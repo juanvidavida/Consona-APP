@@ -12,17 +12,25 @@
  * - del uso, solo el día de la última actividad de cada buzón, sobrescrito (D-06),
  *   y totales sin referencias (§10.4): por semana, salvo cierres y borrados por
  *   inactividad, que solo se cuentan en total. No se consultan con menos de 10 buzones.
- * - respuestas de tamaño fijo y errores genéricos que no dicen si un buzón existe.
+ * - respuestas de tamaño fijo y errores genéricos. `get_envelope` no dice si un
+ *   buzón existe a quien no tiene la prueba de lectura. `put_envelope` y `close`
+ *   sí distinguen «no existe» (`not_available`) de «prueba no válida» (`error`),
+ *   pero solo para quien ya conoce la referencia de 256 bits, es decir, él o el
+ *   propio relé, que pueden saberlo igualmente (aceptado el 04-12, RC-09);
+ * - crear el buzón exige que las claves coincidan con las publicadas en la
+ *   ranura y una firma de la app de ella (RC-07); repetir la misma petición, por
+ *   una respuesta perdida, responde «ok» (RC-08).
  *
  * No recibe ni guarda IP, cabeceras ni horas por buzón. El reloj se inyecta.
  *
- * Pruebas: PA-04, PA-09, PA-11, PA-12, PA-13, PA-37, PA-51 y las del recorrido completo.
+ * Pruebas: PA-04, PA-09, PA-11, PA-12, PA-13, PA-37, PA-51, rc-07-08-crear-buzon.test.js y las del recorrido completo.
  *
  * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
  */
 
-import { aBase64url, aleatorios } from '../protocolo/codificacion.js'
-import { verificarCierre, verificarEscritura, verificarLectura } from '../protocolo/pruebas-posesion.js'
+import { aBase64url, aleatorios, iguales } from '../protocolo/codificacion.js'
+import { decodificarPublicas } from '../protocolo/emparejamiento.js'
+import { verificarCierre, verificarCreacion, verificarEscritura, verificarLectura } from '../protocolo/pruebas-posesion.js'
 import { respuesta, validarPeticion } from './esquema.js'
 
 export const PLAZOS = Object.freeze({
@@ -120,12 +128,37 @@ export class Rele {
     return { estado: 'ok' }
   }
 
-  /** Lo pide la app de ella al terminar el emparejamiento. Borra la ranura. */
-  op_crear_buzon({ ranura, referencia, publicaEscritura, hashLectura, cierreElla, cierreEl }) {
+  /**
+   * Lo pide la app de ella al terminar el emparejamiento. Borra la ranura.
+   *
+   * RC-07: las claves de escritura y de cierre tienen que ser las que se
+   * publicaron en la ranura, y la petición va firmada con la clave de escritura
+   * de ella. RC-08: si el buzón ya existe con los mismos datos (la respuesta
+   * anterior se perdió), responde «ok» sin cambiar nada.
+   */
+  async op_crear_buzon({ ranura, referencia, publicaEscritura, hashLectura, cierreElla, cierreEl, pruebaCreacion }) {
+    const datos = { ranura, referencia, hashLectura, cierreElla, cierreEl }
+    const clave = aBase64url(referencia)
+    const existente = this.buzones.get(clave)
+    if (existente) {
+      const mismo =
+        existente.cerradoMs === null &&
+        iguales(existente.publicaEscritura, publicaEscritura) &&
+        iguales(existente.hashLectura, hashLectura) &&
+        iguales(existente.cierres[0], cierreElla) &&
+        iguales(existente.cierres[1], cierreEl)
+      return mismo && (await verificarCreacion(publicaEscritura, pruebaCreacion, datos)) ? { estado: 'ok' } : ERROR
+    }
+
     const r = this.ranuraViva(ranura)
     if (!r || !r.pruebas.ella || !r.pruebas.el) return ERROR
-    const clave = aBase64url(referencia)
-    if (this.buzones.has(clave)) return ERROR
+    const publicas = [decodificarPublicas(r.publicasA), decodificarPublicas(r.publicasB)]
+    const ella = publicas.find((p) => p.papel === 'ella')
+    const el = publicas.find((p) => p.papel === 'el')
+    if (!ella || !el) return ERROR
+    if (!iguales(ella.escritura, publicaEscritura) || !iguales(ella.cierre, cierreElla) || !iguales(el.cierre, cierreEl)) return ERROR
+    if (!(await verificarCreacion(publicaEscritura, pruebaCreacion, datos))) return ERROR
+
     this.buzones.set(clave, {
       publicaEscritura,
       hashLectura,

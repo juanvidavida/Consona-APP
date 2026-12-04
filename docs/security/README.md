@@ -15,7 +15,7 @@ Este directorio conserva artefactos de diseño y evidencia para los controles pr
 | [CON-030 — Plan del prototipo](./CON-030_PLAN_PROTOTIPO.md) | Plan y fases del prototipo técnico del protocolo (JUA-65). | Aprobado; las cinco fases, hechas. |
 | [CON-015 — Modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) | Actores, amenazas AM-01 a AM-54 y pruebas PA-01 a PA-51 (JUA-43). | Borrador; pruebas ejecutadas en el [prototipo](../../prototipo/README.md). |
 | [CON-015 — Revisión interna](./CON-015_REVISION_INTERNA_2026-12-01.md) y [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) | Hallazgos H-01 a H-11 y X-01 a X-25 del 01-12, y cómo se resolvieron. | Revisiones asistidas por IA; no independientes. |
-| [CON-015 — Revisión del código del prototipo](./CON-015_REVISION_CODIGO_2026-12-04.md) | Hallazgos RC-01 a RC-13; cobertura y CodeQL. | 04-12-2026; RC-01 a RC-04 corregidos. No independiente. |
+| [CON-015 — Revisión del código del prototipo](./CON-015_REVISION_CODIGO_2026-12-04.md) | Hallazgos RC-01 a RC-14; cobertura y CodeQL. | 04-12-2026; RC-01 a RC-10 y RC-14 corregidos o aplicados. No independiente. |
 | [JUA-64 — Encargo de la revisión independiente](./JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md) | Qué se pide a la persona revisora: alcance, preguntas, material, entregable y condiciones. | Borrador; condiciones por acordar. |
 
 > Los documentos no habilitan calendario, historial, aprendizaje, inferencias, emparejamiento ni piloto. Las condiciones de ADR-001 y ADR-002 son acumulativas.

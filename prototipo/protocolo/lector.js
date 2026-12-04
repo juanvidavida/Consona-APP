@@ -7,7 +7,9 @@
  *   3. el salto de la cadena no es desmesurado;
  *   4. lleva la firma de ella;
  *   5. se descifra con la clave de su número y su contenido es válido;
- *   6. su fecha de vigencia no ha pasado, con la fecha más alta vista (H-03).
+ *   6. sus fechas son coherentes: vigencia = emisión + 30 días, y la emisión no
+ *      va más de 24 horas por delante del reloj de él (RC-05);
+ *   7. su fecha de vigencia no ha pasado, con la fecha más alta vista (H-03).
  *
  * Si falla cualquier paso, el estado no cambia (salvo la fecha más alta vista)
  * y el sobre se descarta. Al aceptarlo, la clave avanza hasta la de ese número
@@ -16,7 +18,7 @@
  *
  * El estado es puro y serializable; quien llama lo guarda.
  *
- * Pruebas: PA-05, PA-29, PA-33, PA-34, PA-45 y PA-50.
+ * Pruebas: PA-05, PA-29, PA-33, PA-34, PA-45, PA-50 y rc-05-06-relojes.test.js.
  *
  * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
  */
@@ -24,7 +26,7 @@
 import { aBytes } from './codificacion.js'
 import { MAX_SALTO, claveDelSobre } from './claves.js'
 import { descifrarSobre, leerCabecera, verificarFirmaSobre } from './sobre.js'
-import { evaluarVigencia } from './vigencia.js'
+import { evaluarEmision, evaluarVigencia } from './vigencia.js'
 
 /** Estado inicial tras el emparejamiento: ningún sobre aceptado todavía. */
 export function estadoLectorInicial(claveSobreInicial) {
@@ -60,6 +62,9 @@ export async function aceptarSobre(estado, sobre, { referencia, publicaFirma, ah
   } catch {
     return descartar('cifrado-o-contenido')
   }
+
+  const fechas = evaluarEmision({ emision: contenido.emision, vigencia: contenido.vigencia, ahoraMs })
+  if (!fechas.coherente) return descartar(fechas.motivo)
 
   const vigencia = evaluarVigencia({ vigencia: contenido.vigencia, ahoraMs, maxVistoMs: estado.maxVistoMs })
   if (!vigencia.vigente) return { aceptado: false, motivo: vigencia.motivo, estado: { ...estado, maxVistoMs: vigencia.maxVistoMs } }

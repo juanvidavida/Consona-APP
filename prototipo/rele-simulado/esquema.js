@@ -32,6 +32,7 @@ export const OPERACIONES = Object.freeze({
     hashLectura: b64(32),
     cierreElla: b64(32),
     cierreEl: b64(32),
+    pruebaCreacion: b64(64),
   },
   put_envelope: { referencia: b64(32), numero: ENTERO, sobre: b64(TAMANO_SOBRE), pruebaEscritura: b64(64) },
   get_envelope: { referencia: b64(32), lectura: b64(32) },

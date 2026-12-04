@@ -13,7 +13,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { mundoEmparejado, nuevaAppElla } from './ayudas-rele.js'
+import { AHORA, mundoEmparejado, nuevaAppElla } from './ayudas-rele.js'
 
 test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cierre; con red, se envía', async () => {
   const m = await mundoEmparejado()
@@ -54,4 +54,17 @@ test('PA-49: cierre sin red y desinstalación; él pasa a neutro en la fecha de 
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
   m.reloj.avanzar(1)
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'neutro')
+})
+
+test('RC-14: él pide cerrar dos veces sin conexión; la segunda reintenta y, con red, el cierre llega', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(AHORA)
+  await m.el.abrir(AHORA)
+  m.malicioso.modos.inaccesible = true
+  assert.deepEqual(await m.el.cerrar(), { enviado: false })
+  assert.deepEqual(await m.el.cerrar(), { enviado: false }, 'antes lanzaba un error de transición')
+  assert.equal(m.el.d.estado, 'cierre_pendiente')
+  m.malicioso.modos.inaccesible = false
+  assert.deepEqual(await m.el.cerrar(), { enviado: true })
+  assert.equal(m.el.d.estado, 'sin_vinculo')
 })
