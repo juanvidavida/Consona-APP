@@ -267,6 +267,16 @@ sequenceDiagram
 * **Sin sustitución.** Los verificadores se registran al emparejar y no se pueden cambiar. No hay operación para registrar un móvil nuevo en un buzón existente (D-10). Tras un cierre, el relé solo responde con el marcador de cierre (§6.4) y rechaza cualquier escritura.
 * Ninguna referencia ni prueba va en la URL, en cabeceras ni en cookies (CON-008 §5.3).
 
+### 5.5. Concreción en el prototipo (04-12-2026)
+
+El [prototipo técnico](../../prototipo/README.md) (JUA-65, fase 2) implementa los apartados 5.1 a 5.4 y fija lo que aquí quedaba abierto. Mientras no exista el esquema formal (§14), el código de `prototipo/protocolo/` es la referencia del detalle:
+
+* **Sobre:** 8 293 bytes: versión (1), número (8), nonce (12), contenido cifrado (8 192 + 16 de autenticación) y firma (64). Los 8 192 bytes de contenido son provisionales.
+* **Numeración:** los sobres se numeran desde 1. La clave del sobre 0 sale del emparejamiento y la del sobre n, de la del n−1. La app de él no avanza la cadena más de 10 000 pasos de una vez.
+* **Registro del emparejamiento:** etiqueta, ranura (16 bytes), nonce de B (32 bytes) y las claves públicas de A y de B, cada una con su versión y su papel. El código de 6 cifras sale del hash del registro, no del secreto compartido, para que las dos apps puedan mostrarlo antes de la prueba de posesión. Su seguridad descansa en el compromiso previo.
+* **`write_proof`** firma el hash del sobre, no el sobre entero.
+* **Contenido:** se rechaza cualquier campo o alcance que no esté previsto, aunque llegue cifrado y firmado (CON-007 §10.1).
+
 ## 6. Flujos
 
 ### 6.1. Envío en cada apertura (ella)
