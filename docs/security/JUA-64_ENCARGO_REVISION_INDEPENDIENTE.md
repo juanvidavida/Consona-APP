@@ -55,7 +55,7 @@ flowchart LR
   el["<b>App de él</b><br/>Solo muestra el resultado recibido<br/>Acepta un sobre si la firma es válida,<br/>su número es mayor y sigue vigente<br/>A los 30 días sin sobre: estado neutro<br/>Claves: lectura, descifrado y cierre"]
   ella -- "Cada apertura: sobre cifrado y firmado" --> rele
   rele -- "Al abrir o volver: último sobre, con read_proof" --> el
-  ella <-. "Código de 6 cifras comparado en persona o por teléfono" .-> el
+  ella -.-|"Código de 6 cifras comparado en persona o por teléfono"| el
 ```
 
 *Solo la app de ella escribe; el relé guarda un sobre que no puede leer.*
