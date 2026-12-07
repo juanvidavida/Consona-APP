@@ -8,10 +8,17 @@ Lee la tabla de artefactos del README (# | Artefacto | Versión | Archivo | SHA-
 archivo antes de copiar nada y termina con error si alguno no coincide. Añade como anexo el índice de las tarjetas.
 En cada artefacto: baja un nivel los encabezados, pone anclas, convierte las referencias numeradas en una lista
 visible y reescribe los enlaces relativos para que funcionen desde la carpeta del compendio.
+
+Es una edición para revisar: omite las secciones de cambios e historial («Cambios», «Cambios respecto al
+prototipo», «Historial») y la línea «Parte de» de la cabecera. Cuentan cómo se llegó a cada texto, no qué dice,
+y los motivos que importan están también en la trazabilidad, las reglas y las decisiones. Los documentos de
+origen siguen completos; se conserva la numeración de las secciones, así que salta donde falta una.
 """
 import datetime, hashlib, os, re, sys
 
 ROOT, README, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+OMIT = re.compile(r'^## (\d+\. )?(Cambios|Historial)\b')  # secciones que no van al compendio
+OMIT_LINE = re.compile(r'^\*\*Parte de:\*\*')
 ED = "docs/education"
 OUTDIR = os.path.dirname(OUT)
 readme = open(os.path.join(ROOT, README), encoding="utf-8").read()
@@ -44,10 +51,14 @@ def body(aid, text):
     lines = text.split("\n")
     title = re.sub(r'^#\s+', "", lines[0]).strip()
     out, secs, n = [], [], 0
-    fence = False
+    fence = skip = False
     for l in lines[1:]:
         if l.startswith("```"):
             fence = not fence
+        if not fence and l.startswith("## "):
+            skip = bool(OMIT.match(l))
+        if skip or (not fence and OMIT_LINE.match(l)):
+            continue
         if not fence and re.match(r'^#{1,5} ', l):
             if l.startswith("## "):
                 n += 1
@@ -84,6 +95,7 @@ head = [
     "# Consona — Artefactos sometidos a la revisión clínica de JUA-16 (paquete v2)", "",
     "**Para qué sirve:** reunir en un solo documento, para leerlo de principio a fin, los artefactos %s del paquete v2 de revisión clínica de JUA-16 y el índice de reglas de las tarjetas." % ids,
     "**Qué es:** una copia generada con `scripts/revision/gencompendio.py`. Los documentos de origen, en `docs/education/`, son la fuente de verdad, y su SHA-256 se comprobó al generar esta copia. Si hay diferencias, mandan los documentos de origen. Cualquier cambio se hace allí y este documento se vuelve a generar.",
+    "**Edición para revisar:** se omiten las secciones de cambios e historial de cada documento, que cuentan cómo se llegó a cada texto. Los motivos que importan para revisarlo están en las reglas, la trazabilidad y las decisiones. Los documentos completos están en el repositorio. Las secciones conservan su número, así que la numeración salta donde falta una.",
     "**Generado:** %s." % datetime.date.today().strftime("%d-%m-%Y"),
     "**Cómo responder:** con el [formulario de revisión](./FORMULARIO_REVISION.md). Explicación del paquete en el [README](./README.md). Para ver dónde va cada texto en la app, abre la [maqueta](./MAQUETA.html).", "",
     "> **Cómo leer.** En cada artefacto, el texto que verá la persona usuaria está en la sección «Texto de la pantalla», «Texto de las tarjetas» o «Texto», y en los mensajes de derivación. El resto (reglas, trazabilidad, exclusiones, decisiones e historial) explica de dónde sale cada frase. Las referencias numeradas [1], [2]… remiten a la lista del final de **cada** artefacto, no a una lista común. Los identificadores de bloque (SPM-03, LUT-04…) no se muestran en la app.", "",

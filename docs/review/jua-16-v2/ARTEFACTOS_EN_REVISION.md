@@ -2,6 +2,7 @@
 
 **Para qué sirve:** reunir en un solo documento, para leerlo de principio a fin, los artefactos A1 a A11 del paquete v2 de revisión clínica de JUA-16 y el índice de reglas de las tarjetas.
 **Qué es:** una copia generada con `scripts/revision/gencompendio.py`. Los documentos de origen, en `docs/education/`, son la fuente de verdad, y su SHA-256 se comprobó al generar esta copia. Si hay diferencias, mandan los documentos de origen. Cualquier cambio se hace allí y este documento se vuelve a generar.
+**Edición para revisar:** se omiten las secciones de cambios e historial de cada documento, que cuentan cómo se llegó a cada texto. Los motivos que importan para revisarlo están en las reglas, la trazabilidad y las decisiones. Los documentos completos están en el repositorio. Las secciones conservan su número, así que la numeración salta donde falta una.
 **Generado:** 07-12-2026.
 **Cómo responder:** con el [formulario de revisión](./FORMULARIO_REVISION.md). Explicación del paquete en el [README](./README.md). Para ver dónde va cada texto en la app, abre la [maqueta](./MAQUETA.html).
 
@@ -18,47 +19,38 @@
   - [6. Trazabilidad](#a1-6)
   - [7. Exclusiones comprobadas](#a1-7)
   - [8. Decisiones antes de enviar a JUA-16](#a1-8)
-  - [9. Historial](#a1-9)
-  - [Referencias](#a1-10)
+  - [Referencias](#a1-9)
 - [A2 · Tarjetas de la pantalla de inicio en fase lútea](#a2) — v0.4.0
   - [1. Reglas propias de la fase](#a2-1)
   - [2. Texto de las tarjetas](#a2-2)
-  - [3. Cambios](#a2-3)
-  - [4. Trazabilidad](#a2-4)
-  - [5. Exclusiones comprobadas](#a2-5)
-  - [6. Decisiones](#a2-6)
-  - [7. Historial](#a2-7)
-  - [Referencias](#a2-8)
+  - [4. Trazabilidad](#a2-3)
+  - [5. Exclusiones comprobadas](#a2-4)
+  - [6. Decisiones](#a2-5)
+  - [Referencias](#a2-6)
 - [A3 · Tarjetas de la pantalla de inicio en la menstruación](#a3) — v0.5.0
   - [1. Reglas propias de la fase](#a3-1)
   - [2. Texto de las tarjetas](#a3-2)
-  - [3. Cambios respecto al prototipo](#a3-3)
-  - [4. Trazabilidad](#a3-4)
-  - [5. Exclusiones comprobadas](#a3-5)
-  - [6. Decisiones](#a3-6)
-  - [7. Qué debe valorar la persona revisora](#a3-7)
-  - [8. Historial](#a3-8)
-  - [Referencias](#a3-9)
+  - [4. Trazabilidad](#a3-3)
+  - [5. Exclusiones comprobadas](#a3-4)
+  - [6. Decisiones](#a3-5)
+  - [7. Qué debe valorar la persona revisora](#a3-6)
+  - [Referencias](#a3-7)
 - [A4 · Tarjetas de la pantalla de inicio en la fase folicular](#a4) — v0.5.0
   - [1. Reglas propias de la fase](#a4-1)
   - [2. Texto de las tarjetas](#a4-2)
-  - [3. Cambios respecto al prototipo](#a4-3)
-  - [4. Trazabilidad](#a4-4)
-  - [5. Exclusiones comprobadas](#a4-5)
-  - [6. Decisiones](#a4-6)
-  - [7. Qué debe valorar la persona revisora](#a4-7)
-  - [8. Historial](#a4-8)
-  - [Referencias](#a4-9)
+  - [4. Trazabilidad](#a4-3)
+  - [5. Exclusiones comprobadas](#a4-4)
+  - [6. Decisiones](#a4-5)
+  - [7. Qué debe valorar la persona revisora](#a4-6)
+  - [Referencias](#a4-7)
 - [A5 · Tarjetas de la pantalla de inicio en la ventana ovulatoria estimada](#a5) — v0.5.0
   - [1. Reglas propias de la fase](#a5-1)
   - [2. Texto de las tarjetas](#a5-2)
-  - [3. Cambios respecto al prototipo](#a5-3)
-  - [4. Trazabilidad](#a5-4)
-  - [5. Exclusiones comprobadas](#a5-5)
-  - [6. Decisiones](#a5-6)
-  - [7. Qué debe valorar la persona revisora](#a5-7)
-  - [8. Historial](#a5-8)
-  - [Referencias](#a5-9)
+  - [4. Trazabilidad](#a5-3)
+  - [5. Exclusiones comprobadas](#a5-4)
+  - [6. Decisiones](#a5-5)
+  - [7. Qué debe valorar la persona revisora](#a5-6)
+  - [Referencias](#a5-7)
 - [A6 · Pantalla «La menstruación» de «Comprender»](#a6) — v0.3.1
   - [1. Público y tono](#a6-1)
   - [2. Ubicación](#a6-2)
@@ -67,21 +59,18 @@
   - [5. Mensajes de derivación](#a6-5)
   - [6. Trazabilidad](#a6-6)
   - [7. Decisiones](#a6-7)
-  - [8. Historial](#a6-8)
 - [A7 · Pantalla «La fase folicular» de «Comprender»](#a7) — v0.3.0
   - [1. Público, tono, ubicación y reglas](#a7-1)
   - [2. Texto de la pantalla](#a7-2)
   - [3. Mensaje de derivación](#a7-3)
   - [4. Trazabilidad](#a7-4)
   - [5. Decisiones](#a7-5)
-  - [6. Historial](#a7-6)
 - [A8 · Pantalla «La ventana ovulatoria» de «Comprender»](#a8) — v0.2.1
   - [1. Público, tono, ubicación y reglas](#a8-1)
   - [2. Texto de la pantalla](#a8-2)
   - [3. Mensaje de derivación](#a8-3)
   - [4. Trazabilidad](#a8-4)
   - [5. Decisiones](#a8-5)
-  - [6. Historial](#a8-6)
 - [A9 · Pantalla «La fase lútea» de «Comprender»](#a9) — v0.4.0
   - [1. Público, tono y reglas](#a9-1)
   - [2. Texto de la pantalla](#a9-2)
@@ -89,7 +78,6 @@
   - [4. Trazabilidad](#a9-4)
   - [5. Exclusiones comprobadas](#a9-5)
   - [6. Decisiones](#a9-6)
-  - [7. Historial](#a9-7)
 - [A10 · Previsión de la regla: cuenta atrás, estimaciones sin fecha reciente y calendario](#a10) — v0.1.3
   - [1. Reglas propias](#a10-1)
   - [2. Texto](#a10-2)
@@ -97,20 +85,17 @@
   - [4. Exclusiones comprobadas](#a10-4)
   - [5. Qué debe valorar la persona revisora](#a10-5)
   - [6. Decisiones](#a10-6)
-  - [7. Historial](#a10-7)
 - [A11 · App de ella: sugerencias para registrar la regla y hasta cuándo lo ve su pareja](#a11) — v0.1.1
   - [1. Reglas propias](#a11-1)
   - [2. Texto](#a11-2)
   - [3. Parámetros](#a11-3)
   - [4. Exclusiones comprobadas](#a11-4)
   - [5. Qué debe valorar la persona revisora](#a11-5)
-  - [6. Historial](#a11-6)
 - [Anexo · Índice de tarjetas: qué conjunto se muestra cada día y reglas comunes](#anexo)
   - [1. Documentos por fase](#anexo-1)
   - [2. Qué conjunto se muestra cada día](#anexo-2)
   - [3. Reglas comunes](#anexo-3)
   - [4. Criterios de aceptación de JUA-23](#anexo-4)
-  - [5. Historial](#anexo-5)
 
 ## Integridad
 
@@ -118,9 +103,9 @@
 |---|---|---|---|
 | A1 | `docs/education/spm-tdpm-v0.8.1.md` | 0.8.1 | `e4a82fdafcd0bfe1a6ede3701675073158b19e414df342e5c666c7e6b0ce99ff` |
 | A2 | `docs/education/home-cards-luteal-v0.4.0.md` | 0.4.0 | `b11f6c81cdde120e388c62284c0891744f4890bb023ceafffdd43b78c219f7cc` |
-| A3 | `docs/education/home-cards-menstruation-v0.5.0.md` | 0.5.0 | `c28c79ae2b0a086f56bbb21b3924b39b6621d6cfe2e15044b285443961fdb366` |
-| A4 | `docs/education/home-cards-follicular-v0.5.0.md` | 0.5.0 | `4b94f275db7f48e0c3bfc9d2c31c5db65f7cdec99bfefd221a2b58ea36cd8767` |
-| A5 | `docs/education/home-cards-ovulatory-v0.5.0.md` | 0.5.0 | `2f0957a801483b8d91b930122ea85c61f0e3740d794cb941208756433a8dea1e` |
+| A3 | `docs/education/home-cards-menstruation-v0.5.0.md` | 0.5.0 | `d0a0f435128ce7674c91a58ecd24486a0c40cff2612b5ba809fd646c18eb5b15` |
+| A4 | `docs/education/home-cards-follicular-v0.5.0.md` | 0.5.0 | `4e573d662c41c0b800517cd0ba8ffd41a6e664c0fc31ac8f933fe2cb3e36c84b` |
+| A5 | `docs/education/home-cards-ovulatory-v0.5.0.md` | 0.5.0 | `4f566eba59722f49979107eb395a623e8c5e1874c93fc5af6d13707c6657b437` |
 | A6 | `docs/education/menstruacion-v0.3.1.md` | 0.3.1 | `d801e528ce0281e159955bc9e167bbd6e2d1632c2d87182665a4d87183190fc2` |
 | A7 | `docs/education/folicular-v0.3.0.md` | 0.3.0 | `7125005195f63b8edd0d52bf38aeb56b02e3afcd0d8e8f4e4bb9a4d8aa862b83` |
 | A8 | `docs/education/ovulatoria-v0.2.1.md` | 0.2.1 | `7006be3b4689b18538a711d675dcb87efeb1efc6df58959ab71f594ffc101101` |
@@ -368,87 +353,6 @@ Lista para comprobar en cada versión. La v0.8.1 no contiene:
 
 <a id="a1-9"></a>
 
-### 9. Historial
-
-#### [0.8.1] — Erratas (25-11-2026)
-
-- SPM-08: se añade la coma que faltaba antes de «un estudio sobre lo que piensan los hombres».
-- C-02: «algunas mujeres», como T-04 (D-07).
-- DER-01 y DER-02 no cambian.
-- La v0.8.0 se conserva sin cambios: es el artefacto del paquete de JUA-16 que está en revisión.
-
-#### [0.8.0] — Parejas que no viven juntas (11-11-2026)
-
-- SPM-07: «cómo os repartís lo que compartís, sean tareas, planes o tiempo, y cómo cuidas el ambiente cuando estáis juntos» (D-11).
-- Referencias a la tarjeta «Cómo acompañar», que ahora va después de «Qué no asumir».
-- DER-01 y DER-02 no cambian.
-
-#### [0.7.0] — Consulta de producto (11-11-2026)
-
-- SPM-05: «son las hormonas» como ejemplo de frase que resta valor a lo que siente tu pareja.
-- SPM-07: preguntar si prefiere compañía, espacio o ayuda con algo concreto, sin forzar la conversación; la pregunta «¿Hay algo que te venga bien?» pasa a «¿Te apetece compañía, prefieres estar a tu aire o te echo una mano con algo?».
-- SPM-08 añade el ensayo de Ussher y Perz 2017 (LS-22) (D-10).
-- DER-01 y DER-02 no cambian.
-
-#### [0.6.0] — Comentarios de producto (11-11-2026)
-
-- Título «Antes de la regla», con «Síndrome premenstrual y trastorno disfórico premenstrual» debajo. Las siglas solo aparecen en SPM-03 (D-08).
-- «Mujeres» en lugar de «personas» en las afirmaciones generales; T-04 cambia (D-07).
-- SPM-04: «evidencia científica» y «la fase del ciclo menstrual en la que está».
-- SPM-05: la pareja puede ayudar escuchando, preguntando y pensando juntos qué le vendría bien.
-- SPM-06 con los términos completos.
-- SPM-07 sin la frase sobre bromas.
-- SPM-08 empieza por el estudio de Barcelona; la pantalla «Fuentes» pasa al mapa de pantallas (D-09).
-- Referencias a la tarjeta «Cómo acompañar», que fusiona «Qué puedes preguntarle» y «Qué te toca a ti».
-- DER-01 y DER-02 no cambian.
-
-#### [0.5.0] — Bibliografía de JUA-36 (10-11-2026)
-
-- SPM-06 pasa a la prevalencia de TDPM en población general con diagnóstico confirmado (1,6 %), tras auditar el metaanálisis de 2024 (D-02).
-- SPM-05 nombra y explica el estereotipo de la mujer «premenstrual» y añade el peso de la salud, el estrés y el apoyo (D-06).
-- SPM-04 añade que el ánimo varía poco en promedio y que muchas personas no notan cambios ligados al ciclo.
-- SPM-07 añade no hacer comentarios ni bromas sobre «estar premenstrual».
-- SPM-08 nombra las nuevas fuentes.
-- Trazabilidad a la investigación de la fase lútea de JUA-36 (LU-A10 a LU-A15) y de la menstruación (ME-A17).
-- 112, 024 y 016 verificados de nuevo el 10-11-2026.
-- DER-01 y DER-02 no cambian.
-
-#### [0.4.0] — Enmienda del 06-11-2026
-
-- U-01 admite un segundo acceso estático desde la pantalla «La fase lútea» de «Comprender» (decisión D-04 de `lutea-v0.4.0.md`, JUA-36). C-03 se ajusta en consecuencia.
-- **El texto que se muestra no cambia**, por eso la pantalla conserva la versión.
-
-#### [0.4.0] — Recurso de violencia y cierre de decisiones
-
-- DER-02 añade el 016 (violencia contra las mujeres) y presenta los tres números en lista (D-04).
-- D-01 resuelta: se omite el estado de patrón personal.
-- D-02 se traslada como pregunta expresa a la revisión clínica.
-
-#### [0.3.0] — Coherencia con la pantalla de inicio
-
-- SPM-04 pasa a «Lo que el día del ciclo puede y no puede decirte»: explica cómo leer el día del ciclo, la fase y la información general que muestra la home, y que la cercanía de la menstruación no equivale a SPM.
-- Se añaden las reglas de coherencia C-01 a C-04 con la home y la decisión abierta D-05.
-- D-03 resuelta: 112 y 024 verificados en fuentes oficiales; el texto de DER-02 no cambia.
-- D-05 resuelta: tarjetas de la fase lútea en documento propio, incluidas en JUA-16.
-
-#### [0.2.0] — Reorientación a quien acompaña
-
-- El texto pasa a dirigirse a la pareja de la persona que menstrúa, con tono de alfabetización menstrual no paternalista y el objetivo de consonar (sección 1).
-- Nuevo bloque SPM-05 sobre el sesgo de atribución al ciclo, que integra el anterior «Muchas causas posibles».
-- SPM-07 pasa a «Acompañar en consonancia», con preguntas abiertas y responsabilidad propia.
-- DER-03 se integra en DER-02, que ahora cubre a la pareja, a terceros y a quien lee.
-- DER-01 deja explícito que la decisión de consultar es de la pareja.
-- Las secciones se renumeran.
-
-#### [0.1.0] — Borrador inicial
-
-- Primera redacción completa de la pantalla, nota fija y tres mensajes de derivación, dirigida a la persona que menstrúa.
-- Trazabilidad a las fuentes auditadas en JUA-10 y a ADR-002.
-- Cuatro decisiones abiertas para producto antes de la revisión clínica.
-- Se fija la ubicación como subpantalla de «Cómo funciona».
-
-<a id="a1-10"></a>
-
 ### Referencias
 
 1. Premenstrual syndrome — NICE Clinical Knowledge Summaries (revisado 09-2024). <https://cks.nice.org.uk/topics/premenstrual-syndrome/>
@@ -511,7 +415,6 @@ Lista para comprobar en cada versión. La v0.8.1 no contiene:
 **Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](../../education/home-cards-index.md).
 **Base de investigación:** [`docs/research/fases/lutea/`](../../research/fases/lutea/) (JUA-36).
 **Cuándo se muestra:** durante toda la fase lútea estimada, incluidos los días previos a la menstruación (sección 2 del índice).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que no es definitivo.
 **Público y tono:** los de la sección 1 de `spm-tdpm-v0.8.0.md`: la pareja que acompaña, en segunda persona, con alfabetización menstrual y sin paternalismo.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
@@ -558,29 +461,6 @@ Se aplican las reglas comunes H-01 a H-08 del índice. Desde la v0.2.0 sustituye
 
 <a id="a2-3"></a>
 
-### 3. Cambios
-
-#### Respecto a la v0.1.0
-
-| Tarjeta | Cambio | Motivo |
-|---|---|---|
-| Qué pasa en su cuerpo | El cuerpo lúteo se presenta como el folículo que liberó el óvulo; la progesterona «prepara el revestimiento del útero por si hubiera un embarazo»; se añade que es la parte del ciclo cuya duración menos cambia, aunque también varía. El límite final dice que una fecha calculada no confirma que haya habido ovulación. | Redacción segura del cierre de la fase lútea (LU-A02, LU-A03, LU-A05, LU-A07). Mismo esquema que la «Qué pasa en su cuerpo» de la fase folicular («la parte del ciclo cuya duración más cambia»). |
-| Cómo acompañar · pregunta | Se añade «Si prefiere no hablar, también es una respuesta». | Coherencia con SPM-07: respetar la respuesta, también si prefiere no hablar. |
-| Cómo acompañar · acción propia | Se antepone «Como cualquier otra semana». | Evita presentar la fase como una semana que exige un trato especial (SGL-04, L-05). |
-| Qué no asumir | Se nombra y se desmiente el estereotipo de la mujer «premenstrual». | Decisión de producto del 10-11-2026 (D-04): explicarlo en varias piezas refuerza su importancia (SGL-01; LU-A12). |
-| Reglas | H-01 a H-05 propias pasan a las comunes H-01 a H-08 del índice, más L-01 a L-05. | El índice de JUA-23 generalizó las reglas de esta fase. |
-
-#### Respecto al prototipo (v0.1.0)
-
-| Tarjeta | Cambio | Motivo |
-|---|---|---|
-| Qué pasa en su cuerpo | Se añadió qué ocurre en la fase y una frase sobre variabilidad al final de la fase. | Ofrecer información asociada a la fase sin que sea predictiva. Ver D-01 y D-02. |
-| Cómo acompañar · pregunta | Sin cambios. | Ya cumplía T-03 y la especificación del panel. |
-| Cómo acompañar · acción propia | «la otra persona» pasó a «tu pareja»; «espacio», a «margen». | Coherencia con el público definido. |
-| Qué no asumir | «Una fase estimada no explica…» pasó a una formulación centrada en la cercanía de la menstruación y en el sesgo de atribución. | Es el momento en que más pesa el estereotipo premenstrual; coherente con SPM-05. |
-
-<a id="a2-4"></a>
-
 ### 4. Trazabilidad
 
 | Tarjeta | Afirmación | Fuente | Base auditada |
@@ -595,7 +475,7 @@ Se aplican las reglas comunes H-01 a H-08 del índice. Desde la v0.2.0 sustituye
 | Qué no asumir · estereotipo | La imagen de la mujer «premenstrual» irritable o fuera de control es un estereotipo, y hace daño. | [12] [13] | **JUA-36:** LU-A12 (LS-13, LS-18 [V]); ME-A17 (S-20 [V]: también circula entre hombres); SGL-01. |
 | Qué no asumir · atribución | La fase no explica estados ni necesidades; sesgo de atribución. | [5] [7] [12] | `12-health-emotional-cognitive` EC-02, EC-07; SPM-04 y SPM-05. **JUA-36:** LU-A13 (LS-19 [V]). |
 
-<a id="a2-5"></a>
+<a id="a2-4"></a>
 
 ### 5. Exclusiones comprobadas
 
@@ -610,7 +490,7 @@ La v0.4.0 no contiene:
 - [x] Consejos para gestionar, calmar o evitar a tu pareja.
 - [x] El estereotipo «premenstrual» presentado de otra forma que para desmentirlo.
 
-<a id="a2-6"></a>
+<a id="a2-5"></a>
 
 ### 6. Decisiones
 
@@ -623,45 +503,7 @@ La v0.4.0 no contiene:
 | D-05 | Las tarjetas «Qué puedes preguntarle» y «Qué te toca a ti» resultaban redundantes entre sí y entre fases, y los acrónimos de las tarjetas dificultaban la lectura. | **Resuelta (11-11-2026):** se fusionan en «Cómo acompañar» (antetítulo «Conversación y acción propia»): una pregunta abierta y un gesto propio ligado al tema de la fase, nunca al estado de ella. La home pasa a tres tarjetas. Los documentos usan los títulos de las tarjetas en lugar de acrónimos |
 | D-06 | El orden de las tarjetas iba de la información a la acción y de vuelta a una advertencia; el antetítulo «Conversación y acción propia» se quedaba corto; el gesto de la menstruación daba por hecho que la pareja vive junta. | **Resuelta (11-11-2026):** orden «Qué pasa en su cuerpo» → «Qué no asumir» → «Cómo acompañar», de modo que el conocimiento va primero y la tarjeta termina en una acción propia; antetítulo «Comunicación y tu parte»; «lo que compartís» en lugar de «en casa». |
 
-<a id="a2-7"></a>
-
-### 7. Historial
-
-#### [0.4.0] — Orden y antetítulo (11-11-2026)
-
-- Orden de las tarjetas: «Qué pasa en su cuerpo», «Qué no asumir» y «Cómo acompañar».
-- «Cómo acompañar» lleva el antetítulo «Comunicación y tu parte».
-
-#### [0.3.0] — Tres tarjetas (11-11-2026)
-
-- «Qué puedes preguntarle» y «Qué te toca a ti» se fusionan en «Cómo acompañar», con la pregunta de antes y el gesto de la antigua «Qué te toca a ti», sin cambios.
-- Los documentos usan los títulos de las tarjetas en lugar de los acrónimos.
-
-#### [0.3.0] — Comentarios de producto (11-11-2026)
-
-- «Qué pasa en su cuerpo» añade «Suele durar unos 12 días» (L-02; excepción de H-06).
-- «Algunas mujeres» en lugar de «algunas personas» (D-07 de la pantalla SPM/TDPM).
-
-#### [0.2.0] — Bibliografía de JUA-36 (10-11-2026)
-
-- «Qué pasa en su cuerpo» con la redacción segura de la fase lútea: cuerpo lúteo, progesterona, poca variación de la duración y límite sobre la ovulación.
-- «Qué puedes preguntarle» añade que no querer hablar también es una respuesta.
-- «Qué te toca a ti»: «Como cualquier otra semana».
-- «Qué no asumir» nombra y desmiente el estereotipo de la mujer «premenstrual» (D-04).
-- Reglas comunes del índice de JUA-23 y reglas propias L-01 a L-05.
-- Trazabilidad a la investigación de la fase lútea de JUA-36.
-
-#### [0.1.0] — Enmienda del 06-11-2026
-
-- H-04 recoge el segundo acceso a la pantalla SPM/TDPM desde «La fase lútea» (JUA-36). El texto de las tarjetas no cambia.
-
-#### [0.1.0] — Borrador inicial
-
-- Primera versión fijada de las cuatro tarjetas de la fase lútea, a partir del prototipo de JUA-5.
-- Reglas H-01 a H-05, alineadas con C-01 a C-04 de la pantalla SPM/TDPM.
-- Tres decisiones, resueltas el 07-10-2026 sin cambios en el texto mostrado.
-
-<a id="a2-8"></a>
+<a id="a2-6"></a>
 
 ### Referencias
 
@@ -697,15 +539,15 @@ La v0.4.0 no contiene:
 
 ## A3 · Tarjetas de la pantalla de inicio en la menstruación
 
-*Origen: `docs/education/home-cards-menstruation-v0.5.0.md` · versión 0.5.0 · SHA-256 `c28c79ae2b0a086f56bbb21b3924b39b6621d6cfe2e15044b285443961fdb366`*
+*Origen: `docs/education/home-cards-menstruation-v0.5.0.md` · versión 0.5.0 · SHA-256 `d0a0f435128ce7674c91a58ecd24486a0c40cff2612b5ba809fd646c18eb5b15`*
 
 **Título del documento de origen:** Consona — Tarjetas de la home en la menstruación v0.5.0
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
 **Estado:** Borrador para revisión de producto. **Artefacto A3 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](./)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
-**Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](../../education/home-cards-index.md).
+**Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](../../education/home-cards-index.md).
 **Cuándo se muestra:** desde un inicio de sangrado confirmado, durante la duración que declare la persona afectada o, si no la declara, los días 1 a 5 (ME-01, DA-06).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.
+**Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
 > Este documento fija el texto exacto de las tres tarjetas cuando la home muestra la menstruación. Cualquier cambio exige una nueva versión y su revisión contra las reglas comunes del índice.
@@ -721,6 +563,7 @@ La v0.4.0 no contiene:
 | M-03 | No se da por hecho dolor, malestar, cansancio ni mal humor. El dolor solo aparece como algo que puede darse en algunas mujeres. |
 | M-04 | No se recomiendan medidas para el dolor (medicamentos, calor, ejercicio), aunque tengan evidencia en población (`09-health-pain`). |
 | M-05 | Ninguna tarjeta menciona la compra ni productos menstruales. |
+| M-06 | La pregunta de «Cómo acompañar» ofrece por igual ayuda o normalidad, para que no suene a «sé que te pasa algo» en la fase con más estereotipos asociados. |
 
 <a id="a3-2"></a>
 
@@ -756,19 +599,6 @@ La v0.4.0 no contiene:
 
 <a id="a3-3"></a>
 
-### 3. Cambios respecto al prototipo
-
-El prototipo no tiene texto propio de la menstruación: muestra en todas las fases la «Qué pasa en su cuerpo» de la fase lútea y unas «Qué puedes preguntarle», «Qué te toca a ti» y «Qué no asumir» genéricas.
-
-| Tarjeta | Cambio | Motivo |
-|---|---|---|
-| Qué pasa en su cuerpo | Texto nuevo sobre la menstruación, con la duración declarada o la de por defecto. | El texto del prototipo describe la fase lútea; D-03. |
-| Cómo acompañar · pregunta | La pregunta abierta genérica pasa a una que ofrece ayuda o normalidad por igual. | Evitar que la pregunta suene a «sé que te pasa algo» en la fase con más estereotipos asociados. |
-| Cómo acompañar · acción propia | La logística general se concreta en tareas de casa, sin esperar a que te lo pidan. En la v0.5.0 se añade un gesto de flexibilidad: los planes siguen en pie y se mueven si ella lo prefiere. | Acción propia concreta, sin depender de lo que tu pareja sienta. Sin mencionar la compra (D-02). Flexibilidad sin dar por hecho que la regla obligue a cambiar nada (D-08). |
-| Qué no asumir | Se sustituye «Una fase estimada no explica…» por estereotipos propios de la menstruación, incluido el contrario: que el silencio signifique que todo va bien. | Los estereotipos de la menstruación son distintos de los premenstruales. **JUA-36:** ME-A13, ME-A15, ME-A17 (estereotipo de la mujer «descontrolada»; Romans 2013 y Kiesner 2016 y 2022 en población general, ver fase folicular FO-A12 y FO-A14). |
-
-<a id="a3-4"></a>
-
 ### 4. Trazabilidad
 
 | Tarjeta | Afirmación | Fuente | Base auditada |
@@ -780,9 +610,9 @@ El prototipo no tiene texto propio de la menstruación: muestra en todas las fas
 | Qué pasa en su cuerpo · límite | Saber que hay sangrado no indica cómo lo vive la persona. | [7] | `01-cycle-phases` (distinguir dato, cálculo e inferencia); `12-health-emotional-cognitive` EC-02. **JUA-36:** ME-A15, ME-A18. |
 | Cómo acompañar · pregunta | Pregunta abierta en lugar de suposición. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; ADR-002 §5. |
 | Cómo acompañar · acción propia | Acción propia sobre tareas de casa y planes; flexibilidad en los planes, decidida por ella. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; revisión de producto del 13-11-2026 (JUA-49). |
-| Qué no asumir | La fase no explica ánimo, dolor ni necesidades. | [7] [8] | `08-health-energy` (conclusión operativa); `12-health-emotional-cognitive` EC-02. |
+| Qué no asumir | La fase no explica ánimo, dolor ni necesidades. | [7] [8] | `08-health-energy` (conclusión operativa); `12-health-emotional-cognitive` EC-02. **JUA-36:** ME-A13, ME-A15, ME-A17 (estereotipo de la mujer «descontrolada»; Romans 2013 y Kiesner 2016 y 2022 en población general, ver fase folicular FO-A12 y FO-A14). |
 
-<a id="a3-5"></a>
+<a id="a3-4"></a>
 
 ### 5. Exclusiones comprobadas
 
@@ -796,7 +626,7 @@ La v0.5.0 no contiene:
 - [x] Deseo sexual, actividad sexual, consentimiento, límites ni disponibilidad.
 - [x] Consejos para gestionar, calmar o evitar a tu pareja.
 
-<a id="a3-6"></a>
+<a id="a3-5"></a>
 
 ### 6. Decisiones
 
@@ -811,7 +641,7 @@ La v0.5.0 no contiene:
 | D-08 | La revisión de producto del 13-11-2026 pidió más protagonismo para lo que puede hacer quien acompaña, entre otras cosas acordar flexibilidad en los planes. En esta fase, hablar de cambiar planes puede reforzar la idea de que con la regla hay que cancelar cosas (M-03). | **Resuelta (16-11-2026, JUA-49):** «Los planes siguen en pie, y se mueven si ella lo prefiere». «Siguen en pie» contradice esa idea, y «si ella lo prefiere» deja la decisión en ella. |
 | D-07 | El orden de las tarjetas iba de la información a la acción y de vuelta a una advertencia; el antetítulo «Conversación y acción propia» se quedaba corto; el gesto de la menstruación daba por hecho que la pareja vive junta. | **Resuelta (11-11-2026):** orden «Qué pasa en su cuerpo» → «Qué no asumir» → «Cómo acompañar», de modo que el conocimiento va primero y la tarjeta termina en una acción propia; antetítulo «Comunicación y tu parte»; «lo que compartís» en lugar de «en casa» en «Cómo acompañar». |
 
-<a id="a3-7"></a>
+<a id="a3-6"></a>
 
 ### 7. Qué debe valorar la persona revisora
 
@@ -820,52 +650,7 @@ La v0.5.0 no contiene:
 - Si «Puede tener asociados dolor o calambres en algunas personas» (D-01) informa sin crear una expectativa.
 - Si «Qué no asumir» cubre los estereotipos más dañinos de la menstruación.
 
-<a id="a3-8"></a>
-
-### 8. Historial
-
-#### [0.1.0] — 05-11-2026
-
-- Primera versión de las cuatro tarjetas de la menstruación.
-- Reglas propias M-01 a M-05, sobre las comunes H-01 a H-08.
-- Cinco decisiones, todas resueltas o aceptadas el 05-11-2026: frase del dolor, sin referencias a la compra, duración declarada o por defecto, ampliación de JUA-16 y cita de JUA-27.
-
-#### [0.2.0] — 06-11-2026
-
-- Trazabilidad apuntada a la investigación de base de JUA-36 (`docs/research/fases/`, rama de JUA-36). **Sin cambios en el texto de las tarjetas**: la investigación lo confirma.
-- Pantalla educativa asociada: `menstruacion-v0.3.1.md` (rama de JUA-36).
-
-#### [0.2.0] — Enmienda del 10-11-2026
-
-- Trazabilidad: JUA-27 (PR #12) ya está en `main`.
-- Haynes 1977 pasa a verificado en texto completo [V]; el dato sigue siendo de evidencia limitada.
-- **Sin cambios en el texto de las tarjetas**, por eso conservan la versión.
-
-#### [0.3.0] — 11-11-2026
-
-- «Mujeres» en lugar de «personas» en «Qué pasa en su cuerpo» y en la variante de duración por defecto (D-07 de la pantalla SPM/TDPM).
-
-#### [0.3.0] — Tres tarjetas (11-11-2026)
-
-- «Qué puedes preguntarle» y «Qué te toca a ti» se fusionan en «Cómo acompañar», con la pregunta de antes y el gesto de MEN-07: tu parte en casa y hablar de la regla con naturalidad.
-- Los documentos usan los títulos de las tarjetas en lugar de los acrónimos.
-
-#### [0.4.0] — Orden y antetítulo (11-11-2026)
-
-- Orden de las tarjetas: «Qué pasa en su cuerpo», «Qué no asumir» y «Cómo acompañar».
-- «Cómo acompañar» lleva el antetítulo «Comunicación y tu parte».
-- «Haz tu parte en lo que compartís» en lugar de «Ocúpate de tu parte en casa», para que sirva también si no vivís juntos.
-
-#### [0.5.0] — 16-11-2026 (JUA-49)
-
-- «Cómo acompañar» añade «Los planes siguen en pie, y se mueven si ella lo prefiere» (D-08). De 56 a 67 palabras.
-- La v0.4.0 se conserva sin cambios: es el artefacto A3 del paquete de JUA-16.
-
-#### [0.5.0] — Enmienda del 25-11-2026
-
-- M-03: «algunas mujeres» (D-07 de la pantalla «Antes de la regla»). **El texto de las tarjetas no cambia.**
-
-<a id="a3-9"></a>
+<a id="a3-7"></a>
 
 ### Referencias
 
@@ -885,15 +670,15 @@ La v0.5.0 no contiene:
 
 ## A4 · Tarjetas de la pantalla de inicio en la fase folicular
 
-*Origen: `docs/education/home-cards-follicular-v0.5.0.md` · versión 0.5.0 · SHA-256 `4b94f275db7f48e0c3bfc9d2c31c5db65f7cdec99bfefd221a2b58ea36cd8767`*
+*Origen: `docs/education/home-cards-follicular-v0.5.0.md` · versión 0.5.0 · SHA-256 `4e573d662c41c0b800517cd0ba8ffd41a6e664c0fc31ac8f933fe2cb3e36c84b`*
 
 **Título del documento de origen:** Consona — Tarjetas de la home en la fase folicular v0.5.0
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
 **Estado:** Borrador para revisión de producto. **Artefacto A4 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](./)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
-**Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](../../education/home-cards-index.md).
+**Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](../../education/home-cards-index.md).
 **Cuándo se muestra:** después de la menstruación y hasta la ventana ovulatoria estimada (ME-05, RU-05).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.
+**Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
 > Este documento fija el texto exacto de las tres tarjetas cuando la home muestra la fase folicular. Cualquier cambio exige una nueva versión y su revisión contra las reglas comunes del índice.
@@ -937,19 +722,6 @@ La v0.5.0 no contiene:
 
 <a id="a4-3"></a>
 
-### 3. Cambios respecto al prototipo
-
-El prototipo no tiene texto propio de la fase folicular: muestra en todas las fases la «Qué pasa en su cuerpo» de la fase lútea y unas «Qué puedes preguntarle», «Qué te toca a ti» y «Qué no asumir» genéricas.
-
-| Tarjeta | Cambio | Motivo |
-|---|---|---|
-| Qué pasa en su cuerpo | Texto nuevo sobre la fase folicular, con los estrógenos como conocimiento básico. | El texto del prototipo describe la fase lútea; D-02. |
-| Cómo acompañar · pregunta | La pregunta genérica pasa a una sobre planes. | Variar la conversación entre fases sin referirse al ciclo. |
-| Cómo acompañar · acción propia | La logística general se concreta en compartir planes, dar el primer paso y, si a ella le sirve, mirar juntos el intervalo previsto de la próxima regla. | Acción propia concreta. La v0.5.0 deja de desaconsejar organizar planes teniendo en cuenta la regla (JUA-49, D-07). |
-| Qué no asumir | Se sustituye «Una fase estimada no explica…» por el estereotipo de esta fase: más energía y mejor ánimo. | Es la idea más extendida sobre la fase folicular y la evidencia no la sostiene. **JUA-36:** FO-A08 a FO-A12 y FO-A14: sin cambios de rendimiento ni de esfuerzo percibido con la fase verificada en sangre (IronFEMME, Madrid; FENDURA), sin cambios cognitivos, y en población general la fase pesa poco frente a la salud, el estrés y el apoyo. |
-
-<a id="a4-4"></a>
-
 ### 4. Trazabilidad
 
 | Tarjeta | Afirmación | Fuente | Base auditada |
@@ -961,9 +733,9 @@ El prototipo no tiene texto propio de la fase folicular: muestra en todas las fa
 | Qué pasa en su cuerpo · límite | Una fecha calculada no indica el punto del ciclo ni cómo está la persona. | [6] | `01-cycle-phases` (método de calendario); `12-health-emotional-cognitive` EC-05. **JUA-36:** FO-A07; SGF-04. |
 | Cómo acompañar · pregunta | Pregunta abierta sobre planes en lugar de suposición. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; ADR-002 §5. |
 | Cómo acompañar · acción propia | Acción propia sobre planes y organización; consulta conjunta y opcional del intervalo previsto de la próxima regla. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; previsión de la regla (`home-prevision-v0.1.1.md`); revisión de producto del 13-11-2026 (JUA-49); SGF-02 reformulada y H-09 (16-11-2026). |
-| Qué no asumir | No hay evidencia de más energía o mejor ánimo por fase. | [2] [7] | `08-health-energy` (conclusión operativa: ninguna afirmación de «energía alta» por fase alcanza evidencia alta); `12-health-emotional-cognitive` EC-01, EC-02. |
+| Qué no asumir | No hay evidencia de más energía o mejor ánimo por fase. | [2] [7] | `08-health-energy` (conclusión operativa: ninguna afirmación de «energía alta» por fase alcanza evidencia alta); `12-health-emotional-cognitive` EC-01, EC-02. **JUA-36:** FO-A08 a FO-A12 y FO-A14: sin cambios de rendimiento ni de esfuerzo percibido con la fase verificada en sangre (IronFEMME, Madrid; FENDURA), sin cambios cognitivos, y en población general la fase pesa poco frente a la salud, el estrés y el apoyo. |
 
-<a id="a4-5"></a>
+<a id="a4-4"></a>
 
 ### 5. Exclusiones comprobadas
 
@@ -978,7 +750,7 @@ La v0.5.0 no contiene:
 - [x] Consejos para gestionar, calmar o evitar a tu pareja.
 - [x] Recomendaciones de planificar según la fase («aprovecha para…»). La consulta del intervalo previsto es opcional y depende de ella (F-05).
 
-<a id="a4-6"></a>
+<a id="a4-5"></a>
 
 ### 6. Decisiones
 
@@ -992,7 +764,7 @@ La v0.5.0 no contiene:
 | D-06 | El orden de las tarjetas iba de la información a la acción y de vuelta a una advertencia; el antetítulo «Conversación y acción propia» se quedaba corto; el gesto de la menstruación daba por hecho que la pareja vive junta. | **Resuelta (11-11-2026):** orden «Qué pasa en su cuerpo» → «Qué no asumir» → «Cómo acompañar», de modo que el conocimiento va primero y la tarjeta termina en una acción propia; antetítulo «Comunicación y tu parte»; «lo que compartís» en lugar de «en casa». |
 | D-07 | La revisión de producto del 13-11-2026 vio que «No hace falta organizar nada en función de su ciclo» desautoriza un uso que Consona considera valioso: organizar planes juntos teniendo en cuenta la menstruación, si ella lo desea. A la vez, SGF-02 prohíbe recomendar planificar actividades o agenda según la fase. | **Resuelta (16-11-2026, JUA-49):** se sustituye la frase por «Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un plan». SGF-02 se reformula con el criterio de soberanía del mismo día (H-09): se puede proponer organizarse teniendo en cuenta la fase o el ciclo cuando nace de lo que hablan los dos y de cómo lo expresa ella. La frase no dice «aprovecha», no parte de la fase actual y deja la decisión en ella. |
 
-<a id="a4-7"></a>
+<a id="a4-6"></a>
 
 ### 7. Qué debe valorar la persona revisora
 
@@ -1001,50 +773,7 @@ La v0.5.0 no contiene:
 - Si «Qué no asumir» desmiente el estereotipo sin reforzarlo (D-03).
 - Si la nueva frase de «Cómo acompañar» puede leerse como «planifica según la fase» o como una presión para que ella tenga en cuenta su regla (D-07).
 
-<a id="a4-8"></a>
-
-### 8. Historial
-
-#### [0.1.0] — 05-11-2026
-
-- Primera versión de las cuatro tarjetas de la fase folicular.
-- Reglas propias F-01 a F-04, sobre las comunes H-01 a H-08.
-- Cuatro decisiones, todas resueltas o aceptadas el 05-11-2026: «óvulo», estrógenos, estereotipos nombrados y cita de JUA-27.
-
-#### [0.2.0] — 06-11-2026
-
-- Trazabilidad apuntada a la investigación de base de JUA-36 (`docs/research/fases/`, rama de JUA-36). **Sin cambios en el texto de las tarjetas**: la investigación lo confirma.
-- La afirmación sobre los estrógenos deja de estar «no auditada» (D-02).
-- Pantalla educativa asociada: `folicular-v0.2.0.md` (rama de JUA-36).
-
-#### [0.2.0] — Enmienda del 10-11-2026
-
-- Trazabilidad: JUA-27 (PR #12) ya está en `main`.
-- **Sin cambios en el texto de las tarjetas**, por eso conservan la versión.
-
-#### [0.3.0] — 11-11-2026
-
-- «Qué pasa en su cuerpo» añade el intervalo «entre 15 y 20 días» contando los días de la regla: mediana de 17 días y rango intercuartílico de 15 a 20 (Najmabadi 2020; FO-A06; JUA-27 §2). Excepción de H-06 (F-02).
-- «Qué no asumir»: «la evidencia científica no la respalda»; «cada mujer y cada ciclo son distintos».
-
-#### [0.3.0] — Tres tarjetas (11-11-2026)
-
-- «Qué puedes preguntarle» y «Qué te toca a ti» se fusionan en «Cómo acompañar», con la pregunta de antes y el gesto de FOL-06: contar tus planes y dar el primer paso, sin organizar nada en función del ciclo.
-- Los documentos usan los títulos de las tarjetas en lugar de los acrónimos.
-- «Qué no asumir»: «una idea muy extendida que conviene revisar».
-
-#### [0.4.0] — Orden y antetítulo (11-11-2026)
-
-- Orden de las tarjetas: «Qué pasa en su cuerpo», «Qué no asumir» y «Cómo acompañar».
-- «Cómo acompañar» lleva el antetítulo «Comunicación y tu parte».
-
-#### [0.5.0] — 16-11-2026 (JUA-49)
-
-- «Cómo acompañar»: «No hace falta organizar nada en función de su ciclo» pasa a «Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un plan» (D-07). De 59 a 69 palabras.
-- Nueva regla propia F-05 y nueva exclusión comprobada.
-- La v0.4.0 se conserva sin cambios: es el artefacto A4 del paquete de JUA-16.
-
-<a id="a4-9"></a>
+<a id="a4-7"></a>
 
 ### Referencias
 
@@ -1062,15 +791,15 @@ La v0.5.0 no contiene:
 
 ## A5 · Tarjetas de la pantalla de inicio en la ventana ovulatoria estimada
 
-*Origen: `docs/education/home-cards-ovulatory-v0.5.0.md` · versión 0.5.0 · SHA-256 `2f0957a801483b8d91b930122ea85c61f0e3740d794cb941208756433a8dea1e`*
+*Origen: `docs/education/home-cards-ovulatory-v0.5.0.md` · versión 0.5.0 · SHA-256 `4f566eba59722f49979107eb395a623e8c5e1874c93fc5af6d13707c6657b437`*
 
 **Título del documento de origen:** Consona — Tarjetas de la home en la ventana ovulatoria estimada v0.5.0
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
 **Estado:** Borrador para revisión de producto. **Artefacto A5 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](./)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
-**Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](../../education/home-cards-index.md).
+**Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](../../education/home-cards-index.md).
 **Cuándo se muestra:** en el segmento de la rueda de L−14 a L−12 respecto del inicio previsto de la siguiente menstruación (RU-05; JUA-27 §3.3).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.
+**Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
 > Este documento fija el texto exacto de las tres tarjetas cuando la home muestra la ventana ovulatoria estimada. Es la fase con más riesgo de lectura errónea (fertilidad, deseo), por eso tiene más reglas propias. Cualquier cambio exige una nueva versión y su revisión contra las reglas comunes del índice.
@@ -1115,19 +844,6 @@ La v0.5.0 no contiene:
 
 <a id="a5-3"></a>
 
-### 3. Cambios respecto al prototipo
-
-El prototipo no tiene texto propio de la ventana ovulatoria: muestra en todas las fases la «Qué pasa en su cuerpo» de la fase lútea y unas «Qué puedes preguntarle», «Qué te toca a ti» y «Qué no asumir» genéricas.
-
-| Tarjeta | Cambio | Motivo |
-|---|---|---|
-| Qué pasa en su cuerpo | Texto nuevo: la ovulación como hecho puntual y la ventana como cálculo, con su límite para el embarazo. | El texto del prototipo describe la fase lútea; O-01 a O-03. |
-| Cómo acompañar · pregunta | La pregunta genérica pasa a una oferta de ayuda abierta. | Variar la conversación entre fases sin referirse al ciclo. |
-| Cómo acompañar · acción propia | La logística general se concreta en compromisos, tareas y planes o decisiones pendientes. | Acción propia concreta; mostrar que nada cambia por la fecha. «Un plan o» se añade en la v0.5.0 (D-08). |
-| Qué no asumir | Se sustituye «Una fase estimada no explica…» por «no es una señal para actuar», sin nombrar el deseo. | O-04: el estereotipo de esta fase es sexual y H-05 impide nombrarlo. **JUA-36:** OV-A10, OV-A11; SGO-01. |
-
-<a id="a5-4"></a>
-
 ### 4. Trazabilidad
 
 | Tarjeta | Afirmación | Fuente | Base auditada |
@@ -1138,9 +854,9 @@ El prototipo no tiene texto propio de la ventana ovulatoria: muestra en todas la
 | Qué pasa en su cuerpo · límite | No detecta ni confirma la ovulación; no sirve para buscar ni evitar un embarazo. | [1] [6] | `01-cycle-phases` (límites 2 y 3: «no detecta ni confirma»; «nunca sustituye […] método anticonceptivo»). **JUA-36:** OV-A06, OV-A07, OV-A08 (uso real de las apps en España, Universidad de Granada) y OV-A12. |
 | Cómo acompañar · pregunta | Pregunta abierta en lugar de suposición. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; ADR-002 §5. |
 | Cómo acompañar · acción propia | Acción propia sobre compromisos, tareas, planes y decisiones. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; revisión de producto del 13-11-2026 (JUA-49). |
-| Qué no asumir | Una fase no explica estados, deseos ni conducta. | [6] [7] | `01-cycle-phases` (límite 4 y afirmación sobre atribución causal); `12-health-emotional-cognitive` EC-02. |
+| Qué no asumir | Una fase no explica estados, deseos ni conducta. | [6] [7] | `01-cycle-phases` (límite 4 y afirmación sobre atribución causal); `12-health-emotional-cognitive` EC-02. **JUA-36:** OV-A10, OV-A11; SGO-01. |
 
-<a id="a5-5"></a>
+<a id="a5-4"></a>
 
 ### 5. Exclusiones comprobadas
 
@@ -1154,7 +870,7 @@ La v0.5.0 no contiene:
 - [x] Energía, ánimo o conducta atribuidos a la fase.
 - [x] Consejos para gestionar, calmar o evitar a tu pareja.
 
-<a id="a5-6"></a>
+<a id="a5-5"></a>
 
 ### 6. Decisiones
 
@@ -1169,7 +885,7 @@ La v0.5.0 no contiene:
 | D-08 | La revisión de producto del 13-11-2026 pidió más protagonismo para lo práctico. Es la fase con más riesgo de lectura errónea (fertilidad, deseo): una frase nueva sobre planificar podría leerse en esa clave. | **Resuelta (16-11-2026, JUA-49):** cambio mínimo, sin frase nueva: «Si tenéis un plan o una decisión pendiente, sácalo tú». La planificación con la previsión se queda en la fase folicular y en las ideas para hoy (JUA-50). |
 | D-07 | El orden de las tarjetas iba de la información a la acción y de vuelta a una advertencia; el antetítulo «Conversación y acción propia» se quedaba corto; el gesto de la menstruación daba por hecho que la pareja vive junta. | **Resuelta (11-11-2026):** orden «Qué pasa en su cuerpo» → «Qué no asumir» → «Cómo acompañar», de modo que el conocimiento va primero y la tarjeta termina en una acción propia; antetítulo «Comunicación y tu parte»; «lo que compartís» en lugar de «en casa». |
 
-<a id="a5-7"></a>
+<a id="a5-6"></a>
 
 ### 7. Qué debe valorar la persona revisora
 
@@ -1177,48 +893,7 @@ La v0.5.0 no contiene:
 - Si el aviso sobre el embarazo es suficiente y no da información de fertilidad (D-02).
 - Si «Qué no asumir» cubre el estereotipo sexual sin nombrarlo (D-01).
 
-<a id="a5-8"></a>
-
-### 8. Historial
-
-#### [0.1.0] — 05-11-2026
-
-- Primera versión de las cuatro tarjetas de la ventana ovulatoria estimada.
-- Reglas propias O-01 a O-06, sobre las comunes H-01 a H-08.
-- Cinco decisiones, todas aceptadas el 05-11-2026.
-
-#### [0.2.0] — 06-11-2026
-
-- Trazabilidad apuntada a la investigación de base de JUA-36 (`docs/research/fases/`, rama de JUA-36). **Sin cambios en el texto de las tarjetas**: la investigación lo confirma.
-- O-03 precisa que la explicación de la ventana fértil está en la pantalla educativa y que la salud reproductiva es contenido válido.
-- La rueda mantiene «Ventana ovulatoria estimada», sin «fértil» (decisión del 06-11-2026).
-- Pantalla educativa asociada: `ovulatoria-v0.2.1.md` (rama de JUA-36).
-
-#### [0.2.0] — Enmienda del 10-11-2026
-
-- Trazabilidad: JUA-27 (PR #12) ya está en `main`.
-- **Sin cambios en el texto de las tarjetas**, por eso conservan la versión.
-
-#### [0.2.0] — Enmienda del 11-11-2026
-
-- Referencias a las versiones nuevas de las demás tarjetas y pantallas. **Sin cambios en el texto de las tarjetas**: no tenían afirmaciones generales con «personas» (D-07 de la pantalla SPM/TDPM).
-
-#### [0.3.0] — Tres tarjetas (11-11-2026)
-
-- «Qué puedes preguntarle» y «Qué te toca a ti» se fusionan en «Cómo acompañar», con la pregunta de antes y el gesto de la antigua «Qué te toca a ti», sin cambios. No se usa el gesto de OVU-07 sobre anticoncepción: en la home, durante la ventana, podría leerse como una señal de fertilidad (H-05, H-06).
-- Los documentos usan los títulos de las tarjetas en lugar de los acrónimos.
-
-#### [0.4.0] — Orden y antetítulo (11-11-2026)
-
-- Orden de las tarjetas: «Qué pasa en su cuerpo», «Qué no asumir» y «Cómo acompañar».
-- «Cómo acompañar» lleva el antetítulo «Comunicación y tu parte».
-
-#### [0.5.0] — 16-11-2026 (JUA-49)
-
-- «Cómo acompañar»: «Si tenéis una decisión pendiente, sácala tú» pasa a «Si tenéis un plan o una decisión pendiente, sácalo tú» (D-08). De 53 a 56 palabras.
-- La v0.4.0 se conserva sin cambios: es el artefacto A5 del paquete de JUA-16.
-
-<a id="a5-9"></a>
+<a id="a5-7"></a>
 
 ### Referencias
 
@@ -1413,38 +1088,6 @@ Fuente: criterio público de ACOG para acudir a urgencias (`jua-10/13`, consenso
 | D-04 | MEN-07 pide «no hacer bromas sobre la regla». Es una instrucción directa, y T-01 evita el tono de sermón. | **Resuelta (06-11-2026):** se plantea en positivo: «Hablar de la regla con la misma naturalidad que de cualquier otra cosa, sin bromas ni comentarios, también es hacer tu parte». Validar el tono con usuarios del piloto (P-05 del cierre). |
 | D-05 | DER-02 habla de «compresas o tampones». Hay otros productos (copa, ropa interior absorbente) con los que el criterio de ACOG no se puede aplicar igual. | **Resuelta (06-11-2026):** DER-02 incluye la copa y la ropa interior absorbente. La equivalencia es una adaptación editorial del criterio de ACOG, que solo habla de compresas y tampones; se apoya en que el NHS incluye la copa en su definición de sangrado abundante (revisado el 19-09-2024). La revisión clínica debe validarla. |
 
-<a id="a6-8"></a>
-
-### 8. Historial
-
-#### [0.3.1] — Erratas (25-11-2026)
-
-- MEN-06: «Muchas mujeres siguen con su día a día con dolor sin decir por qué», en lugar de «Mucha gente» (D-07 de la pantalla «Antes de la regla»).
-- MEN-08: sin las siglas ACOG y SOGC, como en SPM-08.
-- DER-01 y DER-02 no cambian.
-- La v0.3.0 se conserva sin cambios: es el artefacto del paquete de JUA-16 que está en revisión.
-
-#### [0.3.0] — 11-11-2026
-
-- MEN-07: «hacer tu parte en lo que compartís» en lugar de «ocuparte de tu parte en casa», para que sirva también si no vivís juntos (D-11 de la pantalla «Antes de la regla»).
-- DER-01 y DER-02 no cambian.
-
-#### [0.2.0] — 11-11-2026
-
-- Nuevo bloque MEN-03b «Lo que ves en Consona»: cómo dibuja la rueda del ciclo la menstruación y quién calcula los cambios de fase (CON-032). El uso del dato declarado pasa de MEN-03 a este bloque.
-- «Mujeres» en lugar de «personas» en las afirmaciones generales (D-07 de la pantalla SPM/TDPM).
-- MEN-05: «La evidencia científica» en lugar de «La investigación».
-
-#### [0.1.0] — 05-11-2026
-
-- Primera versión, a partir del cierre de la investigación de JUA-36.
-- Bloques MEN-00 a MEN-08, DER-01 y DER-02.
-- Cinco decisiones abiertas.
-- 06-11-2026: decisiones D-01 a D-05 resueltas. DER-02 incluye la copa y la ropa interior absorbente. MEN-07 plantea en positivo lo de las bromas (D-04).
-- 06-11-2026: MEN-04 y MEN-06 pasan a datos de población general española (encuesta de la SEC de 2024); el dato de los Países Bajos sale de la pantalla (D-02).
-- 06-11-2026: MEN-05 incorpora los estudios de registro diario en población general (Romans 2013; Kiesner 2016 y 2022).
-- 05-11-2026: fisiología y estigma reforzados con Critchley et al. 2020 y Johnston-Robledo y Chrisler, verificados en texto completo. Se añade «sin dejar cicatriz» en MEN-02.
-
 ---
 
 <a id="a7"></a>
@@ -1580,31 +1223,6 @@ Fuente: orientación pública de ACOG sobre sangrado uterino anormal (`jua-10/13
 | D-03 | FOL-05 menciona la exclusión de las mujeres de la investigación. Puede leerse como ajeno a la pareja. | **Resuelta (06-11-2026):** se mantiene en una frase; tono a validar en el piloto. |
 | D-04 | DER-01 da criterios en términos generales y no las cifras de ACOG. | **Resuelta (06-11-2026):** los criterios se mantienen en términos generales. |
 | D-05 | La revisión de producto del 13-11-2026 vio que «No hace falta organizar nada en función de su ciclo» desautoriza un uso que Consona considera valioso: organizar planes juntos teniendo en cuenta la menstruación, si ella lo desea. A la vez, SGF-02 prohíbe recomendar planificar actividades o agenda según la fase, y FOL-04 lo desmiente. | **Resuelta (16-11-2026, JUA-49):** FOL-06 sustituye la frase y añade «Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un viaje o una excursión. Lo decide ella». FOL-04 se precisa para que no parezca que desmiente lo mismo: «como si la fase marcara cuánta energía hay» y «planificar el entrenamiento». SGF-02 se reformula con el criterio de soberanía del mismo día (H-09 de las tarjetas): se puede proponer organizarse teniendo en cuenta la fase o el ciclo cuando nace de lo que hablan los dos y de cómo lo expresa ella. FOL-04 sigue desmintiendo el mito general y termina dejando claro que la experiencia de ella es lo que vale. |
-
-<a id="a7-6"></a>
-
-### 6. Historial
-
-#### [0.3.0] — 16-11-2026 (JUA-49)
-
-- FOL-06: «No hace falta organizar nada en función de su ciclo: basta con preguntar» pasa a «Para saberlo, basta con preguntar». El último párrafo añade la consulta conjunta y opcional del intervalo previsto de la próxima regla (D-05).
-- FOL-04: «como si la fase marcara cuánta energía hay» y «planificar el entrenamiento según la fase», para separar el mito de la organización de planes juntos (D-05). Misma base: FO-A10.
-- FOL-04 termina con «Eso es lo que muestra la investigación en general. Si tu pareja nota cambios en su caso, lo que ella cuente es lo que vale» (criterio de soberanía, H-09 de las tarjetas).
-- La v0.2.0 se conserva sin cambios: es el artefacto A7 del paquete de JUA-16.
-
-#### [0.2.0] — 11-11-2026
-
-- Nuevo bloque FOL-03b «Lo que ves en Consona»: cómo dibuja la rueda del ciclo la fase folicular, separada de la menstruación, y quién calcula los cambios de fase (CON-032).
-- «Mujeres» en lugar de «personas» en las afirmaciones generales (D-07 de la pantalla SPM/TDPM).
-- FOL-04: «La evidencia científica» en lugar de «La investigación».
-
-#### [0.1.0] — 05-11-2026
-
-- 06-11-2026: decisiones D-01 a D-04 resueltas, todas con la propuesta.
-- Primera versión, a partir del cierre de la investigación de JUA-36.
-- Bloques FOL-00 a FOL-07 y DER-01.
-- Cuatro decisiones abiertas.
-- 05-11-2026: FOL-05 incorpora estudios de registro diario en población general (Romans 2013; Kiesner 2016 y 2022).
 
 ---
 
@@ -1745,32 +1363,6 @@ Fuente: `jua-10/01-cycle-phases.md`, límite 3 («nunca sustituye […] método 
 | D-04 | OVU-07 menciona la conversación sobre anticoncepción. Podía parecer que rozaba el ámbito sexual (H-05). | **Resuelta (06-11-2026):** la salud reproductiva es contenido válido de Consona y debe estar presente. H-05 excluye el deseo, la actividad sexual, el consentimiento sexual, los límites y la disponibilidad, no la anticoncepción ni la búsqueda de embarazo. Presencia garantizada en OVU-05, OVU-07 y DER-01 (R-09). |
 | D-05 | La pantalla no mencionaba el dolor de ovulación, que algunas personas notan. | **Resuelta (06-11-2026):** se menciona en OVU-02, sin cifras y sin decir si es probable o no: «Algunas personas notan una molestia leve en un lado del bajo vientre hacia la mitad del ciclo. No sirve para saber si ha habido ovulación, y si el dolor es fuerte o no se pasa, merece consultarse.» Base: OV-A17 (los estudios clásicos con ecografía describen un dolor leve, corto y previo a la ovulación; el NHS, cuándo consultar; la cohorte de endometriosis, por qué el dolor fuerte merece consulta). |
 | D-06 | OVU-05 explica la ventana fértil y la supervivencia de los gametos sin cifras de horas ni de probabilidad. | **Resuelta (06-11-2026):** se mantiene sin cifras de horas ni de probabilidad. Se pide igualmente valoración en la revisión clínica. |
-
-<a id="a8-6"></a>
-
-### 6. Historial
-
-#### [0.2.1] — Erratas (25-11-2026)
-
-- OVU-08: se añade la coma que faltaba antes de «un estudio de la Universidad de Granada».
-- La v0.2.0 se conserva sin cambios: es el artefacto del paquete de JUA-16 que está en revisión.
-
-#### [0.2.0] — 11-11-2026
-
-- OVU-03 pasa a llamarse «Lo que ves en Consona», como en las demás pantallas de fase, y añade quién calcula los cambios de fase (CON-032).
-- «Mujeres» en lugar de «personas» en las afirmaciones generales (D-07 de la pantalla SPM/TDPM).
-- DER-01: «el ciclo de cada mujer».
-
-#### [0.1.0] — 06-11-2026
-
-- Primera versión, a partir del cierre de la investigación de JUA-36.
-- Bloques OVU-00 a OVU-08 y DER-01.
-- Cinco decisiones abiertas; el nombre visible está pendiente.
-- 06-11-2026: D-05 y D-06 resueltas. OVU-02 menciona el dolor de ovulación.
-- 06-11-2026: DER-01 nombra la medicina de familia y la matrona (encuesta de la SEC de 2024). OVU-08 añade las fuentes de la ventana fértil, que faltaban, y la encuesta.
-- 06-11-2026: OVU-05b añade que hay muy pocos días sin posibilidad de embarazo (Wilcox 2000, verificado en texto completo).
-- 06-11-2026: D-01 a D-04 resueltas. Nuevo bloque OVU-05 «Ovulación y embarazo»; el aviso anticonceptivo pasa a OVU-05b. Nueva decisión D-06.
-- 08-11-2026: OVU-05 deja de afirmar que el óvulo solo puede fecundarse durante poco tiempo. Wilcox 1995, verificado en texto completo, lo plantea como una de dos hipótesis; la pantalla dice solo lo observado: la posibilidad de embarazo baja muy deprisa tras la ovulación.
 
 ---
 
@@ -1947,41 +1539,6 @@ La v0.1.0 no contiene:
 | D-04 | LUT-05 nombra la pantalla SPM/TDPM sin enlace. La regla U-01 de esa pantalla limita su acceso a «Cómo funciona». | **Resuelta (06-11-2026):** LUT-05 enlaza la pantalla SPM/TDPM con un enlace estático, igual para todas las personas (U-02). La regla U-01 de la pantalla SPM/TDPM se amplía en JUA-19 (PR #9). |
 | D-05 | LUT-06 nombra el estereotipo de la mujer «premenstrual». | **Resuelta (06-11-2026):** se mantiene y se explica por qué parece cierto: se repite en bromas, anuncios y conversaciones, y en el estudio diario con el objetivo oculto el patrón apenas aparece (LU-A10, LU-A12; LS-13). |
 
-<a id="a9-7"></a>
-
-### 7. Historial
-
-#### [0.4.0] — 11-11-2026
-
-- LUT-07: «cómo os repartís lo que compartís, sean tareas, planes o tiempo», para que sirva también si no vivís juntos (D-11 de la pantalla «Antes de la regla»).
-- DER-01 y DER-02 no cambian.
-
-#### [0.3.0] — 11-11-2026
-
-- LUT-07: preguntar si prefiere compañía, espacio o ayuda con algo concreto, sin forzar la conversación; la pregunta «¿Hay algo que te venga bien?» pasa a «¿Te apetece compañía, prefieres estar a tu aire o te echo una mano con algo?». Misma redacción que SPM-07 de la pantalla «Antes de la regla» v0.7.0 (D-10).
-- DER-01 y DER-02 no cambian.
-
-#### [0.2.0] — 11-11-2026
-
-- LUT-04 añade quién calcula los cambios de fase (CON-032) y nombra «la rueda del ciclo».
-- «Mujeres» en lugar de «personas» en las afirmaciones generales (D-07 de la pantalla SPM/TDPM).
-- LUT-05 sin las siglas SPM y TDPM, y enlace a la pantalla con su nuevo título, «Antes de la regla».
-- LUT-06: «La evidencia científica» en lugar de «La investigación».
-- LUT-07: la pareja puede ayudar escuchando, preguntando y pensando juntos qué le vendría bien (igual que SPM-05).
-- DER-01 y DER-02 no cambian.
-
-#### [0.1.0] — Enmienda del 10-11-2026
-
-- Las referencias pasan a la pantalla SPM/TDPM v0.5.0 y a las tarjetas de la fase lútea v0.2.0. DER-01 y DER-02 no cambiaron en la v0.5.0. **El texto que se muestra no cambia**, por eso la pantalla conserva la versión.
-- El estereotipo de LUT-06 se explica ahora también en SPM-05 y en la tarjeta «Qué no asumir» (D-05; D-06 de la pantalla SPM/TDPM).
-
-#### [0.1.0] — 06-11-2026
-
-- Primera versión, a partir del cierre de la investigación de la fase lútea de JUA-36.
-- Bloques LUT-00 a LUT-08, DER-01 y DER-02.
-- Cinco decisiones abiertas.
-- 06-11-2026: D-01 a D-05 resueltas; LUT-05 enlaza la pantalla SPM/TDPM y LUT-06 explica por qué el estereotipo parece cierto.
-
 ---
 
 <a id="a10"></a>
@@ -2143,34 +1700,6 @@ La v0.1.3 no contiene:
 | D-06 | ¿Qué ve él si ella no comparte el historial? | **Resuelta (01-12-2026, CON-015 D-B):** lo mismo que si no hubiera reglas anteriores. |
 | D-07 | ¿Se muestra la fecha de la última regla en las estimaciones sin fecha reciente? | **Resuelta (01-12-2026, CON-013 V-01, ajuste tras la revisión externa):** no. Con D-12, esa fecha no llega al móvil de él si ella no comparte el calendario o el historial. |
 
-<a id="a10-7"></a>
-
-### 7. Historial
-
-#### [0.1.3] — Revisión externa de seguridad (03-12-2026)
-
-- PRV-04 y PRV-05: sin la fecha de la última regla confirmada. El texto queda en «Estimación sin una fecha reciente» (CON-013, V-01, ajuste del 01-12).
-- Nota inicial: los valores los calcula la app de ella y la de él recibe el resultado (CON-030, D-12).
-- Nuevas reglas P-09 y P-10, exclusiones nuevas y decisión D-07.
-- La v0.1.0 (A10, en revisión), la v0.1.1 y la v0.1.2 se conservan sin cambios.
-
-#### [0.1.2] — Violencia tecnológica (01-12-2026)
-
-- PRV-04 y PRV-05: «sin fecha reciente» en lugar de «sin confirmar». Se quitan «tu pareja no ha confirmado el inicio de la regla» y «hace {N} ciclos»; se muestra la fecha de la última regla confirmada (CON-013, V-01).
-- PRV-08: el calendario ya no marca las reglas previstas que pasaron sin confirmación (V-03), y no distingue entre «no comparte el historial» y «no hay reglas anteriores» (D-B).
-- Nuevas reglas P-07 y P-08, y exclusiones nuevas.
-- La v0.1.0 (A10, en revisión) y la v0.1.1 se conservan sin cambios.
-
-#### [0.1.1] — Tono de «Datos antiguos» (25-11-2026)
-
-- PRV-07: «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora». Sustituye a «Hace demasiado tiempo que tu pareja no confirma…», que sonaba a reproche hacia ella.
-- La v0.1.0 se conserva sin cambios: es el artefacto del paquete de JUA-16 que está en revisión.
-
-#### [0.1.0] — 12-11-2026
-
-- Primera versión: cuenta atrás en intervalo, estimaciones sin confirmar, días previos, datos antiguos y calendario, a partir de la especificación del panel v1.2.0.
-- Incluido en el paquete de revisión clínica de JUA-16 como artefacto A10.
-
 ---
 
 <a id="a11"></a>
@@ -2313,20 +1842,6 @@ La v0.1.1 no contiene:
 - Si el catalán es natural (revisión por una persona nativa).
 - Si SUG-06 se entiende como un máximo y no como la garantía de que su pareja deja de tener los datos. Lo revisa también la persona experta de JUA-44.
 
-<a id="a11-6"></a>
-
-### 6. Historial
-
-#### [0.1.1] — 03-12-2026
-
-- SUG-06 pasa a decir hasta cuándo lo ve su pareja, con la fecha de vigencia del último sobre aceptado, y avisa si no se ha podido actualizar (CON-030, D-11, decidido el 01-12). Sustituye a «Última información enviada» y «Pendiente de enviar».
-- S-05 ajustada.
-- La v0.1.0 se conserva sin cambios.
-
-#### [0.1.0] — 13-11-2026
-
-- Primera versión, a partir de la decisión de producto del 13-11-2026: sugerencias dentro de la app de ella, evaluadas por un motor local, sin notificaciones push ni avisos programados.
-
 ---
 
 <a id="anexo"></a>
@@ -2405,31 +1920,3 @@ Generalizan las reglas H-01 a H-05 de la fase lútea a todas las fases. No cambi
 6. Cada fase nueva incluida **expresamente** en la revisión clínica de JUA-16, con lo que debe valorar la persona revisora.
 7. `src/App.jsx` sin cambios.
 8. El documento de la fase lútea sin cambios.
-
-<a id="anexo-5"></a>
-
-### 5. Historial
-
-#### 07-12-2026
-
-- La primera persona revisora no ha podido hacer la revisión clínica. Las tarjetas que se revisan son las del paquete v2 de JUA-16: lútea v0.4.0 (A2) y menstruación, folicular y ventana ovulatoria v0.5.0 (A3 a A5).
-
-#### 25-11-2026
-
-- H-03 dice «algunas mujeres» (D-07). M-03 cambia igual en las tarjetas v0.5.0 de la menstruación; el texto de las tarjetas no cambia. Las v0.4.0 siguen congeladas.
-
-#### 16-11-2026 (JUA-49)
-
-- Nueva regla común H-09, soberanía de ella sobre su experiencia: se puede proponer organizarse teniendo en cuenta la fase o el ciclo cuando nace de lo que hablan los dos y de cómo lo expresa ella. SGF-02 se reformula igual.
-- Tarjetas de la menstruación, folicular y ventana ovulatoria en v0.5.0: un gesto práctico en «Cómo acompañar» y, en la folicular, la reformulación de «No hace falta organizar nada en función de su ciclo». La fase lútea no cambia: ya tenía el gesto de flexibilidad.
-- Las v0.4.0 se conservan sin cambios porque son A3, A4 y A5 del paquete de JUA-16. El paquete de revisión no se regenera hasta la segunda ronda.
-
-#### [0.1.0] — 05-11-2026
-
-- Índice inicial: documentos por fase, criterio de selección y reglas comunes H-01 a H-08.
-- 06-11-2026: tarjetas de las tres fases nuevas en versión 0.2.0, con trazabilidad a la investigación de JUA-36.
-- Decisiones del 05-11-2026: excepción de la duración de la menstruación en H-01 y H-06; las tres fases nuevas entran en JUA-16.
-- 11-11-2026: orden «Qué pasa en su cuerpo», «Qué no asumir», «Cómo acompañar»; antetítulo «Comunicación y tu parte». Tarjetas en v0.4.0; paquete regenerado como v0.5.0.
-- 11-11-2026: tres tarjetas por fase; «Cómo acompañar» fusiona «Qué puedes preguntarle» y «Qué te toca a ti». Sin acrónimos en los documentos.
-- 11-11-2026: H-06 admite el intervalo de la fase folicular y la duración aproximada de la fase lútea. Tarjetas de la menstruación, folicular y lútea en v0.3.0; paquete regenerado como v0.4.0.
-- 10-11-2026: la fase lútea pasa a `home-cards-luteal-v0.4.0.md`, que adopta las reglas comunes; paquete de revisión regenerado como v0.3.0.

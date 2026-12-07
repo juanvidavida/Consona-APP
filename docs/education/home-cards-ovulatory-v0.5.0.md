@@ -2,9 +2,9 @@
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
 **Estado:** Borrador para revisión de producto. **Artefacto A5 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
-**Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](./home-cards-index.md).
+**Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](./home-cards-index.md).
 **Cuándo se muestra:** en el segmento de la rueda de L−14 a L−12 respecto del inicio previsto de la siguiente menstruación (RU-05; JUA-27 §3.3).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.
+**Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
 > Este documento fija el texto exacto de las tres tarjetas cuando la home muestra la ventana ovulatoria estimada. Es la fase con más riesgo de lectura errónea (fertilidad, deseo), por eso tiene más reglas propias. Cualquier cambio exige una nueva versión y su revisión contra las reglas comunes del índice.
@@ -64,7 +64,7 @@ El prototipo no tiene texto propio de la ventana ovulatoria: muestra en todas la
 | Qué pasa en su cuerpo · límite | No detecta ni confirma la ovulación; no sirve para buscar ni evitar un embarazo. | [1] [6] | `01-cycle-phases` (límites 2 y 3: «no detecta ni confirma»; «nunca sustituye […] método anticonceptivo»). **JUA-36:** OV-A06, OV-A07, OV-A08 (uso real de las apps en España, Universidad de Granada) y OV-A12. |
 | Cómo acompañar · pregunta | Pregunta abierta en lugar de suposición. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; ADR-002 §5. |
 | Cómo acompañar · acción propia | Acción propia sobre compromisos, tareas, planes y decisiones. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; revisión de producto del 13-11-2026 (JUA-49). |
-| Qué no asumir | Una fase no explica estados, deseos ni conducta. | [6] [7] | `01-cycle-phases` (límite 4 y afirmación sobre atribución causal); `12-health-emotional-cognitive` EC-02. |
+| Qué no asumir | Una fase no explica estados, deseos ni conducta. | [6] [7] | `01-cycle-phases` (límite 4 y afirmación sobre atribución causal); `12-health-emotional-cognitive` EC-02. **JUA-36:** OV-A10, OV-A11; SGO-01. |
 
 ## 5. Exclusiones comprobadas
 
@@ -135,6 +135,12 @@ La v0.5.0 no contiene:
 
 - «Cómo acompañar»: «Si tenéis una decisión pendiente, sácala tú» pasa a «Si tenéis un plan o una decisión pendiente, sácalo tú» (D-08). De 53 a 56 palabras.
 - La v0.4.0 se conserva sin cambios: es el artefacto A5 del paquete de JUA-16.
+
+### [0.5.0] — Enmienda del 07-12-2026
+
+- Para el paquete v2 de JUA-16, cuyo compendio omite las secciones de cambios e historial: la base de JUA-36 de «Qué no asumir» pasa también a la trazabilidad.
+- Cabecera: reglas comunes H-01 a H-09 y «Sustituye a» en lugar de «Parte de», que se leía como si a esta versión le faltara texto propio.
+- **El texto de las tarjetas no cambia.**
 
 ## Referencias
 

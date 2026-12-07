@@ -2,9 +2,9 @@
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
 **Estado:** Borrador para revisión de producto. **Artefacto A3 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
-**Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](./home-cards-index.md).
+**Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](./home-cards-index.md).
 **Cuándo se muestra:** desde un inicio de sangrado confirmado, durante la duración que declare la persona afectada o, si no la declara, los días 1 a 5 (ME-01, DA-06).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.
+**Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
 > Este documento fija el texto exacto de las tres tarjetas cuando la home muestra la menstruación. Cualquier cambio exige una nueva versión y su revisión contra las reglas comunes del índice.
@@ -18,6 +18,7 @@
 | M-03 | No se da por hecho dolor, malestar, cansancio ni mal humor. El dolor solo aparece como algo que puede darse en algunas mujeres. |
 | M-04 | No se recomiendan medidas para el dolor (medicamentos, calor, ejercicio), aunque tengan evidencia en población (`09-health-pain`). |
 | M-05 | Ninguna tarjeta menciona la compra ni productos menstruales. |
+| M-06 | La pregunta de «Cómo acompañar» ofrece por igual ayuda o normalidad, para que no suene a «sé que te pasa algo» en la fase con más estereotipos asociados. |
 
 ## 2. Texto de las tarjetas
 
@@ -71,7 +72,7 @@ El prototipo no tiene texto propio de la menstruación: muestra en todas las fas
 | Qué pasa en su cuerpo · límite | Saber que hay sangrado no indica cómo lo vive la persona. | [7] | `01-cycle-phases` (distinguir dato, cálculo e inferencia); `12-health-emotional-cognitive` EC-02. **JUA-36:** ME-A15, ME-A18. |
 | Cómo acompañar · pregunta | Pregunta abierta en lugar de suposición. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; ADR-002 §5. |
 | Cómo acompañar · acción propia | Acción propia sobre tareas de casa y planes; flexibilidad en los planes, decidida por ella. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; revisión de producto del 13-11-2026 (JUA-49). |
-| Qué no asumir | La fase no explica ánimo, dolor ni necesidades. | [7] [8] | `08-health-energy` (conclusión operativa); `12-health-emotional-cognitive` EC-02. |
+| Qué no asumir | La fase no explica ánimo, dolor ni necesidades. | [7] [8] | `08-health-energy` (conclusión operativa); `12-health-emotional-cognitive` EC-02. **JUA-36:** ME-A13, ME-A15, ME-A17 (estereotipo de la mujer «descontrolada»; Romans 2013 y Kiesner 2016 y 2022 en población general, ver fase folicular FO-A12 y FO-A14). |
 
 ## 5. Exclusiones comprobadas
 
@@ -147,6 +148,12 @@ La v0.5.0 no contiene:
 ### [0.5.0] — Enmienda del 25-11-2026
 
 - M-03: «algunas mujeres» (D-07 de la pantalla «Antes de la regla»). **El texto de las tarjetas no cambia.**
+
+### [0.5.0] — Enmienda del 07-12-2026
+
+- Para el paquete v2 de JUA-16, cuyo compendio omite las secciones de cambios e historial: la base de JUA-36 de «Qué no asumir» pasa también a la trazabilidad, y el motivo de la pregunta de «Cómo acompañar» pasa a la regla M-06.
+- Cabecera: reglas comunes H-01 a H-09 y «Sustituye a» en lugar de «Parte de», que se leía como si a esta versión le faltara texto propio.
+- **El texto de las tarjetas no cambia.**
 
 ## Referencias
 
