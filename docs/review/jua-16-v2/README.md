@@ -1,6 +1,6 @@
 # Consona — Paquete v2 de revisión clínica JUA-16 (ADR-002 P7)
 
-**Estado del paquete:** **listo para enviar; se busca persona revisora.** Las decisiones que se piden confirmar están marcadas en cada artefacto (sección 7).
+**Estado del paquete:** **congelado el 7 de diciembre de 2026 y listo para enviar; se busca persona revisora.** Revisado por el responsable del producto ese mismo día. Desde ahora, los trece artefactos no se editan: cualquier cambio va en una versión nueva, con su huella y su revisión. Las decisiones que se piden confirmar están marcadas en cada artefacto (sección 7).
 **Fecha de preparación:** 7 de diciembre de 2026.
 **Responsable del producto:** Juan Vidaechea.
 
