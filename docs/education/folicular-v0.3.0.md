@@ -1,6 +1,6 @@
 # Consona — Pantalla educativa «La fase folicular» v0.3.0
 
-**Estado:** Borrador para revisión de producto. **Artefacto A7 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.2.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
+**Estado:** Borrador para revisión de producto. **Artefacto A9 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.2.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
 **Issue:** JUA-36. Versión 0.3.0: JUA-49. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
 **Base de investigación:** [`docs/research/fases/folicular/`](../research/fases/folicular/). Toda afirmación sale de la redacción segura de su cierre (`04-cierre.md`).
 **Idioma:** español (España).

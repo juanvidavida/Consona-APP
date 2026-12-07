@@ -1,6 +1,6 @@
 # Consona — Pantalla educativa «Antes de la regla» (síndrome premenstrual y trastorno disfórico premenstrual) v0.8.1
 
-**Estado:** Borrador para revisión de producto. **Artefacto A1 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.8.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
+**Estado:** Borrador para revisión de producto. **Artefacto A12 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.8.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
 **Incidencia:** JUA-19 (CON-027). Su versión aprobada será el artefacto que revise JUA-16 (ADR-002 P7).
 **Base de investigación:** auditorías de JUA-10 y, desde la v0.5.0, la investigación de la fase lútea de JUA-36 ([`docs/research/fases/lutea/`](../research/fases/lutea/)).
 **Idioma:** español (España). Cualquier traducción posterior (CON-025) debe conservar los límites clínicos y de privacidad de este documento.

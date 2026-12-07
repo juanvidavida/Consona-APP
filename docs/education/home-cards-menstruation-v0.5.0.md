@@ -1,7 +1,7 @@
 # Consona — Tarjetas de la home en la menstruación v0.5.0
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
-**Estado:** Borrador para revisión de producto. **Artefacto A3 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
+**Estado:** Borrador para revisión de producto. Sustituida por la v0.6.0 en el paquete v2 de revisión clínica de JUA-16. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
 **Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](./home-cards-index.md).
 **Cuándo se muestra:** desde un inicio de sangrado confirmado, durante la duración que declare la persona afectada o, si no la declara, los días 1 a 5 (ME-01, DA-06).
 **Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.

@@ -1,7 +1,7 @@
 # Consona — App de ella: sugerencias de actualización v0.1.1
 
 **Issues:** JUA-41 (app mínima de la persona afectada), JUA-48 (motor de estimación), JUA-42 (revisión arquitectónica, pregunta 4) y JUA-43 (revisión externa de seguridad, decisión D-11 de CON-030).
-**Estado:** Borrador para revisión de producto. **Artefacto A11 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío; la revisión clínica cubre el texto en castellano. La v0.1.0 se conserva sin cambios.
+**Estado:** Borrador para revisión de producto. **Artefacto A13 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío; la revisión clínica cubre el texto en castellano. La v0.1.0 se conserva sin cambios.
 **Reglas:** especificación del panel v1.5.0, DA-11, §3.5 y §3.6 ([`panel-principal-v1.1.0.md`](../product/panel-principal-v1.1.0.md)). Código: [`src/motor/sugerencia.js`](../../src/motor/sugerencia.js).
 **Público y tono:** la persona afectada, en segunda persona. Frases breves, sin urgencia, sin culpa y sin mencionar a su pareja como quien espera.
 **Idiomas:** castellano (ES) y catalán (CA). El catalán necesita la revisión de una persona nativa antes del piloto.
