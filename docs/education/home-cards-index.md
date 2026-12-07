@@ -11,14 +11,14 @@
 
 | Fase | Documento | Estado |
 |---|---|---|
-| Menstruación | [`home-cards-menstruation-v0.5.0.md`](./home-cards-menstruation-v0.5.0.md) | Borrador. La v0.4.0 es A3 del paquete de JUA-16 |
-| Fase folicular | [`home-cards-follicular-v0.5.0.md`](./home-cards-follicular-v0.5.0.md) | Borrador. La v0.4.0 es A4 del paquete de JUA-16 |
-| Ventana ovulatoria estimada | [`home-cards-ovulatory-v0.5.0.md`](./home-cards-ovulatory-v0.5.0.md) | Borrador. La v0.4.0 es A5 del paquete de JUA-16 |
-| Fase lútea | [`home-cards-luteal-v0.4.0.md`](./home-cards-luteal-v0.4.0.md) | Borrador, en el paquete de revisión clínica de JUA-16 |
+| Menstruación | [`home-cards-menstruation-v0.6.0.md`](./home-cards-menstruation-v0.6.0.md) | Borrador. A4 del paquete v2 de JUA-16 |
+| Fase folicular | [`home-cards-follicular-v0.6.0.md`](./home-cards-follicular-v0.6.0.md) | Borrador. A5 del paquete v2 de JUA-16 |
+| Ventana ovulatoria estimada | [`home-cards-ovulatory-v0.6.0.md`](./home-cards-ovulatory-v0.6.0.md) | Borrador. A6 del paquete v2 de JUA-16 |
+| Fase lútea | [`home-cards-luteal-v0.5.0.md`](./home-cards-luteal-v0.5.0.md) | Borrador. A7 del paquete v2 de JUA-16 |
 
-El documento de la fase lútea **no se modificó** en JUA-23. Desde su v0.2.0 (JUA-19, 10-11-2026) aplica también las reglas comunes H-01 a H-08.
+El documento de la fase lútea **no se modificó** en JUA-23. Desde su v0.2.0 (JUA-19, 10-11-2026) aplica también las reglas comunes; desde su v0.5.0, H-01 a H-10.
 
-Para revisar las cuatro fases a la vez: [`home-cards-review-pack-v0.5.0.md`](./home-cards-review-pack-v0.5.0.md). Es una copia generada; los cambios se hacen en el documento de cada fase. Recoge las v0.4.0: las v0.5.0 de JUA-49 entrarán en el paquete de la segunda ronda de revisión clínica.
+Para revisar las cuatro fases a la vez: [`home-cards-review-pack-v0.5.0.md`](./home-cards-review-pack-v0.5.0.md). Es una copia generada; los cambios se hacen en el documento de cada fase. Recoge las v0.4.0 del paquete v1. Las tarjetas del paquete v2 (menstruación, folicular y ventana ovulatoria v0.6.0, lútea v0.5.0) están reunidas en el compendio [`docs/review/jua-16-v2/ARTEFACTOS_EN_REVISION.md`](../review/jua-16-v2/ARTEFACTOS_EN_REVISION.md).
 
 ## 2. Qué conjunto se muestra cada día
 
@@ -49,6 +49,7 @@ Generalizan las reglas H-01 a H-05 de la fase lútea a todas las fases. No cambi
 | H-07 | «Qué no asumir» y «Cómo acompañar» hablan de lo que haces tú, no de lo que debe hacer tu pareja. Sin consejos para gestionar, calmar o evitar a tu pareja, ni recomendaciones de salud (medicamentos, calor, ejercicio). |
 | H-08 | Ninguna tarjeta atribuye a la fase energía, ánimo, rendimiento, capacidad ni conducta (`01-cycle-phases`, `08-health-energy`, `12-health-emotional-cognitive` EC-01, EC-02). |
 | H-09 | **Soberanía de ella sobre su experiencia** (16-11-2026, JUA-49). Lo que ella cuenta de cómo vive su ciclo prevalece sobre cualquier dato general, en un sentido o en otro. Se puede proponer organizar actividades o planes teniendo en cuenta la fase o el ciclo cuando nace de una conversación entre los dos y de cómo lo expresa ella: «si ella te ha contado que…», «si lo habéis hablado y ella quiere…». Sigue prohibido recomendarlo a partir de la fase sola, sin que ella lo haya expresado («aprovecha», «como está en la fase…»), y presentar la fase como causa de su estado (H-08; SGL-02). La app no guarda lo que ella cuenta (ADR-002): el texto lo plantea en condicional y quien lo recuerda es él. |
+| H-10 | **Pistas condicionales en «Cómo acompañar»** (07-12-2026, JUA-16, paquete v2). Además de la pregunta y del gesto propio, «Cómo acompañar» puede dar una pista sobre lo que varía de una mujer a otra en esa fase, con base en la investigación de JUA-36. Siempre parte de lo que ella haya contado («si te ha contado que…», H-09) y termina con una salida para cuando no ha contado nada. Nunca presenta un cambio como algo que ella tendrá (H-02), no es una lista de síntomas, no recomienda medidas de salud (H-07) y no nombra diagnósticos. Cada fase usa una pista distinta, para que «Cómo acompañar» no se repita entre fases. |
 
 ## 4. Criterios de aceptación de JUA-23
 
@@ -62,6 +63,12 @@ Generalizan las reglas H-01 a H-05 de la fase lútea a todas las fases. No cambi
 8. El documento de la fase lútea sin cambios.
 
 ## 5. Historial
+
+### 07-12-2026 (paquete v2 de JUA-16)
+
+- La primera persona revisora no ha podido hacer la revisión clínica; las tarjetas se revisan en el paquete v2.
+- Nueva regla común H-10: pistas condicionales en «Cómo acompañar», para que no se repita entre fases y ayude a acompañar según cómo vive ella su ciclo.
+- Tarjetas de la menstruación, folicular y ventana ovulatoria en v0.6.0 y de la fase lútea en v0.5.0, con una pista propia en cada fase. Son A4 a A7 del paquete v2, en el orden del ciclo.
 
 ### 25-11-2026
 

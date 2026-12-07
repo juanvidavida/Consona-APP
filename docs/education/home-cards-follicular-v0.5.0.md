@@ -1,10 +1,10 @@
 # Consona — Tarjetas de la home en la fase folicular v0.5.0
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
-**Estado:** Borrador para revisión de producto. Versión de trabajo posterior a la v0.4.0, que se conserva sin cambios porque es el artefacto A4 del paquete de revisión clínica de JUA-16. Los cambios de esta versión irán a la segunda ronda de revisión clínica.
-**Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](./home-cards-index.md).
+**Estado:** Borrador para revisión de producto. Sustituida por la v0.6.0 en el paquete v2 de revisión clínica de JUA-16. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
+**Reglas comunes:** H-01 a H-09 de [`home-cards-index.md`](./home-cards-index.md).
 **Cuándo se muestra:** después de la menstruación y hasta la ventana ovulatoria estimada (ME-05, RU-05).
-**Parte de:** el texto provisional de [`src/App.jsx`](../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.
+**Sustituye a:** el texto provisional del prototipo, [`src/App.jsx`](../../src/App.jsx) (JUA-5), que mostraba en todas las fases el texto de la fase lútea.
 **No habilita:** registros, inferencias, datos reales ni cambios del motor de estimación.
 
 > Este documento fija el texto exacto de las tres tarjetas cuando la home muestra la fase folicular. Cualquier cambio exige una nueva versión y su revisión contra las reglas comunes del índice.
@@ -64,7 +64,7 @@ El prototipo no tiene texto propio de la fase folicular: muestra en todas las fa
 | Qué pasa en su cuerpo · límite | Una fecha calculada no indica el punto del ciclo ni cómo está la persona. | [6] | `01-cycle-phases` (método de calendario); `12-health-emotional-cognitive` EC-05. **JUA-36:** FO-A07; SGF-04. |
 | Cómo acompañar · pregunta | Pregunta abierta sobre planes en lugar de suposición. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; ADR-002 §5. |
 | Cómo acompañar · acción propia | Acción propia sobre planes y organización; consulta conjunta y opcional del intervalo previsto de la próxima regla. | — | `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §3; previsión de la regla (`home-prevision-v0.1.1.md`); revisión de producto del 13-11-2026 (JUA-49); SGF-02 reformulada y H-09 (16-11-2026). |
-| Qué no asumir | No hay evidencia de más energía o mejor ánimo por fase. | [2] [7] | `08-health-energy` (conclusión operativa: ninguna afirmación de «energía alta» por fase alcanza evidencia alta); `12-health-emotional-cognitive` EC-01, EC-02. |
+| Qué no asumir | No hay evidencia de más energía o mejor ánimo por fase. | [2] [7] | `08-health-energy` (conclusión operativa: ninguna afirmación de «energía alta» por fase alcanza evidencia alta); `12-health-emotional-cognitive` EC-01, EC-02. **JUA-36:** FO-A08 a FO-A12 y FO-A14: sin cambios de rendimiento ni de esfuerzo percibido con la fase verificada en sangre (IronFEMME, Madrid; FENDURA), sin cambios cognitivos, y en población general la fase pesa poco frente a la salud, el estrés y el apoyo. |
 
 ## 5. Exclusiones comprobadas
 
@@ -138,6 +138,12 @@ La v0.5.0 no contiene:
 - «Cómo acompañar»: «No hace falta organizar nada en función de su ciclo» pasa a «Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un plan» (D-07). De 59 a 69 palabras.
 - Nueva regla propia F-05 y nueva exclusión comprobada.
 - La v0.4.0 se conserva sin cambios: es el artefacto A4 del paquete de JUA-16.
+
+### [0.5.0] — Enmienda del 07-12-2026
+
+- Para el paquete v2 de JUA-16, cuyo compendio omite las secciones de cambios e historial: la base de JUA-36 de «Qué no asumir» pasa también a la trazabilidad.
+- Cabecera: reglas comunes H-01 a H-09 y «Sustituye a» en lugar de «Parte de», que se leía como si a esta versión le faltara texto propio.
+- **El texto de las tarjetas no cambia.**
 
 ## Referencias
 

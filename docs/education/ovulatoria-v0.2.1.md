@@ -1,6 +1,6 @@
 # Consona — Pantalla educativa «La ventana ovulatoria» v0.2.1
 
-**Estado:** Borrador para revisión de producto. Versión de trabajo posterior a la v0.2.0, que se conserva sin cambios porque es el artefacto A8 del paquete de revisión clínica de JUA-16, en revisión. Los cambios de esta versión irán a la segunda ronda de revisión clínica. Nombre visible decidido el 06-11-2026 (D-01).
+**Estado:** Borrador para revisión de producto. **Artefacto A10 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.2.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse. Nombre visible decidido el 06-11-2026 (D-01).
 **Issue:** JUA-36. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
 **Base de investigación:** [`docs/research/fases/ovulatoria/`](../research/fases/ovulatoria/). Toda afirmación sale de la redacción segura de su cierre (`04-cierre.md`).
 **Idioma:** español (España).

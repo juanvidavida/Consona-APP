@@ -1,0 +1,114 @@
+# Consona — Cómo dibuja Consona el ciclo: la rueda y «Cómo funciona» v0.1.0
+
+**Issue:** JUA-16 (paquete v2, decisión de producto del 07-12-2026). Resume, para la revisión clínica, la rueda de JUA-25 y las duraciones de referencia de JUA-27.
+**Estado:** Borrador para revisión de producto. **Artefacto A2 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío.
+**Público y tono:** la persona que acompaña, en segunda persona. Explicación breve, sin tecnicismos.
+**Reglas:** especificación del panel §3.1 (RU-01 a RU-11), §4.2 y §5 ([`panel-principal-v1.1.0.md`](../product/panel-principal-v1.1.0.md)); duraciones de referencia de [JUA-27](../research/JUA-27-duraciones-referencia.md).
+**No habilita:** cambios del motor de estimación (CON-032) ni datos nuevos.
+
+> La rueda es el dibujo del ciclo que aparece en la pantalla de inicio de él. Este documento explica qué dibuja y con qué cifras (sección 1), fija sus textos visibles (sección 2) y fija el texto de «Cómo funciona» que la explica. El código no forma parte de la revisión. Cualquier cambio exige una nueva versión.
+
+## 1. Qué dibuja la rueda
+
+| ID | Qué hace | Base |
+|---|---|---|
+| R-01 | Reparte el ciclo en cuatro rótulos, en orden: Menstruación → Fase folicular → Ventana ovulatoria estimada → Fase lútea, y una marca de siguiente ciclo. | RU-01 |
+| R-02 | Los cuatro rótulos son una simplificación editorial, no cuatro fases clínicas consecutivas: la menstruación forma parte del inicio de la fase folicular y la ovulación es un momento, no una fase. | RU-02; `01-cycle-phases` |
+| R-03 | El tamaño de cada segmento es proporcional a la duración estimada de cada fase. Parte de la duración del ciclo (la que declara ella o, con ciclos confirmados suficientes, el valor central de esos ciclos). | RU-05, RU-05c |
+| R-04 | La fase lútea ocupa los 12 últimos días del ciclo y la ventana ovulatoria estimada, los 3 anteriores: de 14 a 12 días antes de la siguiente regla prevista, con bordes difusos. Se cuentan hacia atrás porque con fechas de regla no se puede saber cuándo hubo ovulación. | RU-05; JUA-27 §0, decisiones 1 y 2 (mediana lútea de 12 días con marcador de ovulación: Najmabadi 2020, Bull 2019) |
+| R-05 | La menstruación ocupa la duración que declara ella o, si no la declara, 5 días de referencia. | ME-01; JUA-27 §0, decisión 3 (mediana de BioCycle) |
+| R-06 | Sin duraciones declaradas ni ciclos suficientes, usa una rueda de referencia de 29 días: menstruación 5, folicular 9, ventana 3 y lútea 12. | RU-05b; JUA-27 §4 |
+| R-07 | Marca el día de hoy. Sin una fecha reciente, el centro dice «estimación» en lugar del día y la marca es discontinua. | RU-04; previsión PRV-04 y PRV-05 |
+| R-08 | El color solo marca qué segmento corresponde a hoy. Es el mismo en todas las fases y no representa bienestar, síntomas, ánimo, energía ni nada sobre ella. Sin iconos, animaciones ni avisos. | RU-08 a RU-10 |
+| R-09 | Con datos insuficientes, demasiado antiguos o con un método anticonceptivo que impide estimar fases, no se muestra la rueda. | §5 de la especificación del panel |
+
+## 2. Texto
+
+### RUE-01 · Rótulos
+
+**Dónde:** alrededor de la rueda.
+
+> Menstruación
+> Fase folicular
+> Ventana ovulatoria estimada
+> Fase lútea
+
+### RUE-02 · Centro de la rueda
+
+**Dónde:** en el centro, con el mismo texto que el estado del ciclo. `{Fase}` es uno de los rótulos de RUE-01 y `{N}`, el día del ciclo.
+
+> {Fase} · día {N}
+> {Fase} · estimación
+
+La segunda línea sustituye a la primera cuando no hay una fecha reciente (R-07).
+
+### RUE-03 · Descripción accesible
+
+**Dónde:** para lectores de pantalla.
+
+> Rueda del ciclo. {Fase}, día {N}. Es una referencia general: el tamaño de cada fase es una estimación.
+> Rueda del ciclo. {Fase}, estimación sin fecha reciente.
+
+### RUE-04 · Cómo funciona: de dónde salen los datos
+
+**Dónde:** pantalla «Cómo funciona», desde «Comprender» y desde la bienvenida.
+
+> Consona solo usa las fechas que tu pareja decide compartir desde su propia app: cuándo empezó cada regla y, si quiere, cuánto le suelen durar el ciclo y la regla. Tú no puedes introducirlas ni confirmarlas por ella.
+
+### RUE-05 · Cómo funciona: qué es una estimación
+
+> Con esas fechas, Consona calcula en qué momento del ciclo está y cuándo es probable la próxima regla. Lo muestra como un intervalo, porque la duración del ciclo cambia de una mujer a otra y de un ciclo a otro. Cuando ella registra una regla nueva, la estimación se recalcula y puede cambiar.
+
+### RUE-06 · Cómo funciona: la rueda del ciclo
+
+> La rueda reparte el ciclo en cuatro partes para que sea fácil de leer. Es una simplificación: la menstruación forma parte de la fase folicular y la ovulación es un momento, no una fase. El tamaño de cada parte es una estimación. Si ella no ha indicado cuánto le duran el ciclo y la regla, Consona usa duraciones de referencia, que no describen su caso.
+
+### RUE-07 · Cómo funciona: la ventana ovulatoria estimada
+
+> La ventana ovulatoria es un cálculo hacia atrás desde la próxima regla prevista. No detecta la ovulación, no sabe si la ha habido y no sirve para evitar ni para buscar un embarazo.
+
+### RUE-08 · Cómo funciona: lo que no te dice
+
+> La fase no te dice cómo está tu pareja, qué siente ni qué necesita. Para eso, pregúntale.
+
+### RUE-09 · Cómo funciona: sin una fecha reciente
+
+> Si pasa la fecha prevista sin una fecha nueva, Consona sigue estimando y lo marca como «sin fecha reciente». Cuanto más tiempo pasa, menos fiable es la estimación, y llega un momento en que deja de estimar.
+
+## 3. Trazabilidad
+
+| Bloque | Base |
+|---|---|
+| RUE-01, RUE-02 | RU-01, RU-03, RU-04. |
+| RUE-03 | RU-05b (la descripción accesible indica que es una referencia general). |
+| RUE-04 | DA-01, DA-11 de la especificación del panel; ADR-001. |
+| RUE-05 | CA-01; JUA-36: FO-A06 y FO-A07 (la fase folicular es la que más varía). |
+| RUE-06 | RU-02, RU-05, RU-05b; JUA-27 §0. |
+| RUE-07 | RU-03; JUA-36: OV-A04 a OV-A08. |
+| RUE-08 | H-08; SPM-04; `12-health-emotional-cognitive` EC-02. |
+| RUE-09 | CA-05 a CA-05d; previsión PRV-05 y PRV-07; P-07 (no atribuye a ella la falta de fecha). |
+
+## 4. Exclusiones comprobadas
+
+La v0.1.0 no contiene «ovulación», «día de ovulación», «días fértiles» ni «días seguros» como rótulo; colores, iconos ni textos que asocien una fase a ánimo, energía, síntomas o deseo; cifras de duración presentadas como norma; ni cuándo caduca lo que ve él (P-10 de la previsión).
+
+## 5. Qué debe valorar la persona revisora
+
+- Si la simplificación de cuatro partes es aceptable para quien no tiene formación sanitaria, con la explicación de RUE-06.
+- Si las duraciones de referencia (lútea de 12 días, ventana de 14 a 12 días antes de la regla, menstruación de 5 días, rueda de 29 días) son adecuadas para un dibujo educativo.
+- Si dibujar segmentos proporcionales puede dar una impresión de precisión que la estimación no tiene.
+- Si RUE-07 deja claro que la ventana no detecta la ovulación ni sirve como método anticonceptivo.
+
+## 6. Decisiones
+
+| ID | Decisión | Estado |
+|---|---|---|
+| D-01 | La rueda y sus duraciones quedaban fuera de la revisión clínica, pero muestran afirmaciones con contenido clínico. | **Decidida (07-12-2026), a confirmar en la revisión:** entran en el paquete v2 como este artefacto. |
+| D-02 | La ventana ovulatoria se pinta de 14 a 12 días antes de la siguiente regla, y el rango de 10 a 16 días queda como banda de incertidumbre (JUA-27 §0, decisión 2, del 28-10-2026). | **Decidida (28-10-2026), a confirmar en la revisión.** |
+| D-03 | Los títulos de «Cómo funciona» evitan «Si ella no confirma», que atribuía a ella la falta de una fecha (P-07 de la previsión). | **Cerrada (07-12-2026).** |
+
+## 7. Historial
+
+### [0.1.0] — 07-12-2026
+
+- Primera versión. Resume la rueda de la especificación del panel (§3.1) y las duraciones de JUA-27, y fija el texto de «Cómo funciona», que en la maqueta era un borrador.
