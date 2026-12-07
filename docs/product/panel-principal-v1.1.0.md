@@ -157,7 +157,7 @@ La rueda **no** es la «gráfica local limitada» de CON-036, que sigue bloquead
 | CA-08 | Sin iconos de aviso, colores de alarma, sonidos, notificaciones ni recordatorios en el dispositivo de quien consulta. La cuenta atrás no cambia el color ni el tono del panel (RU-09). |
 | CA-09 | No se muestra en ningún estado excepcional de la sección 5 ni con anticoncepción que impida estimar fase (igual que IT-03). |
 | CA-10 | La descripción accesible de la rueda (RU-12) incluye la cuenta atrás, por ejemplo: «La regla podría empezar dentro de 3 a 7 días». |
-| CA-11 | El texto exacto de la cuenta atrás, de las estimaciones sin confirmar, del calendario y de sus avisos está en [`home-prevision-v0.1.0.md`](../education/home-prevision-v0.1.0.md), incluido en la revisión clínica de JUA-16 como artefacto A10. La versión de trabajo para la segunda ronda es [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md) *(v1.5.0; antes, v0.1.2)*. |
+| CA-11 | El texto exacto de la cuenta atrás, de las estimaciones sin confirmar, del calendario y de sus avisos está en [`home-prevision-v0.1.0.md`](../education/home-prevision-v0.1.0.md), artefacto A10 del paquete v1 de la revisión clínica de JUA-16, que no llegó a revisarse. El paquete v2 revisa [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md) *(v1.5.0; antes, v0.1.2; paquete v2 desde el 07-12-2026)*. |
 
 ### 3.4. Calendario de reglas pasadas y previstas *(v1.2.0)*
 
@@ -261,7 +261,7 @@ La limpieza del panel aplica al estado normal. Cuando el resultado no es apto pa
 | Estado | Presentación requerida | Acción disponible |
 |---|---|---|
 | Datos insuficientes | «Falta información confirmada para mostrar el ciclo.» | Explicar qué fecha pasada puede añadirse, según el consentimiento vigente. |
-| Datos antiguos | «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora.» *(texto de `home-prevision-v0.1.1.md`, para la segunda ronda de revisión clínica; en A10 v0.1.0, que está en revisión: «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»; antes: «Actualiza el último inicio de sangrado confirmado para continuar»)* | Solo ella añade o confirma una fecha, desde su app (DA-11, JUA-41). También se llega aquí por el límite de CA-05d. |
+| Datos antiguos | «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora.» *(texto de `home-prevision-v0.1.1.md`, que sigue en la v0.1.3 del paquete v2 de revisión clínica; en A10 v0.1.0, del paquete v1: «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»; antes: «Actualiza el último inicio de sangrado confirmado para continuar»)* | Solo ella añade o confirma una fecha, desde su app (DA-11, JUA-41). También se llega aquí por el límite de CA-05d. |
 | Anticoncepción que impide estimar fase | «Con este método no mostramos fases.» | Abrir contenido educativo específico, sin forzar una fase. |
 | Consentimiento retirado o no vigente | «El seguimiento no está disponible.» | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. *(v1.5.0, CON-030 D-11)* En la app de él es también el estado cuando caduca la vigencia del último sobre: el mismo texto, sin motivo ni fecha del último dato. Si debe distinguirse de una retirada lo decide la persona experta (CON-013, V-08). |
 | Patrón local sin evidencia suficiente | No mostrar una conclusión ni una tarjeta de patrón. | Permitir revisar consentimiento y registros solo a quien corresponda, sin sugerir que hay o no síntomas. |

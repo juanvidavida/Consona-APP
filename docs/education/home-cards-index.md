@@ -18,7 +18,7 @@
 
 El documento de la fase lútea **no se modificó** en JUA-23. Desde su v0.2.0 (JUA-19, 10-11-2026) aplica también las reglas comunes H-01 a H-08.
 
-Para revisar las cuatro fases a la vez: [`home-cards-review-pack-v0.5.0.md`](./home-cards-review-pack-v0.5.0.md). Es una copia generada; los cambios se hacen en el documento de cada fase. Recoge las v0.4.0: las v0.5.0 de JUA-49 entrarán en el paquete de la segunda ronda de revisión clínica.
+Para revisar las cuatro fases a la vez: [`home-cards-review-pack-v0.5.0.md`](./home-cards-review-pack-v0.5.0.md). Es una copia generada; los cambios se hacen en el documento de cada fase. Recoge las v0.4.0 del paquete v1. Las tarjetas del paquete v2 (lútea v0.4.0 y las demás en v0.5.0) están reunidas en el compendio [`docs/review/jua-16-v2/ARTEFACTOS_EN_REVISION.md`](../review/jua-16-v2/ARTEFACTOS_EN_REVISION.md).
 
 ## 2. Qué conjunto se muestra cada día
 
@@ -62,6 +62,10 @@ Generalizan las reglas H-01 a H-05 de la fase lútea a todas las fases. No cambi
 8. El documento de la fase lútea sin cambios.
 
 ## 5. Historial
+
+### 07-12-2026
+
+- La primera persona revisora no ha podido hacer la revisión clínica. Las tarjetas que se revisan son las del paquete v2 de JUA-16: lútea v0.4.0 (A2) y menstruación, folicular y ventana ovulatoria v0.5.0 (A3 a A5).
 
 ### 25-11-2026
 

@@ -1,7 +1,7 @@
 # Consona — Tarjetas de la home en la ventana ovulatoria estimada v0.5.0
 
 **Issue:** JUA-23. Versión 0.5.0: JUA-49.
-**Estado:** Borrador para revisión de producto. Versión de trabajo posterior a la v0.4.0, que se conserva sin cambios porque es el artefacto A5 del paquete de revisión clínica de JUA-16. Los cambios de esta versión irán a la segunda ronda de revisión clínica.
+**Estado:** Borrador para revisión de producto. **Artefacto A5 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.4.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
 **Reglas comunes:** H-01 a H-08 de [`home-cards-index.md`](./home-cards-index.md).
 **Cuándo se muestra:** en el segmento de la rueda de L−14 a L−12 respecto del inicio previsto de la siguiente menstruación (RU-05; JUA-27 §3.3).
 **Parte de:** el texto provisional de [`src/App.jsx`](../../src/App.jsx) (JUA-5), que solo tiene texto de la fase lútea.

@@ -1,7 +1,7 @@
 # Consona — Previsión de la regla: cuenta atrás, estimaciones sin fecha reciente y calendario v0.1.3
 
 **Issues:** JUA-30 (prototipo, D-23), JUA-41 (confirmación desde la app de la persona afectada), JUA-44 (violencia tecnológica, decisiones V-01 y V-03) y JUA-43 (revisión externa de seguridad, decisiones D-11 y D-12 de CON-030).
-**Estado:** Borrador para revisión de producto. Versión de trabajo posterior a la v0.1.2. La v0.1.0 se conserva sin cambios porque es el artefacto A10 del paquete de revisión clínica de JUA-16, en revisión. Los cambios de la v0.1.1, la v0.1.2 y esta versión irán a la segunda ronda de revisión clínica.
+**Estado:** Borrador para revisión de producto. **Artefacto A10 del paquete v2 de revisión clínica de JUA-16** ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), pendiente de envío. La v0.1.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
 **Reglas:** especificación del panel v1.5.0, §3.3 (CA-01 a CA-11), §3.4 (CL-01 a CL-09), IT-02 y §5 ([`panel-principal-v1.1.0.md`](../product/panel-principal-v1.1.0.md)).
 **Público y tono:** los de la sección 1 de [`spm-tdpm-v0.8.1.md`](./spm-tdpm-v0.8.1.md): la pareja que acompaña, en segunda persona, sin paternalismo.
 **No habilita:** datos reales, persistencia, avisos ni cambios del motor de estimación. Con datos reales depende del modelo E (JUA-13, JUA-22) y de JUA-41.
