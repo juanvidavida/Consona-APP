@@ -73,7 +73,18 @@ export class AppElla {
       if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
       throw new Error('Demasiados intentos de emparejamiento seguidos: espera una hora')
     }
-    this.sesion = new SesionEmparejamiento({ papel: 'ella', red: this.red })
+    const sesion = new SesionEmparejamiento({
+      papel: 'ella',
+      red: this.red,
+      // Una sesión que falla después de enviar algo cuenta como fallo en ese momento (H-07)
+      alFallar: () => {
+        if (this.sesion !== sesion) return
+        this.intentos = registrarFallo(this.intentos, this.reloj())
+        this.sesion = null
+        if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+      },
+    })
+    this.sesion = sesion
     this.sesion.aviso = intentos.aviso
     if (this.d.estado === 'sin_vinculo') this.cambiar({ estado: 'emparejando' })
     return this.sesion
