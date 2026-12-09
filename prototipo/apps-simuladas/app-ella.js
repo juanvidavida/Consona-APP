@@ -266,8 +266,12 @@ export class AppElla {
   async reintentarCierre() {
     const { referencia } = this.d
     if (await this.enviarCierre(referencia, this.d.privadaCierre)) {
-      // Otro reintento a la vez pudo terminar antes (RC-03)
-      if (this.d.estado === 'cierre_pendiente' && this.d.referencia === referencia) this.cambiar({ estado: 'sin_vinculo' })
+      // Otro reintento a la vez pudo terminar antes (RC-03). Ella conserva la fecha:
+      // si él no tiene conexión, o el relé siguiera entregando el último sobre, él puede
+      // verlo hasta su vigencia, y el indicador lo dice (CON-030 §2.2, RC-10)
+      if (this.d.estado === 'cierre_pendiente' && this.d.referencia === referencia) {
+        this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
+      }
       return { enviado: true }
     }
     // «Se enviará cuando tengas conexión. Hasta entonces, tu pareja lo ve como máximo hasta el {fecha}»
