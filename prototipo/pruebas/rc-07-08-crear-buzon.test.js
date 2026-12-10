@@ -12,7 +12,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { aleatorios } from '../protocolo/codificacion.js'
+import { aBase64url, aleatorios } from '../protocolo/codificacion.js'
 import { crearParticipante } from '../protocolo/emparejamiento.js'
 import { firmarCreacion, hashLectura } from '../protocolo/pruebas-posesion.js'
 import { AHORA, mundo, reglasSinteticas } from './ayudas-rele.js'
@@ -92,4 +92,58 @@ test('RC-08: repetir crear_buzon con otros datos sobre un buzón que ya existe s
   }
   const r = await m.red('crear_buzon', { ...datos, publicaEscritura: sElla.participante.publicas.escritura, pruebaCreacion: await firmarCreacion(sElla.participante.privadas.escritura, datos) })
   assert.equal(r.estado, 'error')
+})
+
+// --- Dos crear_buzon a la vez (revisión del 08-12) ---
+
+test('RC-08: dos crear_buzon iguales a la vez no reabren ni reinician un buzón ya usado y cerrado', async () => {
+  const m = await mundo()
+  await hastaVerificado(m)
+
+  // Se retiene la verificación de la firma de una de las dos copias (la segunda que llegue),
+  // como haría una base de datos lenta, hasta que la otra ha terminado y el buzón se ha usado
+  const verificar = crypto.subtle.verify
+  let firmaCreacion = null
+  let vecesVista = 0
+  let soltar
+  const retenida = new Promise((r) => (soltar = r))
+  crypto.subtle.verify = async function (algoritmo, clave, firma, datos) {
+    // Solo la firma de crear_buzon, y solo la segunda vez que llega
+    if (firmaCreacion && aBase64url(new Uint8Array(firma)) === firmaCreacion && ++vecesVista === 2) await retenida
+    return verificar.call(this, algoritmo, clave, firma, datos)
+  }
+  const atender = m.rele.atender.bind(m.rele)
+  let otra
+  m.rele.atender = (texto) => {
+    if (JSON.parse(texto).op !== 'crear_buzon' || otra) return atender(texto)
+    firmaCreacion = JSON.parse(texto).pruebaCreacion
+    const una = atender(texto)
+    const dos = atender(texto)
+    // La app de ella recibe la primera respuesta; la otra queda en curso
+    return new Promise((responder) => {
+      una.then(responder)
+      dos.then(responder)
+      otra = Promise.all([una, dos])
+    })
+  }
+
+  try {
+    await m.ella.completarVinculo()
+    await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
+    await m.ella.abrir(AHORA)
+    await m.ella.dejarDeCompartir()
+    const [buzon] = m.rele.buzones.values()
+    assert.equal(buzon.ultimoNumero, 1)
+    assert.notEqual(buzon.diaCierre, null)
+
+    soltar()
+    const respuestas = (await otra).map((r) => JSON.parse(r).estado)
+    assert.ok(respuestas.includes('error'), 'la copia retenida se rechaza: el buzón ya existe y está cerrado')
+    const [despues] = m.rele.buzones.values()
+    assert.notEqual(despues.diaCierre, null, 'sigue cerrado')
+    assert.equal(despues.ultimoNumero, 1, 'el número no vuelve a cero')
+  } finally {
+    crypto.subtle.verify = verificar
+    soltar()
+  }
 })
