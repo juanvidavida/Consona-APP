@@ -1,7 +1,7 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.5.1
+# Consona — Especificación UX del panel principal «Hoy» v1.5.2
 
-**Versión:** 1.5.1
-**Fecha:** 9 de diciembre de 2026 (v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.5.2
+**Fecha:** 10 de diciembre de 2026 (v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
@@ -86,7 +86,7 @@ La rueda sigue la sección 5. Ningún estado puede mostrar una rueda que parezca
 | RU-12 | La rueda es una figura con título y una descripción textual equivalente para lector de pantalla, por ejemplo: «Rueda del ciclo. Fase lútea estimada, día 18. Ventana estimada del 15 al 24 de septiembre». La información no se transmite solo con la forma ni el color. |
 | RU-13 | La fase actual se distingue también con texto («Actual») y no solo por contraste. El contraste cumple los mínimos que fije JUA-8. |
 | RU-14 | La rueda se lee bien en móvil y con el texto ampliado al 200 %. Los rótulos no se solapan ni se cortan. |
-| RU-15 | Los rótulos y la descripción existen en español, catalán e inglés con los mismos límites. |
+| RU-15 | Los rótulos y la descripción existen en español y catalán con los mismos límites *(v1.5.2: sin inglés en el piloto)*. |
 
 #### Diferencia con CON-036
 
@@ -232,7 +232,7 @@ La persona usuaria debe confirmar que ha leído esa explicación sin presentarla
 
 Esta sección, disponible desde el panel y desde la navegación principal, explica el cálculo con más detalle. Debe cubrir la diferencia entre la última regla confirmada y un recálculo de la estimación *(v1.3.0)*, el uso de rangos, la caducidad de los datos, la anticoncepción, las razones por las que el resultado puede cambiar y los límites de la personalización local. También debe explicar que la rueda es una simplificación editorial (RU-02), que los 5 días de la menstruación son una referencia (ME-06) y cómo se estima el tramo de los días previos a la menstruación (IT-08). Debe incluir el recordatorio de que los patrones no diagnostican SPM o TDPM y que no se infieren consentimiento sexual, deseo sexual, límites ni disponibilidad.
 
-La sección no puede quedar escondida en la política de privacidad ni requerir conexión. Debe ser accesible con teclado, lector de pantalla y lenguaje equivalente en español, catalán e inglés. Su recorrido se completa en JUA-7.
+La sección no puede quedar escondida en la política de privacidad ni requerir conexión. Debe ser accesible con teclado, lector de pantalla y lenguaje equivalente en español y catalán. Su recorrido se completa en JUA-7.
 
 La navegación principal (P-1: Hoy · Comprender · Datos) y los wireframes de «Hoy», de sus estados excepcionales y de «Cómo funciona» están en el [mapa de pantallas](./mapa-de-pantallas.md) (JUA-26).
 
@@ -283,7 +283,7 @@ La home no usa resultados de patrones para modificar el color de la fase o de la
 | Panel legible | El estado normal ofrece fase, día de ciclo, rueda, ventana, última regla confirmada y una vía a `Cómo funciona` sin un bloque de descargo repetitivo. |
 | Rueda sin significado añadido *(nuevo)* | La prueba confirma que las personas leen la rueda como una secuencia de fases estimada, no como un indicador de estado, riesgo o disponibilidad, y que su descripción accesible equivale a la información visual (RU-08 a RU-15). |
 | Indicación de días previos comprendida como estimación *(nuevo)* | La prueba confirma que las personas entienden la indicación como una estimación por fechas, no como un aviso sobre su pareja ni como SPM, y que las tarjetas no cambian (IT-01 a IT-10). |
-| Transparencia accesible | La explicación completa está disponible desde el panel, es compatible con teclado y lector de pantalla y existe en ES/CA/EN. |
+| Transparencia accesible | La explicación completa está disponible desde el panel, es compatible con teclado y lector de pantalla y existe en ES/CA. |
 | Estados excepcionales seguros | Datos antiguos, insuficientes, anticoncepción incompatible, retirada de consentimiento y resultado inválido no muestran una fase, una rueda ni una indicación temporal como si fueran vigentes. |
 | Separación entre motor y home | La prueba confirma que el motor puede ajustar el rango individual con fechas confirmadas, pero que la home no muestra síntomas, observaciones ni inferencias personales. |
 | Tarjetas de orientación | Las tres tarjetas aparecen en cada fase y se prueban para comprobar que orientan a preguntar, escuchar y actuar en primera persona sin atribuir estados a la pareja. |
@@ -312,6 +312,10 @@ El prototipo de JUA-5 (`src/App.jsx`, `src/App.css`) usa datos ficticios. Frente
 Estas diferencias se registran como tareas de implementación y se recogen en el mapa de pantallas (JUA-26).
 
 ## 9. Historial
+
+### [1.5.2] — 10 de diciembre de 2026
+
+- **RU-15, §4.2 y transparencia accesible:** solo castellano y catalán. El piloto no tiene versión en inglés (decisión del 9 de diciembre; la versión en inglés queda como hipótesis en JUA-67).
 
 ### [1.5.1] — 9 de diciembre de 2026
 

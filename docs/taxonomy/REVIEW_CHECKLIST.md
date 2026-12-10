@@ -192,7 +192,7 @@ Usar exactamente uno de estos estados por control y por categoría:
 | UX-01 | La taxonomía no autoriza mostrar variables, autoinformes, observaciones o asociaciones personalizadas en la home. | Contrato §1 y §7; especificación del panel. | [N3 §5], [N4 §3, §6–7], [E1 §1, §7] | `Pendiente` |  |  |  |
 | UX-02 | Los estados de datos insuficientes, datos antiguos, anticoncepción incompatible, consentimiento no vigente, patrón insuficiente y resultado inválido no muestran una fase como vigente. | Especificación UX y alcance de contrato. | [N4 §5, §7–8], [E1 §1, §7] | `Pendiente` |  |  |  |
 | UX-03 | “Cómo funciona” y onboarding explican estimación, rango, actualización, caducidad, límites y no uso anticonceptivo sin convertirlos en datos de la otra persona. | Especificación UX. | [N4 §1, §4, §7–8] | `Pendiente` |  |  |  |
-| UX-04 | La redacción podrá tener equivalentes no deterministas en español internacional, catalán e inglés, con teclado y lector de pantalla. | Criterios de contenido y UX; plan de localización posterior. | [N1 §4], [N4 §4, §7] | `Pendiente` |  |  |  |
+| UX-04 | La redacción podrá tener equivalentes no deterministas en español internacional y catalán (sin inglés en el piloto, 10-12-2026; hipótesis JUA-67), con teclado y lector de pantalla. | Criterios de contenido y UX; plan de localización posterior. | [N1 §4], [N4 §4, §7] | `Pendiente` |  |  |  |
 
 ---
 
