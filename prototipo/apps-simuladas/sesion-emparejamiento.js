@@ -13,6 +13,7 @@
  */
 
 import { deBase64url } from '../protocolo/codificacion.js'
+import { ErrorDeRed } from '../rele-simulado/red.js'
 import {
   codificarPublicas,
   completarEmparejamiento,
@@ -22,11 +23,19 @@ import {
 } from '../protocolo/emparejamiento.js'
 
 export class SesionEmparejamiento {
-  constructor({ papel, red }) {
+  /**
+   * @param {object} p
+   * @param {'ella'|'el'} p.papel
+   * @param {Function} p.red
+   * @param {() => void} [p.alFallar] la app cuenta el fallo (H-07) en cuanto la sesión falla (CON-030 §5.2)
+   */
+  constructor({ papel, red, alFallar = () => {} }) {
     this.papel = papel
     this.red = red
+    this.alFallar = alFallar
     this.paso = 'inicio'
     this.resultado = null
+    this.enCurso = null
   }
 
   get otroPapel() {
@@ -41,6 +50,29 @@ export class SesionEmparejamiento {
     const r = await this.red(op, campos)
     if (r.estado !== 'ok') throw new Error(`El relé rechaza ${op}`)
     return r
+  }
+
+  /**
+   * CON-030 §5.2: después de fijar un valor recibido o de enviar algo que depende de él, cualquier
+   * error termina la sesión y cuenta como fallo. Solo un fallo de red (ErrorDeRed) deja
+   * reintentar, y el reintento reenvía los mismos bytes: nunca vuelve a leer lo ya fijado.
+   */
+  async sinVueltaAtras(fn, { reintentableSiRed = false } = {}) {
+    try {
+      return await fn()
+    } catch (error) {
+      if (!(reintentableSiRed && error instanceof ErrorDeRed)) this.fallar()
+      throw error
+    }
+  }
+
+  fallar() {
+    if (this.paso === 'fallido') return
+    this.participante = null
+    this.resultado = null
+    this.resultadoPendiente = null
+    this.paso = 'fallido'
+    this.alFallar()
   }
 
   /** La app que invita (A): abre la ranura. Devuelve la ranura, que se comparte como código de invitación. */
@@ -64,43 +96,90 @@ export class SesionEmparejamiento {
     this.paso = 'esperando-claves'
   }
 
-  /** Consulta la ranura y da el siguiente paso que se pueda. Devuelve el paso en que queda. */
-  async avanzar() {
+  /**
+   * Consulta la ranura y da el siguiente paso que se pueda. Devuelve el paso en que queda.
+   * Dos llamadas a la vez comparten la misma ejecución: nunca se leen dos
+   * valores distintos para el mismo paso.
+   */
+  avanzar() {
+    this.enCurso ??= this.avanzarUnaVez().finally(() => {
+      this.enCurso = null
+    })
+    return this.enCurso
+  }
+
+  async avanzarUnaVez() {
+    if (this.paso === 'fallido' || this.paso === 'cancelado') throw new Error('El emparejamiento ha fallado: hay que empezar otro')
+    // Pasos que solo reenvían bytes ya fijados: no se vuelve a leer la ranura
+    if (this.paso === 'enviando-claves') return this.enviarClaves()
+    if (this.paso === 'revelando') return this.revelar()
+
     const e = await this.exigirOk('pair_poll', { ranura: this.ranura })
     if (this.soyInvitante) {
       if (this.paso === 'esperando-compromiso' && e.compromiso) {
-        this.compromiso = deBase64url(e.compromiso)
-        await this.exigirOk('pair_key', { ranura: this.ranura, publicas: codificarPublicas(this.participante.publicas) })
-        this.paso = 'esperando-revelacion'
-      } else if (this.paso === 'esperando-revelacion' && e.publicasB) {
-        this.resultado = await completarEmparejamiento({
-          participante: this.participante,
-          soyInvitante: true,
-          ranura: this.ranura,
-          publicasOtro: deBase64url(e.publicasB),
-          nonceB: deBase64url(e.nonce),
-          compromiso: this.compromiso,
+        // El compromiso se fija ANTES de enviar las claves, y una sola vez
+        this.compromiso = await this.sinVueltaAtras(async () => {
+          const c = deBase64url(e.compromiso)
+          if (c.length !== 32) throw new Error('Compromiso de longitud inesperada')
+          return c
         })
+        this.mensajeClaves = { ranura: this.ranura, publicas: codificarPublicas(this.participante.publicas) }
+        this.paso = 'enviando-claves'
+        return this.enviarClaves()
+      } else if (this.paso === 'esperando-revelacion' && e.publicasB) {
+        // Las claves de A ya salieron: cualquier error aquí termina la sesión
+        this.resultado = await this.sinVueltaAtras(() =>
+          completarEmparejamiento({
+            participante: this.participante,
+            soyInvitante: true,
+            ranura: this.ranura,
+            publicasOtro: deBase64url(e.publicasB),
+            nonceB: deBase64url(e.nonce),
+            compromiso: this.compromiso,
+          }),
+        )
         this.paso = 'codigo'
       }
     } else if (this.paso === 'esperando-claves' && e.publicasA) {
-      await this.exigirOk('pair_reveal', { ranura: this.ranura, publicas: this.publicasPropias, nonce: this.nonce })
-      this.resultado = await completarEmparejamiento({
-        participante: this.participante,
-        soyInvitante: false,
-        ranura: this.ranura,
-        publicasOtro: deBase64url(e.publicasA),
-        nonceB: this.nonce,
-      })
-      this.paso = 'codigo'
+      // Las claves de A se fijan y se validan ANTES de revelar el nonce: el resultado se
+      // calcula entero aquí (formato, papel, secreto X25519 no nulo) y se guarda hasta revelar
+      this.resultadoPendiente = await this.sinVueltaAtras(() =>
+        completarEmparejamiento({
+          participante: this.participante,
+          soyInvitante: false,
+          ranura: this.ranura,
+          publicasOtro: deBase64url(e.publicasA),
+          nonceB: this.nonce,
+        }),
+      )
+      this.mensajeRevelacion = { ranura: this.ranura, publicas: this.publicasPropias, nonce: this.nonce }
+      this.paso = 'revelando'
+      return this.revelar()
     }
+    return this.paso
+  }
+
+  async enviarClaves() {
+    await this.sinVueltaAtras(() => this.exigirOk('pair_key', this.mensajeClaves), { reintentableSiRed: true })
+    this.paso = 'esperando-revelacion'
+    return this.paso
+  }
+
+  async revelar() {
+    await this.sinVueltaAtras(() => this.exigirOk('pair_reveal', this.mensajeRevelacion), { reintentableSiRed: true })
+    this.resultado = this.resultadoPendiente
+    this.resultadoPendiente = null
+    this.paso = 'codigo'
     return this.paso
   }
 
   /** La persona ha comprobado que el código coincide. En la app de ella, tras el desbloqueo. */
   async confirmar() {
     if (this.paso !== 'codigo') throw new Error('Todavía no hay código que confirmar')
-    await this.exigirOk('pair_confirm', { ranura: this.ranura, papel: this.papel, prueba: this.resultado.prueba })
+    // La prueba es fija: un reintento por red reenvía los mismos bytes
+    await this.sinVueltaAtras(() => this.exigirOk('pair_confirm', { ranura: this.ranura, papel: this.papel, prueba: this.resultado.prueba }), {
+      reintentableSiRed: true,
+    })
     this.paso = 'confirmado'
   }
 
@@ -108,6 +187,7 @@ export class SesionEmparejamiento {
   cancelar() {
     this.participante = null
     this.resultado = null
+    this.resultadoPendiente = null
     this.paso = 'cancelado'
   }
 
@@ -124,7 +204,7 @@ export class SesionEmparejamiento {
       prueba: deBase64url(prueba),
     })
     if (!valida) {
-      this.cancelar()
+      this.fallar()
       throw new Error('La prueba de posesión de la otra app no es válida')
     }
     this.paso = 'verificado'

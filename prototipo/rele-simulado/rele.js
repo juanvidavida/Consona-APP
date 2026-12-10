@@ -97,8 +97,13 @@ export class Rele {
     return { estado: 'ok' }
   }
 
+  // pair_key, pair_reveal y pair_confirm: si llega otra vez la misma petición, con
+  // los mismos bytes (la respuesta anterior se perdió), responde «ok» sin cambiar
+  // nada, como crear_buzon (RC-08). Con otros bytes, error.
+
   op_pair_key({ ranura, publicas }) {
     const r = this.ranuraViva(ranura)
+    if (r?.publicasA && iguales(r.publicasA, publicas)) return { estado: 'ok' }
     if (!r || !r.compromiso || r.publicasA) return ERROR
     r.publicasA = publicas
     return { estado: 'ok' }
@@ -106,6 +111,7 @@ export class Rele {
 
   op_pair_reveal({ ranura, publicas, nonce }) {
     const r = this.ranuraViva(ranura)
+    if (r?.publicasB && iguales(r.publicasB, publicas) && iguales(r.nonce, nonce)) return { estado: 'ok' }
     if (!r || !r.publicasA || r.publicasB) return ERROR
     r.publicasB = publicas
     r.nonce = nonce
@@ -123,6 +129,7 @@ export class Rele {
 
   op_pair_confirm({ ranura, papel, prueba }) {
     const r = this.ranuraViva(ranura)
+    if (r?.pruebas[papel] && iguales(r.pruebas[papel], prueba)) return { estado: 'ok' }
     if (!r || !r.publicasB || r.pruebas[papel]) return ERROR
     r.pruebas[papel] = prueba
     return { estado: 'ok' }
