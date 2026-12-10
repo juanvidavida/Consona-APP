@@ -76,7 +76,7 @@ test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay by
     await p.el.abrir(m.reloj.ahora)
   }
 
-  const CAMPOS = ['cerradoMs', 'cierres', 'diaActividad', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero']
+  const CAMPOS = ['cierres', 'diaActividad', 'diaCierre', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero']
   assert.equal(m.rele.buzones.size, 3)
   for (const b of m.rele.buzones.values()) {
     assert.deepEqual(Object.keys(b).sort(), CAMPOS, 'solo los campos previstos (G-18)')
@@ -85,8 +85,8 @@ test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay by
   assert.equal(m.rele.ranuras.size, 0, 'las ranuras se borran al crear el buzón')
 
   // Ningún dato de ella ni ninguna clave secreta, en ningún formato
-  // Sin el día de actividad, que es una fecha y no un dato de ella
-  const buzones = [...m.rele.buzones.values()].map((b) => Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'diaActividad')))
+  // Sin los días de actividad y de cierre, que son fechas y no datos de ella
+  const buzones = [...m.rele.buzones.values()].map((b) => Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'diaActividad' && k !== 'diaCierre')))
   const volcado = JSON.stringify({ buzones, totales: m.rele.totales }, (_, v) => (v instanceof Uint8Array ? aBase64url(v) : v))
   for (const texto of ['fase', 'cuentaAtras', 'calendario', 'menstruacion', 'lutea', ...reglasSinteticas().map((r) => r.inicio)]) {
     assert.equal(volcado.includes(texto), false, `«${texto}» no aparece`)

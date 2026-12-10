@@ -63,7 +63,7 @@ test('G-20: el servidor intermediario no cierra el buzón sin una prueba de cier
   const pruebaCierre = await firmarCierre(otra.privadas.cierre, referencia)
 
   assert.notDeepEqual(await m.red('close', { referencia, pruebaCierre }), { estado: 'ok' })
-  assert.equal(buzonDe(m).cerradoMs, null, 'el buzón sigue abierto')
+  assert.equal(buzonDe(m).diaCierre, null, 'el buzón sigue abierto')
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
 })
 

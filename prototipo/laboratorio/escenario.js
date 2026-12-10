@@ -293,7 +293,7 @@ export class Laboratorio {
       referencia: `${referencia.slice(0, 10)}…`,
       ultimoNumero: b.ultimoNumero,
       sobre: b.sobre ? { bytes: b.sobre.length, muestra: aHex(b.sobre.slice(0, 48)) } : null,
-      cerrado: b.cerradoMs !== null,
+      cerrado: b.diaCierre !== null,
       diaActividad: b.diaActividad,
     }))
     const modos = Object.keys(MODOS).filter((m) => this.modoActivo(m))
