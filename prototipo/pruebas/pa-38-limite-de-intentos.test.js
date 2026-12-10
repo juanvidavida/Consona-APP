@@ -11,7 +11,7 @@ import assert from 'node:assert/strict'
 import { INTENTOS, evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
 import { aHex } from '../protocolo/codificacion.js'
 import { AHORA } from './ayudas.js'
-import { emparejarPorRele, mundo } from './ayudas-rele.js'
+import { emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla } from './ayudas-rele.js'
 
 test('PA-38: aviso tras dos fallos, bloqueo de una hora tras tres', () => {
   let estado = intentosIniciales()
@@ -83,4 +83,26 @@ test('PA-38 con las apps: cancelar porque el código no coincide también cuenta
   }
   assert.throws(() => m.ella.nuevaSesion(), /espera una hora/)
   assert.throws(() => m.el.nuevaSesion(), /espera una hora/)
+})
+
+// --- Recargar la app no reinicia la cuenta (revisión del 08-12) ---
+
+test('PA-38 con las apps: recargar la app entre intentos no reinicia la cuenta, en las dos apps', async () => {
+  const m = await mundo()
+  const ahora = () => m.reloj.ahora
+  let ella = m.ella
+  let el = m.el
+  for (let i = 0; i < 3; i++) {
+    const s = ella.nuevaSesion()
+    await s.invitar()
+    el.nuevaSesion()
+    // Las dos apps se recargan con la sesión a medias: solo queda lo persistente
+    const [deElla, deEl] = [ella.intentos, el.intentos]
+    ella = await nuevaAppElla(m.red, ahora)
+    el = await nuevaAppEl(m.red, ahora)
+    ella.intentos = deElla
+    el.intentos = deEl
+  }
+  assert.throws(() => ella.nuevaSesion(), /espera una hora/, 'tres sesiones abandonadas: bloqueo')
+  assert.throws(() => el.nuevaSesion(), /espera una hora/, 'también en la app de él')
 })
