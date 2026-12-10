@@ -116,7 +116,7 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 **Emparejamiento (CON-030 §5.2; G-01 a G-05)**
 
 1. ¿El registro autenticado (claves X25519 y Ed25519, papeles, versión, ranura y nonce), el compromiso previo y el código de 6 cifras bastan frente a un relé malicioso que se pone en medio? ¿Es correcta la derivación del código (64 bits del hash del registro reducidos a 6 cifras)?
-2. ¿La prueba de posesión final y el límite de tres intentos, con una hora de espera, son suficientes?
+2. ¿Es suficiente el límite de tres intentos, con una hora de espera? La prueba de posesión final confirma que las dos apps tienen el mismo secreto, pero no protege frente a quien se pone en medio, que puede calcular las dos (G-04): ¿aporta algo más o sobra?
 3. ¿Recomiendan un análisis formal del emparejamiento, por ejemplo con ProVerif o Tamarin, antes del piloto?
 
 **Sobre, vigencia y buzón (§5.3 a §6.2; G-06 a G-13 y G-18 a G-21)**
