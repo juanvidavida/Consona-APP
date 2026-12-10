@@ -221,7 +221,7 @@ export async function verificarPrueba({ confirmacion, hashRegistro, papelOtro, p
 // Límite de intentos (H-07, X-04). Estado puro y serializable; el reloj se inyecta.
 // ---------------------------------------------------------------------------
 
-export const intentosIniciales = () => ({ fallosSeguidos: 0, bloqueadoHasta: null })
+export const intentosIniciales = () => ({ fallosSeguidos: 0, bloqueadoHasta: null, enCurso: false })
 
 /** ¿Se puede abrir otra ranura ahora? ¿Hay que avisar de un posible problema? */
 export function evaluarIntentos(estado, ahoraMs) {
@@ -233,11 +233,20 @@ export function evaluarIntentos(estado, ahoraMs) {
   }
 }
 
-/** Un emparejamiento fallido o cancelado. */
+/**
+ * Se abre una sesión. Queda apuntada en el estado persistente, así que una sesión
+ * que no termina cuenta como fallo al abrir la siguiente aunque la app se haya
+ * recargado entre medias.
+ */
+export function registrarInicio(estado) {
+  return { ...estado, enCurso: true }
+}
+
+/** Un emparejamiento fallido, cancelado o abandonado. */
 export function registrarFallo(estado, ahoraMs) {
   const fallosSeguidos = estado.fallosSeguidos + 1
   const bloqueadoHasta = fallosSeguidos >= INTENTOS.bloqueoTras ? ahoraMs + INTENTOS.bloqueoMs : estado.bloqueadoHasta
-  return { fallosSeguidos, bloqueadoHasta }
+  return { fallosSeguidos, bloqueadoHasta, enCurso: false }
 }
 
 /** Un emparejamiento completado: se reinicia la cuenta. */

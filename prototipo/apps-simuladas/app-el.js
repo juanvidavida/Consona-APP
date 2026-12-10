@@ -24,7 +24,7 @@
 
 import { deBase64url } from '../protocolo/codificacion.js'
 import { abrirCopia, crearCopia } from '../protocolo/copia.js'
-import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
+import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo, registrarInicio } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { aceptarSobre, estadoLectorInicial, vistaActual } from '../protocolo/lector.js'
 import { firmarCierre } from '../protocolo/pruebas-posesion.js'
@@ -55,7 +55,8 @@ export class AppEl {
 
   /** Como en la app de ella: una sesión sin terminar cuenta como fallo; durante el bloqueo, error (H-07). */
   nuevaSesion() {
-    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    // La sesión anterior sin terminar cuenta como fallo, aunque la app se haya recargado (MV-12)
+    if (this.intentos.enCurso) this.intentos = registrarFallo(this.intentos, this.reloj())
     const intentos = evaluarIntentos(this.intentos, this.reloj())
     if (!intentos.permitido) {
       this.sesion = null
@@ -75,13 +76,14 @@ export class AppEl {
     })
     this.sesion = sesion
     this.sesion.aviso = intentos.aviso
+    this.intentos = registrarInicio(this.intentos)
     if (this.d.estado === 'sin_vinculo') this.cambiar({ estado: 'emparejando' })
     return this.sesion
   }
 
   /** El código no coincide o él cancela: cuenta como fallo (H-07). */
   cancelarEmparejamiento() {
-    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    if (this.intentos.enCurso) this.intentos = registrarFallo(this.intentos, this.reloj())
     this.sesion?.cancelar()
     this.sesion = null
     if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })

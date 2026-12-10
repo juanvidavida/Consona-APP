@@ -29,7 +29,7 @@
 
 import { crearColaLocal } from '../protocolo/bloqueo.js'
 import { abrirCopia, crearCopia } from '../protocolo/copia.js'
-import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo } from '../protocolo/emparejamiento.js'
+import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo, registrarInicio } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { firmarCierre, firmarCreacion, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
@@ -89,7 +89,8 @@ export class AppElla {
     if (this.d.estado === 'cierre_pendiente') {
       throw new Error('Estamos terminando de cerrar el vínculo anterior. Vuelve a intentarlo cuando tengas conexión')
     }
-    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    // La sesión anterior sin terminar cuenta como fallo, aunque la app se haya recargado (MV-12)
+    if (this.intentos.enCurso) this.intentos = registrarFallo(this.intentos, this.reloj())
     const intentos = evaluarIntentos(this.intentos, this.reloj())
     if (!intentos.permitido) {
       this.sesion = null
@@ -109,6 +110,7 @@ export class AppElla {
     })
     this.sesion = sesion
     this.sesion.aviso = intentos.aviso
+    this.intentos = registrarInicio(this.intentos)
     if (this.d.estado === 'sin_vinculo') {
       // La pareja anterior pudo verlo hasta esta fecha: el indicador lo sigue diciendo
       const hasta = this.d.vigenciaHasta
@@ -132,7 +134,7 @@ export class AppElla {
 
   /** El código no coincide o ella cancela: cuenta como fallo (H-07). */
   cancelarEmparejamiento() {
-    if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
+    if (this.intentos.enCurso) this.intentos = registrarFallo(this.intentos, this.reloj())
     this.sesion?.cancelar()
     this.sesion = null
     this.volverASinVinculo()
