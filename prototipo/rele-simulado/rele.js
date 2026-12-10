@@ -156,8 +156,8 @@ export class Rele {
   async op_crear_buzon({ ranura, referencia, publicaEscritura, hashLectura, cierreElla, cierreEl, pruebaCreacion }) {
     const datos = { ranura, referencia, hashLectura, cierreElla, cierreEl }
     const clave = aBase64url(referencia)
-    const existente = this.buzones.get(clave)
-    if (existente) {
+    // RC-08: la misma petición otra vez, con el buzón ya creado y abierto, responde «ok» sin cambiar nada
+    const repetida = async (existente) => {
       const mismo =
         existente.diaCierre === null &&
         iguales(existente.publicaEscritura, publicaEscritura) &&
@@ -166,6 +166,7 @@ export class Rele {
         iguales(existente.cierres[1], cierreEl)
       return mismo && (await verificarCreacion(publicaEscritura, pruebaCreacion, datos)) ? { estado: 'ok' } : ERROR
     }
+    if (this.buzones.has(clave)) return repetida(this.buzones.get(clave))
 
     const r = this.ranuraViva(ranura)
     if (!r || !r.pruebas.ella || !r.pruebas.el) return ERROR
@@ -175,6 +176,10 @@ export class Rele {
     if (!ella || !el) return ERROR
     if (!iguales(ella.escritura, publicaEscritura) || !iguales(ella.cierre, cierreElla) || !iguales(el.cierre, cierreEl)) return ERROR
     if (!(await verificarCreacion(publicaEscritura, pruebaCreacion, datos))) return ERROR
+    // Mientras se verificaba la firma, otra copia de la petición pudo crear el buzón, y después
+    // pudo recibir sobres o cerrarse: se comprueba otra vez y nunca se sobrescribe (MV-18).
+    // En una base de datos real, además, una restricción de unicidad sobre la referencia
+    if (this.buzones.has(clave)) return repetida(this.buzones.get(clave))
 
     this.buzones.set(clave, {
       publicaEscritura,
