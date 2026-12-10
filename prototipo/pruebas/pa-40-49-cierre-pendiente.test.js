@@ -75,7 +75,7 @@ test('Indicador tras un cierre aceptado: ella sigue viendo hasta cuándo pudo ve
   await m.el.abrir(m.reloj.ahora)
   const hasta = m.ella.indicador().hasta
 
-  // El relé acepta el cierre, pero sigue entregando el último sobre
+  // El servidor intermediario acepta el cierre, pero sigue entregando el último sobre
   m.malicioso.modos.ocultarCierre = true
   assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
   assert.deepEqual(m.ella.indicador(), { cerrado: true, hasta }, '«pudo verlo como máximo hasta el {fecha}»')

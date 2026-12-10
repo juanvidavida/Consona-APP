@@ -1,6 +1,6 @@
 /**
  * Ayudas para las pruebas de extremo a extremo (fase 3): un reloj que se puede
- * adelantar, el relé simulado envuelto en un relé malicioso (con todos los modos
+ * adelantar, el servidor intermediario simulado envuelto en un servidor intermediario malicioso (con todos los modos
  * apagados salvo que la prueba los encienda) y las dos apps.
  *
  * Solo datos sintéticos. Las fechas son de 2001.
@@ -40,7 +40,7 @@ export async function nuevaAppEl(red, reloj) {
   return new AppEl({ red, desbloqueo: await crearDesbloqueo('el'), reloj })
 }
 
-/** Un mundo de prueba: reloj, relé, relé malicioso y las dos apps, cada una con su passkey. */
+/** Un mundo de prueba: reloj, servidor intermediario, servidor intermediario malicioso y las dos apps, cada una con su passkey. */
 export async function mundo() {
   const reloj = { ahora: AHORA, avanzar(dias) { this.ahora += dias * MS_DIA } }
   const rele = new Rele({ reloj: () => reloj.ahora })
@@ -50,7 +50,7 @@ export async function mundo() {
   return { reloj, rele, malicioso, red, ella: await nuevaAppElla(red, ahora), el: await nuevaAppEl(red, ahora) }
 }
 
-/** Emparejamiento completo a través del relé. Devuelve los dos códigos, que deben coincidir. */
+/** Emparejamiento completo a través del servidor intermediario. Devuelve los dos códigos, que deben coincidir. */
 export async function emparejarPorRele({ ella, el }, { invita = 'ella' } = {}) {
   const sElla = ella.nuevaSesion()
   const sEl = el.nuevaSesion()

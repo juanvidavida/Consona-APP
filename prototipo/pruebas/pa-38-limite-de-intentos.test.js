@@ -1,5 +1,5 @@
 /**
- * PA-38 (AM-01, H-07, X-04). Un relé que corta el emparejamiento una y otra vez.
+ * PA-38 (AM-01, H-07, X-04). Un servidor intermediario que corta el emparejamiento una y otra vez.
  * Resultado exigido: tras el segundo fallo seguido, aviso; tras el tercero, no
  * se puede abrir otra ranura durante una hora. Un emparejamiento correcto
  * reinicia la cuenta.
@@ -43,9 +43,9 @@ test('PA-38: el estado es serializable (se guarda tal cual en el móvil)', () =>
   assert.deepEqual(JSON.parse(JSON.stringify(estado)), estado)
 })
 
-// --- Con las apps y un relé que corta el emparejamiento (revisión del código del 04-12, RC-02) ---
+// --- Con las apps y un servidor intermediario que corta el emparejamiento (revisión del código del 04-12, RC-02) ---
 
-test('PA-38 con las apps: el relé corta cuatro veces; aviso tras dos fallos y bloqueo de una hora tras tres', async () => {
+test('PA-38 con las apps: el servidor intermediario corta cuatro veces; aviso tras dos fallos y bloqueo de una hora tras tres', async () => {
   const m = await mundo()
   m.malicioso.modos.inaccesible = true
   const sesiones = []
@@ -66,7 +66,7 @@ test('PA-38 con las apps: el relé corta cuatro veces; aviso tras dos fallos y b
   m.reloj.ahora += INTENTOS.bloqueoMs - 1
   assert.throws(() => m.ella.nuevaSesion(), /espera una hora/)
 
-  // Pasada la hora, con el relé ya bien, empareja y la cuenta vuelve a cero
+  // Pasada la hora, con el servidor intermediario ya bien, empareja y la cuenta vuelve a cero
   m.reloj.ahora += 1
   m.malicioso.modos.inaccesible = false
   await emparejarPorRele(m)

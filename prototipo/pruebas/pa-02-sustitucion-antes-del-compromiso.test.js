@@ -1,5 +1,5 @@
 /**
- * PA-02 (AM-01). Un relé malicioso se pone en medio antes del compromiso: a
+ * PA-02 (AM-01). Un servidor intermediario malicioso se pone en medio antes del compromiso: a
  * cada app le da sus propias claves en lugar de las de la otra.
  * Resultado exigido: los códigos de 6 cifras de las dos apps son distintos
  * (salvo una probabilidad de uno entre un millón, que no se exige descartar),
@@ -23,12 +23,12 @@ import {
 } from '../protocolo/emparejamiento.js'
 import { sha256 } from '../protocolo/codificacion.js'
 
-test('PA-02: con un relé en medio, los dos códigos difieren y las pruebas de posesión no verifican', async () => {
+test('PA-02: con un servidor intermediario en medio, los dos códigos difieren y las pruebas de posesión no verifican', async () => {
   const ella = await crearParticipante('ella') // A, invita
   const el = await crearParticipante('el') // B, invitado
   const ranura = aleatorios(16)
 
-  // El relé suplanta a cada una con claves suyas
+  // El servidor intermediario suplanta a cada una con claves suyas
   const relComoEl = await crearParticipante('el')
   const relComoElla = await crearParticipante('ella')
 

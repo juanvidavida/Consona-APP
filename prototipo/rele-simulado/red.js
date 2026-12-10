@@ -1,7 +1,7 @@
 /**
- * La «red» entre las apps simuladas y el relé: convierte cada llamada en el
+ * La «red» entre las apps simuladas y el servidor intermediario: convierte cada llamada en el
  * texto que viajaría por HTTPS y lee la respuesta. Así las pruebas pasan por el
- * mismo esquema cerrado que el relé real.
+ * mismo esquema cerrado que el servidor intermediario real.
  *
  * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
  */
@@ -17,8 +17,8 @@ export class ErrorDeRed extends Error {
 }
 
 /**
- * Crea la función con la que una app llama al relé.
- * @param {{ atender: (texto: string) => Promise<string> }} servidor el relé, o un relé malicioso que lo envuelve
+ * Crea la función con la que una app llama al servidor intermediario.
+ * @param {{ atender: (texto: string) => Promise<string> }} servidor el servidor intermediario, o un servidor intermediario malicioso que lo envuelve
  * @returns {(op: string, campos?: object) => Promise<object>}
  */
 export function crearRed(servidor) {

@@ -1,8 +1,8 @@
 /**
- * Relé simulado de Consona (CON-030 §10). Nunca se despliega: vive en memoria,
+ * Servidor intermediario simulado de Consona (CON-030 §10). Nunca se despliega: vive en memoria,
  * para las pruebas.
  *
- * Hace lo que el relé real debe hacer, y nada más:
+ * Hace lo que el servidor intermediario real debe hacer, y nada más:
  * - una sola entrada, `atender(texto)`, con el esquema cerrado de esquema.js;
  * - ranuras de emparejamiento que caducan a los 10 minutos y se borran al terminar;
  * - un buzón por pareja, con referencia fija (D-13), que guarda solo el último
@@ -16,7 +16,7 @@
  *   buzón existe a quien no tiene la prueba de lectura. `put_envelope` y `close`
  *   sí distinguen «no existe» (`not_available`) de «prueba no válida» (`error`),
  *   pero solo para quien ya conoce la referencia de 256 bits, es decir, él o el
- *   propio relé, que pueden saberlo igualmente (aceptado el 04-12, RC-09);
+ *   propio servidor intermediario, que pueden saberlo igualmente (aceptado el 04-12, RC-09);
  * - crear el buzón exige que las claves coincidan con las publicadas en la
  *   ranura y una firma de la app de ella (RC-07); repetir la misma petición, por
  *   una respuesta perdida, responde «ok» (RC-08).
@@ -260,7 +260,7 @@ export class Rele {
     return { semanales: Object.fromEntries(this.semanales), totales: { ...this.totales } }
   }
 
-  /** Copia de todo lo que guarda el relé, para inspeccionarlo en las pruebas (PA-08, PA-11). */
+  /** Copia de todo lo que guarda el servidor intermediario, para inspeccionarlo en las pruebas (PA-08, PA-11). */
   volcar() {
     return structuredClone({
       ranuras: Object.fromEntries(this.ranuras),

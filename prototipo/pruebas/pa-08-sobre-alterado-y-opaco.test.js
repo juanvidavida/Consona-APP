@@ -1,5 +1,5 @@
 /**
- * PA-08 (AM-06). El relé solo debe ver bytes opacos, y cualquier alteración
+ * PA-08 (AM-06). El servidor intermediario solo debe ver bytes opacos, y cualquier alteración
  * del sobre, de sus datos asociados o de su firma debe descartarse.
  */
 

@@ -1,10 +1,12 @@
 # Prototipo técnico del envío cifrado de la app de ella a la de él (modelo E)
 
-Hay dos apps, una para cada persona. Los datos de ella (las fechas de su regla) solo se guardan en su móvil. Al de él solo llega el resultado de lo que ella decide compartir, cifrado de extremo a extremo, a través de un relé que no puede leerlo. Los documentos internos llaman a este diseño «modelo E».
+Hay dos apps, una para cada persona. Los datos de ella (las fechas de su regla) solo se guardan en su móvil. Al de él solo llega el resultado de lo que ella decide compartir, cifrado de extremo a extremo, a través de un servidor intermediario que no puede leerlo. Los documentos internos llaman a este diseño «modelo E».
 
 Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md), con las pruebas del [modelo de amenazas](../docs/security/CON-015_MODELO_DE_AMENAZAS.md) (CON-015) y de la [matriz de CON-007](../docs/security/CON-007_MATRIZ_DE_PRUEBAS.md). Sigue el [plan del prototipo](../docs/security/CON-030_PLAN_PROTOTIPO.md). Seguimiento en JUA-65; la revisión independiente, en JUA-64.
 
-> **Prototipo con datos sintéticos.** No habilita datos reales, relé desplegado ni piloto. No está integrado en las apps de Consona, y no se integra hasta la puerta 3 de la [ruta crítica](../docs/governance/ruta-critica-modelo-e.md).
+> **Terminología.** Desde el 09-12-2026 los documentos dicen «servidor intermediario» donde antes decían «relé» (traducción literal de *relay*). Los nombres del código no cambian: `rele-simulado/`, `Rele`, `ReleMalicioso`.
+
+> **Prototipo con datos sintéticos.** No habilita datos reales, servidor intermediario desplegado ni piloto. No está integrado en las apps de Consona, y no se integra hasta la puerta 3 de la [ruta crítica](../docs/governance/ruta-critica-modelo-e.md).
 
 > **Para quien revise.** El diseño, el código y las pruebas los escribe el mismo equipo. Que las pruebas pasen no demuestra que el diseño sea seguro: muestra que el código hace lo que el diseño dice. Por eso hace falta la revisión independiente.
 >
@@ -18,7 +20,7 @@ Unas 4 800 líneas de JavaScript sin dependencias: unas 2 400 de código y otras
 2. [`protocolo/emparejamiento.js`](./protocolo/emparejamiento.js): registro, compromiso, código de 6 cifras y prueba de posesión. Es donde más pesa la revisión criptográfica (preguntas 1 y 2 del paquete de JUA-64).
 3. [`protocolo/claves.js`](./protocolo/claves.js) y [`protocolo/sobre.js`](./protocolo/sobre.js): derivación, cadena de claves, formato y firma del sobre.
 4. [`protocolo/lector.js`](./protocolo/lector.js) y [`protocolo/vigencia.js`](./protocolo/vigencia.js): qué acepta la app de él y cuándo deja de mostrar nada.
-5. [`rele-simulado/rele.js`](./rele-simulado/rele.js) y [`rele-simulado/esquema.js`](./rele-simulado/esquema.js): lo que el relé guarda y comprueba, y nada más.
+5. [`rele-simulado/rele.js`](./rele-simulado/rele.js) y [`rele-simulado/esquema.js`](./rele-simulado/esquema.js): lo que el servidor intermediario guarda y comprueba, y nada más.
 6. [`apps-simuladas/`](./apps-simuladas/): las dos apps, con el cierre pendiente, la copia y la passkey.
 7. [`pruebas/generativas.test.js`](./pruebas/generativas.test.js): los invariantes que se comprueban con secuencias al azar.
 
@@ -33,10 +35,10 @@ node prototipo/laboratorio/servir.mjs     # o npm run laboratorio; abre http://l
 El [laboratorio](./laboratorio/) es una página que hace funcionar este mismo código en el navegador, sin reescribir nada del protocolo. Muestra lado a lado:
 
 * **la app de ella:** su indicador, sus datos y lo que guarda del vínculo;
-* **el relé:** lo único que guarda, un buzón con bytes cifrados de tamaño fijo;
+* **el servidor intermediario:** lo único que guarda, un buzón con bytes cifrados de tamaño fijo;
 * **la app de él:** lo que vería en pantalla, el motivo con el que acepta o descarta cada sobre y lo que guarda.
 
-Se puede emparejar, compartir, dejar de compartir, cerrar, pasar días, atrasar el reloj de él y hacer que el relé se porte mal. Cinco **guiones** muestran un caso de principio a fin; `?guion=N` (del 1 al 5) abre la página ejecutando uno, útil para enlazarlo. Un registro anota cada mensaje.
+Se puede emparejar, compartir, dejar de compartir, cerrar, pasar días, atrasar el reloj de él y hacer que el servidor intermediario se porte mal. Cinco **guiones** muestran un caso de principio a fin; `?guion=N` (del 1 al 5) abre la página ejecutando uno, útil para enlazarlo. Un registro anota cada mensaje.
 
 Usa datos sintéticos de 2001 y la passkey sintética de las pruebas, y no guarda nada al cerrar la página. Hace falta un navegador reciente con X25519 y Ed25519 en Web Crypto. La lógica está en [`laboratorio/escenario.js`](./laboratorio/escenario.js) y la prueba [`laboratorio.test.js`](./pruebas/laboratorio.test.js) ejecuta sus guiones, para que no se desvíe del protocolo.
 
@@ -56,7 +58,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 |---|---|---|
 | 1 | [Banco de dispositivos](./banco-dispositivos/README.md) y verificación local de passkeys | Probado el 03-12 en Android, iPhone y Mac ([resultados](./banco-dispositivos/resultados/README.md)) |
 | 2 | Núcleo del protocolo: emparejamiento, claves, sobre, vigencia, pruebas de posesión | Hecho el 04-12 |
-| 3 | Relé simulado y recorrido completo | Hecho el 04-12 |
+| 3 | Servidor intermediario simulado y recorrido completo | Hecho el 04-12 |
 | 4 | Cierre, copia, estados y pruebas generativas | Hecho el 04-12 |
 | 5 | Entrega para la revisión: esta guía y el paquete de JUA-64 | Hecho el 04-12 |
 | — | [Revisión del código](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md), cobertura mínima y CodeQL | Hecho el 04-12: RC-01 a RC-10 y RC-14 corregidos o aplicados |
@@ -72,22 +74,22 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | §5.3, §6.2 Vigencia de 30 días, fecha más alta vista y coherencia de fechas (D-11, H-03, RC-05, RC-06) | [`protocolo/vigencia.js`](./protocolo/vigencia.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), [`rc-05-06-relojes.test.js`](./pruebas/rc-05-06-relojes.test.js), PA-29, PA-33 |
 | §6.2 Qué acepta la app de él y cuándo pasa al estado neutro | [`protocolo/lector.js`](./protocolo/lector.js) | PA-05, PA-29, PA-33, PA-34, PA-45, PA-50 |
 | §5.3 Emisión de sobres de uno en uno entre pestañas | [`protocolo/bloqueo.js`](./protocolo/bloqueo.js) y `EmisorSobres` en `sobre.js` | PA-46 |
-| §5.4 Pruebas de posesión ante el relé | [`protocolo/pruebas-posesion.js`](./protocolo/pruebas-posesion.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), PA-07 |
+| §5.4 Pruebas de posesión ante el servidor intermediario | [`protocolo/pruebas-posesion.js`](./protocolo/pruebas-posesion.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), PA-07 |
 | §5.3 y D-12 Resultado de cada alcance, calculado en el móvil de ella | [`protocolo/resultado.js`](./protocolo/resultado.js) (estimador provisional, P-5) | PA-15, PA-17, PA-18, PA-48 |
 | §8 Verificación local de cada aserción (X-08) | [`protocolo/webauthn.js`](./protocolo/webauthn.js) · `verificarAsercion` | [`webauthn.test.js`](./pruebas/webauthn.test.js) (parte automática de PA-20) |
 | §4.2 y D-14 Clave en reposo derivada de PRF | [`protocolo/webauthn.js`](./protocolo/webauthn.js) · `derivarClaveReposo` | [`webauthn.test.js`](./pruebas/webauthn.test.js); en dispositivo, PA-39 |
 | Codificación de bytes | [`protocolo/codificacion.js`](./protocolo/codificacion.js) | Cubierta por las anteriores |
 | §10.1 Esquema cerrado de `POST /v1/coordination` y respuestas de tamaño fijo (H-09) | [`rele-simulado/esquema.js`](./rele-simulado/esquema.js) | PA-37 |
-| §10 Relé: ranuras, buzones, cierre, inactividad y métricas (D-06, D-09); creación del buzón firmada y repetible (RC-07, RC-08) | [`rele-simulado/rele.js`](./rele-simulado/rele.js) | PA-04, PA-11, PA-12, PA-13, PA-51, [`rc-07-08-crear-buzon.test.js`](./pruebas/rc-07-08-crear-buzon.test.js) |
-| CON-015 §8.1 Relé malicioso: inaccesible, respuestas perdidas, `not_available`, sobre repetido, cierre oculto | [`rele-simulado/modos-maliciosos.js`](./rele-simulado/modos-maliciosos.js) | PA-09, PA-29, PA-43, PA-44 |
-| §5.2 Emparejamiento a través del relé | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
+| §10 Servidor intermediario: ranuras, buzones, cierre, inactividad y métricas (D-06, D-09); creación del buzón firmada y repetible (RC-07, RC-08) | [`rele-simulado/rele.js`](./rele-simulado/rele.js) | PA-04, PA-11, PA-12, PA-13, PA-51, [`rc-07-08-crear-buzon.test.js`](./pruebas/rc-07-08-crear-buzon.test.js) |
+| CON-015 §8.1 Servidor intermediario malicioso: inaccesible, respuestas perdidas, `not_available`, sobre repetido, cierre oculto | [`rele-simulado/modos-maliciosos.js`](./rele-simulado/modos-maliciosos.js) | PA-09, PA-29, PA-43, PA-44 |
+| §5.2 Emparejamiento a través del servidor intermediario | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
 | §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre, sesión de visualización (D-C, X-15) | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-30, PA-31, PA-44, PA-49 |
 | §7 Copia de seguridad: código de 128 bits, cabecera autenticada, solo datos propios (D-10, X-20) | [`protocolo/copia.js`](./protocolo/copia.js) | PA-06, PA-26, PA-32, PA-41, PA-42 |
 | §8 Passkey antes de cada acción sensible; dejar de compartir sin ella (D-15) | [`apps-simuladas/desbloqueo.js`](./apps-simuladas/desbloqueo.js) | PA-03, PA-20, PA-30 |
 | CON-007 §10.3 Máquina de estados del vínculo | [`protocolo/estados.js`](./protocolo/estados.js) | [`estados.test.js`](./pruebas/estados.test.js) y las generativas |
 | §5.2 Un emparejamiento nuevo cierra el vínculo anterior (D-10) | `completarVinculo` en las dos apps | PA-25, PA-47 |
-| CON-007 §10 Escenarios propios de este diseño (modelo E) | Las dos apps y el relé | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
+| CON-007 §10 Escenarios propios de este diseño (modelo E) | Las dos apps y el servidor intermediario | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
 | CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
 ## Las 51 pruebas de CON-015
@@ -106,7 +108,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-10 | Automática | [`pa-10-tamano-fijo.test.js`](./pruebas/pa-10-tamano-fijo.test.js) | Pasa |
 | PA-11, PA-12 | Automática | [`pa-11-12-metricas-y-metadatos.test.js`](./pruebas/pa-11-12-metricas-y-metadatos.test.js) | Pasa |
 | PA-13 | Automática | [`pa-13-21-referencia-fija-y-movil-nuevo.test.js`](./pruebas/pa-13-21-referencia-fija-y-movil-nuevo.test.js) | Pasa |
-| PA-14 | Revisión | Respuestas del proveedor del relé (CON-030 §10.3) | Pendiente de las respuestas de IONOS |
+| PA-14 | Revisión | Respuestas del proveedor del servidor intermediario (CON-030 §10.3) | Pendiente de las respuestas de IONOS |
 | PA-15 | Automática | [`pa-15-no-compartido-igual-a-sin-datos.test.js`](./pruebas/pa-15-no-compartido-igual-a-sin-datos.test.js) | Pasa |
 | PA-16 | Revisión | Textos de la app de él | Pendiente: no hay textos definitivos |
 | PA-17 | Automática | [`pa-17-cuenta-atras-sin-negativos.test.js`](./pruebas/pa-17-cuenta-atras-sin-negativos.test.js) | Pasa |
@@ -130,7 +132,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-35 | Dispositivo | Banco, secciones 4 y 5 | Hecho en Android (almacenamiento y passkeys separados); en iPhone, sin probar |
 | PA-36 | — | — | Retirada (la marca de cambio de móvil desapareció con D-10) |
 | PA-37 | Automática | [`pa-37-respuestas-tamano-fijo.test.js`](./pruebas/pa-37-respuestas-tamano-fijo.test.js) | Pasa |
-| PA-38 | Automática | [`pa-38-limite-de-intentos.test.js`](./pruebas/pa-38-limite-de-intentos.test.js) | Pasa, con las dos apps y un relé que corta. Hasta el 04-12 solo se probaba la función y las apps no aplicaban el límite (RC-02) |
+| PA-38 | Automática | [`pa-38-limite-de-intentos.test.js`](./pruebas/pa-38-limite-de-intentos.test.js) | Pasa, con las dos apps y un servidor intermediario que corta. Hasta el 04-12 solo se probaba la función y las apps no aplicaban el límite (RC-02) |
 | PA-39 | Dispositivo | Banco, sección 5 | Hecho: PRF disponible y estable en Android e iPhone |
 | PA-40 | Automática | [`pa-40-49-cierre-pendiente.test.js`](./pruebas/pa-40-49-cierre-pendiente.test.js) | Pasa |
 | PA-41, PA-42 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
@@ -150,7 +152,7 @@ Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`
 
 CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante para la revisión:
 
-* **Hueco corregido en el cierre (§6.4):** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el relé responde «cerrado» a un `put_envelope` con una `write_proof` válida.
+* **Hueco corregido en el cierre (§6.4):** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el servidor intermediario responde «cerrado» a un `put_envelope` con una `write_proof` válida.
 * **El compromiso del emparejamiento es obligatorio en el código:** la app que invita no puede completar el emparejamiento sin comprobarlo.
 * **Safari no guarda claves X25519** en IndexedDB (banco de dispositivos). El diseño ya no las guardaba; ahora es una regla explícita (§5.1).
 * **Fechas, creación del buzón e indicador (RC-05 a RC-10, aprobadas el 04-12):** la app de él descarta sobres con fechas incoherentes o emitidos más de 24 horas por delante de su reloj, y tolera 5 minutos de retroceso; crear el buzón exige la firma de ella y se puede repetir; tras un cierre, el indicador de ella dice hasta cuándo pudo verlo él. Detalle en CON-030 §5.5.
@@ -159,7 +161,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 
 ## Lo que el prototipo no hace
 
-* **No hay relé real** ni servicio desplegado, y falta el esquema formal `consona-coordination-v1` (CON-030 §14).
+* **No hay servidor intermediario real** ni servicio desplegado, y falta el esquema formal `consona-coordination-v1` (CON-030 §14).
 * **Las apps simuladas no tienen interfaz** ni guardan nada en IndexedDB: su estado vive en memoria. El almacenamiento cifrado con PRF solo se ha probado en el banco de dispositivos.
 * **La forma interna de cada alcance no se valida en detalle**; solo qué alcances llegan.
 * **El cálculo de la fase es provisional** (P-5), no el motor auditado (JUA-48).

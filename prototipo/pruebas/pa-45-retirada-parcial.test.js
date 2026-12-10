@@ -1,6 +1,6 @@
 /**
  * PA-45 (AM-50, X-13). Ella deja de compartir el calendario y él acepta ese
- * sobre. El relé devuelve después un sobre anterior que sí traía el calendario.
+ * sobre. El servidor intermediario devuelve después un sobre anterior que sí traía el calendario.
  * Resultado exigido: se descarta y el calendario no vuelve.
  */
 

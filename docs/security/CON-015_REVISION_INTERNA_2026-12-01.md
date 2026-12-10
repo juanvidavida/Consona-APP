@@ -38,7 +38,7 @@
 
 **Consecuencia:** de privacidad, no solo de disponibilidad. Lo que ella borre o corrija después de recuperar **no se aplica nunca en el móvil de él**, que sigue mostrando el último estado aceptado. Ella cree que ha borrado algo y no es así.
 
-**Corrección propuesta:** un contador en dos partes, **(época, número)**, firmado dentro del sobre. Cada recuperación de ella sube la época en uno y reinicia el número. La app de él acepta un sobre si la época es mayor, o si es igual y el número es mayor. Como ella firma el sobre, ni el relé ni él pueden subir la época por su cuenta.
+**Corrección propuesta:** un contador en dos partes, **(época, número)**, firmado dentro del sobre. Cada recuperación de ella sube la época en uno y reinicia el número. La app de él acepta un sobre si la época es mayor, o si es igual y el número es mayor. Como ella firma el sobre, ni el servidor intermediario ni él pueden subir la época por su cuenta.
 
 ### H-03 · Media · La caducidad sin conexión se puede evitar atrasando el reloj
 
@@ -66,7 +66,7 @@
 
 ### H-06 · Media · No está definido si las dos apps comparten origen
 
-**Dónde:** CON-030 §0 y §2 (el relé tiene un origen único; las apps, no se dice).
+**Dónde:** CON-030 §0 y §2 (el servidor intermediario tiene un origen único; las apps, no se dice).
 
 **Qué pasa:** si la app de él y la de ella se sirven desde el mismo origen, comparten almacenamiento, Service Worker y passkeys. Un fallo en la app de él, que es más grande, afectaría al almacenamiento de la de ella en un mismo navegador, y las dos tendrían la misma superficie de ataque.
 
@@ -80,15 +80,15 @@
 
 **Corrección propuesta:** las apps cuentan los emparejamientos fallidos o cancelados. Tras dos fallos seguidos, avisan de que puede haber un problema y recomiendan esperar o emparejar en otra red.
 
-### H-08 · Baja · El relé puede falsificar el aviso de cambio de móvil
+### H-08 · Baja · El servidor intermediario puede falsificar el aviso de cambio de móvil
 
 **Dónde:** CON-030 §7 (D-08); AM-20.
 
-**Qué pasa:** la marca de cambio de móvil la deja el relé, y la app de ella se fía de él. Un relé malicioso podría mostrarla sin que haya pasado nada, para crear desconfianza.
+**Qué pasa:** la marca de cambio de móvil la deja el servidor intermediario, y la app de ella se fía de él. Un servidor intermediario malicioso podría mostrarla sin que haya pasado nada, para crear desconfianza.
 
 **Corrección propuesta:** la app de él, al recuperar, deja la marca acompañada de un código de autenticación derivado del secreto compartido. La app de ella lo comprueba y descarta las marcas sin código válido.
 
-### H-09 · Baja · El tamaño de las respuestas del relé delata eventos
+### H-09 · Baja · El tamaño de las respuestas del servidor intermediario delata eventos
 
 **Dónde:** CON-030 §6; AM-09.
 
@@ -96,11 +96,11 @@
 
 **Corrección propuesta:** respuestas de tamaño fijo, con relleno, como los sobres.
 
-### H-10 · Media · El relé ve qué dos direcciones IP forman una pareja
+### H-10 · Media · El servidor intermediario ve qué dos direcciones IP forman una pareja
 
 **Dónde:** CON-030 §10; AM-11.
 
-**Qué pasa:** aunque no registre IP, el relé recibe en memoria las peticiones de ella y de él al mismo buzón. Quien pueda observarlo en directo (el proveedor, Imunify, o un relé modificado) puede saber que esas dos conexiones son pareja. Es un metadato de la relación, no solo de cada persona.
+**Qué pasa:** aunque no registre IP, el servidor intermediario recibe en memoria las peticiones de ella y de él al mismo buzón. Quien pueda observarlo en directo (el proveedor, Imunify, o un servidor intermediario modificado) puede saber que esas dos conexiones son pareja. Es un metadato de la relación, no solo de cada persona.
 
 **Corrección propuesta:** documentarlo en AM-11 y en la EIPD (RD-06). Para una versión posterior, valorar un intermediario que oculte la IP (por ejemplo, Oblivious HTTP).
 
@@ -114,9 +114,9 @@
 
 ## 3. Lo que se ha comprobado y se sostiene
 
-* **Emparejamiento:** el compromiso previo impide que el relé pruebe claves hasta acertar el código. Con H-07, el residual es el que dice AM-01.
+* **Emparejamiento:** el compromiso previo impide que el servidor intermediario pruebe claves hasta acertar el código. Con H-07, el residual es el que dice AM-01.
 * **Firma de ella y prueba de escritura:** él no puede escribir sobres en su nombre (AM-05).
-* **Sobre de tamaño fijo en cada apertura:** cumple lo que promete frente al relé (AM-09). Lo complementa H-09.
+* **Sobre de tamaño fijo en cada apertura:** cumple lo que promete frente al servidor intermediario (AM-09). Lo complementa H-09.
 * **Métricas:** sin referencias de buzón ni horas, con umbral (AM-12).
 * **Integridad del código:** las medidas y sus límites están descritos con honestidad (bloque E).
 

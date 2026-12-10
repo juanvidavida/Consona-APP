@@ -1,10 +1,10 @@
 /**
- * PA-43 (D-13): el relé aplica un put_envelope y pierde la respuesta. El
+ * PA-43 (D-13): el servidor intermediario aplica un put_envelope y pierde la respuesta. El
  * indicador dice «No se ha podido actualizar» con la fecha del sobre que pudo
  * salir, la más lejana que él puede ver (peor caso, actualizado el 09-12). En la
  * siguiente apertura sale un sobre con un número mayor y el estado queda coherente.
  *
- * PA-51 (AM-49): tras un cierre, el relé solo devuelve el marcador y rechaza
+ * PA-51 (AM-49): tras un cierre, el servidor intermediario solo devuelve el marcador y rechaza
  * escrituras; cerrar otra vez no cambia nada. Nada reactiva el vínculo.
  */
 
@@ -24,7 +24,7 @@ test('PA-43: respuesta perdida; el indicador avisa con la fecha más lejana; la 
   assert.deepEqual(await m.ella.abrir(m.reloj.ahora), { enviado: false, numero: 2 })
   const peorCaso = new Date(Date.parse(hastaAnterior) + MS_DIA).toISOString()
   assert.deepEqual(m.ella.indicador(), { compartes: ['fase', 'cuentaAtras'], hasta: peorCaso, noActualizado: true })
-  assert.equal(m.rele.buzones.values().next().value.ultimoNumero, 2, 'el relé sí lo aplicó')
+  assert.equal(m.rele.buzones.values().next().value.ultimoNumero, 2, 'el servidor intermediario sí lo aplicó')
 
   m.malicioso.modos.perderRespuestas.clear()
   m.reloj.avanzar(1)
@@ -38,7 +38,7 @@ test('PA-43: con una respuesta perdida, al dejar de compartir el indicador da la
   const m = await mundoEmparejado()
   await m.ella.abrir(m.reloj.ahora)
 
-  // El relé guarda el sobre, pero ella no recibe la respuesta; él sí lo recoge
+  // El servidor intermediario guarda el sobre, pero ella no recibe la respuesta; él sí lo recoge
   m.reloj.avanzar(1)
   m.malicioso.modos.perderRespuestas.add('put_envelope')
   assert.equal((await m.ella.abrir(m.reloj.ahora)).enviado, false)
@@ -53,7 +53,7 @@ test('PA-43: con una respuesta perdida, al dejar de compartir el indicador da la
   assert.ok(indicador.hasta >= vigenciaDeEl, `«como máximo hasta» ${indicador.hasta} no puede ser anterior a lo que él ve (${vigenciaDeEl})`)
 })
 
-test('PA-51: tras el cierre, el relé solo devuelve el marcador, rechaza escrituras y cerrar es idempotente', async () => {
+test('PA-51: tras el cierre, el servidor intermediario solo devuelve el marcador, rechaza escrituras y cerrar es idempotente', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(m.reloj.ahora)
   const { referencia, privadas } = m.ella.d

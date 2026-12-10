@@ -3,7 +3,7 @@
  *
  * Cada sobre lleva, firmada por ella, la fecha hasta la que vale: 30 días desde
  * su emisión. La app de él deja de mostrarlo al llegar esa fecha, responda el
- * relé o no. Para que atrasar el reloj no la alargue, la app guarda la fecha
+ * servidor intermediario o no. Para que atrasar el reloj no la alargue, la app guarda la fecha
  * más alta que ha visto; si el reloj marca una anterior, da la vigencia por
  * cumplida.
  *

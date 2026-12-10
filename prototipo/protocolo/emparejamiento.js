@@ -1,7 +1,7 @@
 /**
  * Emparejamiento verificado (CON-030 §5.2, X-04).
  *
- * Flujo entre la app que invita (A) y la invitada (B), a través del relé:
+ * Flujo entre la app que invita (A) y la invitada (B), a través del servidor intermediario:
  *
  *   1. B se compromete: envía SHA-256(etiqueta ‖ ranura ‖ nonce ‖ claves públicas de B).
  *   2. A envía sus claves públicas.
@@ -10,7 +10,7 @@
  *      claves públicas y el nonce), calculan el secreto X25519 y derivan de él
  *      las claves del vínculo, con el hash del registro como sal.
  *   5. Los dos muestran el código de 6 cifras derivado del hash del registro. Las
- *      personas lo comparan fuera del relé y lo confirman en las dos apps.
+ *      personas lo comparan fuera del servidor intermediario y lo confirman en las dos apps.
  *   6. Cada app envía su prueba de posesión (HMAC del registro con la clave de
  *      confirmación) y comprueba la del otro.
  *

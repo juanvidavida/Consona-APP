@@ -1,9 +1,9 @@
 # CON-030 — Plan del prototipo técnico del modelo E
 
-**Estado:** aprobado, 03-12-2026, con las decisiones P-1 a P-5 del apartado 7. **Fase 1 casi cerrada (03-12):** banco de dispositivos publicado y probado en un Android, un iPhone y Safari y Chrome del Mac ([resultados](../../prototipo/banco-dispositivos/resultados/README.md)). PRF funciona y es estable en las dos plataformas; Safari no guarda claves X25519, que el diseño nunca guarda. Pendiente opcional, con un segundo iPhone: la página de él, el caso dudoso de la vista de apps y PRF en otro dispositivo. **Fase 2 hecha (04-12):** núcleo del protocolo en `prototipo/protocolo/`, con 96 pruebas automáticas; adelanta PA-45 y la parte sin relé de PA-29, previstas para la fase 3. **Fase 3 hecha (04-12):** relé simulado, modos maliciosos y las dos apps simuladas de extremo a extremo, con 121 pruebas en total; adelanta PA-40, prevista para la fase 4. **Fase 4 hecha (04-12):** copia de seguridad, passkey en las acciones sensibles, máquina de estados, M-01 a M-06 y pruebas generativas; 182 pruebas en total y las 40 PA automáticas del plan. **Fase 5 hecha (04-12):** el [README del prototipo](../../prototipo/README.md) es la guía para la persona revisora, con el orden de lectura, las 51 PA y lo que el prototipo no hace; el paquete de JUA-64 enlaza al código.
+**Estado:** aprobado, 03-12-2026, con las decisiones P-1 a P-5 del apartado 7. **Fase 1 casi cerrada (03-12):** banco de dispositivos publicado y probado en un Android, un iPhone y Safari y Chrome del Mac ([resultados](../../prototipo/banco-dispositivos/resultados/README.md)). PRF funciona y es estable en las dos plataformas; Safari no guarda claves X25519, que el diseño nunca guarda. Pendiente opcional, con un segundo iPhone: la página de él, el caso dudoso de la vista de apps y PRF en otro dispositivo. **Fase 2 hecha (04-12):** núcleo del protocolo en `prototipo/protocolo/`, con 96 pruebas automáticas; adelanta PA-45 y la parte sin servidor intermediario de PA-29, previstas para la fase 3. **Fase 3 hecha (04-12):** servidor intermediario simulado, modos maliciosos y las dos apps simuladas de extremo a extremo, con 121 pruebas en total; adelanta PA-40, prevista para la fase 4. **Fase 4 hecha (04-12):** copia de seguridad, passkey en las acciones sensibles, máquina de estados, M-01 a M-06 y pruebas generativas; 182 pruebas en total y las 40 PA automáticas del plan. **Fase 5 hecha (04-12):** el [README del prototipo](../../prototipo/README.md) es la guía para la persona revisora, con el orden de lectura, las 51 PA y lo que el prototipo no hace; el paquete de JUA-64 enlaza al código.
 **Incidencias:** JUA-47 (CON-030 §14, prototipo técnico) y JUA-64 (revisión de seguridad independiente y ejecución de las pruebas).
 **Parte de:** la [arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030) y el [modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) (CON-015).
-**No habilita** datos reales, relé desplegado, emparejamiento entre personas reales ni piloto. Es la salida que la [ruta crítica](../governance/ruta-critica-modelo-e.md) permite antes de aprobar la arquitectura: código con datos sintéticos, sin servicio externo.
+**No habilita** datos reales, servidor intermediario desplegado, emparejamiento entre personas reales ni piloto. Es la salida que la [ruta crítica](../governance/ruta-critica-modelo-e.md) permite antes de aprobar la arquitectura: código con datos sintéticos, sin servicio externo.
 
 > El protocolo del modelo E solo existe sobre el papel. Este plan lo convierte en código público, legible y probado, para tres fines: comprobar en móviles reales lo que hoy es una suposición, ejecutar las pruebas del modelo de amenazas y que la persona revisora de JUA-64 vea código además de documentos.
 
@@ -13,7 +13,7 @@
 |---|---|
 | Banco de dispositivos | Dos páginas estáticas, una por origen, para comprobar en iPhone y Android las passkeys, PRF, X25519, Ed25519, la instalación y el tiempo de PBKDF2. Va primero, porque su resultado puede cambiar el diseño. |
 | Biblioteca del protocolo | Código JavaScript puro, sin dependencias, que funciona igual en el navegador y en Node: claves, emparejamiento, sobre, vigencia, pruebas de posesión, cierre, copia y máquina de estados. |
-| Relé simulado | El relé de CON-030 §10 en memoria, con el esquema cerrado y modos maliciosos para las pruebas. Nunca se despliega. |
+| Servidor intermediario simulado | El servidor intermediario de CON-030 §10 en memoria, con el esquema cerrado y modos maliciosos para las pruebas. Nunca se despliega. |
 | Pruebas | Las pruebas PA de CON-015 que se pueden automatizar, una por archivo con su número, más pruebas generativas con secuencias al azar. |
 | Entrega para la revisión | Un mapa que lleva de cada apartado de CON-030 y de cada PA al código y a la prueba, y las pruebas ejecutándose en cada cambio. |
 
@@ -31,7 +31,7 @@
 ## 2. Reglas
 
 * **Solo datos sintéticos.** Fechas inventadas, generadas por las propias pruebas. Nada de datos de una persona real, tampoco del equipo.
-* **Sin servicio externo.** El relé es simulado y corre en la memoria del proceso o en `localhost`. El banco de dispositivos son páginas estáticas que no envían nada a ningún sitio.
+* **Sin servicio externo.** El servidor intermediario es simulado y corre en la memoria del proceso o en `localhost`. El banco de dispositivos son páginas estáticas que no envían nada a ningún sitio.
 * **Sin dependencias nuevas de ejecución.** Solo Web Crypto nativa (D-02). Las pruebas usan `node --test`, como el motor actual.
 * **Separado de la app actual.** Todo va en una carpeta `prototipo/`. No se toca `src/App.jsx` ni la compilación que se publica. Integrarlo en las apps es la puerta 3.
 * **Escrito para quien lo revise.** Comentarios en castellano, nombres claros, cada módulo con el apartado de CON-030 que implementa y las PA que lo prueban. Mejor un código obvio que uno ingenioso.
@@ -100,9 +100,9 @@ Emparejamiento, claves, sobre, vigencia y pruebas de posesión, con sus pruebas 
 
 **Pruebas:** PA-01, PA-02, PA-05, PA-07, PA-08, PA-10, PA-15, PA-17, PA-18, PA-33, PA-34, PA-38, PA-46 (con el bloqueo simulado), PA-48 y PA-50.
 
-### Fase 3. Relé simulado y recorrido completo
+### Fase 3. Servidor intermediario simulado y recorrido completo
 
-El relé de CON-030 §10 en memoria, con las dos apps simuladas hablando con él de extremo a extremo y los modos maliciosos de CON-015 §8.1.
+El servidor intermediario de CON-030 §10 en memoria, con las dos apps simuladas hablando con él de extremo a extremo y los modos maliciosos de CON-015 §8.1.
 
 **Pruebas:** PA-04, PA-09, PA-11, PA-12, PA-13, PA-21, PA-29, PA-31, PA-37, PA-43, PA-44, PA-45, PA-49 y PA-51.
 
@@ -149,7 +149,7 @@ Todas decididas el 03-12-2026.
 
 | # | Pregunta | Opciones | Decisión |
 |---|---|---|---|
-| P-1 | ¿Dónde se alojan las dos páginas del banco de dispositivos? Las passkeys exigen HTTPS y un dominio propio por origen. | Dos subdominios en el alojamiento actual (por ejemplo, `pruebas-ella.consonaapp.com` y `pruebas-el.consonaapp.com`). GitHub Pages, que no da dos orígenes distintos sin dos repositorios. | **Decidido: dos subdominios en el alojamiento actual.** Solo archivos estáticos, sin relé ni base de datos, y sin datos de nadie. |
+| P-1 | ¿Dónde se alojan las dos páginas del banco de dispositivos? Las passkeys exigen HTTPS y un dominio propio por origen. | Dos subdominios en el alojamiento actual (por ejemplo, `pruebas-ella.consonaapp.com` y `pruebas-el.consonaapp.com`). GitHub Pages, que no da dos orígenes distintos sin dos repositorios. | **Decidido: dos subdominios en el alojamiento actual.** Solo archivos estáticos, sin servidor intermediario ni base de datos, y sin datos de nadie. |
 | P-2 | ¿En qué móviles se prueba? | Los que tengas a mano, como mínimo un iPhone y un Android recientes. Más modelos y versiones, prestados. | **Decidido: el Android del equipo y un iPhone prestado.** Un iPhone con una versión de iOS anterior, si se consigue, para fijar la versión mínima. Ver la nota de abajo. |
 | P-3 | ¿Se ejecutan las pruebas en cada PR con GitHub Actions? | Sí. No: solo en local. | **Decidido: sí.** La persona revisora ve que pasan sin tener que fiarse. Solo usa datos sintéticos. |
 | P-4 | ¿Cómo se sigue en Linear? | Una subincidencia de JUA-47 para el prototipo. Todo dentro de JUA-47. | **Decidido: una subincidencia de JUA-47** (JUA-65), relacionada con JUA-64, con una casilla por fase. |
@@ -169,7 +169,7 @@ Todas decididas el 03-12-2026.
 
 ## 9. Qué no hace
 
-* No despliega el relé ni ningún servicio con datos.
+* No despliega el servidor intermediario ni ningún servicio con datos.
 * No integra el protocolo en la app actual ni en una app de ella.
 * No implementa el motor auditado de la estimación (JUA-48).
 * No cubre la vigilancia externa del código servido ni la compilación reproducible de las apps publicadas (CON-030 §9.3).

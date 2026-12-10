@@ -1,14 +1,14 @@
 /**
- * La vigencia de 30 días a través del relé (D-11).
+ * La vigencia de 30 días a través del servidor intermediario (D-11).
  *
- * PA-29 (AM-35): relé inaccesible; al llegar la vigencia del último sobre, la
+ * PA-29 (AM-35): servidor intermediario inaccesible; al llegar la vigencia del último sobre, la
  * app de él pasa al estado neutro. Antes, lo muestra.
  *
  * PA-31 (AM-35, AM-45): ella no abre su app en 45 días. Él consulta cada día:
- * neutro el día 30, aunque el relé responda. El día 45 ella abre, él vuelve a
+ * neutro el día 30, aunque el servidor intermediario responda. El día 45 ella abre, él vuelve a
  * ver lo que comparte y el indicador de ella muestra la fecha nueva.
  *
- * PA-44 (AM-45): el relé entrega siempre el mismo sobre auténtico. El día de
+ * PA-44 (AM-45): el servidor intermediario entrega siempre el mismo sobre auténtico. El día de
  * la vigencia, la app de él pasa al estado neutro: las consultas no la renuevan.
  */
 
@@ -17,7 +17,7 @@ import assert from 'node:assert/strict'
 
 import { mundoEmparejado } from './ayudas-rele.js'
 
-test('PA-29: con el relé inaccesible, se muestra hasta la vigencia y luego neutro', async () => {
+test('PA-29: con el servidor intermediario inaccesible, se muestra hasta la vigencia y luego neutro', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(m.reloj.ahora)
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
@@ -41,20 +41,20 @@ test('PA-31: ella no abre en 45 días; él, neutro el día 30; ella abre el 45 y
   }
   assert.equal(vistas[28], 'mostrando', 'día 29')
   assert.equal(vistas[29], 'neutro', 'día 30')
-  assert.ok(vistas.slice(29).every((v) => v === 'neutro'), 'del 30 al 45, neutro aunque el relé responde')
+  assert.ok(vistas.slice(29).every((v) => v === 'neutro'), 'del 30 al 45, neutro aunque el servidor intermediario responde')
 
   await m.ella.abrir(m.reloj.ahora)
   assert.equal(m.ella.indicador().hasta, new Date(m.reloj.ahora + 30 * 86_400_000).toISOString())
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
 })
 
-test('PA-44: un relé que repite siempre el mismo sobre no alarga la vigencia', async () => {
+test('PA-44: un servidor intermediario que repite siempre el mismo sobre no alarga la vigencia', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(m.reloj.ahora)
   m.malicioso.modos.repetirSobre = true
   await m.el.abrir(m.reloj.ahora)
 
-  // Ella sigue abriendo su app, pero el relé le oculta a él los sobres nuevos
+  // Ella sigue abriendo su app, pero el servidor intermediario le oculta a él los sobres nuevos
   let ultima
   for (let d = 1; d <= 31; d++) {
     m.reloj.avanzar(1)

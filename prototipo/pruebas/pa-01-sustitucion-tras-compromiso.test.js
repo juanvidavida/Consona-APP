@@ -1,5 +1,5 @@
 /**
- * PA-01 (AM-01). El relé cambia, después del compromiso, cualquiera de las
+ * PA-01 (AM-01). El servidor intermediario cambia, después del compromiso, cualquiera de las
  * claves públicas de B, incluida la de firma de ella.
  * Resultado exigido: A detecta que no coinciden con el compromiso y aborta.
  */

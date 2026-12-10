@@ -7,7 +7,7 @@
 
 > **Pendiente de actualizar por [ADR-003](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md)** (aceptada con condiciones el 26-11-2026): el servicio también transporta y guarda temporalmente un sobre cifrado de extremo a extremo con los datos que comparte la persona afectada. Los cambios de §0, §0.1 y §2 están en JUA-42 §6 y CON-030 §3, y son la condición A5 de ADR-003. Hasta que se reescriba, prevalece ADR-003 donde este documento lo contradiga.
 
-> **Conclusión de arquitectura.** CON-008 no debe crear una API de salud, de perfiles ni de sincronización. Debe especificar un relé de estados técnicos opacos y efímeros. Antes de cualquier despliegue, el contrato debe ser cerrado, validable localmente y capaz de rechazar cualquier campo semántico o dato personal.
+> **Conclusión de arquitectura.** CON-008 no debe crear una API de salud, de perfiles ni de sincronización. Debe especificar un servidor intermediario de estados técnicos opacos y efímeros. Antes de cualquier despliegue, el contrato debe ser cerrado, validable localmente y capaz de rechazar cualquier campo semántico o dato personal.
 
 ---
 
@@ -51,7 +51,7 @@ Por la decisión «Cambio de requisito», el cambio exige una **revisión arquit
 4. **El paso de datos entre dispositivos sigue abierto.** Opciones en estudio en JUA-42:
    * traspaso directo por QR o proximidad;
    * entrada directa en el receptor;
-   * relé por el servidor sin almacenamiento, o con almacenamiento transitorio cifrado de extremo a extremo.
+   * servidor intermediario por el servidor sin almacenamiento, o con almacenamiento transitorio cifrado de extremo a extremo.
 
    La tercera choca con ADR-001 §2, que prohíbe que el servicio transmita datos de ciclo aunque vayan cifrados. Exige un ADR nuevo (JUA-29) y la revisión jurídica de JUA-22.
 

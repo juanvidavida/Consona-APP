@@ -202,7 +202,7 @@ Pantalla 1.3, con acceso desde «Hoy». Muestra las reglas pasadas que ella ha c
 | ID | Regla |
 |---|---|
 | IV-01 | **Qué comparte.** Una línea fija en la pantalla principal: «Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo», con un acceso directo a «Dejar de compartir» (V-04). Se calcula en local, sin red. |
-| IV-02 | **Hasta cuándo.** Debajo, la fecha de vigencia del último sobre que el relé ha aceptado: «Tu pareja lo ve hasta el {fecha}. Se renueva cada vez que abres Consona con conexión» (SUG-06). La fecha cuenta desde el último sobre aceptado, no desde la última apertura. |
+| IV-02 | **Hasta cuándo.** Debajo, la fecha de vigencia del último sobre que el servidor intermediario ha aceptado: «Tu pareja lo ve hasta el {fecha}. Se renueva cada vez que abres Consona con conexión» (SUG-06). La fecha cuenta desde el último sobre aceptado, no desde la última apertura. |
 | IV-03 | **Si no se ha podido actualizar.** Si no ha llegado la confirmación del último envío, o ella abrió la app sin conexión, el texto lo dice y la fecha pasa a ser un máximo, porque el sobre pudo llegar aunque se perdiera la respuesta (v1.5.1, CON-030 §2.2): «No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el {fecha}». |
 | IV-04 | **Una fecha, no una cuenta atrás.** Se entiende de un vistazo y no cambia mientras la app está abierta. Sin colores de alarma ni iconos de aviso. |
 | IV-05 | **Es un máximo.** «Hasta» no afirma que él lo esté viendo ni que lo haya recibido (S-05). Si ella deja de compartir antes, la app de él lo borra en cuanto se abre con conexión. El «Más información» explica que es la app de Consona de él la que deja de mostrarlo en esa fecha, y que lo que él haya copiado fuera de la app, o una app modificada, queda fuera. |

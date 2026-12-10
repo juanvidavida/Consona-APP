@@ -15,7 +15,7 @@
  * - Solo se admiten los alcances conocidos: un campo inesperado se rechaza
  *   (CON-007 §10.1: nada fuera de los alcances, ni siquiera cifrado).
  *
- * El número va en claro: el relé lo usa para rechazar repeticiones (§5.4).
+ * El número va en claro: el servidor intermediario lo usa para rechazar repeticiones (§5.4).
  *
  * Pruebas: PA-07, PA-08, PA-10, PA-46 y PA-50.
  *

@@ -2,7 +2,7 @@
  * Pruebas generativas (CON-015 §8.1): secuencias al azar, con semilla fija para
  * poder repetirlas, de aperturas de las dos apps, días que pasan, cambios de lo
  * que ella comparte, cierres, relojes atrasados, nuevos emparejamientos y un
- * relé que se porta mal de todas las formas que sabe.
+ * servidor intermediario que se porta mal de todas las formas que sabe.
  *
  * Tras cada paso se comprueban los invariantes:
  *   I1. Si él muestra datos, el sobre del que salen sigue vigente en su reloj, y
@@ -11,11 +11,11 @@
  *   I2. Dentro de un mismo vínculo, el número del último sobre aceptado por él nunca baja.
  *   I3. Si él muestra datos, son exactamente los alcances que ella compartía al emitir ese sobre.
  *   I4. En cierre pendiente, ella solo conserva la referencia, la clave de cierre y la fecha de vigencia.
- *   I5. Si ella ha cerrado y el relé se porta bien, en cuanto él abre la app no muestra nada de ella.
+ *   I5. Si ella ha cerrado y el servidor intermediario se porta bien, en cuanto él abre la app no muestra nada de ella.
  *   I6. Ninguna transición de estado prohibida (las apps lanzarían un error).
  *
  * El reloj de él puede ir atrasado respecto a la hora real, que es la de ella y
- * la del relé (AM-40): «el reloj se atrasa» lo atrasa y «él corrige su reloj»
+ * la del servidor intermediario (AM-40): «el reloj se atrasa» lo atrasa y «él corrige su reloj»
  * lo pone en hora. Hasta el 04-12 se atrasaba un único reloj para todos, lo que
  * no se corresponde con la amenaza.
  *
@@ -84,7 +84,7 @@ async function ejecutar(semilla) {
     ['él abre', 6, () => m.el.abrir(relojEl())],
     ['pasan días', 4, () => m.reloj.avanzar(Math.floor(azar() * 9))],
     ['ella cambia lo que comparte', 2, () => m.ella.compartir({ compartidos: Object.fromEntries(ALCANCES.filter(() => azar() < 0.5).map((a) => [a, true])) })],
-    ['el relé cambia de modo', 3, () => {
+    ['el servidor intermediario cambia de modo', 3, () => {
       const modo = elegir(['inaccesible', 'perderPut', 'perderGet', 'perderClose', 'repetirSobre', 'ocultarCierre', 'noDisponible', 'honesto', 'honesto'])
       if (modo === 'honesto') return apagarModos(m.malicioso)
       if (modo.startsWith('perder')) return m.malicioso.modos.perderRespuestas.add({ perderPut: 'put_envelope', perderGet: 'get_envelope', perderClose: 'close' }[modo])

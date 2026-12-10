@@ -1,5 +1,5 @@
 /**
- * PA-09 (AM-07). Él tiene datos de ella y el relé responde `not_available`.
+ * PA-09 (AM-07). Él tiene datos de ella y el servidor intermediario responde `not_available`.
  * Resultado exigido: la app de él borra los datos de ella y las claves, y no
  * vuelve a mostrarlos.
  */
@@ -19,7 +19,7 @@ test('PA-09: not_available tras haber visto el buzón borra los datos de ella y 
   assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] })
 
   m.malicioso.modos.noDisponible = false
-  assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo', 'no vuelve a mostrarlos aunque el relé se arregle')
+  assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo', 'no vuelve a mostrarlos aunque el servidor intermediario se arregle')
 })
 
 test('PA-09: antes de ver el buzón por primera vez, not_available no borra el vínculo (no hay datos de ella)', async () => {

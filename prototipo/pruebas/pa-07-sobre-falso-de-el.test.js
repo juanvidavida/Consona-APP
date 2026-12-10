@@ -1,7 +1,7 @@
 /**
  * PA-07 (AM-05). Él intenta escribir un sobre en nombre de ella: lo firma con
  * una clave suya y presenta una write_proof inventada.
- * Resultado exigido: el relé lo rechaza por la prueba de escritura y, si
+ * Resultado exigido: el servidor intermediario lo rechaza por la prueba de escritura y, si
  * llegara, la app de él lo rechazaría por la firma.
  */
 
@@ -15,7 +15,7 @@ import { firmarEscritura, verificarEscritura } from '../protocolo/pruebas-posesi
 import { crearSobre } from '../protocolo/sobre.js'
 import { AHORA, ALCANCES_MINIMOS, vinculo } from './ayudas.js'
 
-test('PA-07: un sobre firmado por él no pasa ni el relé ni su propia app', async () => {
+test('PA-07: un sobre firmado por él no pasa ni el servidor intermediario ni su propia app', async () => {
   const v = await vinculo()
   // Él conoce la clave de los sobres (la necesita para leer), así que puede cifrar uno.
   // Lo que no tiene es la clave de firma ni la de escritura de ella: usa las suyas.
@@ -29,7 +29,7 @@ test('PA-07: un sobre firmado por él no pasa ni el relé ni su propia app', asy
     alcances: { franjaEdad: { franja: 'inventada por él' } },
   })
 
-  // El relé: la write_proof no verifica con la clave de escritura de ella
+  // El servidor intermediario: la write_proof no verifica con la clave de escritura de ella
   const pruebaInventada = aleatorios(64)
   assert.equal(await verificarEscritura(v.ella.publicas.escritura, pruebaInventada, { referencia: v.referencia, numero: 1, sobre: falso }), false)
   const firmadaPorEl = await firmarEscritura(v.el.privadas.cierre, { referencia: v.referencia, numero: 1, sobre: falso })

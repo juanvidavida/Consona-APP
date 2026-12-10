@@ -1,7 +1,7 @@
 /**
  * PA-11 (AM-09, AM-10, AM-12) y PA-12 (AM-12).
  *
- * PA-11: semana sintética con envíos, lecturas y un cierre. En el relé, por
+ * PA-11: semana sintética con envíos, lecturas y un cierre. En el servidor intermediario, por
  * buzón solo existe el día de la última actividad; los totales semanales no
  * llevan referencias ni cierres; los cierres solo suman en el total del piloto.
  * No hay IP ni horas.
