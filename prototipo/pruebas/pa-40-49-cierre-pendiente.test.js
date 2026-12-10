@@ -151,7 +151,9 @@ test('Un vínculo a la vez: una respuesta tardía del vínculo anterior no afect
     return redReal(op, campos)
   }
   const aperturaLenta = m.ella.abrir(m.reloj.ahora)
-  while (!retenido) await new Promise((r) => setTimeout(r, 0))
+  // Con límite: si el envío no llegara a salir, la prueba falla en lugar de quedarse esperando
+  for (let i = 0; !retenido && i < 1000; i++) await new Promise((r) => setTimeout(r, 0))
+  assert.ok(retenido, 'el envío llegó a salir hacia la red')
 
   // Mientras tanto, ella cierra y se empareja con otro móvil de él
   assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
