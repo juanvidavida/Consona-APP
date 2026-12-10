@@ -451,10 +451,9 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | Tabla | Campos | Vida |
 |---|---|---|
 | `pairing_slot` | referencia de la ranura, mensajes del emparejamiento | Minutos; se borra al terminar. |
-| `mailbox` | referencia del buzón (fija), clave pública de escritura, hash de lectura, claves públicas de cierre, número del último sobre aceptado, sobre o marcador de cierre (con solo el día del cierre), día de última actividad (D-06) | Hasta el cierre o la inactividad. |
+| `mailbox` | referencia del buzón (fija), clave pública de escritura, hash de lectura, claves públicas de cierre, número del último sobre aceptado, sobre o marcador de cierre (con solo el día del cierre), día de última actividad (D-06), día de creación (para la duración agrupada; se borra al cerrar, D3a) | Hasta el cierre o la inactividad. |
 | `dedup` | `event_ref` | Corta (CON-008 §4). |
-| `weekly_metrics` | semana ISO, nombre del contador, total (§10.4) | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD). |
-| `pilot_totals` | nombre del contador, total acumulado (§10.4) | Igual que `weekly_metrics`. |
+| `pilot_totals` | nombre del contador, total acumulado de todo el piloto (§10.4) | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD). |
 
 No hay tabla de usuarios, dispositivos, parejas ni historial.
 
@@ -482,31 +481,31 @@ La elección depende del dictamen de JUA-22 (pregunta 1).
 
 Las respuestas se adjuntan al expediente de JUA-22.
 
-### 10.4. Métricas agregadas (D-09, decidido el 01-12)
+### 10.4. Métricas agregadas (D-09, decidido el 01-12; solo totales del piloto desde el 10-12, D3a)
 
-**Para qué.** Saber cuánto se usa Consona en conjunto, sin saber de qué pareja. Las preguntas sobre cómo y para qué la usan se responden fuera de la app: cuestionarios y entrevistas del plan de evaluación (JUA-58).
+**Para qué.** Saber cuánto se usa Consona en conjunto para el estudio de caso del piloto, sin saber de qué pareja. Las preguntas sobre cómo y para qué la usan se responden fuera de la app: cuestionarios y entrevistas del plan de evaluación (JUA-58).
 
-**Qué se cuenta:**
+**Qué se cuenta.** Solo totales de todo el piloto, acumulados desde el principio:
 
-| Contador | Cómo se obtiene | Cómo se guarda |
-|---|---|---|
-| Sobres enviados (uso de la app de ella) | +1 en cada `put_envelope` aceptado. | Por semana ISO. |
-| Sobres consultados (uso de la app de él) | +1 en cada `get_envelope`. | Por semana ISO. |
-| Emparejamientos completados | +1 al crear un buzón. | Por semana ISO. |
-| Buzones existentes | Recuento al cerrar la semana. | Por semana ISO. |
-| Buzones con actividad en los últimos 30 días | Recuento al cerrar la semana, con el día de actividad que ya existe (D-06). | Por semana ISO. |
-| Vínculos cerrados | +1 en cada `close` aceptado. | **Solo el total acumulado de todo el piloto** (decidido el 01-12). |
-| Buzones borrados por inactividad | +1 en cada borrado de §6.5. | **Solo el total acumulado de todo el piloto** (decidido el 01-12). |
+| Contador | Cómo se obtiene |
+|---|---|
+| Parejas emparejadas | +1 al crear un buzón. |
+| Parejas activas | Recuento de buzones abiertos en el momento de consultarlo. |
+| Vínculos cerrados | +1 en cada `close` aceptado. |
+| Buzones borrados por inactividad | +1 en cada borrado de §6.5. |
+| Duración de los vínculos terminados | Al cerrar o al borrarse por inactividad, +1 en su tramo: menos de 1 semana, de 1 a 4 semanas, de 1 a 3 meses o más de 3 meses. Un vínculo borrado por inactividad dura hasta su último envío. |
+| Duración de los vínculos activos | Los mismos tramos, contados al consultarlo. |
 
-**Por qué los dos últimos van acumulados (X-18).** Con pocas parejas, a las que se entrevista, «semana 14: 1 vínculo cerrado» se puede unir sin buscarlo con lo que alguien cuente esa semana. El umbral no lo impide, porque limita cuándo se miran las cifras, no lo que dicen. El total del piloto sirve igual para el informe final («de 15 vínculos, 4 se cerraron») y no se relaciona con una semana concreta.
+Para la duración, cada buzón guarda el día de su creación (§10.2), que se borra al cerrarse. No se cuenta nada sobre aperturas: ni sobres enviados ni consultados (decidido el 09-12, D3a, a raíz de la revisión del 08-12). Las métricas semanales anteriores dejaban ver la actividad de la semana y, con un umbral que se miraba en el presente, liberaban semanas de una o dos parejas.
 
 **Reglas:**
 
-* **Solo totales.** El contador no lleva referencia del buzón, IP, hora ni día: solo la semana, o nada, y el total. No se puede saber qué pareja sumó. Aun así, no se afirma que sean anónimas: con pocas parejas y conocimiento del contexto, siempre cabe alguna inferencia (X-18).
+* **Solo totales del piloto.** Ningún contador lleva referencia del buzón, IP, hora, día ni semana. No se puede saber qué pareja sumó. Aun así, no se afirma que sean anónimas: con pocas parejas y conocimiento del contexto, siempre cabe alguna deducción (X-18).
+* **Sin umbral.** El umbral de 10 buzones desaparece: lo sustituye el consentimiento explícito del estudio, que dice qué totales se calculan y que, con pocas parejas, alguien que conozca el contexto podría deducir algo de una de ellas.
 * **Nunca por buzón.** No se guarda cuándo se consultó o se escribió cada buzón: ese historial seguiría el ciclo de ella (R-08, R-11).
-* **Umbral mínimo.** Las cifras no se consultan mientras haya menos de **10 buzones** ([EIPD](./CON-013_EIPD.md), 01-12). Con pocas parejas, un pico semanal podría señalar a una.
+* **Solo para quien opera el servidor intermediario.** No hay ninguna operación para consultarlas en la ruta pública.
 * **Sin cruces.** No se combinan con los logs del alojamiento, la lista de aviso ni la lista de evaluación.
-* **Declaradas.** El «Más información» de la promesa a ella (JUA-42 §4.2) y el expediente de JUA-22 lo dicen.
+* **Declaradas.** El «Más información» de la promesa a ella (JUA-42 §4.2), el consentimiento del estudio y el expediente de JUA-22 lo dicen.
 
 ## 11. Borrado verificable (para JUA-18)
 
@@ -537,7 +536,7 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | D-06 | Actividad en el servidor intermediario | Fecha y hora. Solo el día. Solo la semana. | **Decidido (26-11): solo el día, sobrescrito.** Basta para la inactividad de 90 días y no guarda historial. |
 | D-07 | ¿Quién invita? | Él (es quien usa Consona primero). Ella. Cualquiera. | **Decidido (26-11): cualquiera de los dos.** El consentimiento y la confirmación del código siempre se hacen en la app de ella (§5.2). |
 | D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | ~~Decidido (26-11): sí, como hecho neutro.~~ **Sustituida el 01-12 por D-10:** un móvil nuevo exige emparejar de nuevo, y ella lo confirma. Ya no hay marca en el servidor intermediario. |
-| D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con un umbral mínimo de 10 buzones (EIPD). Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). **Ajustada el mismo día:** cierres y borrados por inactividad, solo como total del piloto (X-18). |
+| D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con un umbral mínimo de 10 buzones (EIPD). Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). **Ajustada el mismo día:** cierres y borrados por inactividad, solo como total del piloto (X-18). **Sustituida el 09-12 (D3a, aplicada el 10-12):** solo totales de todo el piloto, con la duración de los vínculos por tramos, nada sobre aperturas y sin umbral; lo sustituye el consentimiento del estudio. |
 | D-10 | ¿Se recupera el vínculo desde una copia? | Sí, con época en el contador. No: la copia restaura solo datos propios. | **Decidido (01-12): no** (§7). Móvil nuevo, emparejamiento nuevo, con el código y la confirmación de ella. Resuelve X-02, X-03, X-06 y X-16. Desaparecen la época, D-08 y casi toda la copia de él. |
 | D-11 | ¿Cómo deja de valer un sobre si ella no envía otro? | Caducidad sin conexión en el móvil de él (D-D). Vigencia firmada en el sobre. | **Decidido (01-12): vigencia firmada de 30 días** (§5.3, §6.2). Él pasa al estado neutro sin explicación; ella ve hasta qué fecha lo ve él (§2.2). Resuelve X-05 y X-15. Sustituye a D-D. |
 | D-12 | ¿Qué datos llegan al móvil de él? | Fechas y duraciones de 6 ciclos, y él calcula. Solo el resultado de cada alcance. | **Decidido (01-12): solo el resultado** (§5.3). Fechas, solo con el calendario o el historial. Resuelve X-10. |
@@ -563,7 +562,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-08 | Aperturas de ella correlacionadas con la regla. | Sobre en cada apertura y tamaño fijo (JUA-42 §4.5). | Correlación débil; lo evalúa la EIPD. |
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03); copia (§7). | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del servidor intermediario borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
-| R-11 | Con pocas parejas, los totales semanales señalan a una pareja concreta. | Solo semanas, sin referencias, y umbral mínimo para consultarlos (§10.4). | Umbral de 10 buzones (EIPD). |
+| R-11 | Con pocas parejas, los totales señalan a una pareja concreta. | Solo totales de todo el piloto, sin referencias ni semanas, y nada sobre aperturas (§10.4, D3a). | Consentimiento del estudio, que lo dice (D3a; sustituye al umbral de 10 buzones). |
 | R-12 | El servidor intermediario ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10). | No se registra ninguna IP. | Lo puede ver quien observe el servidor intermediario en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |
 
 ## 14. Qué falta para cerrar JUA-47

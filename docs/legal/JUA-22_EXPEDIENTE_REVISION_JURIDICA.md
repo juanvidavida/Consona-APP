@@ -58,7 +58,8 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 | Marcador de cierre del vínculo | — | Sí, sin indicar quién lo cerró | — | 30 días (EIPD) |
 | Material de emparejamiento | — | Sí | — | 10 minutos |
 | Día del último uso del buzón | — | Sí, solo el día | — | Se sobrescribe |
-| Totales de uso: por semana, sobres enviados y consultados, altas y buzones activos; vínculos cerrados y buzones borrados por inactividad, solo como total de todo el piloto | — | Sí, sin relación con ninguna pareja | — | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD) |
+| Día de creación del buzón | — | Sí, solo el día, para la duración agrupada | — | Hasta el cierre o la inactividad |
+| Totales de uso de todo el piloto: parejas emparejadas y activas, vínculos cerrados, buzones borrados por inactividad y duración de los vínculos por tramos. Nada sobre aperturas | — | Sí, sin relación con ninguna pareja | — | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD) |
 | Copia de seguridad | La crea ella y la guarda donde quiere; solo sus datos | Nunca | La de él, solo sus ajustes. Ninguna lleva el vínculo ni el consentimiento | Fuera del alcance de Consona |
 
 **Nota sobre las variables.** El diseño las incluye, pero la [taxonomía que las define](../taxonomy/consona-local-taxonomy-v1.0.0.md) es un candidato sin aprobar. Dependen del consentimiento por categoría (JUA-6) y del borrado verificable (JUA-18). La pregunta 18, sobre minimización, enumera lo que ve él y no las menciona: se pide que la respuesta las incluya.
@@ -69,11 +70,11 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 * Que la app de él lo recoge, y cuándo.
 * La dirección IP en tránsito. No se registra (pregunta 7, sobre las aperturas de la app).
 
-De todo eso, el servidor solo guarda el día del último uso de cada buzón y unos totales semanales de uso, sin relación con ninguna pareja. No guarda cuándo se usa cada buzón, porque ese historial seguiría el ciclo de ella ([CON-030, apartado 10.4](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md)). La EIPD fija que no se consultan con menos de 10 buzones. Se pide que la respuesta a la pregunta 7, sobre las aperturas de la app, incluya estos totales y valore ese umbral.
+De todo eso, el servidor solo guarda el día del último uso de cada buzón, el de su creación (hasta que se cierra) y unos totales de uso de todo el piloto, sin relación con ninguna pareja y sin nada sobre aperturas. No guarda cuándo se usa cada buzón, porque ese historial seguiría el ciclo de ella ([CON-030, apartado 10.4](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md)). No hay umbral para consultarlos: lo sustituye el consentimiento explícito del estudio, que dice que con pocas parejas cabe alguna deducción (EIPD). Se pide que la respuesta a la pregunta 7, sobre las aperturas de la app, incluya estos totales y valore si ese consentimiento basta.
 
 ### 3.4. Qué no hace Consona
 
-No tiene cuentas, ni correo, teléfono o nombres. No usa cookies, analítica, telemetría, píxeles ni informes remotos de errores. Para conocer el uso, solo cuenta totales semanales (apartado 3.3). No envía notificaciones ni correos. No usa recursos de terceros en la app. No tiene aprendizaje local: no relaciona síntomas con la fase ni infiere nada sobre ella. Consona no puede identificar a nadie, y eso condiciona cómo se acredita el consentimiento y cómo se atienden los derechos (preguntas 3, sobre el consentimiento, y 12, sobre los derechos).
+No tiene cuentas, ni correo, teléfono o nombres. No usa cookies, analítica, telemetría, píxeles ni informes remotos de errores. Para conocer el uso, solo cuenta totales de todo el piloto (apartado 3.3). No envía notificaciones ni correos. No usa recursos de terceros en la app. No tiene aprendizaje local: no relaciona síntomas con la fase ni infiere nada sobre ella. Consona no puede identificar a nadie, y eso condiciona cómo se acredita el consentimiento y cómo se atienden los derechos (preguntas 3, sobre el consentimiento, y 12, sobre los derechos).
 
 ### 3.5. Flujo, en cuatro pasos
 
