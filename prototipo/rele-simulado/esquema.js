@@ -54,6 +54,8 @@ export function validarPeticion(texto) {
     return null
   }
   if (!peticion || typeof peticion !== 'object' || Array.isArray(peticion)) return null
+  // Solo texto: una lista como ["close"] se convertiría en «close» al buscarla y se ejecutaría (MV-19)
+  if (typeof peticion.op !== 'string') return null
   const esquema = OPERACIONES[peticion.op]
   if (!esquema || !Object.hasOwn(OPERACIONES, peticion.op)) return null
   const nombres = Object.keys(peticion).filter((k) => k !== 'op')

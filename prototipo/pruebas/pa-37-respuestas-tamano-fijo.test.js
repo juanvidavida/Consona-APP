@@ -8,6 +8,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { aBase64url, aleatorios } from '../protocolo/codificacion.js'
+import { firmarCierre } from '../protocolo/pruebas-posesion.js'
 import { peticion, validarPeticion } from '../rele-simulado/esquema.js'
 import { TAMANO_RESPUESTA } from '../rele-simulado/esquema.js'
 import { AHORA, mundoEmparejado } from './ayudas-rele.js'
@@ -49,4 +50,20 @@ test('PA-37 y PA-50: un campo llamado __proto__, constructor o toString se recha
   }
   assert.equal(JSON.stringify(m.rele.volcar(), (_, v) => (v instanceof Uint8Array ? [...v] : v)), antes, 'el estado no cambia')
   assert.equal(Object.hasOwn(Object.prototype, 'referencia'), false, 'el prototipo de los objetos no se toca')
+})
+
+test('PA-37 y PA-50: una operación que no es texto, como ["close"], se rechaza y no se ejecuta', async () => {
+  const m = await mundoEmparejado()
+  const referencia = aBase64url(m.ella.d.referencia)
+  const pruebaCierre = aBase64url(await firmarCierre(m.ella.d.privadas.cierre, m.ella.d.referencia))
+  const error = await m.rele.atender('{"op":"no-existe"}')
+  for (const op of ['["close"]', '[["close"]]', '{"toString":"close"}', '1']) {
+    const texto = `{"op":${op},"referencia":"${referencia}","pruebaCierre":"${pruebaCierre}"}`
+    assert.equal(validarPeticion(texto), null, op)
+    assert.equal(await m.rele.atender(texto), error, `${op}: el mismo error de tamaño fijo`)
+  }
+  const [buzon] = m.rele.buzones.values()
+  assert.equal(buzon.diaCierre, null, 'el buzón sigue abierto')
+  // Con la operación en texto, el mismo cierre sí se acepta
+  assert.equal(JSON.parse(await m.rele.atender(`{"op":"close","referencia":"${referencia}","pruebaCierre":"${pruebaCierre}"}`)).estado, 'ok')
 })
