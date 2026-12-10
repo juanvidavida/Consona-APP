@@ -98,7 +98,12 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
   > ES: Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo. · Dejar de compartir
 
   Si alguien activó algo desde su móvil sin que ella lo supiera, lo ve la siguiente vez que abre la app. Tras una ruptura, le recuerda que sigue compartiendo. El texto final lo revisa la persona experta de JUA-44.
-* **Se calcula en local** con el consentimiento por alcance y la fecha en que aceptó cada uno (§4.1). No necesita red.
+* **Se calcula en local** con el consentimiento por alcance y la fecha en que aceptó cada uno (§4.1). No necesita red. Cada alcance tiene su propia fecha: si un día se añade el calendario, su «desde» es ese día, aunque la fase se comparta desde antes (10-12).
+* **Cambios recientes (10-12, revisión del 08-12, US-05).** La app de ella guarda, solo en su móvil, un registro de los últimos 90 días con lo que cambia el vínculo: emparejamientos, alcances que empieza o deja de compartir, dejar de compartir y cierres que llegan de la otra app, cada uno con su fecha y hora. Así ve lo que alguien haya hecho con su móvil, aunque lo deshiciera después: por ejemplo, activar el calendario, abrir la app para que salga el historial y volver a desactivarlo. No se borra al cerrar el vínculo ni se puede borrar suelto (solo con «borrar todo», US-07). Ejemplo de texto, pendiente de JUA-28 y de la persona experta de JUA-44:
+  > ES: Cambios recientes · 3 de marzo, 23:40: empezaste a compartir el calendario.
+  > CA: Canvis recents · 3 de març, 23:40: vas començar a compartir el calendari.
+
+  **Pendiente de JUA-44:** la revisión propone además que ampliar lo compartido surta efecto con un retraso y un aviso en la siguiente apertura.
 * **Hasta cuándo lo ve él (D-11, decidido el 01-12; peor caso desde el 09-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app (§5.3), no la de la última apertura. Se guarda antes de enviarlo: si el servidor intermediario guarda el sobre y la respuesta se pierde, él puede verlo hasta esa fecha, así que el indicador nunca dice menos de lo que él puede ver:
   > ES: Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión.
   > CA: La teva parella ho veu fins al 31 de desembre. Es renova cada vegada que obres Consona amb connexió.
@@ -142,6 +147,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 | Variables consentidas | Sí | Solo dentro del sobre | Sí, si el alcance lo permite |
 | Consentimiento por alcance | Sí | No | No. Solo recibe el resultado de los alcances que ella comparte (D-B) |
 | Fecha de aceptación de cada alcance (§2.2) | Sí | No | No |
+| Registro de cambios recientes, 90 días (§2.2) | Sí | No | No |
 | Papelera (30 días) | Sí | No | No |
 | Fase, día, ventana, estimación | Calculadas, no guardadas | No | No las calcula: muestra el resultado del sobre |
 | Aplazamiento de sugerencias | Sí | No | No |

@@ -20,6 +20,10 @@
  *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
  *   abrir otra sesión durante una hora.
  * - Sin copia de seguridad (D3b): si pierde el móvil, vuelve a apuntar su última regla.
+ * - Registro de cambios recientes (revisión del 08-12, V-04): emparejamientos, lo que
+ *   empieza o deja de compartir y los cierres, de los últimos 90 días, para que ella vea
+ *   lo que alguien haya hecho con su móvil. El indicador dice desde cuándo comparte
+ *   cada alcance.
  *
  * `this.d` es lo que la app guardaría de forma persistente; las pruebas lo
  * inspeccionan para comprobar qué queda en cada estado.
@@ -38,6 +42,13 @@ import { ErrorDeRed } from '../rele-simulado/red.js'
 import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
+const MS_DIA = 86_400_000
+
+/** Cuánto se guarda el registro de cambios recientes. */
+export const REGISTRO_DIAS = 90
+
+/** Los alcances que están activos en `compartidos`. */
+const activos = (compartidos) => Object.keys(compartidos).filter((k) => compartidos[k])
 
 export class AppElla {
   constructor({ red, desbloqueo, bloqueo = crearColaLocal(), reloj = () => Date.now() }) {
@@ -50,6 +61,10 @@ export class AppElla {
     this.intentos = intentosIniciales()
     // Sus datos propios: siguen en su móvil aunque cierre el vínculo
     this.datos = { reglas: [], compartidos: {}, franjaEdad: undefined }
+    // Desde qué día comparte cada alcance (V-04): va con lo compartido y se borra con ello
+    this.desde = {}
+    // Persistente, fuera del vínculo: no se borra al cerrar (US-05)
+    this.registro = []
     this.sesion = null
   }
 
@@ -66,6 +81,23 @@ export class AppElla {
    */
   olvidarLoCompartido() {
     this.datos = { ...this.datos, compartidos: {} }
+    this.desde = {}
+  }
+
+  /** Apunta un cambio en el registro y quita lo que tenga más de REGISTRO_DIAS. */
+  anotar(tipo, alcances) {
+    const ahora = this.reloj()
+    const vigentes = this.registro.filter((e) => ahora - Date.parse(e.cuando) < REGISTRO_DIAS * MS_DIA)
+    this.registro = [...vigentes, { cuando: new Date(ahora).toISOString(), tipo, ...(alcances ? { alcances } : {}) }]
+  }
+
+  /**
+   * Lo que ella ve en «Cambios recientes»: de lo más nuevo a lo más antiguo, solo los
+   * últimos REGISTRO_DIAS. Tipos: `emparejamiento`, `empieza-a-compartir`,
+   * `deja-de-compartir-alcances`, `deja-de-compartir` y `vinculo-cerrado`.
+   */
+  cambiosRecientes(ahoraMs = this.reloj()) {
+    return this.registro.filter((e) => ahoraMs - Date.parse(e.cuando) < REGISTRO_DIAS * MS_DIA).reverse()
   }
 
   /** Vuelve a sin_vinculo desde un emparejamiento sin terminar, sin perder la fecha del vínculo anterior. */
@@ -191,6 +223,7 @@ export class AppElla {
     this.olvidarLoCompartido()
     this.sesion = null
     this.intentos = registrarExito()
+    this.anotar('emparejamiento')
   }
 
   // --- Sus datos y lo que comparte (con passkey) ----------------------------
@@ -198,7 +231,15 @@ export class AppElla {
   /** Cambia lo que comparte o sus datos. Con passkey (§8). */
   async compartir({ reglas = this.datos.reglas, compartidos = this.datos.compartidos, franjaEdad = this.datos.franjaEdad } = {}) {
     await this.desbloqueo.exigir()
+    const antes = activos(this.datos.compartidos)
+    const despues = activos(compartidos)
+    const empieza = despues.filter((k) => !antes.includes(k))
+    const deja = antes.filter((k) => !despues.includes(k))
+    const hoy = dia(this.reloj())
+    this.desde = Object.fromEntries(despues.map((k) => [k, this.desde[k] ?? hoy]))
     this.datos = { reglas, compartidos, franjaEdad }
+    if (empieza.length) this.anotar('empieza-a-compartir', empieza)
+    if (deja.length) this.anotar('deja-de-compartir-alcances', deja)
   }
 
   /** Confirma el inicio de una regla. Con passkey. */
@@ -273,6 +314,7 @@ export class AppElla {
         // ella conserva esa fecha para que el indicador lo diga (RC-10)
         this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
         this.olvidarLoCompartido()
+        this.anotar('vinculo-cerrado')
         return { enviado: false, cerrado: true }
       }
     } catch (error) {
@@ -300,7 +342,9 @@ export class AppElla {
     if (this.d.estado === 'emparejando') return conAnterior.anterior ? { cerrado: true, hasta: anterior } : null
     if (this.d.estado !== 'compartiendo') return null
     return {
-      compartes: Object.keys(this.datos.compartidos).filter((k) => this.datos.compartidos[k]),
+      compartes: activos(this.datos.compartidos),
+      // «Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo» (V-04)
+      desde: { ...this.desde },
       hasta: this.d.vigenciaHasta,
       noActualizado: this.d.ultimoEnvioFallido,
       ...(this.d.relojDudoso ? { relojDudoso: true } : {}),
@@ -323,6 +367,7 @@ export class AppElla {
     const { referencia, privadas, vigenciaHasta } = this.d
     this.cambiar({ estado: 'cierre_pendiente', referencia, privadaCierre: privadas.cierre, vigenciaHasta })
     this.olvidarLoCompartido()
+    this.anotar('deja-de-compartir')
     return this.reintentarCierre()
   }
 
