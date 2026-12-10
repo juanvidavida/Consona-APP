@@ -5,7 +5,10 @@
  * cualquier campo de más, de menos o con otra forma se rechaza con un error
  * genérico. Los bytes viajan en base64url. Todas las respuestas tienen el mismo
  * tamaño (H-09): un sobre, un marcador de cierre, `not_available` o un error no
- * se distinguen por su longitud.
+ * se distinguen por su longitud. Las peticiones de las apps, también: llevan un campo
+ * `relleno` hasta TAMANO_PETICION, que el servidor intermediario ignora (revisión del
+ * 08-12): quien vea la red no distingue un envío de una consulta, un cierre o un
+ * emparejamiento.
  *
  * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
  */
@@ -42,6 +45,9 @@ export const OPERACIONES = Object.freeze({
 /** Tamaño de toda respuesta, en caracteres ASCII: cabe un sobre en base64 con margen. */
 export const TAMANO_RESPUESTA = Math.ceil((Math.ceil((TAMANO_SOBRE * 4) / 3) + 512) / 1024) * 1024
 
+/** Tamaño de toda petición de las apps, en caracteres ASCII: el mismo, en el que cabe un put_envelope. */
+export const TAMANO_PETICION = TAMANO_RESPUESTA
+
 /**
  * Valida y decodifica una petición. Devuelve { op, campos } con los bytes ya
  * decodificados, o null si no cumple el esquema.
@@ -58,7 +64,9 @@ export function validarPeticion(texto) {
   if (typeof peticion.op !== 'string') return null
   const esquema = OPERACIONES[peticion.op]
   if (!esquema || !Object.hasOwn(OPERACIONES, peticion.op)) return null
-  const nombres = Object.keys(peticion).filter((k) => k !== 'op')
+  // El relleno no es un campo: solo iguala el tamaño, y se ignora
+  if (Object.hasOwn(peticion, 'relleno') && typeof peticion.relleno !== 'string') return null
+  const nombres = Object.keys(peticion).filter((k) => k !== 'op' && k !== 'relleno')
   if (nombres.length !== Object.keys(esquema).length) return null
 
   // Sin prototipo y con Object.hasOwn: un campo llamado `__proto__`, `constructor`
@@ -99,11 +107,14 @@ export function respuesta(datos) {
   return JSON.stringify({ ...salida, relleno: '.'.repeat(falta) })
 }
 
-/** Lado del cliente: construye una petición en texto, con los bytes en base64url. */
+/** Lado del cliente: construye una petición en texto, con los bytes en base64url, rellena hasta TAMANO_PETICION. */
 export function peticion(op, campos = {}) {
   const salida = { op }
   for (const [k, v] of Object.entries(campos)) salida[k] = v instanceof Uint8Array ? aBase64url(v) : v
-  return JSON.stringify(salida)
+  const base = JSON.stringify({ ...salida, relleno: '' })
+  const falta = TAMANO_PETICION - base.length
+  if (falta < 0) throw new Error('Petición demasiado grande')
+  return JSON.stringify({ ...salida, relleno: '.'.repeat(falta) })
 }
 
 /** Lado del cliente: lee una respuesta y quita el relleno. */
