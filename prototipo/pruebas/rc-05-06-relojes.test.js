@@ -126,3 +126,30 @@ test('Salto máximo: un sobre más de 10 000 números por delante del último ac
   estado = r.estado
   assert.equal(vistaActual(estado, AHORA).vista, 'mostrando', 'sigue mostrando el último que aceptó, hasta su vigencia')
 })
+
+// --- Reloj que no es un número (revisión del 08-12) ---
+
+test('Un reloj que no es un número finito no da nada por bueno ni estropea la fecha más alta vista', async () => {
+  const fechas = { emision: new Date(AHORA).toISOString(), vigencia: new Date(AHORA + VIGENCIA_DIAS * MS_DIA).toISOString() }
+  for (const ahoraMs of [NaN, Infinity, -Infinity, undefined, '1000']) {
+    assert.deepEqual(evaluarEmision({ ...fechas, ahoraMs }), { coherente: false, motivo: 'reloj-no-valido' }, String(ahoraMs))
+    assert.deepEqual(evaluarVigencia({ vigencia: fechas.vigencia, ahoraMs, maxVistoMs: AHORA }), { vigente: false, motivo: 'reloj-no-valido', maxVistoMs: AHORA })
+  }
+  // Con la app: un sobre recibido con el reloj roto se descarta, y con el reloj bien se acepta después
+  const v = await vinculo()
+  const { sobre } = await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })
+  const roto = await aceptarSobre(v.lector, sobre, { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: NaN })
+  assert.equal(roto.aceptado, false)
+  assert.equal(roto.motivo, 'reloj-no-valido')
+  const bien = await aceptarSobre(roto.estado, sobre, { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA })
+  assert.equal(bien.aceptado, true)
+  // Con el reloj roto no se muestra nada y el resultado se borra, como al caducar (falla en el sentido prudente),
+  // pero la fecha más alta vista no se estropea: el siguiente sobre, con el reloj bien, se muestra
+  const vista = vistaActual(bien.estado, NaN)
+  assert.equal(vista.vista, 'neutro')
+  assert.equal(vista.estado.maxVistoMs, AHORA)
+  const siguiente = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre
+  const otraVez = await aceptarSobre(vista.estado, siguiente, { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA })
+  assert.equal(otraVez.aceptado, true)
+  assert.equal(vistaActual(otraVez.estado, AHORA).vista, 'mostrando')
+})

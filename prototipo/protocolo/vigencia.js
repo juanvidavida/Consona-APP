@@ -16,6 +16,9 @@
  * propio reloj: así un reloj adelantado en el móvil de ella no alarga la cota
  * de 30 días (RC-05).
  *
+ * Un reloj que no es un número finito (NaN, Infinity) no da nada por bueno ni se
+ * guarda como fecha más alta vista (revisión del 08-12).
+ *
  * Límite: no detecta un reloj detenido a propósito, una restauración del
  * almacenamiento ni una app modificada (X-15).
  *
@@ -47,9 +50,11 @@ export function calcularVigencia(emisionIso) {
  * @param {string} p.vigencia fecha de vigencia firmada, ISO UTC
  * @param {number} p.ahoraMs reloj del móvil, en milisegundos
  * @param {number|null} p.maxVistoMs la fecha más alta vista hasta ahora
- * @returns {{ vigente: boolean, motivo: 'vigente'|'caducada'|'reloj-atrasado', maxVistoMs: number }}
+ * @returns {{ vigente: boolean, motivo: 'vigente'|'caducada'|'reloj-atrasado'|'reloj-no-valido', maxVistoMs: number|null }}
  */
 export function evaluarVigencia({ vigencia, ahoraMs, maxVistoMs = null }) {
+  // Un reloj que no es un número no muestra nada y no estropea la fecha más alta vista
+  if (!Number.isFinite(ahoraMs)) return { vigente: false, motivo: 'reloj-no-valido', maxVistoMs }
   const limite = Date.parse(vigencia)
   const maxNuevo = maxVistoMs === null ? ahoraMs : Math.max(maxVistoMs, ahoraMs)
   if (Number.isNaN(limite)) return { vigente: false, motivo: 'caducada', maxVistoMs: maxNuevo }
@@ -65,9 +70,10 @@ export function evaluarVigencia({ vigencia, ahoraMs, maxVistoMs = null }) {
  * ¿Son coherentes las fechas del sobre (RC-05)? La vigencia tiene que ser
  * exactamente la emisión más 30 días, y la emisión no puede ir más de
  * MARGEN_EMISION_MS por delante del reloj de él.
- * @returns {{ coherente: boolean, motivo: 'coherente'|'fechas-incoherentes'|'emision-futura' }}
+ * @returns {{ coherente: boolean, motivo: 'coherente'|'fechas-incoherentes'|'emision-futura'|'reloj-no-valido' }}
  */
 export function evaluarEmision({ emision, vigencia, ahoraMs }) {
+  if (!Number.isFinite(ahoraMs)) return { coherente: false, motivo: 'reloj-no-valido' }
   const emisionMs = Date.parse(emision)
   if (Number.isNaN(emisionMs) || Date.parse(vigencia) !== emisionMs + VIGENCIA_DIAS * MS_DIA) {
     return { coherente: false, motivo: 'fechas-incoherentes' }
