@@ -11,7 +11,7 @@
 
 | Pieza | Propuesta |
 |---|---|
-| Clientes | Dos PWA estáticas (React + Vite) del mismo repositorio y con el mismo motor local: la de él y una mínima para ella (D-01, decidido el 26-11). La de ella puede mostrar, si ella lo pide, lo que ve él (§2.1). **Cada app en su propio origen** (dos subdominios), con su CSP, su Service Worker y su passkey (JUA-43, H-06). |
+| Clientes | Dos PWA estáticas (React + Vite) del mismo repositorio y con el mismo motor local: la de él y una mínima para ella (D-01, decidido el 26-11). La de ella puede mostrar, si ella lo pide, lo que ve él (§2.1). **Cada app en su propio origen** (dos subdominios), con su CSP, su Service Worker y su passkey (JUA-43, H-06). Los nombres de los subdominios no dicen de quién es cada app (10-12, §10.1). |
 | Datos locales | IndexedDB, con cifrado en reposo. En el piloto, la clave se deriva del desbloqueo con la extensión PRF de WebAuthn si el prototipo confirma que funciona (D-14). Nada sensible en `localStorage`, cookies ni caché del Service Worker. |
 | Criptografía | Solo Web Crypto nativa, sin librerías de terceros: X25519, Ed25519, HKDF, AES-256-GCM y PBKDF2. La app exige un navegador que las tenga (D-02). |
 | Emparejamiento | Siempre por el servidor, verificado con un código de 6 cifras y un compromiso previo para que el servidor no pueda forzar el código (§5.2). **El vínculo no se recupera:** un móvil nuevo, de ella o de él, exige emparejar de nuevo (D-10). |
@@ -428,9 +428,10 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 ### 10.1. Requisitos (de CON-008 §5 y §7)
 
 * Un origen exacto y una ruta: `POST /v1/coordination`. Sin parámetros de consulta.
+* **Un solo dominio neutro (10-12, revisión del 08-12):** el servidor intermediario tiene un único dominio, el mismo para las dos apps, que no dice nada del papel. Los subdominios de las dos apps tampoco (nada de «ella» o «el»). **Límite:** él conoce el subdominio de su propia app, así que, cuando el móvil de ella pide archivos al suyo (al instalarla o al actualizarse), quien vea la red de casa puede saber que ella usa Consona.
 * Esquema cerrado con `additionalProperties: false` y tamaño máximo estricto. El sobre debe tener exactamente el tamaño fijado. La operación tiene que ser un texto de la lista, y cada campo se busca solo entre los propios del esquema, nunca entre los heredados (10-12).
 * Sin cookies, sin CORS abierto, `Cache-Control: no-store` y errores genéricos que no dicen si un buzón existe.
-* **Respuestas de tamaño fijo (JUA-43, H-09):** un sobre, un marcador de cierre, `not_available` y la respuesta a un `put_envelope` tienen el mismo tamaño, con relleno. Así no se distinguen en el tráfico cifrado. **Límite:** no oculta cuándo ni con qué frecuencia se conecta cada uno, ni los códigos de estado.
+* **Respuestas y peticiones de tamaño fijo (JUA-43, H-09; peticiones desde el 10-12):** un sobre, un marcador de cierre, `not_available` y la respuesta a un `put_envelope` tienen el mismo tamaño, con relleno. Las peticiones de las apps, también: un envío, una consulta, un cierre o un paso del emparejamiento miden lo mismo (12 288 caracteres, con un campo `relleno` que el servidor intermediario ignora). Así no se distinguen en el tráfico cifrado, tampoco desde el router de casa. **Límite:** no oculta cuándo ni con qué frecuencia se conecta cada uno, ni los códigos de estado.
 * Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales de §10.4.
 * Limitación de peticiones sin guardar IP: por ejemplo, contadores en memoria con un hash de la IP y una sal diaria, que se borran al día siguiente. Debe validarlo JUA-43.
 * **Límites concretos (10-12, revisión del 08-12; el prototipo los aplica en `rele-simulado/rele.js`):**
