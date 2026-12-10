@@ -440,7 +440,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 ### 10.1. Requisitos (de CON-008 §5 y §7)
 
 * Un origen exacto y una ruta: `POST /v1/coordination`. Sin parámetros de consulta.
-* Esquema cerrado con `additionalProperties: false` y tamaño máximo estricto. El sobre debe tener exactamente el tamaño fijado.
+* Esquema cerrado con `additionalProperties: false` y tamaño máximo estricto. El sobre debe tener exactamente el tamaño fijado. La operación tiene que ser un texto de la lista, y cada campo se busca solo entre los propios del esquema, nunca entre los heredados (10-12).
 * Sin cookies, sin CORS abierto, `Cache-Control: no-store` y errores genéricos que no dicen si un buzón existe.
 * **Respuestas de tamaño fijo (JUA-43, H-09):** un sobre, un marcador de cierre, `not_available` y la respuesta a un `put_envelope` tienen el mismo tamaño, con relleno. Así no se distinguen en el tráfico cifrado. **Límite:** no oculta cuándo ni con qué frecuencia se conecta cada uno, ni los códigos de estado.
 * Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales de §10.4.
