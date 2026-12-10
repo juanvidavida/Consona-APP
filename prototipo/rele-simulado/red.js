@@ -22,12 +22,13 @@ export class ErrorDeRed extends Error {
 
 /**
  * Crea la función con la que una app llama al servidor intermediario.
- * @param {{ atender: (texto: string) => Promise<string> }} servidor el servidor intermediario, o un servidor intermediario malicioso que lo envuelve
+ * @param {{ atender: (texto: string, origen?: string | null) => Promise<string> }} servidor el servidor intermediario, o un servidor intermediario malicioso que lo envuelve
+ * @param {string | null} [origen] opaco, para el límite de ritmo (§10.1): en el servidor real, un hash de la IP con sal diaria
  * @returns {(op: string, campos?: object) => Promise<object>}
  */
-export function crearRed(servidor) {
+export function crearRed(servidor, origen = null) {
   return async (op, campos = {}) => {
-    const texto = await servidor.atender(peticion(op, campos))
+    const texto = await servidor.atender(peticion(op, campos), origen)
     // Ilegible: se trata como un fallo de red, para que no interrumpa una apertura entera
     // ni deje un cierre pendiente sin reintentar (revisión del 08-12)
     try {
