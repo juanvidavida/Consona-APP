@@ -34,7 +34,7 @@ test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cier
 
   m.malicioso.modos.inaccesible = false
   assert.deepEqual(await reiniciada.abrir(m.reloj.ahora), { enviado: true })
-  assert.deepEqual(reiniciada.d, { estado: 'sin_vinculo', cierresPendientes: [] })
+  assert.deepEqual(reiniciada.d, { estado: 'sin_vinculo', cierresPendientes: [], vigenciaHasta: hasta }, 'solo guarda la fecha para el indicador')
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'sin-vinculo', 'él ve el cierre y lo borra todo')
 })
 
@@ -67,4 +67,22 @@ test('RC-14: él pide cerrar dos veces sin conexión; la segunda reintenta y, co
   m.malicioso.modos.inaccesible = false
   assert.deepEqual(await m.el.cerrar(), { enviado: true })
   assert.equal(m.el.d.estado, 'sin_vinculo')
+})
+
+test('Indicador tras un cierre aceptado: ella sigue viendo hasta cuándo pudo verlo él (CON-030 §2.2, RC-10)', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+  await m.el.abrir(m.reloj.ahora)
+  const hasta = m.ella.indicador().hasta
+
+  // El relé acepta el cierre, pero sigue entregando el último sobre
+  m.malicioso.modos.ocultarCierre = true
+  assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
+  assert.deepEqual(m.ella.indicador(), { cerrado: true, hasta }, '«pudo verlo como máximo hasta el {fecha}»')
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando', 'él puede seguir viéndolo hasta esa fecha')
+
+  // Pasada la fecha, ni él lo ve ni el indicador dice nada
+  m.reloj.ahora = Date.parse(hasta)
+  assert.equal(m.ella.indicador(), null)
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'neutro')
 })
