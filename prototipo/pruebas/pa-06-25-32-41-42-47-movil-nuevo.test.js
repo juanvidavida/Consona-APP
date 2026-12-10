@@ -41,9 +41,10 @@ test('PA-25: tras emparejar desde un móvil nuevo, el antiguo ve el cierre y lo 
   await m.ella.abrir(AHORA)
   assert.equal((await m.el.abrir(AHORA)).vista, 'mostrando')
 
+  // Un vínculo a la vez (§5.2): ella cierra el actual antes de emparejar con el móvil nuevo
   const movilNuevo = await nuevaAppEl(m.red)
+  assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
   await emparejarPorRele({ ella: m.ella, el: movilNuevo })
-  assert.equal(m.ella.d.cierresPendientes.length, 0, 'ella cerró el vínculo anterior')
 
   assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo')
   assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] })
@@ -113,6 +114,7 @@ test('PA-47: las claves del vínculo antiguo no descifran los sobres del nuevo',
   const referenciaAntigua = m.el.d.referencia
 
   const elNuevo = await nuevaAppEl(m.red)
+  await m.ella.dejarDeCompartir()
   await emparejarPorRele({ ella: m.ella, el: elNuevo })
   await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
   await m.ella.abrir(AHORA)

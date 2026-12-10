@@ -155,7 +155,7 @@ async function ejecutar(semilla) {
       ultimoNumeroVisto = lector.ultimoNumero
     }
     if (m.ella.d.estado === 'cierre_pendiente') {
-      assert.deepEqual(Object.keys(m.ella.d).sort(), ['cierresPendientes', 'estado', 'privadaCierre', 'referencia', 'vigenciaHasta'], `I4 en ${donde}`)
+      assert.deepEqual(Object.keys(m.ella.d).sort(), ['estado', 'privadaCierre', 'referencia', 'vigenciaHasta'], `I4 en ${donde}`)
     }
     if (ellaCerro && nombre === 'él abre' && modosApagados(m.malicioso)) {
       cobertura.i5 += 1

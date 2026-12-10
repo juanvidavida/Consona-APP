@@ -51,7 +51,7 @@ test('recorrido: él cierra; ella lo ve al abrir y conserva sus datos', async ()
 
   assert.deepEqual(await m.ella.abrir(AHORA), { enviado: false, cerrado: true })
   const hasta = new Date(AHORA + 30 * 86_400_000).toISOString()
-  assert.deepEqual(m.ella.d, { estado: 'sin_vinculo', cierresPendientes: [], vigenciaHasta: hasta }, 'ella pierde las claves del vínculo; solo guarda la fecha (RC-10)')
+  assert.deepEqual(m.ella.d, { estado: 'sin_vinculo', vigenciaHasta: hasta }, 'ella pierde las claves del vínculo; solo guarda la fecha (RC-10)')
   assert.deepEqual(m.ella.indicador(AHORA), { cerrado: true, hasta }, '«pudo verlo como máximo hasta el {fecha}»')
   assert.equal(m.ella.indicador(Date.parse(hasta)), null, 'y deja de decirlo al pasar esa fecha')
   assert.equal(m.ella.datos.reglas.length, 4, 'y conserva sus datos')
