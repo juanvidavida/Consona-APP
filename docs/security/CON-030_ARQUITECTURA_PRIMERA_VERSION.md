@@ -234,7 +234,17 @@ sequenceDiagram
 * La ranura de emparejamiento caduca a los 10 minutos y se borra al terminar (JUA-43, decidido el 01-12).
 * El código de invitación solo localiza la ranura; no es secreto de seguridad. Lo que protege es la comparación del código de 6 cifras.
 * **Puede invitar cualquiera de los dos** (D-07, decidido el 26-11). Invite quien invite, la confirmación del código y el consentimiento se hacen siempre en la app de ella.
-* **Móvil nuevo, emparejamiento nuevo (D-10).** Es la única forma de compartir desde otro móvil, de ella o de él. Si una de las dos apps todavía tiene un vínculo anterior, lo cierra (§6.4) antes de crear el nuevo. No se hereda nada: ni claves, ni consentimiento, ni datos de ella en el móvil de él.
+* **Móvil nuevo, emparejamiento nuevo (D-10).** Es la única forma de compartir desde otro móvil, de ella o de él. No se hereda nada: ni claves, ni consentimiento, ni datos de ella en el móvil de él.
+* **Un vínculo a la vez (decidido el 09-12).** La app de ella solo empareja si no tiene un vínculo activo ni un cierre pendiente. «Emparejar de nuevo» cierra antes el vínculo actual (§6.4) y, si el cierre no llega al servidor intermediario, no abre el emparejamiento:
+  > ES: Estamos terminando de cerrar el vínculo anterior. Vuelve a intentarlo cuando tengas conexión.
+  > CA: Estem acabant de tancar el vincle anterior. Torna-ho a provar quan tinguis connexió.
+
+  Mientras no pase la fecha de vigencia del último sobre del vínculo anterior, el indicador (§2.2) lo sigue diciendo, también durante y después del emparejamiento nuevo:
+  > ES: Vínculo anterior: pudo verlo como máximo hasta el 28 de diciembre.
+  > CA: Vincle anterior: ho va poder veure com a màxim fins al 28 de desembre.
+* **Si él pierde el móvil, se lo roban o se le rompe.** El cierre no necesita ese móvil: lo envía la app de ella. Mientras ella no cierre, quien tenga el móvil y pueda desbloquear la app seguiría recibiendo lo que comparte. La app de él lo explica en su ayuda:
+  > ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.
+  > CA: Si perds el mòbil, demana-li que deixi de compartir o que us torneu a emparellar.
 
 ### 5.3. Sobre
 
@@ -282,7 +292,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 * **Estado neutro:** tras caducar la vigencia, la app de él sigue en neutro hasta que acepta un sobre nuevo.
 * **Respuestas del servidor intermediario:** todas miden 12 288 caracteres, con un sobre en base64url y relleno.
 * **Copia:** cabecera de 47 bytes («CONSONA-COPIA», versión, papel, sal de 16 bytes, iteraciones y nonce), autenticada como datos asociados; 256 KiB como máximo; solo se aceptan entre 100 000 y 10 millones de iteraciones, para que una copia manipulada no bloquee la app. El código de recuperación va en base32 de Crockford, 26 caracteres en grupos de 4, y admite las confusiones habituales (O por 0, I y L por 1). Se restaura solo en una app sin datos.
-* **Vínculo anterior:** al completar un emparejamiento nuevo, la app guarda el cierre del vínculo anterior en una lista de cierres pendientes y lo reintenta en cada apertura hasta que el servidor intermediario lo acepta.
+* **Vínculo anterior:** la app de ella no guarda una lista de cierres pendientes: como mucho tiene el del vínculo actual (un vínculo a la vez, §5.2), y `emparejarDeNuevo()` cierra antes de abrir la sesión. La app de él sí guarda el cierre de su vínculo anterior en una lista y lo reintenta en cada apertura hasta que el servidor intermediario lo acepta.
 * **Sesión de visualización (D-C):** 5 minutos, provisional. La vista de los datos de ella se cierra sola y, para volver a verla, hay que desbloquear; al desbloquear se consulta el buzón.
 * **Passkey:** la piden confirmar el código, cambiar lo que se comparte, registrar o borrar una regla, crear una copia y, en la app de él, cerrar el vínculo y desbloquear la vista. Dejar de compartir no la pide (D-15).
 * **Concurrencia** ([revisión del código del 04-12](./CON-015_REVISION_CODIGO_2026-12-04.md)):

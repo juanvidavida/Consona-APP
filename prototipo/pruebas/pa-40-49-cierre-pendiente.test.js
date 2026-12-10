@@ -13,7 +13,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { AHORA, mundoEmparejado, nuevaAppElla } from './ayudas-rele.js'
+import { AHORA, emparejarPorRele, mundoEmparejado, nuevaAppEl, nuevaAppElla } from './ayudas-rele.js'
 
 test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cierre; con red, se envía', async () => {
   const m = await mundoEmparejado()
@@ -22,7 +22,7 @@ test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cier
 
   m.malicioso.modos.inaccesible = true
   assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: false, hasta })
-  assert.deepEqual(Object.keys(m.ella.d).sort(), ['cierresPendientes', 'estado', 'privadaCierre', 'referencia', 'vigenciaHasta'])
+  assert.deepEqual(Object.keys(m.ella.d).sort(), ['estado', 'privadaCierre', 'referencia', 'vigenciaHasta'])
   assert.equal(m.ella.d.estado, 'cierre_pendiente')
 
   // «Reinicio»: una app nueva que carga lo guardado
@@ -34,7 +34,7 @@ test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cier
 
   m.malicioso.modos.inaccesible = false
   assert.deepEqual(await reiniciada.abrir(m.reloj.ahora), { enviado: true })
-  assert.deepEqual(reiniciada.d, { estado: 'sin_vinculo', cierresPendientes: [], vigenciaHasta: hasta }, 'solo guarda la fecha para el indicador')
+  assert.deepEqual(reiniciada.d, { estado: 'sin_vinculo', vigenciaHasta: hasta }, 'solo guarda la fecha para el indicador')
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'sin-vinculo', 'él ve el cierre y lo borra todo')
 })
 
@@ -85,4 +85,51 @@ test('Indicador tras un cierre aceptado: ella sigue viendo hasta cuándo pudo ve
   m.reloj.ahora = Date.parse(hasta)
   assert.equal(m.ella.indicador(), null)
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'neutro')
+})
+
+// --- Un vínculo a la vez (CON-030 §5.2) ---
+
+test('Un vínculo a la vez: con el vínculo activo o un cierre pendiente no se empareja; «emparejar de nuevo» cierra antes', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+  assert.throws(() => m.ella.nuevaSesion(), /primero hay que dejar de compartir/)
+
+  // Sin conexión, el cierre queda pendiente y no se abre ninguna sesión
+  m.malicioso.modos.inaccesible = true
+  const hasta = m.ella.indicador().hasta
+  assert.deepEqual(await m.ella.emparejarDeNuevo(), { enviado: false, hasta })
+  assert.equal(m.ella.d.estado, 'cierre_pendiente')
+  assert.throws(() => m.ella.nuevaSesion(), /terminando de cerrar el vínculo anterior/)
+  assert.equal(m.ella.sesion, null)
+
+  // Con conexión, el cierre llega y solo entonces se abre la sesión nueva
+  m.malicioso.modos.inaccesible = false
+  const { sesion } = await m.ella.emparejarDeNuevo()
+  assert.ok(sesion)
+  assert.equal(m.ella.d.estado, 'emparejando')
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'sin-vinculo', 'el vínculo anterior está cerrado')
+})
+
+test('Un vínculo a la vez: el indicador conserva hasta cuándo pudo verlo la pareja anterior, también tras emparejar de nuevo', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+  await m.el.abrir(m.reloj.ahora)
+  const hastaAnterior = m.ella.indicador().hasta
+
+  // El servidor intermediario acepta el cierre, pero sigue entregando el último sobre al móvil anterior
+  m.malicioso.modos.ocultarCierre = true
+  assert.ok((await m.ella.emparejarDeNuevo()).sesion)
+  assert.deepEqual(m.ella.indicador(), { cerrado: true, hasta: hastaAnterior }, 'durante el emparejamiento')
+
+  // Emparejamiento nuevo con otro móvil de él
+  m.ella.cancelarEmparejamiento()
+  assert.deepEqual(m.ella.indicador(), { cerrado: true, hasta: hastaAnterior }, 'si se cancela')
+  m.malicioso.modos.ocultarCierre = false
+  const movilNuevo = await nuevaAppEl(m.red, () => m.reloj.ahora)
+  await emparejarPorRele({ ella: m.ella, el: movilNuevo })
+  assert.deepEqual(m.ella.indicador().anterior, { hasta: hastaAnterior }, '«Vínculo anterior: pudo verlo como máximo hasta el {fecha}»')
+
+  // Pasada la fecha, ya no se menciona
+  m.reloj.ahora = Date.parse(hastaAnterior)
+  assert.equal(m.ella.indicador().anterior, undefined)
 })

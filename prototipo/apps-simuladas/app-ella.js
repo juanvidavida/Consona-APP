@@ -13,7 +13,9 @@
  *   comparte, registrar o borrar una regla y crear una copia.
  * - Dejar de compartir no pide passkey (D-15). Pasa a cierre pendiente: borra al
  *   momento lo que sirve para leer o escribir y reintenta el cierre (X-01).
- * - Un emparejamiento nuevo cierra el vínculo anterior (§5.2).
+ * - Un vínculo a la vez (§5.2): solo se empareja sin vínculo ni cierre pendiente.
+ *   emparejarDeNuevo() cierra antes el actual. La fecha hasta la que la pareja
+ *   anterior pudo verlo se conserva para el indicador mientras no pase.
  * - Límite de intentos (§5.2, H-07): un emparejamiento cancelado, fallido o
  *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
  *   abrir otra sesión durante una hora.
@@ -44,7 +46,7 @@ export class AppElla {
     this.desbloqueo = desbloqueo
     this.bloqueo = bloqueo
     this.reloj = reloj
-    this.d = { estado: 'sin_vinculo', cierresPendientes: [] }
+    this.d = { estado: 'sin_vinculo' }
     // Persistente, fuera del vínculo: sobrevive a los cambios de estado (H-07)
     this.intentos = intentosIniciales()
     // Sus datos propios: siguen en su móvil aunque cierre el vínculo
@@ -52,10 +54,17 @@ export class AppElla {
     this.sesion = null
   }
 
-  /** Cambio de estado comprobado contra la máquina de estados. Los cierres pendientes se conservan. */
+  /** Cambio de estado comprobado contra la máquina de estados. */
   cambiar(nuevo) {
     exigirTransicion('ella', this.d.estado, nuevo.estado)
-    this.d = { cierresPendientes: this.d.cierresPendientes, ...nuevo }
+    this.d = { ...nuevo }
+  }
+
+  /** Vuelve a sin_vinculo desde un emparejamiento sin terminar, sin perder la fecha del vínculo anterior. */
+  volverASinVinculo() {
+    if (this.d.estado !== 'emparejando') return
+    const hasta = this.d.vigenciaAnteriorHasta
+    this.cambiar({ estado: 'sin_vinculo', ...(hasta ? { vigenciaHasta: hasta } : {}) })
   }
 
   // --- Emparejamiento -------------------------------------------------------
@@ -66,11 +75,16 @@ export class AppElla {
    * error durante el bloqueo; `sesion.aviso` indica si hay que avisar (H-07).
    */
   nuevaSesion() {
+    // Un vínculo a la vez (§5.2)
+    if (this.d.estado === 'compartiendo') throw new Error('Para emparejar de nuevo, primero hay que dejar de compartir')
+    if (this.d.estado === 'cierre_pendiente') {
+      throw new Error('Estamos terminando de cerrar el vínculo anterior. Vuelve a intentarlo cuando tengas conexión')
+    }
     if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
     const intentos = evaluarIntentos(this.intentos, this.reloj())
     if (!intentos.permitido) {
       this.sesion = null
-      if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+      this.volverASinVinculo()
       throw new Error('Demasiados intentos de emparejamiento seguidos: espera una hora')
     }
     const sesion = new SesionEmparejamiento({
@@ -81,13 +95,30 @@ export class AppElla {
         if (this.sesion !== sesion) return
         this.intentos = registrarFallo(this.intentos, this.reloj())
         this.sesion = null
-        if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+        this.volverASinVinculo()
       },
     })
     this.sesion = sesion
     this.sesion.aviso = intentos.aviso
-    if (this.d.estado === 'sin_vinculo') this.cambiar({ estado: 'emparejando' })
+    if (this.d.estado === 'sin_vinculo') {
+      // La pareja anterior pudo verlo hasta esta fecha: el indicador lo sigue diciendo
+      const hasta = this.d.vigenciaHasta
+      this.cambiar({ estado: 'emparejando', ...(hasta ? { vigenciaAnteriorHasta: hasta } : {}) })
+    }
     return this.sesion
+  }
+
+  /**
+   * «Emparejar de nuevo», por ejemplo si él cambia de móvil o lo pierde: primero
+   * se cierra el vínculo actual, y solo cuando el cierre llega se abre la sesión
+   * nueva. Sin conexión no se abre nada: devuelve { enviado: false, hasta } para
+   * el aviso «Estamos terminando de cerrar el vínculo anterior» (§5.2).
+   */
+  async emparejarDeNuevo() {
+    if (this.d.estado === 'compartiendo') await this.dejarDeCompartir()
+    else if (this.d.estado === 'cierre_pendiente') await this.reintentarCierre()
+    if (this.d.estado === 'cierre_pendiente') return { enviado: false, hasta: this.d.vigenciaHasta }
+    return { sesion: this.nuevaSesion() }
   }
 
   /** El código no coincide o ella cancela: cuenta como fallo (H-07). */
@@ -95,7 +126,7 @@ export class AppElla {
     if (this.sesion) this.intentos = registrarFallo(this.intentos, this.reloj())
     this.sesion?.cancelar()
     this.sesion = null
-    if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+    this.volverASinVinculo()
   }
 
   /** Ella confirma que el código coincide: con passkey (§5.2, §8). */
@@ -108,6 +139,7 @@ export class AppElla {
   async completarVinculo() {
     const s = this.sesion
     if (s?.paso !== 'verificado') throw new Error('El emparejamiento no está verificado')
+    if (this.d.estado !== 'emparejando') throw new Error('Para emparejar de nuevo, primero hay que dejar de compartir')
     const { claves, otro } = s.resultado
     const datosBuzon = {
       ranura: s.ranura,
@@ -124,15 +156,6 @@ export class AppElla {
     })
     if (r.estado !== 'ok') throw new Error('El servidor intermediario no crea el buzón')
 
-    // El vínculo anterior, si lo hay, se cierra (§5.2)
-    if (this.d.estado === 'compartiendo') {
-      this.d.cierresPendientes.push({ referencia: this.d.referencia, privadaCierre: this.d.privadas.cierre })
-    } else if (this.d.estado === 'cierre_pendiente') {
-      this.d.cierresPendientes.push({ referencia: this.d.referencia, privadaCierre: this.d.privadaCierre })
-      this.cambiar({ estado: 'sin_vinculo' })
-      this.cambiar({ estado: 'emparejando' })
-    }
-
     const { firma, escritura, cierre } = s.participante.privadas
     // El secreto de lectura solo lo necesita él: aquí no se guarda
     this.cambiar({
@@ -144,10 +167,10 @@ export class AppElla {
       ultimoEnvioFallido: false,
       ultimaEmisionMs: null,
       relojDudoso: false,
+      ...(this.d.vigenciaAnteriorHasta ? { vigenciaAnteriorHasta: this.d.vigenciaAnteriorHasta } : {}),
     })
     this.sesion = null
     this.intentos = registrarExito()
-    await this.enviarCierresPendientes()
   }
 
   // --- Sus datos y lo que comparte (con passkey) ----------------------------
@@ -172,9 +195,8 @@ export class AppElla {
 
   // --- Envío ----------------------------------------------------------------
 
-  /** Cada apertura: cierres pendientes y, si comparte, un sobre con el estado completo (§6.1). */
+  /** Cada apertura: el cierre pendiente, si lo hay, o, si comparte, un sobre con el estado completo (§6.1). */
   async abrir(ahoraMs) {
-    await this.enviarCierresPendientes()
     if (this.d.estado === 'cierre_pendiente') return this.reintentarCierre()
     if (this.d.estado !== 'compartiendo') return null
 
@@ -246,12 +268,17 @@ export class AppElla {
       const hasta = this.d.vigenciaHasta
       return hasta && ahoraMs < Date.parse(hasta) ? { cerrado: true, hasta } : null
     }
+    // «Vínculo anterior: pudo verlo como máximo hasta el {fecha}», mientras no pase (§5.2)
+    const anterior = this.d.vigenciaAnteriorHasta
+    const conAnterior = anterior && ahoraMs < Date.parse(anterior) ? { anterior: { hasta: anterior } } : {}
+    if (this.d.estado === 'emparejando') return conAnterior.anterior ? { cerrado: true, hasta: anterior } : null
     if (this.d.estado !== 'compartiendo') return null
     return {
       compartes: Object.keys(this.datos.compartidos).filter((k) => this.datos.compartidos[k]),
       hasta: this.d.vigenciaHasta,
       noActualizado: this.d.ultimoEnvioFallido,
       ...(this.d.relojDudoso ? { relojDudoso: true } : {}),
+      ...conAnterior,
     }
   }
 
@@ -289,13 +316,6 @@ export class AppElla {
     }
     // «Se enviará cuando tengas conexión. Hasta entonces, tu pareja lo ve como máximo hasta el {fecha}»
     return { enviado: false, hasta: this.d.vigenciaHasta }
-  }
-
-  /** Cierres de vínculos anteriores que aún no llegaron al servidor intermediario (§5.2). */
-  async enviarCierresPendientes() {
-    const quedan = []
-    for (const c of this.d.cierresPendientes) if (!(await this.enviarCierre(c.referencia, c.privadaCierre))) quedan.push(c)
-    this.d.cierresPendientes = quedan
   }
 
   // --- Copia de seguridad (§7, D-10) ----------------------------------------

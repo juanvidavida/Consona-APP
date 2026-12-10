@@ -48,6 +48,7 @@ test('PA-21: el emparejamiento nuevo exige que la app de ella participe y confir
   // Con la app de ella, sí: un vínculo nuevo, con otra referencia
   m.reloj.ahora = AHORA
   const ellaAntes = m.ella.d.referencia
+  await m.ella.dejarDeCompartir() // un vínculo a la vez (§5.2): primero se cierra el actual
   await emparejarPorRele({ ella: m.ella, el: nueva })
   assert.notDeepEqual(m.ella.d.referencia, ellaAntes)
   assert.equal(nueva.d.estado, 'sin_datos')

@@ -17,8 +17,8 @@ export const TRANSICIONES = Object.freeze({
   ella: Object.freeze({
     sin_vinculo: ['emparejando'],
     emparejando: ['compartiendo', 'sin_vinculo'],
-    // De compartiendo a compartiendo: un vínculo nuevo que sustituye al anterior (D-10)
-    compartiendo: ['compartiendo', 'cierre_pendiente', 'sin_vinculo'],
+    // Un vínculo a la vez (CON-030 §5.2): para emparejar de nuevo, antes se cierra el actual
+    compartiendo: ['cierre_pendiente', 'sin_vinculo'],
     cierre_pendiente: ['sin_vinculo'],
   }),
   el: Object.freeze({

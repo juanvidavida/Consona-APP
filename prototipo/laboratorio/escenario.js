@@ -127,10 +127,19 @@ export class Laboratorio {
 
   /** Empareja las dos apps a través del servidor intermediario; ella invita. */
   async emparejar() {
-    if (this.ella.d.estado === 'compartiendo') {
-      this.anotar('nota', 'Ya hay un vínculo. Un emparejamiento nuevo cerraría el anterior.')
+    let sElla
+    if (this.ella.d.estado === 'compartiendo' || this.ella.d.estado === 'cierre_pendiente') {
+      // Un vínculo a la vez: primero se cierra el actual
+      const r = await this.ella.emparejarDeNuevo()
+      if (!r.sesion) {
+        this.anotar('nota', 'Estamos terminando de cerrar el vínculo anterior: no se empareja hasta que el cierre llegue al servidor intermediario.')
+        return
+      }
+      this.anotar('nota', 'Ya había un vínculo: ella lo cierra antes de emparejar de nuevo.')
+      sElla = r.sesion
+    } else {
+      sElla = this.ella.nuevaSesion()
     }
-    const sElla = this.ella.nuevaSesion()
     const sEl = this.el.nuevaSesion()
     await sEl.unirse(await sElla.invitar())
     await sElla.avanzar()
@@ -251,7 +260,7 @@ export class Laboratorio {
     if (d.privadas?.cierre || d.privadaCierre) guarda.push('Clave de cierre')
     if (d.emisor) guarda.push(d.emisor.numero ? `Clave del sobre n.º ${d.emisor.numero} (las anteriores, borradas)` : 'Clave inicial de la cadena')
     if (d.vigenciaHasta) guarda.push(`Fecha hasta la que él puede verlo: ${d.vigenciaHasta.slice(0, 10)}`)
-    for (const c of d.cierresPendientes) guarda.push(`Cierre pendiente de un vínculo anterior (${aHex(c.referencia).slice(0, 8)}…)`)
+    if (d.vigenciaAnteriorHasta) guarda.push(`Fecha hasta la que la pareja anterior pudo verlo: ${d.vigenciaAnteriorHasta.slice(0, 10)}`)
     const compartidos = Object.keys(this.ella.datos.compartidos).filter((k) => this.ella.datos.compartidos[k])
     return {
       estado: d.estado,

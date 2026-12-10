@@ -88,7 +88,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | §7 Copia de seguridad: código de 128 bits, cabecera autenticada, solo datos propios (D-10, X-20) | [`protocolo/copia.js`](./protocolo/copia.js) | PA-06, PA-26, PA-32, PA-41, PA-42 |
 | §8 Passkey antes de cada acción sensible; dejar de compartir sin ella (D-15) | [`apps-simuladas/desbloqueo.js`](./apps-simuladas/desbloqueo.js) | PA-03, PA-20, PA-30 |
 | CON-007 §10.3 Máquina de estados del vínculo | [`protocolo/estados.js`](./protocolo/estados.js) | [`estados.test.js`](./pruebas/estados.test.js) y las generativas |
-| §5.2 Un emparejamiento nuevo cierra el vínculo anterior (D-10) | `completarVinculo` en las dos apps | PA-25, PA-47 |
+| §5.2 Un vínculo a la vez: la app de ella cierra el actual antes de emparejar de nuevo (D-10) | `nuevaSesion` y `emparejarDeNuevo` en la app de ella; `completarVinculo` en la de él | PA-25, PA-47 y «Un vínculo a la vez» (`pa-40-49-cierre-pendiente.test.js`) |
 | CON-007 §10 Escenarios propios de este diseño (modelo E) | Las dos apps y el servidor intermediario | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
 | CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
