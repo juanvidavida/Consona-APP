@@ -151,7 +151,7 @@ test('Un vínculo a la vez: una respuesta tardía del vínculo anterior no afect
     return redReal(op, campos)
   }
   const aperturaLenta = m.ella.abrir(m.reloj.ahora)
-  while (!retenido) await new Promise((r) => setImmediate(r))
+  while (!retenido) await new Promise((r) => setTimeout(r, 0))
 
   // Mientras tanto, ella cierra y se empareja con otro móvil de él
   assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
