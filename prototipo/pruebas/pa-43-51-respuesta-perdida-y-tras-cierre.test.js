@@ -12,7 +12,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { firmarEscritura } from '../protocolo/pruebas-posesion.js'
-import { MS_DIA, mundoEmparejado } from './ayudas-rele.js'
+import { HOY, MS_DIA, mundoEmparejado } from './ayudas-rele.js'
 
 test('PA-43: respuesta perdida; el indicador avisa con la fecha más lejana; la siguiente apertura lo arregla', async () => {
   const m = await mundoEmparejado()
@@ -23,7 +23,7 @@ test('PA-43: respuesta perdida; el indicador avisa con la fecha más lejana; la 
   m.malicioso.modos.perderRespuestas.add('put_envelope')
   assert.deepEqual(await m.ella.abrir(m.reloj.ahora), { enviado: false, numero: 2 })
   const peorCaso = new Date(Date.parse(hastaAnterior) + MS_DIA).toISOString()
-  assert.deepEqual(m.ella.indicador(), { compartes: ['fase', 'cuentaAtras'], hasta: peorCaso, noActualizado: true })
+  assert.deepEqual(m.ella.indicador(), { compartes: ['fase', 'cuentaAtras'], desde: { fase: HOY, cuentaAtras: HOY }, hasta: peorCaso, noActualizado: true })
   assert.equal(m.rele.buzones.values().next().value.ultimoNumero, 2, 'el servidor intermediario sí lo aplicó')
 
   m.malicioso.modos.perderRespuestas.clear()
