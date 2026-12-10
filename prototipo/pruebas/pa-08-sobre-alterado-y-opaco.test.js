@@ -6,10 +6,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { aleatorios, utf8 } from '../protocolo/codificacion.js'
+import { aBase64url, aleatorios, utf8 } from '../protocolo/codificacion.js'
 import { aceptarSobre } from '../protocolo/lector.js'
 import { TAMANO_SOBRE } from '../protocolo/sobre.js'
 import { AHORA, vinculo } from './ayudas.js'
+import { emparejarPorRele, mundoEmparejado, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
 
 const MARCA = 'Fase-lutea-sintetica-dia-18'
 
@@ -57,4 +58,42 @@ test('PA-08: un sobre de otro buzón (otra referencia en los datos asociados) se
   const { sobre } = await v.emisor.emitir({ alcances: { franjaEdad: { franja: MARCA } }, ahora: AHORA })
   const r = await aceptarSobre(v.lector, sobre, { referencia: aleatorios(32), publicaFirma: v.publicaFirma, ahoraMs: AHORA })
   assert.equal(r.aceptado, false)
+})
+
+// --- Con el servidor intermediario: todo lo que guarda (10-12-2026) ---
+
+test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay bytes opacos de tamaño fijo y verificadores', async () => {
+  const m = await mundoEmparejado()
+  const parejas = [{ ella: m.ella, el: m.el }]
+  for (let i = 0; i < 2; i++) {
+    const p = { ella: await nuevaAppElla(m.red, () => m.reloj.ahora), el: await nuevaAppEl(m.red, () => m.reloj.ahora) }
+    await emparejarPorRele(p)
+    await p.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true, calendario: true } })
+    parejas.push(p)
+  }
+  for (const p of parejas) {
+    await p.ella.abrir(m.reloj.ahora)
+    await p.el.abrir(m.reloj.ahora)
+  }
+
+  const CAMPOS = ['cerradoMs', 'cierres', 'diaActividad', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero']
+  assert.equal(m.rele.buzones.size, 3)
+  for (const b of m.rele.buzones.values()) {
+    assert.deepEqual(Object.keys(b).sort(), CAMPOS, 'solo los campos previstos (G-18)')
+    assert.equal(b.sobre.length, TAMANO_SOBRE)
+  }
+  assert.equal(m.rele.ranuras.size, 0, 'las ranuras se borran al crear el buzón')
+
+  // Ningún dato de ella ni ninguna clave secreta, en ningún formato
+  // Sin el día de actividad, que es una fecha y no un dato de ella
+  const buzones = [...m.rele.buzones.values()].map((b) => Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'diaActividad')))
+  const volcado = JSON.stringify({ buzones, totales: m.rele.totales }, (_, v) => (v instanceof Uint8Array ? aBase64url(v) : v))
+  for (const texto of ['fase', 'cuentaAtras', 'calendario', 'menstruacion', 'lutea', ...reglasSinteticas().map((r) => r.inicio)]) {
+    assert.equal(volcado.includes(texto), false, `«${texto}» no aparece`)
+  }
+  for (const p of parejas) {
+    for (const secreto of [p.el.d.secretoLectura, p.el.d.lector.clave, p.ella.d.emisor.clave]) {
+      assert.equal(volcado.includes(aBase64url(secreto)), false, 'ni el secreto de lectura ni las claves de los sobres')
+    }
+  }
 })
