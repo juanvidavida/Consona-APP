@@ -29,7 +29,7 @@ La descripción completa está en el expediente (apartados 3.1 a 3.5) y en CON-0
 | T-3 | Recepción en la app de él | El resultado de cada alcance, calculado en el móvil de ella: fase y previsión de 35 días con sus rótulos y, solo si ella los comparte, calendario e historial (CON-030, D-12). Deja de mostrarse a los 30 días si no llega otro (D-11) | Móvil de él | Educación y estimación prudente de la fase | La misma que T-1; papel de él y de Consona por determinar (pregunta 2) |
 | T-4 | Datos propios de él | Claves del vínculo, referencia del buzón y ajustes | Móvil de él | Funcionamiento de la app | Por determinar (pregunta 5) |
 | T-5 | Metadatos y métricas | Día del último uso y día de creación de cada buzón (este, hasta el cierre); totales de todo el piloto sin referencias | Servidor de Consona | Borrar buzones inactivos; conocer el uso en conjunto | Por determinar (preguntas 7 y 8) |
-| T-6 | Copias de seguridad | Copia cifrada de datos propios: la de ella, sus datos; la de él, solo sus ajustes. Ninguna lleva el vínculo ni el consentimiento (D-10) | Donde cada uno la guarde | Recuperar sus propios datos en otro móvil | Por determinar (pregunta 11) |
+| T-6 | Copias de seguridad | **Ninguna desde el 10-12 (D3b):** Consona no hace copias y no ofrece exportarlas. Si ella pierde el móvil, vuelve a apuntar su última regla | — | — | — |
 
 **Fuera de esta EIPD:** la lista de evaluación del piloto (JUA-58), que es un tratamiento aparte, fuera de la app (pregunta 16), y la lista de aviso de la web, que ya tiene su propia política.
 
@@ -81,7 +81,7 @@ La descripción completa está en el expediente (apartados 3.1 a 3.5) y en CON-0
 | RD-08 | **Uso de la estimación como método anticonceptivo** o como información médica. | Pregunta 17 | Medio | Intervalos; aviso «No sirve para evitar ni para buscar un embarazo»; sin días fértiles. | **Medio, provisional** *(antes, bajo; 01-12)*. Una previsión en intervalos puede usarse igualmente así. Lo valoran la revisión clínica y el dictamen. |
 | RD-09 | **Estigma o estereotipos**: que la fase se use para explicar el estado de ella. | ADR-002; contenido | Medio | Sin aprendizaje local; contenido revisado clínicamente (JUA-16); la fase nunca explica conductas. | **Bajo.** |
 | RD-10 | **Personas menores de edad** en el piloto. | Pregunta 15 | Medio | Piloto solo para mayores de 18 años, con declaración. | **Medio**, pendiente del dictamen. |
-| RD-11 | **Pérdida de sus datos** por el navegador o un error del servidor intermediario. | AM-07, AM-34 | Medio | Persistencia, instalación exigida en iPhone y Android, copia de seguridad. | **Bajo.** Es disponibilidad, no confidencialidad. |
+| RD-11 | **Pérdida de sus datos** por el navegador o un error del servidor intermediario. | AM-07, AM-34 | Medio | Persistencia e instalación exigida en iPhone y Android. Sin copia (D3b): ella vuelve a apuntar su última regla. | **Bajo.** Es disponibilidad, no confidencialidad. |
 | RD-12 | **Él pierde el acceso** por un error del servidor intermediario, o al cambiar de móvil (riesgo para él). | AM-07; D-10 | Bajo | Se acepta: ante la duda, se protegen los datos de ella. Con D-10, un móvil nuevo exige emparejar de nuevo. | **Bajo.** |
 | RD-13 | **Información insuficiente** para un consentimiento informado. | Pregunta 4 | Medio | Promesa con sus límites; vista previa; indicador permanente con la fecha hasta la que lo ve él. | **Bajo**, pendiente del formulario (JUA-28). |
 

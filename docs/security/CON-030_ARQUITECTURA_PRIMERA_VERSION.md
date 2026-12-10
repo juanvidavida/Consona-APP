@@ -19,7 +19,7 @@
 | Vigencia | Cada sobre lleva una fecha de vigencia firmada por ella: **30 días** desde su emisión. Cuenta la del último sobre que el servidor intermediario ha aceptado. Pasada esa fecha, la app de él deja de mostrar nada, aunque el servidor intermediario siga respondiendo (D-11, §6.2). La app de ella muestra hasta qué fecha lo ve él (§2.2). |
 | Servidor intermediario | Un único origen, una ruta `POST`, un buzón por pareja con **referencia fija** mientras dure el vínculo (D-13), el último sobre y un marcador de cierre. Sin cuentas, correos, cookies ni logs de contenido o IP. |
 | Integridad | Proteger las cuentas y las dependencias, publicar la huella de cada versión y vigilar desde fuera que lo servido coincide con lo publicado (§9). |
-| Desbloqueo | Passkey local con verificación de usuario antes de confirmar, cambiar el consentimiento, borrar o crear una copia, y para ver los datos de ella al volver a la app tras unos minutos sin usarla (§8). **Para dejar de compartir, a ella le basta con tener el móvil desbloqueado, sin passkey** (D-15). |
+| Desbloqueo | Passkey local con verificación de usuario antes de confirmar, cambiar el consentimiento o borrar, y para ver los datos de ella al volver a la app tras unos minutos sin usarla (§8). **Para dejar de compartir, a ella le basta con tener el móvil desbloqueado, sin passkey** (D-15). |
 
 ## 1. Punto de partida
 
@@ -62,7 +62,7 @@ flowchart LR
 | Interfaz | Muestra y recoge lo que cada persona decide. | Llamar a la red o guardar nada por su cuenta. |
 | Motor | Calcula fase, día, ventana, estimación y sugerencias, a partir de datos inyectados. | Leer el reloj, la red o el almacén directamente. |
 | Almacén local | Guarda los datos de cada dispositivo (§4) y los borra según CON-007. | Guardar en `localStorage`, cookies, Cache Storage ni en el Service Worker. |
-| Cripto y desbloqueo | Claves, sobres, compromiso del emparejamiento, passkey y copia de seguridad. | Sacar una clave privada del dispositivo. |
+| Cripto y desbloqueo | Claves, sobres, compromiso del emparejamiento y passkey. | Sacar una clave privada del dispositivo. |
 | Adaptador de coordinación | Única ruta de red hacia el servidor intermediario. Valida cada petición contra el esquema cerrado antes de enviarla. | Enviar alcance, fechas, fases, identidad o texto libre en claro. |
 | Servidor intermediario | Emparejar, guardar el último sobre, entregarlo y cerrar el vínculo. | Descifrar, registrar contenido o IP, enviar correos o notificaciones. |
 
@@ -167,7 +167,7 @@ Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de o
   * **Sin PRF:** una clave creada con `extractable: false` y guardada en la propia IndexedDB. Protege frente a copias del almacenamiento hechas fuera de la app, como algunas copias de seguridad del sistema o análisis forenses del disco. **No** protege frente a código del mismo origen, que puede usarla sin desbloqueo: el desbloqueo solo tapa la pantalla. «No extraíble» no significa hardware seguro.
   * **Qué no protege ninguno de los dos:** a quien tiene el móvil desbloqueado con la app abierta, a quien obliga a desbloquear y a un código malicioso que se ejecute mientras la app está desbloqueada. Hay que decirlo así, sin prometer más.
   * **Fuera del envoltorio PRF:** la referencia del buzón y la capacidad de cierre (§5.1), cifradas solo con la clave no extraíble. Así, ella puede dejar de compartir aunque pierda la passkey (D-15, §6.4). Con ellas no se pueden leer datos ni ampliar lo que se comparte.
-* **Persistencia:** pedir `navigator.storage.persist()`. Si el navegador lo deniega, puede borrar los datos por falta de espacio, y en iOS Safari los borra si la web no se usa en 7 días salvo que esté instalada en la pantalla de inicio. Por eso la copia de seguridad es importante (§7). **Decisión (D-03, ampliada el 03-12):** la app de ella exige estar instalada en la pantalla de inicio antes de compartir nada, **en iPhone, iPad y Android**; lo comprueba con el modo de visualización `standalone`. *(Hasta el 03-12, en Android solo se recomendaba. El banco de dispositivos mostró que Chrome no garantiza la persistencia sin instalar: la negó a una página en el navegador y la concedió a la app instalada. Sin ella, puede borrar los datos si falta espacio.)*
+* **Persistencia:** pedir `navigator.storage.persist()`. Si el navegador lo deniega, puede borrar los datos por falta de espacio, y en iOS Safari los borra si la web no se usa en 7 días salvo que esté instalada en la pantalla de inicio. Como no hay copia de seguridad (§7, D3b), perderlos obliga a volver a apuntar la última regla. **Decisión (D-03, ampliada el 03-12):** la app de ella exige estar instalada en la pantalla de inicio antes de compartir nada, **en iPhone, iPad y Android**; lo comprueba con el modo de visualización `standalone`. *(Hasta el 03-12, en Android solo se recomendaba. El banco de dispositivos mostró que Chrome no garantiza la persistencia sin instalar: la negó a una página en el navegador y la concedió a la app instalada. Sin ella, puede borrar los datos si falta espacio.)*
   * **Botón de instalación visible (decidido el 03-12):** las dos apps muestran un botón «Instalar» mientras no estén instaladas, sin obligar a buscar la opción en el menú del navegador. En Android, con Chrome, el botón abre el diálogo del navegador (evento `beforeinstallprompt`). En iPhone, Safari no deja instalar desde la página: el botón muestra los pasos (botón de compartir > «Añadir a pantalla de inicio»). En la app de ella, el botón y el nombre que se instala siguen V-09: no dicen «ciclo», «regla» ni «Consona».
 * **Borrado:** para borrar, se borran los registros y la clave de cifrado en reposo. Sin clave, cualquier resto ilegible no se puede descifrar. Inventario completo en §11.
 
@@ -177,7 +177,7 @@ Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de o
 
 **Inventario de claves (JUA-43, X-12; actualizado el 03-12).** Cada clave tiene un solo uso. Las que se derivan con HKDF llevan una etiqueta `info` propia (por ejemplo, `consona/v1/sobre`), para que una no sirva en lugar de otra.
 
-| Clave | Quién la tiene | Cuándo se crea | Para qué | ¿Va en la copia? | Cuándo se destruye |
+| Clave | Quién la tiene | Cuándo se crea | Para qué | ¿Sale del móvil? | Cuándo se destruye |
 |---|---|---|---|---|---|
 | Par de intercambio (X25519) | Cada móvil | Al emparejar, nuevo en cada intento | Derivar el secreto compartido. | No | Al terminar el emparejamiento. |
 | Secreto compartido | Los dos | Al emparejar, por X25519 y HKDF sobre el registro del emparejamiento (§5.2) | Derivar las cuatro claves siguientes. | No | En cuanto se derivan. Así no queda nada que reconstruya claves pasadas. |
@@ -189,11 +189,10 @@ Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de o
 | Par de escritura (Ed25519) | Ella (privada); el servidor intermediario (pública) | Al emparejar | `write_proof`: solo ella puede sustituir el sobre. Separado del de firma, para que el servidor intermediario nunca tenga una clave que valga para los sobres. | No | Al cerrar el vínculo. |
 | Par de cierre (Ed25519) | Cada móvil el suyo (privada); el servidor intermediario (las dos públicas) | Al emparejar | `close_proof`: cualquiera de los dos puede cerrar el vínculo. Fuera del envoltorio PRF (§4.2). | No | Cuando el servidor intermediario acepta el cierre (§6.4). |
 | Clave de los datos en reposo (AES-GCM) | Cada app | Al instalar | Cifrar el almacén local (§4.2). | No | Al borrar los datos de la app. |
-| Clave de la copia | Quien hace la copia | Derivada del código de recuperación (§7) | Cifrar la copia. | — | No se guarda: se deriva cada vez. |
 
 **Las claves X25519 no se guardan nunca (03-12-2026).** Solo existen en memoria mientras dura el emparejamiento; si la app se cierra a mitad, se empieza de nuevo. Además de ser lo que pide el inventario, es obligado: Safari (WebKit, en iOS 27.2.1 y en macOS) guarda las claves X25519 en IndexedDB sin dar error, pero al leerlas devuelve `null`. Las Ed25519, AES-GCM, HMAC y ECDSA sí se conservan ([banco de dispositivos](../../prototipo/banco-dispositivos/resultados/README.md)).
 
-**Ninguna clave del vínculo va en la copia de seguridad** (D-10). Por eso todas se crean como no extraíbles cuando Web Crypto lo permite, y desaparece la excepción de las claves extraíbles para la copia que antes tenía que revisar JUA-43. La cadena de claves de los sobres puede obligar a tener sus bytes en memoria un instante al derivar la siguiente: lo comprueba el prototipo.
+**Ninguna clave sale del móvil:** no hay copia de seguridad (D3b, 10-12), y antes tampoco llevaba ninguna del vínculo (D-10). Por eso todas se crean como no extraíbles cuando Web Crypto lo permite. La cadena de claves de los sobres puede obligar a tener sus bytes en memoria un instante al derivar la siguiente: lo comprueba el prototipo.
 
 **Algoritmos (D-02):** X25519 para el intercambio y Ed25519 para las firmas, de Web Crypto. Al abrirse, la app comprueba que el navegador los tiene. Si no, pide actualizar el móvil antes de emparejar y no ofrece otra vía: un solo código que mantener y probar.
 
@@ -296,10 +295,9 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 * **Primer contacto de él:** antes de ver el buzón por primera vez, un `not_available` no borra nada en la app de él: todavía no hay datos de ella que proteger.
 * **Estado neutro:** tras caducar la vigencia, la app de él sigue en neutro hasta que acepta un sobre nuevo.
 * **Respuestas del servidor intermediario:** todas miden 12 288 caracteres, con un sobre en base64url y relleno.
-* **Copia:** cabecera de 47 bytes («CONSONA-COPIA», versión, papel, sal de 16 bytes, iteraciones y nonce), autenticada como datos asociados; 256 KiB como máximo; solo se aceptan entre 100 000 y 10 millones de iteraciones, para que una copia manipulada no bloquee la app. El código de recuperación va en base32 de Crockford, 26 caracteres en grupos de 4, y admite las confusiones habituales (O por 0, I y L por 1). Se restaura solo en una app sin datos.
 * **Vínculo anterior:** la app de ella no guarda una lista de cierres pendientes: como mucho tiene el del vínculo actual (un vínculo a la vez, §5.2), y `emparejarDeNuevo()` cierra antes de abrir la sesión. La app de él sí guarda el cierre de su vínculo anterior en una lista y lo reintenta en cada apertura hasta que el servidor intermediario lo acepta.
 * **Sesión de visualización (D-C):** 5 minutos, provisional. La vista de los datos de ella se cierra sola y, para volver a verla, hay que desbloquear; al desbloquear se consulta el buzón.
-* **Passkey:** la piden confirmar el código, cambiar lo que se comparte, registrar o borrar una regla, crear una copia y, en la app de él, cerrar el vínculo y desbloquear la vista. Dejar de compartir no la pide (D-15).
+* **Passkey:** la piden confirmar el código, cambiar lo que se comparte, registrar o borrar una regla y, en la app de él, cerrar el vínculo y desbloquear la vista. Dejar de compartir no la pide (D-15).
 * **Concurrencia** ([revisión del código del 04-12](./CON-015_REVISION_CODIGO_2026-12-04.md)):
   * La app de ella lee y guarda el estado del emisor de sobres (número y clave) **dentro** del bloqueo entre pestañas. Si lo leyera antes, dos pestañas emitirían el mismo número con la misma clave (RC-01).
   * Si ella deja de compartir mientras se emite un sobre, ese sobre no sale.
@@ -366,27 +364,17 @@ Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; [EIP
 
 **Qué cuenta como actividad (10-12):** solo los envíos de ella, es decir, crear el buzón y cada sobre nuevo. Las lecturas de él no: si contaran, mientras él consultara, los datos cifrados de ella no se borrarían nunca, aunque ella hubiera dejado de usar la app.
 
-## 7. Copia de seguridad
+## 7. Sin copia de seguridad (D3b, decidido el 09-12)
 
-Sigue JUA-42 §8, con el cambio de D-10 (decidido el 01-12): **la copia restaura datos propios, nunca el vínculo.**
+**No hay copia de seguridad en ningún sitio:** ni en la app, ni en el servidor intermediario, ni en un archivo que la persona guarde. Si ella pierde el móvil, desinstala la app o pierde la passkey, empareja de nuevo desde el móvil nuevo (D-10) y vuelve a apuntar su última regla. Si él pierde el móvil, empareja de nuevo; no tiene nada que recuperar.
 
-| | Copia de ella | Copia de él |
-|---|---|---|
-| Contenido | Sus fechas, duraciones y papelera, y sus preferencias de la app (idioma, sugerencias aplazadas). | Solo sus ajustes de la app, cuando se definan. Si no hay ajustes que merezca guardar, la app de él no ofrece copia. |
-| No lleva | Consentimientos, claves del vínculo, referencia del buzón ni número de sobre. | Nada de ella ni del vínculo. |
-| Al recuperar | Recupera sus datos. **No comparte nada**: para volver a compartir, emparejamiento nuevo y consentimiento nuevo. | Recupera sus ajustes. Para volver a ver lo que ella comparte, emparejamiento nuevo, que ella confirma. |
+La app de ella lo dice al instalarla y en el «Más información» del indicador (texto pendiente de JUA-28 y de la persona experta de JUA-44):
+> ES: Consona no guarda copias de tus datos. Si pierdes el móvil, tendrás que volver a apuntar la fecha de tu última regla.
+> CA: Consona no guarda còpies de les teves dades. Si perds el mòbil, hauràs de tornar a apuntar la data de la teva última regla.
 
-**Por qué.** Recuperar el vínculo desde una copia abría tres fallos que la revisión externa mostró y que no tenían arreglo sencillo: una copia restaurada dos veces repetía el contador y los borrados de ella dejaban de llegar (X-02); una copia anterior a una retirada podía reactivar un permiso que ella ya había quitado (X-03); y el móvil anterior conservaba claves con las que leer los sobres nuevos si los conseguía por otra vía (X-06). Con un emparejamiento nuevo hay claves nuevas, el consentimiento se da otra vez y el móvil perdido no sirve para nada. **Desaparecen** la época del contador, el último contador en la copia de él (D-A), el registro de credenciales nuevas al recuperar y el aviso de cambio de móvil (D-08, V-07): ella ya se entera, porque tiene que confirmar el emparejamiento nuevo.
+**Por qué.** Para el piloto, lo que se pierde es poco y se vuelve a apuntar en un minuto: la fecha de la última regla, y con el tiempo las anteriores, mientras tanto con una estimación más prudente. A cambio, desaparecen una superficie de ataque y lo que habría que explicar al consentir: la copia de ella contenía todos sus datos, él podía conseguirla junto con el código (AM-31), un archivo manipulado tardaba en rechazarse, su cabecera en claro delataba qué era, y una copia guardada fuera de la app no se podía borrar a distancia (revisión del 08-12: MV-20, US-10 y partes de MV-08, MV-17 y US-05). La app exige estar instalada en la pantalla de inicio (D-03), lo que reduce el riesgo de que el navegador borre los datos.
 
-**Lo que cuesta.** Si alguien pierde el móvil, hay que volver a comparar el código de 6 cifras, en persona o por teléfono. Mientras tanto, la app de él deja de mostrar nada al llegar la vigencia del último sobre (§6.2), y el vínculo antiguo se borra por inactividad a los 90 días (§6.5) o lo cierra la app que lo conserve (§5.2).
-
-**Formato de la copia (X-20, especificado el 03-12):**
-
-* **El código de recuperación** lo genera la app al azar, con 128 bits de entropía en grupos legibles. Nunca lo elige la persona.
-* **Clave de la copia:** PBKDF2-HMAC-SHA-256 nativo de Web Crypto (D-02), con una sal aleatoria de 16 bytes y un número de iteraciones que se guarda en la cabecera (600 000, aprobado por producto el 03-12; el prototipo comprueba que no es demasiado lento en los móviles del piloto). Una función más lenta, como Argon2id, solo importa si el secreto es adivinable, como una contraseña elegida por la persona. Con un código aleatorio de 128 bits no lo es, así que no hace falta ninguna librería.
-* **Cifrado:** AES-256-GCM con nonce aleatorio de 96 bits. La cabecera (formato, versión, sal, iteraciones y nonce) va en claro como datos asociados: si alguien la cambia, la copia no se abre.
-* **Al restaurar,** la app comprueba la versión, la estructura y un tamaño máximo antes de usar nada, y solo restaura sobre una app sin datos. Una copia alterada, de otra versión o mal formada se rechaza sin cambiar nada.
-* **Límite:** una copia guardada fuera de la app no se puede borrar a distancia. Hay que decirlo al crearla.
+**Antes (hasta el 10-12):** la copia restauraba solo datos propios, nunca el vínculo (D-10, 01-12), con un código de recuperación aleatorio de 128 bits, PBKDF2 y AES-256-GCM con la cabecera autenticada. El código está en el historial del repositorio (`prototipo/protocolo/copia.js`).
 
 ## 8. Desbloqueo con passkey local
 
@@ -529,7 +517,7 @@ Para la duración, cada buzón guarda el día de su creación (§10.2), que se b
 | # | Decisión | Opciones | Recomendación |
 |---|---|---|---|
 | D-01 | ¿Una app o dos? | Una PWA con dos papeles. Dos apps (dos compilaciones) del mismo repositorio, con el mismo motor. | **Decidido (26-11): dos.** La de ella es mínima: menos código, menos superficie de ataque, una huella propia y un nombre e icono que no tienen por qué decir «Consona» (JUA-44). Puede ver lo que ve él con una simulación local (§2.1). |
-| D-02 | Primitivas criptográficas | Solo Web Crypto: X25519 y Ed25519 con versión mínima, P-256 para todos, o las dos. Web Crypto más una librería (libsodium). | **Decidido (26-11): X25519 y Ed25519 de Web Crypto, con versión mínima del navegador** (§5.1). Ya las tienen Chrome, Firefox (desde la 130) y Safari (Ed25519 desde la 17; X25519 desde principios de 2025). Sin librerías de terceros; PBKDF2 basta para la copia (§7). Lo confirma el prototipo. |
+| D-02 | Primitivas criptográficas | Solo Web Crypto: X25519 y Ed25519 con versión mínima, P-256 para todos, o las dos. Web Crypto más una librería (libsodium). | **Decidido (26-11): X25519 y Ed25519 de Web Crypto, con versión mínima del navegador** (§5.1). Ya las tienen Chrome, Firefox (desde la 130) y Safari (Ed25519 desde la 17; X25519 desde principios de 2025). Sin librerías de terceros. Lo confirma el prototipo. |
 | D-03 | Persistencia en iOS | Exigir instalarla. Recomendarla. Exigirla solo en iPhone. | **Decidido (26-11): se exige en iPhone y iPad y se recomienda en Android** (§4.2). **Ampliada el 03-12: se exige también en Android**, porque Chrome no garantiza la persistencia sin instalar (banco de dispositivos). Con botón de instalación visible. |
 | D-04 | Actualización de la PWA | `autoUpdate` (hoy). Aviso y actualización al aceptar. Aviso solo en la app de ella. | **Decidido (26-11): automática**, como hoy. En una PWA, la manual no protege frente a un código malicioso, porque es el código nuevo el que decide si espera (§9.2). La protección está en §9.3. |
 | D-05 | Proveedor del servidor intermediario | §10.3. | **Pendiente** del dictamen de JUA-22 y de las respuestas del proveedor (§10.3). |
@@ -537,7 +525,7 @@ Para la duración, cada buzón guarda el día de su creación (§10.2), que se b
 | D-07 | ¿Quién invita? | Él (es quien usa Consona primero). Ella. Cualquiera. | **Decidido (26-11): cualquiera de los dos.** El consentimiento y la confirmación del código siempre se hacen en la app de ella (§5.2). |
 | D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | ~~Decidido (26-11): sí, como hecho neutro.~~ **Sustituida el 01-12 por D-10:** un móvil nuevo exige emparejar de nuevo, y ella lo confirma. Ya no hay marca en el servidor intermediario. |
 | D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con un umbral mínimo de 10 buzones (EIPD). Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). **Ajustada el mismo día:** cierres y borrados por inactividad, solo como total del piloto (X-18). **Sustituida el 09-12 (D3a, aplicada el 10-12):** solo totales de todo el piloto, con la duración de los vínculos por tramos, nada sobre aperturas y sin umbral; lo sustituye el consentimiento del estudio. |
-| D-10 | ¿Se recupera el vínculo desde una copia? | Sí, con época en el contador. No: la copia restaura solo datos propios. | **Decidido (01-12): no** (§7). Móvil nuevo, emparejamiento nuevo, con el código y la confirmación de ella. Resuelve X-02, X-03, X-06 y X-16. Desaparecen la época, D-08 y casi toda la copia de él. |
+| D-10 | ¿Se recupera el vínculo desde una copia? | Sí, con época en el contador. No: la copia restaura solo datos propios. | **Decidido (01-12): no** (§7). Móvil nuevo, emparejamiento nuevo, con el código y la confirmación de ella. Resuelve X-02, X-03, X-06 y X-16. Desaparecen la época, D-08 y casi toda la copia de él. **Desde el 10-12 no hay copia (D3b, §7).** |
 | D-11 | ¿Cómo deja de valer un sobre si ella no envía otro? | Caducidad sin conexión en el móvil de él (D-D). Vigencia firmada en el sobre. | **Decidido (01-12): vigencia firmada de 30 días** (§5.3, §6.2). Él pasa al estado neutro sin explicación; ella ve hasta qué fecha lo ve él (§2.2). Resuelve X-05 y X-15. Sustituye a D-D. |
 | D-12 | ¿Qué datos llegan al móvil de él? | Fechas y duraciones de 6 ciclos, y él calcula. Solo el resultado de cada alcance. | **Decidido (01-12): solo el resultado** (§5.3). Fechas, solo con el calendario o el historial. Resuelve X-10. |
 | D-13 | ¿Rota la referencia del buzón? | Cada 30 días como máximo (H-01). Fija durante el vínculo. | **Decidido (01-12): fija** (§5.4). Secreto hacia delante con la clave encadenada en cada sobre. Resuelve X-07, X-17 y X-24. |
@@ -558,9 +546,9 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-04 | Código servido o dependencia modificados para sacar claves. | Cuentas protegidas, dependencias revisadas y vigilancia externa (§9.3). | Una dependencia comprometida que pase la revisión; una versión distinta servida solo a una persona. Igual con actualización manual o automática (§9.2). |
 | R-05 | Desbloqueo forzado o código del móvil conocido. | Ninguna técnica completa. | JUA-42 §5. |
 | R-06 | Passkey sincronizada en otro dispositivo. | §8. | Por evaluar. |
-| R-07 | Copia de él usada por otra persona. | La copia de él ya no lleva nada del vínculo (D-10). | Ninguno: con la copia no se puede leer el buzón. |
+| R-07 | Copia de él usada por otra persona. | Sin copia de seguridad (D3b, 10-12); antes ya no llevaba nada del vínculo (D-10). | Desaparece. |
 | R-08 | Aperturas de ella correlacionadas con la regla. | Sobre en cada apertura y tamaño fijo (JUA-42 §4.5). | Correlación débil; lo evalúa la EIPD. |
-| R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03); copia (§7). | Disponibilidad, no privacidad. |
+| R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03). Sin copia (D3b): vuelve a apuntar su última regla. | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del servidor intermediario borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
 | R-11 | Con pocas parejas, los totales señalan a una pareja concreta. | Solo totales de todo el piloto, sin referencias ni semanas, y nada sobre aperturas (§10.4, D3a). | Consentimiento del estudio, que lo dice (D3a; sustituye al umbral de 10 buzones). |
 | R-12 | El servidor intermediario ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10). | No se registra ninguna IP. | Lo puede ver quien observe el servidor intermediario en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |

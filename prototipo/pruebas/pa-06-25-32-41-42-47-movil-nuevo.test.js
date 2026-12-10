@@ -1,39 +1,31 @@
 /**
- * Copia de seguridad y móvil nuevo (D-10).
+ * Móvil nuevo (D-10). Sin copia de seguridad desde el 10-12 (D3b): PA-41 y PA-42,
+ * que probaban la copia, se retiran.
  *
- * PA-06 (AM-30): la copia de él no contiene nada de ella ni del vínculo; tras
- * restaurarla, la app no puede consultar ningún buzón.
+ * PA-06 (AM-30): una app de él nueva no tiene nada de ella ni del vínculo, y no
+ * puede consultar ningún buzón.
  * PA-25 (AM-46): él empareja de nuevo desde otro móvil; el vínculo antiguo
  * queda cerrado y el móvil antiguo lo borra todo al abrirse.
- * PA-32 (AM-44): ella pierde el móvil y restaura su copia en otro: no comparte
- * nada; tras emparejar de nuevo, sus borrados llegan a él.
- * PA-41 (AM-44): copia hecha compartiendo calendario e historial, que después
- * dejó de compartir: al restaurarla no hay ningún consentimiento activo.
- * PA-42 (AM-44): la misma copia, restaurada dos veces: ningún vínculo se
- * reutiliza; cada emparejamiento tiene claves y referencia propias.
+ * PA-32 (AM-44): ella pierde el móvil y empieza en otro, volviendo a apuntar su
+ * última regla: no comparte nada; tras emparejar de nuevo, sus borrados llegan a él.
  * PA-47 (AM-46): con las claves del vínculo antiguo no se descifran los sobres del nuevo.
  */
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { aHex, deBase64url } from '../protocolo/codificacion.js'
-import { abrirCopia, generarCodigo } from '../protocolo/copia.js'
+import { deBase64url } from '../protocolo/codificacion.js'
 import { descifrarSobre } from '../protocolo/sobre.js'
 import { AHORA, emparejarPorRele, mundoEmparejado, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
 
-test('PA-06: la copia de él solo lleva sus ajustes, y restaurarla no da acceso a nada', async () => {
+test('PA-06: una app de él nueva no tiene nada de ella ni del vínculo, ni puede consultar ningún buzón', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(AHORA)
   await m.el.abrir(AHORA)
-  const codigo = generarCodigo()
-  const copia = await m.el.crearCopia({ codigo, ahora: AHORA })
-  assert.deepEqual((await abrirCopia(copia, codigo)).datos, { ajustes: {} })
 
-  const restaurada = await nuevaAppEl(m.red)
-  await restaurada.restaurarCopia(copia, codigo)
-  assert.equal((await restaurada.abrir(AHORA)).vista, 'sin-vinculo')
-  assert.equal(restaurada.d.referencia, undefined)
+  const nueva = await nuevaAppEl(m.red)
+  assert.equal((await nueva.abrir(AHORA)).vista, 'sin-vinculo')
+  assert.equal(nueva.d.referencia, undefined)
 })
 
 test('PA-25: tras emparejar desde un móvil nuevo, el antiguo ve el cierre y lo borra todo', async () => {
@@ -50,14 +42,12 @@ test('PA-25: tras emparejar desde un móvil nuevo, el antiguo ve el cierre y lo 
   assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] })
 })
 
-test('PA-32: ella restaura su copia en otro móvil; no comparte nada; tras emparejar, sus borrados llegan', async () => {
+test('PA-32: ella empieza en otro móvil y vuelve a apuntar sus reglas; no comparte nada; tras emparejar, sus borrados llegan', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(AHORA)
-  const codigo = generarCodigo()
-  const copia = await m.ella.crearCopia({ codigo, ahora: AHORA })
 
-  const nueva = await nuevaAppElla(m.red) // el móvil perdido ya no está
-  await nueva.restaurarCopia(copia, codigo)
+  const nueva = await nuevaAppElla(m.red) // el móvil perdido ya no está, y no hay copia (D3b)
+  for (const regla of m.ella.datos.reglas) await nueva.registrarRegla(regla)
   assert.equal(nueva.d.estado, 'sin_vinculo')
   assert.deepEqual(nueva.datos.compartidos, {})
   assert.equal(await nueva.abrir(AHORA), null, 'no envía nada')
@@ -74,36 +64,6 @@ test('PA-32: ella restaura su copia en otro móvil; no comparte nada; tras empar
   await nueva.abrir(AHORA)
   await elNuevo.abrir(AHORA)
   assert.equal(JSON.stringify(elNuevo.d.lector.contenido.alcances).includes(borrada), false, 'el borrado llega')
-})
-
-test('PA-41: una copia hecha compartiendo calendario no reactiva ese permiso al restaurarla', async () => {
-  const m = await mundoEmparejado()
-  await m.ella.compartir({ compartidos: { fase: true, calendario: true } })
-  const codigo = generarCodigo()
-  const copia = await m.ella.crearCopia({ codigo, ahora: AHORA })
-  await m.ella.compartir({ compartidos: { fase: true } })
-
-  const restaurada = await nuevaAppElla(m.red)
-  await restaurada.restaurarCopia(copia, codigo)
-  assert.deepEqual(restaurada.datos.compartidos, {})
-  assert.equal(restaurada.indicador(), null, 'no comparte nada')
-})
-
-test('PA-42: la misma copia restaurada dos veces no reutiliza ningún vínculo', async () => {
-  const m = await mundoEmparejado()
-  const codigo = generarCodigo()
-  const copia = await m.ella.crearCopia({ codigo, ahora: AHORA })
-
-  const referencias = []
-  for (let i = 0; i < 2; i++) {
-    const ella = await nuevaAppElla(m.red)
-    await ella.restaurarCopia(copia, codigo)
-    await emparejarPorRele({ ella, el: await nuevaAppEl(m.red) })
-    assert.equal(ella.d.emisor.numero, 0, 'el número empieza de cero')
-    referencias.push(aHex(ella.d.referencia))
-  }
-  referencias.push(aHex(m.ella.d.referencia))
-  assert.equal(new Set(referencias).size, 3, 'tres vínculos, tres referencias')
 })
 
 test('PA-47: las claves del vínculo antiguo no descifran los sobres del nuevo', async () => {
