@@ -361,6 +361,8 @@ Sigue JUA-42 §4.3.1:
 
 Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; [EIPD](./CON-013_EIPD.md), 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
 
+**Qué cuenta como actividad (10-12):** solo los envíos de ella, es decir, crear el buzón y cada sobre nuevo. Las lecturas de él no: si contaran, mientras él consultara, los datos cifrados de ella no se borrarían nunca, aunque ella hubiera dejado de usar la app.
+
 ## 7. Copia de seguridad
 
 Sigue JUA-42 §8, con el cambio de D-10 (decidido el 01-12): **la copia restaura datos propios, nunca el vínculo.**

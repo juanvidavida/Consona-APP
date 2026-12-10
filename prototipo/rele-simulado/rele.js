@@ -8,7 +8,7 @@
  * - un buzón por pareja, con referencia fija (D-13), que guarda solo el último
  *   sobre, el número del último aceptado y los verificadores de las pruebas de
  *   posesión, fijados al crear el buzón (D-10);
- * - marcador de cierre durante 30 días; borrado tras 90 días sin actividad;
+ * - marcador de cierre durante 30 días; borrado tras 90 días sin envíos de ella;
  * - del uso, solo el día de la última actividad de cada buzón, sobrescrito (D-06),
  *   y totales sin referencias (§10.4): por semana, salvo cierres y borrados por
  *   inactividad, que solo se cuentan en total. No se consultan con menos de 10 buzones.
@@ -202,7 +202,8 @@ export class Rele {
     if (!b || !(await verificarLectura(b.hashLectura, lectura))) return NO_DISPONIBLE
     this.contar('sobresConsultados')
     if (b.cerradoMs !== null) return { estado: 'cerrado' }
-    b.diaActividad = dia(this.reloj())
+    // Leer no cuenta como actividad: solo los envíos de ella mantienen vivo el buzón (§6.5).
+    // Si no, mientras él consultara, sus datos cifrados no se borrarían nunca
     return b.sobre ? { estado: 'sobre', sobre: b.sobre } : { estado: 'vacio' }
   }
 

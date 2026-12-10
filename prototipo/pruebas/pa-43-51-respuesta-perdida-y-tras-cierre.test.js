@@ -85,3 +85,18 @@ test('PA-51 y §6.5: un buzón sin actividad en 90 días se borra y cuenta en el
   assert.equal(m.rele.buzones.size, 0)
   assert.equal(m.rele.totales.borradosInactividad, 1)
 })
+
+test('§6.5: solo cuentan como actividad los envíos de ella; las lecturas de él no mantienen vivo el buzón', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+
+  // Ella deja de usar la app sin cerrar el vínculo; él sigue consultando cada día
+  for (let d = 0; d < 90; d++) {
+    m.reloj.avanzar(1)
+    await m.el.abrir(m.reloj.ahora)
+  }
+  m.rele.mantenimiento()
+  assert.equal(m.rele.buzones.size, 0, 'a los 90 días sin envíos de ella, el buzón se borra')
+  assert.equal(m.rele.totales.borradosInactividad, 1)
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'sin-vinculo', 'y la app de él lo borra todo')
+})
