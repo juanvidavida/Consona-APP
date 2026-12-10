@@ -88,8 +88,13 @@ test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay by
   // Sin los días de actividad y de cierre, que son fechas y no datos de ella
   const buzones = [...m.rele.buzones.values()].map((b) => Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'diaActividad' && k !== 'diaCierre')))
   const volcado = JSON.stringify({ buzones, totales: m.rele.totales }, (_, v) => (v instanceof Uint8Array ? aBase64url(v) : v))
-  for (const texto of ['fase', 'cuentaAtras', 'calendario', 'menstruacion', 'lutea', ...reglasSinteticas().map((r) => r.inicio)]) {
-    assert.equal(volcado.includes(texto), false, `«${texto}» no aparece`)
+  // Las palabras se buscan en los bytes y en los campos de texto, no en el base64: en unos
+  // 33 000 caracteres de base64 aleatorio, «fase» aparece por azar unas 2 veces de cada 1 000
+  const bytes = buzones.flatMap((b) => Object.values(b).flatMap((v) => (v instanceof Uint8Array ? [v] : Array.isArray(v) ? v : [])))
+  const texto = JSON.stringify({ buzones, totales: m.rele.totales }, (_, v) => (v instanceof Uint8Array ? null : v))
+  for (const palabra of ['fase', 'cuentaAtras', 'calendario', 'menstruacion', 'lutea', ...reglasSinteticas().map((r) => r.inicio)]) {
+    assert.equal(texto.includes(palabra), false, `«${palabra}» no aparece en los campos`)
+    assert.equal(bytes.some((b) => contiene(b, palabra)), false, `«${palabra}» no aparece en los bytes`)
   }
   for (const p of parejas) {
     for (const secreto of [p.el.d.secretoLectura, p.el.d.lector.clave, p.ella.d.emisor.clave]) {
