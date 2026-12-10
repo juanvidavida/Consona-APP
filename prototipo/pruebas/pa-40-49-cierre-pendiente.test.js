@@ -13,7 +13,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { AHORA, emparejarPorRele, mundoEmparejado, nuevaAppEl, nuevaAppElla } from './ayudas-rele.js'
+import { AHORA, emparejarPorRele, mundo, mundoEmparejado, nuevaAppEl, nuevaAppElla } from './ayudas-rele.js'
 
 test('PA-40: cierre sin red; tras «reiniciar», solo referencia y clave de cierre; con red, se envía', async () => {
   const m = await mundoEmparejado()
@@ -187,4 +187,48 @@ test('Un vínculo nuevo empieza sin compartir nada: ella vuelve a elegir, con pa
   await m.ella.compartir({ compartidos: { fase: true } })
   await m.ella.abrir(m.reloj.ahora)
   assert.deepEqual(Object.keys((await movilNuevo.abrir(m.reloj.ahora)).alcances), ['fase'])
+})
+
+// --- Sin buzones huérfanos (revisión del 08-12) ---
+
+/** Lleva las dos apps hasta justo antes de completar el vínculo. */
+async function hastaVerificado(m) {
+  const sElla = m.ella.nuevaSesion()
+  const sEl = m.el.nuevaSesion()
+  await sEl.unirse(await sElla.invitar())
+  await sElla.avanzar()
+  await sEl.avanzar()
+  await sElla.avanzar()
+  await m.ella.confirmarCodigo()
+  await sEl.confirmar()
+  await sElla.verificarOtro()
+  await sEl.verificarOtro()
+}
+
+test('Sin buzón huérfano: si ella cancela mientras se crea el buzón, su app lo cierra y la de él lo borra todo', async () => {
+  const m = await mundo()
+  await hastaVerificado(m)
+  const red = m.ella.red
+  m.ella.red = async (op, campos) => {
+    const r = await red(op, campos)
+    if (op === 'crear_buzon') m.ella.cancelarEmparejamiento()
+    return r
+  }
+  await assert.rejects(m.ella.completarVinculo(), /se canceló/)
+  assert.equal(m.ella.d.estado, 'sin_vinculo')
+  const [buzon] = m.rele.buzones.values()
+  assert.notEqual(buzon.diaCierre, null, 'el buzón recién creado queda cerrado')
+
+  await m.el.completarVinculo()
+  await m.el.abrir(m.reloj.ahora)
+  assert.equal(m.el.d.estado, 'sin_vinculo', 'la app de él ve el cierre y lo borra todo')
+})
+
+test('Sin buzón huérfano: «dejar de compartir» durante un emparejamiento lo cancela, y no se crea ningún buzón', async () => {
+  const m = await mundo()
+  await hastaVerificado(m)
+  assert.deepEqual(await m.ella.dejarDeCompartir(), { cancelado: true })
+  assert.equal(m.ella.d.estado, 'sin_vinculo')
+  await assert.rejects(m.ella.completarVinculo(), /no está verificado/)
+  assert.equal(m.rele.buzones.size, 0)
 })

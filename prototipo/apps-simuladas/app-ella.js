@@ -151,23 +151,32 @@ export class AppElla {
     const s = this.sesion
     if (s?.paso !== 'verificado') throw new Error('El emparejamiento no está verificado')
     if (this.d.estado !== 'emparejando') throw new Error('Para emparejar de nuevo, primero hay que dejar de compartir')
+    // Todo lo de la sesión se lee antes de esperar a la red: cancelarla lo borra
     const { claves, otro } = s.resultado
+    const { publicas } = s.participante
+    const { firma, escritura, cierre } = s.participante.privadas
     const datosBuzon = {
       ranura: s.ranura,
       referencia: claves.referenciaBuzon,
       hashLectura: await hashLectura(claves.secretoLectura),
-      cierreElla: s.participante.publicas.cierre,
+      cierreElla: publicas.cierre,
       cierreEl: otro.cierre,
     }
     // Firmada con su clave de escritura (RC-07). Si la respuesta se pierde, repetir es seguro (RC-08)
     const r = await this.red('crear_buzon', {
       ...datosBuzon,
-      publicaEscritura: s.participante.publicas.escritura,
-      pruebaCreacion: await firmarCreacion(s.participante.privadas.escritura, datosBuzon),
+      publicaEscritura: publicas.escritura,
+      pruebaCreacion: await firmarCreacion(escritura, datosBuzon),
     })
     if (r.estado !== 'ok') throw new Error('El servidor intermediario no crea el buzón')
+    // Si ella canceló mientras se creaba el buzón, se cierra al momento: no queda un buzón
+    // huérfano, y la app de él, al ver el cierre, lo borra todo (MV-14). Sin conexión, el
+    // buzón, vacío, se borra a los 90 días sin envíos (§6.5)
+    if (this.sesion !== s || this.d.estado !== 'emparejando') {
+      await this.enviarCierre(claves.referenciaBuzon, cierre)
+      throw new Error('El emparejamiento se canceló')
+    }
 
-    const { firma, escritura, cierre } = s.participante.privadas
     // El secreto de lectura solo lo necesita él: aquí no se guarda
     this.cambiar({
       estado: 'compartiendo',
@@ -302,8 +311,15 @@ export class AppElla {
 
   // --- Salir ----------------------------------------------------------------
 
-  /** Dejar de compartir: sin passkey (D-15). Cierre pendiente hasta que el servidor intermediario lo acepte (X-01). */
+  /**
+   * Dejar de compartir: sin passkey (D-15). Cierre pendiente hasta que el servidor intermediario lo
+   * acepte (X-01). Durante un emparejamiento, lo cancela (MV-14, D5).
+   */
   async dejarDeCompartir() {
+    if (this.d.estado === 'emparejando') {
+      this.cancelarEmparejamiento()
+      return { cancelado: true }
+    }
     if (this.d.estado !== 'compartiendo') return null
     const { referencia, privadas, vigenciaHasta } = this.d
     this.cambiar({ estado: 'cierre_pendiente', referencia, privadaCierre: privadas.cierre, vigenciaHasta })
