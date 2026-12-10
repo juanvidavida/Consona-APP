@@ -241,6 +241,8 @@ sequenceDiagram
 
   Con una red lenta, la respuesta a un envío del vínculo anterior puede llegar cuando ya hay uno nuevo: la app la ignora, porque solo cuenta la respuesta del vínculo actual.
 
+  Durante un emparejamiento, «dejar de compartir» lo cancela. Si ella cancela mientras se crea el buzón, su app lo cierra en cuanto el servidor intermediario lo confirma, y la app de él, al ver el cierre, lo borra todo: no queda un buzón huérfano (10-12). Sin conexión, ese buzón, vacío, se borra a los 90 días sin envíos (§6.5).
+
   Mientras no pase la fecha de vigencia del último sobre del vínculo anterior, el indicador (§2.2) lo sigue diciendo, también durante y después del emparejamiento nuevo:
   > ES: Vínculo anterior: pudo verlo como máximo hasta el 28 de diciembre.
   > CA: Vincle anterior: ho va poder veure com a màxim fins al 28 de desembre.
