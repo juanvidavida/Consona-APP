@@ -69,9 +69,10 @@ export class Rele {
   /** La única entrada: texto JSON de la petición → texto JSON de tamaño fijo. */
   async atender(texto) {
     this.mantenimiento()
-    const p = validarPeticion(texto)
-    if (!p) return respuesta(ERROR)
+    // Todo dentro del try: pase lo que pase, la respuesta es el error de tamaño fijo
     try {
+      const p = validarPeticion(texto)
+      if (!p) return respuesta(ERROR)
       return respuesta(await this[`op_${p.op}`](p.campos))
     } catch {
       return respuesta(ERROR)

@@ -59,10 +59,12 @@ export function validarPeticion(texto) {
   const nombres = Object.keys(peticion).filter((k) => k !== 'op')
   if (nombres.length !== Object.keys(esquema).length) return null
 
-  const campos = {}
+  // Sin prototipo y con Object.hasOwn: un campo llamado `__proto__`, `constructor`
+  // o `toString` no encuentra una regla heredada ni toca el prototipo (MV-13)
+  const campos = Object.create(null)
   for (const nombre of nombres) {
+    if (!Object.hasOwn(esquema, nombre)) return null
     const regla = esquema[nombre]
-    if (!regla) return null
     const valor = peticion[nombre]
     if (regla.tipo === 'entero') {
       if (!Number.isSafeInteger(valor) || valor < 1) return null

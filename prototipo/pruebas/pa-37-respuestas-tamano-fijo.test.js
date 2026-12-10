@@ -7,8 +7,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { aleatorios } from '../protocolo/codificacion.js'
-import { peticion } from '../rele-simulado/esquema.js'
+import { aBase64url, aleatorios } from '../protocolo/codificacion.js'
+import { peticion, validarPeticion } from '../rele-simulado/esquema.js'
 import { TAMANO_RESPUESTA } from '../rele-simulado/esquema.js'
 import { AHORA, mundoEmparejado } from './ayudas-rele.js'
 
@@ -29,4 +29,24 @@ test('PA-37: sobre, vacío, cerrado, not_available, error y ok tienen el mismo t
   tamanos.ok = (await m.rele.atender(peticion('pair_open'))).length
 
   for (const [estado, tamano] of Object.entries(tamanos)) assert.equal(tamano, TAMANO_RESPUESTA, estado)
+})
+
+// --- Campos con nombre de propiedad heredada (revisión del 08-12) ---
+
+test('PA-37 y PA-50: un campo llamado __proto__, constructor o toString se rechaza con el error de tamaño fijo, sin excepción', async () => {
+  const m = await mundoEmparejado()
+  const referencia = m.ella.d.referencia
+  const antes = JSON.stringify(m.rele.volcar(), (_, v) => (v instanceof Uint8Array ? [...v] : v))
+  const error = await m.rele.atender('{"op":"no-existe"}')
+  for (const nombre of ['__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf']) {
+    // Mismo número de campos que get_envelope, con uno cambiado por el nombre heredado.
+    // El texto se escribe a mano: JSON.stringify no conserva una clave `__proto__`
+    const texto = `{"op":"get_envelope","referencia":"${aBase64url(referencia)}","${nombre}":"${aBase64url(aleatorios(32))}"}`
+    assert.equal(validarPeticion(texto), null, nombre)
+    const r = await m.rele.atender(texto)
+    assert.equal(r, error, `${nombre}: el mismo error de tamaño fijo`)
+    assert.equal(r.length, TAMANO_RESPUESTA)
+  }
+  assert.equal(JSON.stringify(m.rele.volcar(), (_, v) => (v instanceof Uint8Array ? [...v] : v)), antes, 'el estado no cambia')
+  assert.equal(Object.hasOwn(Object.prototype, 'referencia'), false, 'el prototipo de los objetos no se toca')
 })
