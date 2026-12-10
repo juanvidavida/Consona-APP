@@ -27,7 +27,7 @@
 | E-05 | **Presión para no retirar el consentimiento**, o **represalia** después. | Retirar es inmediato en su móvil y no pide passkey (D-15). La señal de cierre es igual venga de quien venga. | Si él no ha cerrado, sabe que ha sido ella. | AM-16, AM-51 |
 | E-06 | **Él actúa desde el móvil de ella:** empareja, confirma o amplía alcances. | Desbloqueo con passkey antes de cada acción sensible. | Si conoce su código de desbloqueo o la obliga a desbloquear, no hay protección técnica. Ella podría no darse cuenta de lo que se ha activado. | AM-02, AM-23 |
 | E-07 | **Retirada que no se cumple:** él deja su móvil sin conexión para conservar los datos, o el servidor intermediario oculta el cierre. | Vigencia de 30 días firmada por ella en cada sobre: pasada esa fecha, su app deja de mostrarlos aunque el servidor intermediario responda (D-11). Ella ve en su app hasta qué fecha (V-04). | Hasta esa fecha. Una app modificada. | AM-35, AM-45 |
-| E-08 | **Él consigue la copia de seguridad de ella** y su código. | Código aleatorio de 128 bits generado por la app. | En una relación de control puede encontrarlo apuntado u obligarla a dárselo. | AM-31 |
+| E-08 | ~~**Él consigue la copia de seguridad de ella** y su código.~~ | **Desaparece el 10-12 (D3b):** no hay copia de seguridad. | — | AM-31 |
 | E-09 | **Otra persona ve los datos** en un móvil desbloqueado o compartido. | Desbloqueo para ver tras unos minutos sin usar la app (D-C). | Mientras la app está abierta. | AM-21, AM-22 |
 | E-10 | **La franja de edad revela la etapa vital** por el contenido que se destaca. | Opcional; solo destaca contenido educativo. | Lo que el contenido deja entrever. | AM-19 |
 | E-11 | ~~**El aviso de cambio de móvil** genera desconfianza o se usa para presionar.~~ | **Desaparece (D-10):** ya no hay aviso. Un móvil nuevo exige emparejar de nuevo, y ella lo confirma. | — | AM-20 |
@@ -146,7 +146,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 | E-05 Represalia tras retirar | Él sabe que fue ella | Se mitiga (D-15: salir sin passkey) y se acepta; V-08 para la experta |
 | E-06 Acciones desde el móvil de ella | Con su código de desbloqueo | Se mitiga (passkey, V-04) y se acepta |
 | E-07 Retirada sin conexión | Hasta la vigencia, que ella ve | Se mitiga (D-11, V-04) |
-| E-08 Copia de ella | Si él obtiene el código | Se acepta, con información a ella |
+| E-08 Copia de ella | — | Desaparece (D3b, 10-12) |
 | E-09 Móvil compartido | Con la app abierta | Se mitiga (D-C) |
 | E-10 Franja de edad | Bajo | Se acepta (V-06) |
 | E-11 Aviso de cambio de móvil | — | Desaparece (D-10) |

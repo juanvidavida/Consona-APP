@@ -21,7 +21,7 @@ Unas 4 800 líneas de JavaScript sin dependencias: unas 2 400 de código y otras
 3. [`protocolo/claves.js`](./protocolo/claves.js) y [`protocolo/sobre.js`](./protocolo/sobre.js): derivación, cadena de claves, formato y firma del sobre.
 4. [`protocolo/lector.js`](./protocolo/lector.js) y [`protocolo/vigencia.js`](./protocolo/vigencia.js): qué acepta la app de él y cuándo deja de mostrar nada.
 5. [`rele-simulado/rele.js`](./rele-simulado/rele.js) y [`rele-simulado/esquema.js`](./rele-simulado/esquema.js): lo que el servidor intermediario guarda y comprueba, y nada más.
-6. [`apps-simuladas/`](./apps-simuladas/): las dos apps, con el cierre pendiente, la copia y la passkey.
+6. [`apps-simuladas/`](./apps-simuladas/): las dos apps, con el cierre pendiente y la passkey. Sin copia de seguridad desde el 10-12 (D3b).
 7. [`pruebas/generativas.test.js`](./pruebas/generativas.test.js): los invariantes que se comprueban con secuencias al azar.
 
 ## Verlo funcionar: el laboratorio
@@ -85,7 +85,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | §5.2 Emparejamiento a través del servidor intermediario | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
 | §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre, sesión de visualización (D-C, X-15) | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-30, PA-31, PA-44, PA-49 |
-| §7 Copia de seguridad: código de 128 bits, cabecera autenticada, solo datos propios (D-10, X-20) | [`protocolo/copia.js`](./protocolo/copia.js) | PA-06, PA-26, PA-32, PA-41, PA-42 |
+| §7 Sin copia de seguridad (D3b, 10-12): un móvil nuevo empareja de nuevo y ella vuelve a apuntar su última regla | — | PA-06, PA-32 |
 | §8 Passkey antes de cada acción sensible; dejar de compartir sin ella (D-15) | [`apps-simuladas/desbloqueo.js`](./apps-simuladas/desbloqueo.js) | PA-03, PA-20, PA-30 |
 | CON-007 §10.3 Máquina de estados del vínculo | [`protocolo/estados.js`](./protocolo/estados.js) | [`estados.test.js`](./pruebas/estados.test.js) y las generativas |
 | §5.2 Un vínculo a la vez: la app de ella cierra el actual antes de emparejar de nuevo (D-10) | `nuevaSesion` y `emparejarDeNuevo` en la app de ella; `completarVinculo` en la de él | PA-25, PA-47 y «Un vínculo a la vez» (`pa-40-49-cierre-pendiente.test.js`) |
@@ -120,7 +120,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-23 | Dispositivo | Banco, sección 6 | Hecho en Android y en Safari y Chrome del Mac |
 | PA-24 | Fuera del prototipo | Vigilancia externa del código servido | Pendiente de definir (CON-030 §9.3) |
 | PA-25 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
-| PA-26 | Automática | [`pa-26-copia.test.js`](./pruebas/pa-26-copia.test.js) | Pasa |
+| PA-26 | — | — | Retirada el 10-12 (D3b: sin copia de seguridad) |
 | PA-27 | Dispositivo | Banco, paso opcional del README | Sin hacer |
 | PA-28 | Dispositivo | Banco, sección 8 | Hecho: la passkey se sincroniza en Android (Google) e iPhone (iCloud, visible en el Mac) |
 | PA-29 | Automática | [`pa-29-31-44-vigencia-con-rele.test.js`](./pruebas/pa-29-31-44-vigencia-con-rele.test.js) y [`pa-33-reloj-atrasado.test.js`](./pruebas/pa-33-reloj-atrasado.test.js) | Pasa |
@@ -135,7 +135,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-38 | Automática | [`pa-38-limite-de-intentos.test.js`](./pruebas/pa-38-limite-de-intentos.test.js) | Pasa, con las dos apps y un servidor intermediario que corta. Hasta el 04-12 solo se probaba la función y las apps no aplicaban el límite (RC-02) |
 | PA-39 | Dispositivo | Banco, sección 5 | Hecho: PRF disponible y estable en Android e iPhone |
 | PA-40 | Automática | [`pa-40-49-cierre-pendiente.test.js`](./pruebas/pa-40-49-cierre-pendiente.test.js) | Pasa |
-| PA-41, PA-42 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
+| PA-41, PA-42 | — | — | Retiradas el 10-12 (D3b: sin copia de seguridad) |
 | PA-43 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
 | PA-44 | Automática | [`pa-29-31-44-vigencia-con-rele.test.js`](./pruebas/pa-29-31-44-vigencia-con-rele.test.js) | Pasa |
 | PA-45 | Automática | [`pa-45-retirada-parcial.test.js`](./pruebas/pa-45-retirada-parcial.test.js) | Pasa |

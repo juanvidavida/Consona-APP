@@ -12,10 +12,10 @@
  * - Sin red, sigue con lo último que tiene mientras esté vigente; al caducar, neutro.
  * - Sesión de visualización (D-C, X-15): `pantalla()` solo muestra los datos de
  *   ella unos minutos tras desbloquear; desbloquear consulta el buzón.
- * - Cerrar el vínculo y crear una copia piden passkey (§8).
+ * - Cerrar el vínculo pide passkey (§8).
  * - Un emparejamiento nuevo cierra el vínculo anterior (§5.2).
  * - Límite de intentos (§5.2, H-07), igual que en la app de ella.
- * - La copia solo lleva sus ajustes (D-10).
+ * - Sin copia de seguridad (D3b): un móvil nuevo empareja de nuevo.
  *
  * `this.d` es lo que la app guardaría de forma persistente.
  *
@@ -23,7 +23,6 @@
  */
 
 import { deBase64url } from '../protocolo/codificacion.js'
-import { abrirCopia, crearCopia } from '../protocolo/copia.js'
 import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo, registrarInicio } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { aceptarSobre, estadoLectorInicial, vistaActual } from '../protocolo/lector.js'
@@ -41,7 +40,6 @@ export class AppEl {
     this.reloj = reloj
     this.d = { estado: 'sin_vinculo', cierresPendientes: [] }
     this.intentos = intentosIniciales() // persistente, fuera del vínculo (H-07)
-    this.ajustes = {}
     this.sesion = null
     this.vistaHastaMs = null // solo en memoria: al cerrar la app, hay que desbloquear otra vez
   }
@@ -216,18 +214,4 @@ export class AppEl {
     this.d.cierresPendientes = quedan
   }
 
-  // --- Copia de seguridad (§7, D-10) ----------------------------------------
-
-  /** Copia de sus ajustes. Con passkey. Nunca lleva nada de ella ni del vínculo. */
-  async crearCopia({ codigo, ahora }) {
-    await this.desbloqueo.exigir()
-    return crearCopia({ papel: 'el', datos: { ajustes: this.ajustes }, codigo, ahora })
-  }
-
-  async restaurarCopia(copia, codigo) {
-    if (this.d.estado !== 'sin_vinculo') throw new Error('Solo se restaura en una app vacía')
-    const { papel, datos } = await abrirCopia(copia, codigo)
-    if (papel !== 'el') throw new Error('Esta copia no es de la app de él')
-    this.ajustes = datos.ajustes ?? {}
-  }
 }

@@ -10,7 +10,7 @@
  * - Si el servidor intermediario responde que el buzón está cerrado o ya no existe, pierde las
  *   claves del vínculo y conserva sus datos (§6.4).
  * - Acciones sensibles, con passkey (§8): confirmar el código, cambiar lo que
- *   comparte, registrar o borrar una regla y crear una copia.
+ *   comparte y registrar o borrar una regla.
  * - Dejar de compartir no pide passkey (D-15). Pasa a cierre pendiente: borra al
  *   momento lo que sirve para leer o escribir y reintenta el cierre (X-01).
  * - Un vínculo a la vez (§5.2): solo se empareja sin vínculo ni cierre pendiente.
@@ -19,7 +19,7 @@
  * - Límite de intentos (§5.2, H-07): un emparejamiento cancelado, fallido o
  *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
  *   abrir otra sesión durante una hora.
- * - La copia solo lleva sus datos; restaurarla no comparte nada (D-10).
+ * - Sin copia de seguridad (D3b): si pierde el móvil, vuelve a apuntar su última regla.
  *
  * `this.d` es lo que la app guardaría de forma persistente; las pruebas lo
  * inspeccionan para comprobar qué queda en cada estado.
@@ -28,7 +28,6 @@
  */
 
 import { crearColaLocal } from '../protocolo/bloqueo.js'
-import { abrirCopia, crearCopia } from '../protocolo/copia.js'
 import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo, registrarInicio } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { firmarCierre, firmarCreacion, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
@@ -353,21 +352,4 @@ export class AppElla {
     return { enviado: false, hasta: this.d.vigenciaHasta }
   }
 
-  // --- Copia de seguridad (§7, D-10) ----------------------------------------
-
-  /** Crea una copia de sus datos. Con passkey. No lleva consentimientos ni nada del vínculo. */
-  async crearCopia({ codigo, ahora }) {
-    await this.desbloqueo.exigir()
-    const datos = { reglas: this.datos.reglas, preferencias: {} }
-    if (this.datos.franjaEdad !== undefined) datos.franjaEdad = this.datos.franjaEdad
-    return crearCopia({ papel: 'ella', datos, codigo, ahora })
-  }
-
-  /** Restaura sus datos en una app vacía. No comparte nada: para compartir, emparejamiento y consentimiento nuevos. */
-  async restaurarCopia(copia, codigo) {
-    if (this.d.estado !== 'sin_vinculo' || this.datos.reglas.length > 0) throw new Error('Solo se restaura en una app vacía')
-    const { papel, datos } = await abrirCopia(copia, codigo)
-    if (papel !== 'ella') throw new Error('Esta copia no es de la app de ella')
-    this.datos = { reglas: datos.reglas ?? [], compartidos: {}, franjaEdad: datos.franjaEdad }
-  }
 }

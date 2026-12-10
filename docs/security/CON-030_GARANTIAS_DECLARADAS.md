@@ -72,12 +72,14 @@
 | G-23 | Con PRF, los datos guardados en el móvil solo se pueden leer después de desbloquear. | AC-2, AC-7 | AM-33 (H-04) | La clave de los datos se deriva de la salida PRF de la passkey (D-14, §4.2). | `protocolo/webauthn.js`: `derivarClaveReposo` | PA-39; banco, sección 5 | Dispositivo | Solo probado en el banco: las apps simuladas no guardan nada. No protege mientras la app está desbloqueada. |
 | G-24 | Las dos apps, en orígenes distintos, no comparten almacenamiento, Service Worker ni passkeys. | AC-1, AC-2 | AM-42 (H-06) | Un origen por app (§0). | Banco de dispositivos | PA-35 | Dispositivo | Hecho en Android; en iPhone, pendiente. |
 
-## 6. Copia de seguridad
+## 6. Copia de seguridad (retiradas el 10-12)
+
+Desde el 10-12 no hay copia de seguridad (D3b, CON-030 §7): G-25 y G-26 se retiran.
 
 | # | Garantía | Frente a | Amenazas | Mecanismo | Código | Pruebas | Base | Supuestos y límites |
 |---|---|---|---|---|---|---|---|---|
-| G-25 | La copia no lleva el vínculo ni los consentimientos. Restaurarla no comparte nada ni reactiva un vínculo cerrado. | AC-1, AC-2 | AM-44 (X-02, X-03) | D-10; lista cerrada de campos por papel (§7). | `protocolo/copia.js`: `validarDatos`; `app-ella.js` y `app-el.js`: `restaurarCopia` | PA-26, PA-32, PA-41, PA-42, M-06 | Prueba | — |
-| G-26 | La copia solo se abre con el código de 128 bits que genera la app. Una copia alterada, de otra versión o con parámetros fuera de rango se rechaza. | AC-1, AC-2 | AM-31, AM-54 | AES-256-GCM con la cabecera como datos asociados; PBKDF2 con 600 000 iteraciones (§7). | `protocolo/copia.js` | PA-26 | Prueba | Si él encuentra la copia y el código, tiene todos los datos de ella (residual de AM-31). |
+| G-25 | ~~La copia no lleva el vínculo ni los consentimientos.~~ | — | AM-44 | **Retirada el 10-12 (D3b):** no hay copia. | — | — | — | — |
+| G-26 | ~~La copia solo se abre con el código de 128 bits que genera la app.~~ | — | AM-31, AM-54 | **Retirada el 10-12 (D3b):** no hay copia. | — | — | — | — |
 
 ## 7. Lo que el diseño no garantiza
 

@@ -60,7 +60,7 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 | Día del último uso del buzón | — | Sí, solo el día | — | Se sobrescribe |
 | Día de creación del buzón | — | Sí, solo el día, para la duración agrupada | — | Hasta el cierre o la inactividad |
 | Totales de uso de todo el piloto: parejas emparejadas y activas, vínculos cerrados, buzones borrados por inactividad y duración de los vínculos por tramos. Nada sobre aperturas | — | Sí, sin relación con ninguna pareja | — | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD) |
-| Copia de seguridad | La crea ella y la guarda donde quiere; solo sus datos | Nunca | La de él, solo sus ajustes. Ninguna lleva el vínculo ni el consentimiento | Fuera del alcance de Consona |
+| Copia de seguridad | **No hay (10-12).** Si pierde el móvil, vuelve a apuntar su última regla | Nunca | Tampoco | — |
 
 **Nota sobre las variables.** El diseño las incluye, pero la [taxonomía que las define](../taxonomy/consona-local-taxonomy-v1.0.0.md) es un candidato sin aprobar. Dependen del consentimiento por categoría (JUA-6) y del borrado verificable (JUA-18). La pregunta 18, sobre minimización, enumera lo que ve él y no las menciona: se pide que la respuesta las incluya.
 

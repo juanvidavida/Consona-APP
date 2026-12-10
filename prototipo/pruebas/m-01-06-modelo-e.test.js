@@ -7,7 +7,6 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { ErrorDesbloqueo } from '../apps-simuladas/desbloqueo.js'
-import { generarCodigo } from '../protocolo/copia.js'
 import { AHORA, HOY, MS_DIA, emparejarPorRele, mundoEmparejado, nuevaAppEl, nuevaAppElla } from './ayudas-rele.js'
 import { diasEntre } from '../../src/motor/fechas.js'
 
@@ -69,15 +68,14 @@ test('M-05: salir sin barreras; dejar de compartir sin passkey, el resto con pas
   assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
 })
 
-test('M-06: nuevo consentimiento, nuevo vínculo; la copia no reactiva nada y el vínculo cerrado no vuelve', async () => {
+test('M-06: nuevo consentimiento, nuevo vínculo; en un móvil nuevo no hay nada que reactivar y el vínculo cerrado no vuelve', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(AHORA)
-  const codigo = generarCodigo()
-  const copia = await m.ella.crearCopia({ codigo, ahora: AHORA })
   await m.ella.dejarDeCompartir()
 
+  // Sin copia de seguridad (D3b): en el móvil nuevo vuelve a apuntar su última regla
   const restaurada = await nuevaAppElla(m.red)
-  await restaurada.restaurarCopia(copia, codigo)
+  await restaurada.registrarRegla(m.ella.datos.reglas.at(-1))
   assert.equal(restaurada.d.estado, 'sin_vinculo')
   assert.deepEqual(restaurada.datos.compartidos, {})
   assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo', 'el vínculo cerrado no vuelve')

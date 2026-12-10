@@ -5,7 +5,7 @@
  * PA-20 (AM-23, AM-51): con aserciones inválidas (ninguna, otro desafío, otro
  * origen, otro identificador de sitio, otra credencial, sin verificación del
  * usuario, firma alterada), se rechazan confirmar una regla, cambiar lo que
- * comparte, borrar y crear una copia. Dejar de compartir funciona sin aserción (D-15).
+ * comparte y borrar. Dejar de compartir funciona sin aserción (D-15).
  */
 
 import { test } from 'node:test'
@@ -13,7 +13,6 @@ import assert from 'node:assert/strict'
 
 import { AppEl } from '../apps-simuladas/app-el.js'
 import { ErrorDesbloqueo } from '../apps-simuladas/desbloqueo.js'
-import { generarCodigo } from '../protocolo/copia.js'
 import { AHORA, mundo, mundoEmparejado } from './ayudas-rele.js'
 
 const ALTERACIONES = ['cancelar', 'desafio', 'origen', 'rp', 'credencial', 'sin-uv', 'firma']
@@ -47,7 +46,6 @@ for (const alteracion of ALTERACIONES) {
     await assert.rejects(m.ella.registrarRegla({ inicio: '2001-03-01' }), ErrorDesbloqueo)
     await assert.rejects(m.ella.compartir({ compartidos: { fase: true, calendario: true } }), ErrorDesbloqueo)
     await assert.rejects(m.ella.borrarRegla(antes.reglas[0].inicio), ErrorDesbloqueo)
-    await assert.rejects(m.ella.crearCopia({ codigo: generarCodigo(), ahora: AHORA }), ErrorDesbloqueo)
     assert.deepEqual(m.ella.datos, antes, 'nada ha cambiado')
   })
 }
