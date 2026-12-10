@@ -171,6 +171,11 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **Relojes desfasados:** la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo.
 * **Fuera del prototipo:** PA-14 y PA-16, que son revisiones, y PA-22 y PA-24, que dependen de las apps publicadas.
 
+## Lo que debe respetar la interfaz real
+
+* **La app de él muestra los datos de ella solo desde `pantalla()`**, que aplica la sesión de visualización de 5 minutos (CON-030 §6.2, punto 7). `abrir()` también devuelve los alcances, para las pruebas, pero la interfaz no debe pintarlos desde ahí: se saltaría la sesión (revisión del 08-12).
+* **Una respuesta que no se puede leer cuenta como fallo de red**, como en `rele-simulado/red.js`: un portal cautivo o un proxy no debe interrumpir la apertura ni un cierre pendiente.
+
 ## Reglas del código
 
 * Solo Web Crypto nativa, sin dependencias de ejecución. El mismo código funciona en el navegador y en Node.

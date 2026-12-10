@@ -7,6 +7,8 @@
  * - `inaccesible`: no responde a nada (sin conexión).
  * - `perderRespuestas`: un conjunto de operaciones que el servidor intermediario aplica, pero cuya
  *   respuesta se pierde por el camino.
+ * - `ilegibles`: un conjunto de operaciones a las que responde con algo que no es JSON
+ *   (como la página de un portal cautivo).
  * - `noDisponible`: responde `not_available` a toda lectura.
  * - `repetirSobre`: entrega siempre el primer sobre que vio, aunque haya otros.
  * - `ocultarCierre`: tras un cierre, sigue entregando el último sobre que vio.
@@ -28,6 +30,7 @@ export class ReleMalicioso {
     this.modos = {
       inaccesible: false,
       perderRespuestas: new Set(),
+      ilegibles: new Set(),
       noDisponible: false,
       repetirSobre: false,
       ocultarCierre: false,
@@ -43,6 +46,7 @@ export class ReleMalicioso {
     const op = JSON.parse(texto).op
     const real = await this.rele.atender(texto)
     if (this.modos.perderRespuestas.has(op)) throw new ErrorDeRed('Respuesta perdida')
+    if (this.modos.ilegibles.has(op)) return '<html>Inicia sesión en la red wifi</html>'
     if (this.modos.alterarEmparejamiento && typeof op === 'string' && op.startsWith('pair_')) {
       const alterada = this.modos.alterarEmparejamiento(op, JSON.parse(texto), leerRespuesta(real))
       return alterada === undefined ? real : respuesta(alterada)
