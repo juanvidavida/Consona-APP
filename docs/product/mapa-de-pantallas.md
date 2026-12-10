@@ -18,7 +18,7 @@
 | ID | Capa | Pantalla | Origen | Estado | Nota |
 |---|---|---|---|---|---|
 | E | Entrada | Landing provisional | JUA-24 | CONSTRUIDA (provisional) | `landing/index.html` no está en `main` a 20 oct. |
-| 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | ESPECIFICADA | Incluye selector ES/CA/EN. |
+| 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | ESPECIFICADA | Incluye selector ES/CA (sin inglés en el piloto; hipótesis JUA-67). |
 | 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). |
 | A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). |
 | A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. |
@@ -60,7 +60,7 @@ Cubre D-11 a D-16. Afecta a 1.1 (rueda y pregunta de ejemplo), X.1 (duraciones) 
 Representación visual en [`mapa-de-pantallas.html`](./mapa-de-pantallas.html). Tipografía de la app: sistema (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto…`) para interfaz y datos; serif (`"New York", "Noto Serif", Georgia`) para títulos.
 
 ### E · Landing provisional — CONSTRUIDA
-Logo + selector ES/CA/EN · imagen · titular · párrafo · bloque «no es anticonceptivo / no lee cómo se siente nadie / datos solo en tu dispositivo» · botón «Empezar». Sin formularios, cookies ni recursos de terceros.
+Logo + selector ES/CA · imagen · titular · párrafo · bloque «no es anticonceptivo / no lee cómo se siente nadie / datos solo en tu dispositivo» · botón «Empezar». Sin formularios, cookies ni recursos de terceros.
 
 ### 0.1a · Qué es y qué no es — ESPECIFICADA
 Progreso 1/3 · titular · bloque «Hace» · bloque «No hace» (diagnóstico, anticoncepción, leer el estado de la pareja) · selector de idioma · «Siguiente».
@@ -164,7 +164,7 @@ Todas las pantallas cumplen: sin nombres · sin historial (salvo el calendario 1
 | D-07 | 1.1 | Panel §3 | «Margen 10 días» no especificado; fecha dinámica vs. ventana fija | Decidir en JUA-25 | JUA-30 |
 | D-08 | C.1 | CON-007 §2.1, §6 | Sin alcances ni estados de retirada | Lista por alcance y mensajes C.2 (deshabilitados) | JUA-30 |
 | D-09 | 2.3 | Definición §5 | Contenido educativo sin issue | Crear issue con temas y estructura | JUA-31 |
-| D-10 | Global | Definición §8 | Sin selector ES/CA/EN | Selector en landing y onboarding | JUA-8 |
+| D-10 | Global | Definición §8 | Sin selector ES/CA | Selector en landing y onboarding | JUA-8 |
 | D-11 | 1.1 | JUA-25 | Rueda sin segmentos proporcionales, ventana como arco ni descripción accesible | P-2 validada; implementar | JUA-30 |
 | D-12 | 1.1 | JUA-25 | Menstruación sin duración declarada | Duración declarada o días 1–5 (antes 1–3; cambio de JUA-27, 28-10-2026); P-2 validada | JUA-30 |
 | D-13 | 1.1 | JUA-25 | Falta «Días previos a la menstruación · estimación» | P-2 validada; implementar | JUA-30 |
