@@ -232,3 +232,42 @@ test('Sin buzón huérfano: «dejar de compartir» durante un emparejamiento lo 
   await assert.rejects(m.ella.completarVinculo(), /no está verificado/)
   assert.equal(m.rele.buzones.size, 0)
 })
+
+// --- Respuestas ilegibles (revisión del 08-12) ---
+
+test('Una respuesta ilegible al cierre cuenta como fallo de red: no interrumpe la apertura y el cierre se reintenta, en las dos apps', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+  m.malicioso.modos.ilegibles.add('close')
+
+  // Ella: deja de compartir, el servidor intermediario responde algo ilegible
+  const hasta = m.ella.indicador().hasta
+  assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: false, hasta })
+  assert.deepEqual(await m.ella.abrir(m.reloj.ahora), { enviado: false, hasta }, 'abrir no lanza: sigue pendiente')
+  assert.equal(m.ella.d.estado, 'cierre_pendiente')
+
+  // Él, con su propio cierre pendiente
+  const m2 = await mundoEmparejado()
+  await m2.ella.abrir(m2.reloj.ahora)
+  await m2.el.abrir(m2.reloj.ahora)
+  m2.malicioso.modos.ilegibles.add('close')
+  await m2.el.cerrar()
+  await m2.el.abrir(m2.reloj.ahora)
+  assert.equal(m2.el.d.estado, 'cierre_pendiente', 'abrir no lanza: sigue pendiente')
+
+  // Cuando el servidor intermediario responde bien, los dos cierres llegan
+  m.malicioso.modos.ilegibles.clear()
+  m2.malicioso.modos.ilegibles.clear()
+  assert.deepEqual(await m.ella.abrir(m.reloj.ahora), { enviado: true })
+  assert.equal(m.ella.d.estado, 'sin_vinculo')
+  await m2.el.abrir(m2.reloj.ahora)
+  assert.equal(m2.el.d.estado, 'sin_vinculo')
+})
+
+test('Una respuesta ilegible a la consulta de él no interrumpe su apertura: sigue viendo el último sobre vigente', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
+  m.malicioso.modos.ilegibles.add('get_envelope')
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
+})

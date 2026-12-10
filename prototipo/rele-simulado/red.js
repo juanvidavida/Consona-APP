@@ -8,7 +8,11 @@
 
 import { leerRespuesta, peticion } from './esquema.js'
 
-/** Un fallo de red: sin conexión, o la respuesta se perdió por el camino. */
+/**
+ * Un fallo de red: sin conexión, la respuesta se perdió por el camino o no se puede leer
+ * (por ejemplo, la página de un portal cautivo). Una respuesta ilegible no da a nadie más
+ * poder que cortar la conexión, que ya lo tiene quien está en medio.
+ */
 export class ErrorDeRed extends Error {
   constructor(mensaje = 'Sin conexión') {
     super(mensaje)
@@ -22,5 +26,16 @@ export class ErrorDeRed extends Error {
  * @returns {(op: string, campos?: object) => Promise<object>}
  */
 export function crearRed(servidor) {
-  return async (op, campos = {}) => leerRespuesta(await servidor.atender(peticion(op, campos)))
+  return async (op, campos = {}) => {
+    const texto = await servidor.atender(peticion(op, campos))
+    // Ilegible: se trata como un fallo de red, para que no interrumpa una apertura entera
+    // ni deje un cierre pendiente sin reintentar (revisión del 08-12)
+    try {
+      const datos = leerRespuesta(texto)
+      if (typeof datos?.estado !== 'string') throw new TypeError('Sin estado')
+      return datos
+    } catch {
+      throw new ErrorDeRed('Respuesta ilegible')
+    }
+  }
 }
