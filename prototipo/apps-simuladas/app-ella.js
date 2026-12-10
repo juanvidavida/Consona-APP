@@ -60,6 +60,15 @@ export class AppElla {
     this.d = { ...nuevo }
   }
 
+  /**
+   * Su elección de qué compartir es de cada vínculo: al cerrarlo se borra, y un vínculo
+   * nuevo empieza sin compartir nada hasta que ella vuelve a elegir, con passkey
+   * (CON-030 §5.2, CON-007 M-06). Sus datos propios no se tocan.
+   */
+  olvidarLoCompartido() {
+    this.datos = { ...this.datos, compartidos: {} }
+  }
+
   /** Vuelve a sin_vinculo desde un emparejamiento sin terminar, sin perder la fecha del vínculo anterior. */
   volverASinVinculo() {
     if (this.d.estado !== 'emparejando') return
@@ -169,6 +178,7 @@ export class AppElla {
       relojDudoso: false,
       ...(this.d.vigenciaAnteriorHasta ? { vigenciaAnteriorHasta: this.d.vigenciaAnteriorHasta } : {}),
     })
+    this.olvidarLoCompartido()
     this.sesion = null
     this.intentos = registrarExito()
   }
@@ -252,6 +262,7 @@ export class AppElla {
         // Si el servidor intermediario mintiera, él podría seguir viendo el último sobre hasta su vigencia:
         // ella conserva esa fecha para que el indicador lo diga (RC-10)
         this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
+        this.olvidarLoCompartido()
         return { enviado: false, cerrado: true }
       }
     } catch (error) {
@@ -294,6 +305,7 @@ export class AppElla {
     if (this.d.estado !== 'compartiendo') return null
     const { referencia, privadas, vigenciaHasta } = this.d
     this.cambiar({ estado: 'cierre_pendiente', referencia, privadaCierre: privadas.cierre, vigenciaHasta })
+    this.olvidarLoCompartido()
     return this.reintentarCierre()
   }
 

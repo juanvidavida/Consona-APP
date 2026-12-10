@@ -166,3 +166,23 @@ test('Un vínculo a la vez: una respuesta tardía del vínculo anterior no afect
   assert.deepEqual(m.ella.d.referencia, referenciaNueva)
   assert.equal(m.ella.d.ultimoEnvioFallido, false)
 })
+
+test('Un vínculo nuevo empieza sin compartir nada: ella vuelve a elegir, con passkey (CON-030 §5.2)', async () => {
+  const m = await mundoEmparejado() // comparte fase y cuenta atrás
+  await m.ella.abrir(m.reloj.ahora)
+  assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
+  assert.deepEqual(m.ella.datos.compartidos, {}, 'al cerrar, su elección se borra')
+  assert.ok(m.ella.datos.reglas.length > 0, 'sus datos siguen en su móvil')
+
+  const movilNuevo = await nuevaAppEl(m.red, () => m.reloj.ahora)
+  await emparejarPorRele({ ella: m.ella, el: movilNuevo })
+  await m.ella.abrir(m.reloj.ahora)
+  assert.deepEqual(m.ella.indicador().compartes, [])
+  const vista = await movilNuevo.abrir(m.reloj.ahora)
+  assert.deepEqual(Object.keys(vista.alcances ?? {}), [], 'la pareja nueva no recibe lo que se compartía con la anterior')
+
+  // Solo cuando ella lo elige de nuevo, con passkey, empieza a compartir
+  await m.ella.compartir({ compartidos: { fase: true } })
+  await m.ella.abrir(m.reloj.ahora)
+  assert.deepEqual(Object.keys((await movilNuevo.abrir(m.reloj.ahora)).alcances), ['fase'])
+})

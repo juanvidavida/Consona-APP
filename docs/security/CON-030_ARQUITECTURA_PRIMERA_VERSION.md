@@ -234,7 +234,7 @@ sequenceDiagram
 * La ranura de emparejamiento caduca a los 10 minutos y se borra al terminar (JUA-43, decidido el 01-12).
 * El código de invitación solo localiza la ranura; no es secreto de seguridad. Lo que protege es la comparación del código de 6 cifras.
 * **Puede invitar cualquiera de los dos** (D-07, decidido el 26-11). Invite quien invite, la confirmación del código y el consentimiento se hacen siempre en la app de ella.
-* **Móvil nuevo, emparejamiento nuevo (D-10).** Es la única forma de compartir desde otro móvil, de ella o de él. No se hereda nada: ni claves, ni consentimiento, ni datos de ella en el móvil de él.
+* **Móvil nuevo, emparejamiento nuevo (D-10).** Es la única forma de compartir desde otro móvil, de ella o de él. No se hereda nada: ni claves, ni consentimiento (al cerrar un vínculo se borra su elección de qué compartir, y en el nuevo vuelve a elegir, con passkey), ni datos de ella en el móvil de él.
 * **Un vínculo a la vez (decidido el 09-12).** La app de ella solo empareja si no tiene un vínculo activo ni un cierre pendiente. «Emparejar de nuevo» cierra antes el vínculo actual (§6.4) y, si el cierre no llega al servidor intermediario, no abre el emparejamiento:
   > ES: Estamos terminando de cerrar el vínculo anterior. Vuelve a intentarlo cuando tengas conexión.
   > CA: Estem acabant de tancar el vincle anterior. Torna-ho a provar quan tinguis connexió.
