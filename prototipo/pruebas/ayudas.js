@@ -1,6 +1,6 @@
 /**
  * Ayudas para las pruebas: un emparejamiento y un vínculo completos entre la
- * app de ella y la de él, sin relé (el relé simulado llega en la fase 3).
+ * app de ella y la de él, sin servidor intermediario (el servidor intermediario simulado llega en la fase 3).
  *
  * Solo datos sintéticos. Las fechas son de 2001 para que no se confundan con
  * fechas reales.

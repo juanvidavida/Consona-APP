@@ -1,7 +1,7 @@
 /**
  * Laboratorio del protocolo: la lógica, sin interfaz.
  *
- * Monta las dos apps simuladas y el relé (envuelto en el relé malicioso) con el
+ * Monta las dos apps simuladas y el servidor intermediario (envuelto en el servidor intermediario malicioso) con el
  * mismo código que usan las pruebas, y ofrece acciones y guiones para provocar
  * casos y ver qué guarda cada parte. No reimplementa nada del protocolo: si el
  * protocolo cambia, el laboratorio cambia con él.
@@ -27,7 +27,7 @@ export const MS_DIA = 86_400_000
 
 const ORIGENES = { ella: 'https://pruebas-ella.consonaapp.com', el: 'https://pruebas-el.consonaapp.com' }
 
-/** Nombre legible de cada operación del relé. */
+/** Nombre legible de cada operación del servidor intermediario. */
 const OPERACIONES = {
   pair_open: 'abre una ranura de emparejamiento',
   pair_commit: 'se compromete con sus claves',
@@ -86,7 +86,7 @@ export class Laboratorio {
     return lab
   }
 
-  /** Empieza de cero: apps vacías, relé vacío, relojes en hora. */
+  /** Empieza de cero: apps vacías, servidor intermediario vacío, relojes en hora. */
   async reiniciar() {
     this.ahora = INICIO
     this.atrasoEl = 0
@@ -96,7 +96,7 @@ export class Laboratorio {
     const red = crearRed(this.malicioso)
     this.ella = new AppElla({ red: this.redCon('ella', red), desbloqueo: await crearDesbloqueo('ella'), reloj: () => this.ahora })
     this.el = new AppEl({ red: this.redCon('el', red), desbloqueo: await crearDesbloqueo('el'), reloj: () => this.relojEl() })
-    this.anotar('paso', 'Laboratorio reiniciado: dos apps vacías y un relé vacío.')
+    this.anotar('paso', 'Laboratorio reiniciado: dos apps vacías y un servidor intermediario vacío.')
   }
 
   relojEl() {
@@ -125,7 +125,7 @@ export class Laboratorio {
 
   // --- Acciones ---------------------------------------------------------------
 
-  /** Empareja las dos apps a través del relé; ella invita. */
+  /** Empareja las dos apps a través del servidor intermediario; ella invita. */
   async emparejar() {
     if (this.ella.d.estado === 'compartiendo') {
       this.anotar('nota', 'Ya hay un vínculo. Un emparejamiento nuevo cerraría el anterior.')
@@ -165,9 +165,9 @@ export class Laboratorio {
   async ellaAbre() {
     const r = await this.ella.abrir(this.ahora)
     if (r === null) this.anotar('nota', 'La app de ella se abre: no hay vínculo, no envía nada.')
-    else if (r.cerrado) this.anotar('nota', 'El relé dice que el buzón está cerrado: ella pierde las claves del vínculo y conserva sus datos.')
+    else if (r.cerrado) this.anotar('nota', 'El servidor intermediario dice que el buzón está cerrado: ella pierde las claves del vínculo y conserva sus datos.')
     else if (r.enviado === false && !r.numero) this.anotar('nota', `El cierre no ha llegado. Él lo ve como máximo hasta el ${r.hasta?.slice(0, 10) ?? 'día en que caduque el último sobre'}.`)
-    else if (r.enviado && !r.numero) this.anotar('nota', 'El cierre pendiente llega al relé: ella pierde las claves que le quedaban.')
+    else if (r.enviado && !r.numero) this.anotar('nota', 'El cierre pendiente llega al servidor intermediario: ella pierde las claves que le quedaban.')
     return r
   }
 
@@ -184,7 +184,7 @@ export class Laboratorio {
   async ellaDejaDeCompartir() {
     const r = await this.ella.dejarDeCompartir()
     if (r === null) return this.anotar('nota', 'Ella no está compartiendo.')
-    this.anotar('nota', r.enviado ? 'Ella deja de compartir: el cierre llega al relé.' : `Ella deja de compartir sin conexión: borra al momento lo que permite escribir y leer, y reintentará el cierre. Él lo ve como máximo hasta el ${r.hasta?.slice(0, 10) ?? '—'}.`)
+    this.anotar('nota', r.enviado ? 'Ella deja de compartir: el cierre llega al servidor intermediario.' : `Ella deja de compartir sin conexión: borra al momento lo que permite escribir y leer, y reintentará el cierre. Él lo ve como máximo hasta el ${r.hasta?.slice(0, 10) ?? '—'}.`)
   }
 
   async elCierra() {
@@ -208,7 +208,7 @@ export class Laboratorio {
     this.anotar('paso', 'Él pone su reloj en hora.')
   }
 
-  /** Activa o desactiva un modo del relé malicioso. */
+  /** Activa o desactiva un modo del servidor intermediario malicioso. */
   modo(nombre, activo) {
     const perder = { perderEnvios: 'put_envelope', perderConsultas: 'get_envelope', perderCierres: 'close' }
     if (perder[nombre]) {
@@ -217,7 +217,7 @@ export class Laboratorio {
     } else {
       this.malicioso.modos[nombre] = activo
     }
-    this.anotar('paso', `Relé: ${MODOS[nombre]} ${activo ? 'activado' : 'desactivado'}.`)
+    this.anotar('paso', `Servidor intermediario: ${MODOS[nombre]} ${activo ? 'activado' : 'desactivado'}.`)
   }
 
   modoActivo(nombre) {
@@ -292,7 +292,7 @@ export class Laboratorio {
   }
 }
 
-/** Nombres legibles de los modos del relé malicioso. */
+/** Nombres legibles de los modos del servidor intermediario malicioso. */
 export const MODOS = {
   inaccesible: 'sin conexión',
   repetirSobre: 'entregar siempre el primer sobre',
@@ -328,7 +328,7 @@ export function resumirAlcances(alcances) {
 export const GUIONES = [
   {
     nombre: 'Recorrido normal',
-    explica: 'Emparejar no es consentir. Al relé solo llegan sobres cifrados de tamaño fijo; a él, solo el resultado de lo que ella comparte.',
+    explica: 'Emparejar no es consentir. Al servidor intermediario solo llegan sobres cifrados de tamaño fijo; a él, solo el resultado de lo que ella comparte.',
     pasos: [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase y la cuenta atrás', (lab) => lab.compartir({ fase: true, cuentaAtras: true })],
@@ -356,8 +356,8 @@ export const GUIONES = [
     ],
   },
   {
-    nombre: 'El relé repite un sobre antiguo',
-    explica: 'Ella deja de compartir el calendario. El relé intenta devolverle a él el sobre antiguo, que sí lo llevaba: la app de él lo descarta porque su número no es mayor.',
+    nombre: 'El servidor intermediario repite un sobre antiguo',
+    explica: 'Ella deja de compartir el calendario. El servidor intermediario intenta devolverle a él el sobre antiguo, que sí lo llevaba: la app de él lo descarta porque su número no es mayor.',
     pasos: [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase y el calendario', (lab) => lab.compartir({ fase: true, calendario: true })],
@@ -366,7 +366,7 @@ export const GUIONES = [
       ['Ella deja de compartir el calendario', (lab) => lab.compartir({ fase: true })],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
       ['Él abre su app', (lab) => lab.elAbre()],
-      ['El relé empieza a entregar siempre el primer sobre', (lab) => lab.modo('repetirSobre', true)],
+      ['El servidor intermediario empieza a entregar siempre el primer sobre', (lab) => lab.modo('repetirSobre', true)],
       ['Él abre su app', (lab) => lab.elAbre()],
     ],
   },

@@ -6,7 +6,7 @@
 **No habilita:** captura, persistencia, emparejamiento, calendario, estimación, aprendizaje, inferencias, servicio remoto operativo ni piloto.
 **Actualización del 03-12-2026 (X-09):** adaptado al modelo E, que ADR-003 aceptó con condiciones el 26-11-2026. El **apartado 10** dice qué datos pueden viajar dentro del sobre cifrado, define los estados del vínculo, la retirada parcial y el cierre, y fija los plazos. Donde los apartados 1 a 9 digan otra cosa, manda el apartado 10; los invariantes del apartado 3 se mantienen, con las precisiones que allí se indican.
 
-> Este documento define los comportamientos que deberán probarse antes de que Consona trate datos reales. En su versión original no introducía ninguna excepción a la regla local. Desde ADR-003, la excepción es una sola: el resultado de lo que ella comparte viaja cifrado de extremo a extremo por el relé (apartado 10.1).
+> Este documento define los comportamientos que deberán probarse antes de que Consona trate datos reales. En su versión original no introducía ninguna excepción a la regla local. Desde ADR-003, la excepción es una sola: el resultado de lo que ella comparte viaja cifrado de extremo a extremo por el servidor intermediario (apartado 10.1).
 
 ---
 
@@ -50,7 +50,7 @@ El protocolo no añade categorías. Si más adelante se habilitan variables, sol
 3. **Granularidad real.** Aceptar un alcance no activa otros; retirar uno no autoriza ni borra más de lo necesario, pero sí invalida todos sus derivados.
 4. **Bloquear antes de borrar.** Tras recibir una retirada, el receptor bloquea primero cualquier lectura, escritura, estimación o inferencia afectada; después ejecuta el borrado y la invalidación.
 5. **Sin reutilización.** Datos recogidos antes de una retirada no pueden producir cálculos, sugerencias o resultados posteriores a ella.
-6. **Separación local/remota.** Fechas, fases, síntomas, categorías, fuentes, alcances locales, intensidad, cálculos, inferencias, texto y pantallas no atraviesan el servicio mínimo **en claro**. La referencia de coordinación opaca no codifica ni revela esos elementos. *(Modelo E: lo que ella comparte atraviesa el relé solo dentro del sobre cifrado y firmado, según el apartado 10.1.)*
+6. **Separación local/remota.** Fechas, fases, síntomas, categorías, fuentes, alcances locales, intensidad, cálculos, inferencias, texto y pantallas no atraviesan el servicio mínimo **en claro**. La referencia de coordinación opaca no codifica ni revela esos elementos. *(Modelo E: lo que ella comparte atraviesa el servidor intermediario solo dentro del sobre cifrado y firmado, según el apartado 10.1.)*
 7. **Sin vigilancia periódica.** No se hacen comprobaciones recurrentes del estado de consentimiento con fines de seguimiento. Cualquier estrategia de caducidad o limitación por offline requiere decisión posterior de EIPD y no se presupone aquí. *(Modelo E: la decisión está tomada. La vigencia de 30 días se comprueba con el reloj local, sin consultas en segundo plano; la app de él solo consulta el buzón al abrirse, al volver a primer plano y al desbloquear. Apartado 10.4.)*
 8. **Mensajes verificables.** La interfaz diferencia “solicitud emitida”, “entrega aún no confirmable” y “borrado local ejecutado”; no representa esos estados como equivalentes.
 9. **Idempotencia.** Una retirada repetida, retrasada o reintentada no puede reactivar un alcance ni restaurar datos borrados.
@@ -115,7 +115,7 @@ El diagrama editable está en [`con-007-estados.mmd`](./con-007-estados.mmd). El
 
 ADR-001 permite estudiar medidas locales adicionales —por ejemplo, limitar temporalmente acceso si no se puede comprobar el estado durante una ventana definida—. **CON-007 no fija esa ventana ni activa un bloqueo por caducidad**, porque hacerlo requiere EIPD, modelo de amenazas, arquitectura y revisión jurídica. Hasta esa decisión, la interfaz no debe inventar una garantía de validez remota.
 
-*Resolución:* la EIPD, CON-015 y CON-030 fijaron una **vigencia de 30 días** firmada por ella en cada sobre (CON-030, D-11). Pasada esa fecha, el receptor deja de mostrar los datos aunque el relé responda. Apartado 10.4.
+*Resolución:* la EIPD, CON-015 y CON-030 fijaron una **vigencia de 30 días** firmada por ella en cada sobre (CON-030, D-11). Pasada esa fecha, el receptor deja de mostrar los datos aunque el servidor intermediario responda. Apartado 10.4.
 
 ## 7. Borrado: inventario obligatorio
 
@@ -157,16 +157,16 @@ La finalización de CON-007 **no autoriza** iniciar datos reales. JUA-13 y sus d
 
 ## 10. Modelo E: datos, estados y plazos *(03-12-2026)*
 
-Este apartado adapta el protocolo a la [arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030), con las decisiones D-10 a D-15 que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md). En el modelo E, el **dispositivo de control** es el móvil de ella y el **dispositivo receptor**, el de él. El **servicio mínimo** es el relé.
+Este apartado adapta el protocolo a la [arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030), con las decisiones D-10 a D-15 que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md). En el modelo E, el **dispositivo de control** es el móvil de ella y el **dispositivo receptor**, el de él. El **servicio mínimo** es el servidor intermediario.
 
 ### 10.1. Qué datos pueden ir dónde
 
 | Categoría | Qué incluye | Regla |
 |---|---|---|
-| **Solo dentro del sobre cifrado** | El resultado de cada alcance que ella comparte: fase de cada día con su rótulo y previsión de 35 días, cuenta atrás en intervalo y franja de edad. Las fechas y duraciones de sus reglas anteriores, **solo si comparte el calendario o el historial**. Las variables consentidas, cuando se activen. | Viajan cifradas de extremo a extremo y firmadas por ella. El relé no puede leerlas. El receptor recibe solo lo que corresponde a un alcance que ella comparte (CON-030 §5.3, D-12). |
+| **Solo dentro del sobre cifrado** | El resultado de cada alcance que ella comparte: fase de cada día con su rótulo y previsión de 35 días, cuenta atrás en intervalo y franja de edad. Las fechas y duraciones de sus reglas anteriores, **solo si comparte el calendario o el historial**. Las variables consentidas, cuando se activen. | Viajan cifradas de extremo a extremo y firmadas por ella. El servidor intermediario no puede leerlas. El receptor recibe solo lo que corresponde a un alcance que ella comparte (CON-030 §5.3, D-12). |
 | **Nunca fuera del móvil de ella** | Los alcances y su consentimiento, la fecha en que aceptó cada uno, la papelera, las sugerencias y las fechas de reglas anteriores si no comparte el calendario ni el historial. | No viajan, ni cifrados. El receptor no sabe qué ha decidido ella no compartir (CON-015, D-B). |
 | **Prohibido, incluso cifrado** | Lo del apartado 2.1: deseo, actividad o consentimiento sexual, límites, disponibilidad, notas libres, nombres, contactos, ubicación o conducta. También la observación de la pareja, las inferencias y cualquier dato del aprendizaje local. | No existe campo para ellos en el sobre. Un sobre que los traiga se rechaza (CON-007 S-03; CON-015 PA-50). |
-| **Metadatos que ve el relé** | La referencia fija del buzón, el número del sobre, que llega un sobre de tamaño fijo y cuándo, la IP en tránsito (sin registrarla) y el día de la última actividad. | Son los únicos. La referencia y las pruebas no van en la URL, cabeceras ni cookies (CON-030 §5.4). |
+| **Metadatos que ve el servidor intermediario** | La referencia fija del buzón, el número del sobre, que llega un sobre de tamaño fijo y cuándo, la IP en tránsito (sin registrarla) y el día de la última actividad. | Son los únicos. La referencia y las pruebas no van en la URL, cabeceras ni cookies (CON-030 §5.4). |
 
 ### 10.2. Retirada parcial y total
 
@@ -183,9 +183,9 @@ Este apartado adapta el protocolo a la [arquitectura de la primera versión](./C
 
 ### 10.3. Estados del vínculo
 
-Los estados del apartado 4 se mantienen como estados por alcance. Estos son los del vínculo entero, que cada app y el relé guardan de forma persistente:
+Los estados del apartado 4 se mantienen como estados por alcance. Estos son los del vínculo entero, que cada app y el servidor intermediario guardan de forma persistente:
 
-| App de ella | App de él | Buzón en el relé |
+| App de ella | App de él | Buzón en el servidor intermediario |
 |---|---|---|
 | `sin_vinculo` | `sin_vinculo` | No existe. |
 | `emparejando`: ranura abierta, 10 minutos como máximo. | `emparejando` | Ranura temporal. |
@@ -193,7 +193,7 @@ Los estados del apartado 4 se mantienen como estados por alcance. Estos son los 
 | — | `mostrando`: sobre vigente. Equivale a `autorizado_activo`. | `activo` |
 | — | `neutro_por_vigencia`: pasó la vigencia sin un sobre nuevo. Muestra lo mismo que tras una retirada. Un sobre nuevo lo devuelve a `mostrando`. | `activo` |
 | `cierre_pendiente`: solo conserva la referencia y la clave de cierre. Equivale a `retirada_solicitada`. | `cierre_pendiente`, si cierra él. | `activo` hasta recibir el cierre. |
-| `sin_vinculo`, cuando el relé acepta el cierre. Equivale a `retirado`. | `sin_vinculo`, tras borrar. Equivale a `borrado_local_completado`. | `cerrado`: marcador durante 30 días; después, no existe. |
+| `sin_vinculo`, cuando el servidor intermediario acepta el cierre. Equivale a `retirado`. | `sin_vinculo`, tras borrar. Equivale a `borrado_local_completado`. | `cerrado`: marcador durante 30 días; después, no existe. |
 
 **Transiciones prohibidas:** de `cierre_pendiente` a `compartiendo` o a `mostrando`; de `sin_vinculo` a `compartiendo` sin un emparejamiento y un consentimiento nuevos; cualquier entrada a `compartiendo` o `mostrando` desde una copia de seguridad (D-10). La máquina de estados completa, con cada evento y la respuesta perdida en cada paso, va en el esquema `consona-coordination-v1` (CON-030 §14).
 
@@ -203,9 +203,9 @@ Fijados por la [EIPD](./CON-013_EIPD.md) y CON-030 el 01-12-2026:
 
 | Plazo | Valor | Qué pasa al cumplirse |
 |---|---|---|
-| Vigencia de cada sobre | 30 días desde su emisión | El receptor pasa a `neutro_por_vigencia` y borra el resultado, responda el relé o no. Sustituye a la caducidad sin conexión. |
-| Marcador de cierre | 30 días | El relé borra el buzón; después responde `not_available`, que también borra. |
-| Inactividad del buzón | 90 días | El relé borra el buzón sin marcador. |
+| Vigencia de cada sobre | 30 días desde su emisión | El receptor pasa a `neutro_por_vigencia` y borra el resultado, responda el servidor intermediario o no. Sustituye a la caducidad sin conexión. |
+| Marcador de cierre | 30 días | El servidor intermediario borra el buzón; después responde `not_available`, que también borra. |
+| Inactividad del buzón | 90 días | El servidor intermediario borra el buzón sin marcador. |
 | Papelera de ella | 30 días | Se vacía. |
 | Ranura de emparejamiento | 10 minutos | Se borra. |
 

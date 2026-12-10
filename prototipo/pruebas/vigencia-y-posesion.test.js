@@ -1,5 +1,5 @@
 /**
- * Vigencia (CON-030 §5.3, D-11) y pruebas de posesión ante el relé (§5.4).
+ * Vigencia (CON-030 §5.3, D-11) y pruebas de posesión ante el servidor intermediario (§5.4).
  */
 
 import { test } from 'node:test'
@@ -34,7 +34,7 @@ test('write_proof: vale para ese sobre, ese número y ese buzón, y nada más', 
   assert.equal(await verificarEscritura(e.ella.publicas.firma, prueba, datos), false, 'la clave de firma de sobres no sirve como de escritura')
 })
 
-test('read_proof: el relé solo guarda el hash y reconoce el secreto correcto', async () => {
+test('read_proof: el servidor intermediario solo guarda el hash y reconoce el secreto correcto', async () => {
   const e = await emparejar()
   const hash = await hashLectura(e.rEl.claves.secretoLectura)
   assert.notDeepEqual(hash, e.rEl.claves.secretoLectura)

@@ -1,5 +1,5 @@
 /**
- * Un emparejamiento a través del relé, desde una de las dos apps (CON-030 §5.2).
+ * Un emparejamiento a través del servidor intermediario, desde una de las dos apps (CON-030 §5.2).
  *
  * Pasos, invite quien invite (D-07):
  *   invitar() o unirse(ranura) → avanzar() hasta tener el código → la persona
@@ -48,7 +48,7 @@ export class SesionEmparejamiento {
 
   async exigirOk(op, campos) {
     const r = await this.red(op, campos)
-    if (r.estado !== 'ok') throw new Error(`El relé rechaza ${op}`)
+    if (r.estado !== 'ok') throw new Error(`El servidor intermediario rechaza ${op}`)
     return r
   }
 

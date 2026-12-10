@@ -1,5 +1,5 @@
 /**
- * PA-05 (AM-04). Él ha aceptado el sobre 5. El relé devuelve el sobre 4 y
+ * PA-05 (AM-04). Él ha aceptado el sobre 5. El servidor intermediario devuelve el sobre 4 y
  * luego otra vez el 5.
  * Resultado exigido: los dos se descartan y los datos de él no cambian.
  */
@@ -29,7 +29,7 @@ test('PA-05: tras aceptar el 5, el 4 y el 5 repetido se descartan sin cambiar na
   assert.equal(otra5.estado, r5.estado)
 })
 
-test('PA-05: se puede saltar sobres intermedios (el relé solo guarda el último)', async () => {
+test('PA-05: se puede saltar sobres intermedios (el servidor intermediario solo guarda el último)', async () => {
   const v = await vinculo()
   let ultimo
   for (let i = 0; i < 7; i++) ultimo = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre

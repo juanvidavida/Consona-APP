@@ -16,8 +16,8 @@
 | Criptografía | Solo Web Crypto nativa, sin librerías de terceros: X25519, Ed25519, HKDF, AES-256-GCM y PBKDF2. La app exige un navegador que las tenga (D-02). |
 | Emparejamiento | Siempre por el servidor, verificado con un código de 6 cifras y un compromiso previo para que el servidor no pueda forzar el código (§5.2). **El vínculo no se recupera:** un móvil nuevo, de ella o de él, exige emparejar de nuevo (D-10). |
 | Qué recibe él | **Solo el resultado de cada alcance**, calculado en la app de ella: la fase y una previsión de 35 días con sus rótulos. Las fechas solo viajan si ella comparte el calendario o el historial (D-12, §5.3). |
-| Vigencia | Cada sobre lleva una fecha de vigencia firmada por ella: **30 días** desde su emisión. Cuenta la del último sobre que el relé ha aceptado. Pasada esa fecha, la app de él deja de mostrar nada, aunque el relé siga respondiendo (D-11, §6.2). La app de ella muestra hasta qué fecha lo ve él (§2.2). |
-| Relé | Un único origen, una ruta `POST`, un buzón por pareja con **referencia fija** mientras dure el vínculo (D-13), el último sobre y un marcador de cierre. Sin cuentas, correos, cookies ni logs de contenido o IP. |
+| Vigencia | Cada sobre lleva una fecha de vigencia firmada por ella: **30 días** desde su emisión. Cuenta la del último sobre que el servidor intermediario ha aceptado. Pasada esa fecha, la app de él deja de mostrar nada, aunque el servidor intermediario siga respondiendo (D-11, §6.2). La app de ella muestra hasta qué fecha lo ve él (§2.2). |
+| Servidor intermediario | Un único origen, una ruta `POST`, un buzón por pareja con **referencia fija** mientras dure el vínculo (D-13), el último sobre y un marcador de cierre. Sin cuentas, correos, cookies ni logs de contenido o IP. |
 | Integridad | Proteger las cuentas y las dependencias, publicar la huella de cada versión y vigilar desde fuera que lo servido coincide con lo publicado (§9). |
 | Desbloqueo | Passkey local con verificación de usuario antes de confirmar, cambiar el consentimiento, borrar o crear una copia, y para ver los datos de ella al volver a la app tras unos minutos sin usarla (§8). **Para dejar de compartir, a ella le basta con tener el móvil desbloqueado, sin passkey** (D-15). |
 
@@ -28,7 +28,7 @@
 | React 19 y Vite 8, con `vite-plugin-pwa` (Workbox) en modo `autoUpdate`. | El Service Worker precachea recursos estáticos. Se mantiene la actualización automática (D-04, §9.2). |
 | No hay `fetch`, WebSocket, `sendBeacon` ni almacenamiento de datos de ciclo. | La única llamada de red será el adaptador de coordinación (CON-008 §8). Cualquier otra es un fallo. |
 | `src/motor/` tiene módulos puros (`fechas.js`, `sugerencia.js`) con pruebas. | El motor se comparte entre las dos apps y no sabe nada de red ni de almacenamiento. |
-| La landing está en un alojamiento europeo con PHP y MySQL. | Es una opción para el relé, pero hay que comprobar que permite desactivar los logs de acceso (§10, D-05). |
+| La landing está en un alojamiento europeo con PHP y MySQL. | Es una opción para el servidor intermediario, pero hay que comprobar que permite desactivar los logs de acceso (§10, D-05). |
 
 ## 2. Vista general
 
@@ -41,7 +41,7 @@ flowchart LR
     EC["Cripto y desbloqueo"]
     EA["Adaptador de coordinación<br/>(único fetch)"]
   end
-  subgraph S["Relé de Consona"]
+  subgraph S["Servidor intermediario de Consona"]
     SP["POST /v1/coordination"]
     SB["Buzón: último sobre<br/>o marcador de cierre"]
   end
@@ -63,8 +63,8 @@ flowchart LR
 | Motor | Calcula fase, día, ventana, estimación y sugerencias, a partir de datos inyectados. | Leer el reloj, la red o el almacén directamente. |
 | Almacén local | Guarda los datos de cada dispositivo (§4) y los borra según CON-007. | Guardar en `localStorage`, cookies, Cache Storage ni en el Service Worker. |
 | Cripto y desbloqueo | Claves, sobres, compromiso del emparejamiento, passkey y copia de seguridad. | Sacar una clave privada del dispositivo. |
-| Adaptador de coordinación | Única ruta de red hacia el relé. Valida cada petición contra el esquema cerrado antes de enviarla. | Enviar alcance, fechas, fases, identidad o texto libre en claro. |
-| Relé | Emparejar, guardar el último sobre, entregarlo y cerrar el vínculo. | Descifrar, registrar contenido o IP, enviar correos o notificaciones. |
+| Adaptador de coordinación | Única ruta de red hacia el servidor intermediario. Valida cada petición contra el esquema cerrado antes de enviarla. | Enviar alcance, fechas, fases, identidad o texto libre en claro. |
+| Servidor intermediario | Emparejar, guardar el último sobre, entregarlo y cerrar el vínculo. | Descifrar, registrar contenido o IP, enviar correos o notificaciones. |
 
 ### 2.1. Vista de lo que ve él, en la app de ella (decidido el 26-11)
 
@@ -99,7 +99,7 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
 
   Si alguien activó algo desde su móvil sin que ella lo supiera, lo ve la siguiente vez que abre la app. Tras una ruptura, le recuerda que sigue compartiendo. El texto final lo revisa la persona experta de JUA-44.
 * **Se calcula en local** con el consentimiento por alcance y la fecha en que aceptó cada uno (§4.1). No necesita red.
-* **Hasta cuándo lo ve él (D-11, decidido el 01-12; peor caso desde el 09-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app (§5.3), no la de la última apertura. Se guarda antes de enviarlo: si el relé guarda el sobre y la respuesta se pierde, él puede verlo hasta esa fecha, así que el indicador nunca dice menos de lo que él puede ver:
+* **Hasta cuándo lo ve él (D-11, decidido el 01-12; peor caso desde el 09-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app (§5.3), no la de la última apertura. Se guarda antes de enviarlo: si el servidor intermediario guarda el sobre y la respuesta se pierde, él puede verlo hasta esa fecha, así que el indicador nunca dice menos de lo que él puede ver:
   > ES: Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión.
   > CA: La teva parella ho veu fins al 31 de desembre. Es renova cada vegada que obres Consona amb connexió.
 
@@ -117,7 +117,7 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
 
 ## 3. Qué cambia respecto a CON-008
 
-CON-008 se diseñó para un relé de estados sin contenido. Con JUA-42 (opción 3), el relé transporta además un sobre cifrado. El resto de sus reglas se mantiene: ruta única, `POST`, esquema cerrado, sin cookies, `no-store`, errores genéricos y sin listados.
+CON-008 se diseñó para un servidor intermediario de estados sin contenido. Con JUA-42 (opción 3), el servidor intermediario transporta además un sobre cifrado. El resto de sus reglas se mantiene: ruta única, `POST`, esquema cerrado, sin cookies, `no-store`, errores genéricos y sin listados.
 
 | Operación (CON-008 §5.1) | Primera versión |
 |---|---|
@@ -134,7 +134,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 
 ### 4.1. Inventario
 
-| Dato | Móvil de ella | Relé | Móvil de él |
+| Dato | Móvil de ella | Servidor intermediario | Móvil de él |
 |---|---|---|---|
 | Fechas de inicio y duraciones | Sí | Solo dentro del sobre, y solo si ella comparte el calendario o el historial (D-12) | Solo si ella comparte el calendario o el historial, y solo las que muestra esa pantalla (§5.3) |
 | Resultado de cada alcance: fase de hoy y previsión de 35 días con sus rótulos, cuenta atrás en intervalo | Calculado al enviar, no guardado | Solo dentro del sobre | Sí, el del último sobre vigente |
@@ -183,10 +183,10 @@ Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de o
 | Clave de confirmación | Los dos | Derivada del secreto compartido | Demostrar al final del emparejamiento que los dos tienen el mismo secreto (§5.2). | No | Al terminar el emparejamiento. |
 | Clave del sobre número *n* | Los dos | La primera, derivada del secreto compartido; cada una, de la anterior con HKDF (§5.3) | Cifrar y descifrar el sobre *n*. | No | Al pasar a la siguiente. |
 | Referencia del buzón | Los dos | Derivada del secreto compartido | Localizar el buzón. Fija durante el vínculo (D-13). | No | Al cerrar el vínculo. |
-| Secreto de lectura | Él | Derivado del secreto compartido | `read_proof`. El relé guarda solo su hash. | No | Al cerrar el vínculo. |
+| Secreto de lectura | Él | Derivado del secreto compartido | `read_proof`. El servidor intermediario guarda solo su hash. | No | Al cerrar el vínculo. |
 | Par de firma de los sobres (Ed25519) | Ella (privada); él (pública) | Al emparejar | Firmar cada sobre. Él comprueba que viene de ella y no de otra persona, ni siquiera de él mismo. | No | Al cerrar el vínculo. |
-| Par de escritura (Ed25519) | Ella (privada); el relé (pública) | Al emparejar | `write_proof`: solo ella puede sustituir el sobre. Separado del de firma, para que el relé nunca tenga una clave que valga para los sobres. | No | Al cerrar el vínculo. |
-| Par de cierre (Ed25519) | Cada móvil el suyo (privada); el relé (las dos públicas) | Al emparejar | `close_proof`: cualquiera de los dos puede cerrar el vínculo. Fuera del envoltorio PRF (§4.2). | No | Cuando el relé acepta el cierre (§6.4). |
+| Par de escritura (Ed25519) | Ella (privada); el servidor intermediario (pública) | Al emparejar | `write_proof`: solo ella puede sustituir el sobre. Separado del de firma, para que el servidor intermediario nunca tenga una clave que valga para los sobres. | No | Al cerrar el vínculo. |
+| Par de cierre (Ed25519) | Cada móvil el suyo (privada); el servidor intermediario (las dos públicas) | Al emparejar | `close_proof`: cualquiera de los dos puede cerrar el vínculo. Fuera del envoltorio PRF (§4.2). | No | Cuando el servidor intermediario acepta el cierre (§6.4). |
 | Clave de los datos en reposo (AES-GCM) | Cada app | Al instalar | Cifrar el almacén local (§4.2). | No | Al borrar los datos de la app. |
 | Clave de la copia | Quien hace la copia | Derivada del código de recuperación (§7) | Cifrar la copia. | — | No se guarda: se deriva cada vez. |
 
@@ -203,7 +203,7 @@ El intercambio de claves pasa por el servidor (JUA-42 §4.4, punto 2). Un servid
 ```mermaid
 sequenceDiagram
   participant A as App que invita
-  participant S as Relé
+  participant S as Servidor intermediario
   participant B as App invitada
   A->>S: pair_open (ranura temporal)
   A-->>B: código de invitación (en persona, mensaje o teléfono)
@@ -253,18 +253,18 @@ sequenceDiagram
 * **Clave encadenada por sobre (JUA-43, H-05; D-13):** la clave del sobre *n* se deriva de la del sobre *n−1* con HKDF. La app de ella deriva la siguiente y borra la anterior en cada envío. La app de él, al aceptar el sobre *n*, avanza desde la última clave que tiene tantos pasos como haga falta y borra las intermedias. Quien obtenga la clave actual no puede leer sobres anteriores que alguien haya guardado. **Límite:** una cadena simétrica no protege los sobres futuros si alguien roba la clave actual; para eso habría que emparejar de nuevo. No se usa un protocolo como Double Ratchet: para un envío en un solo sentido sería mucha complejidad (X-12).
 * **Firma** de ella, con su clave de firma de los sobres, sobre el sobre cifrado y sus datos asociados.
 * **Tamaño fijo:** el máximo del contenido de la tabla, con todos los alcances y las variables de la taxonomía v1. Se fija en el esquema del protocolo.
-* **Número del sobre (JUA-43, H-02; D-10):** crece en uno en cada envío. La app de él solo acepta un sobre con un número mayor que el del último aceptado. Así, el relé no puede devolverle un sobre antiguo con datos que ella ya borró, o con un alcance que ya no comparte (§13, R-02). Como el vínculo no se recupera nunca, el número no vuelve atrás y **ya no hace falta la época**: si ella cambia de móvil, empareja de nuevo y el número empieza de cero en un vínculo nuevo, con claves nuevas.
-* **Fecha de vigencia (D-11, decidido el 01-12):** 30 días después de la emisión, firmada por ella. La app de él deja de mostrar el sobre al llegar esa fecha, aunque el relé siga respondiendo y aunque él consulte el buzón cada día (§6.2). Repetir un sobre no lo renueva: solo un sobre nuevo de ella, con un número mayor, trae una fecha nueva. Así se separan tres cosas que antes iban juntas: que el relé responda, que el estado sea reciente y que ella lo siga autorizando (X-05).
-  * **Qué no garantiza.** No prueba que el sobre sea el último que ella ha enviado: un relé malicioso puede ocultar uno más reciente durante, como máximo, esos 30 días. No borra lo que una app modificada haya copiado. Y depende del reloj del móvil de él (§6.2, H-03).
+* **Número del sobre (JUA-43, H-02; D-10):** crece en uno en cada envío. La app de él solo acepta un sobre con un número mayor que el del último aceptado. Así, el servidor intermediario no puede devolverle un sobre antiguo con datos que ella ya borró, o con un alcance que ya no comparte (§13, R-02). Como el vínculo no se recupera nunca, el número no vuelve atrás y **ya no hace falta la época**: si ella cambia de móvil, empareja de nuevo y el número empieza de cero en un vínculo nuevo, con claves nuevas.
+* **Fecha de vigencia (D-11, decidido el 01-12):** 30 días después de la emisión, firmada por ella. La app de él deja de mostrar el sobre al llegar esa fecha, aunque el servidor intermediario siga respondiendo y aunque él consulte el buzón cada día (§6.2). Repetir un sobre no lo renueva: solo un sobre nuevo de ella, con un número mayor, trae una fecha nueva. Así se separan tres cosas que antes iban juntas: que el servidor intermediario responda, que el estado sea reciente y que ella lo siga autorizando (X-05).
+  * **Qué no garantiza.** No prueba que el sobre sea el último que ella ha enviado: un servidor intermediario malicioso puede ocultar uno más reciente durante, como máximo, esos 30 días. No borra lo que una app modificada haya copiado. Y depende del reloj del móvil de él (§6.2, H-03).
 * **Dos pestañas a la vez (PA-46).** La app de ella construye y envía los sobres de uno en uno, con un bloqueo entre pestañas (Web Locks API), para que dos envíos no usen el mismo número ni la misma clave.
 
 ### 5.4. Buzón y pruebas de posesión
 
-* **Referencia del buzón fija (D-13, decidido el 01-12):** se deriva con HKDF del secreto compartido al emparejar y no cambia mientras dure el vínculo. *(Antes rotaba como máximo cada 30 días, con la referencia siguiente dentro del sobre (H-01). La revisión externa mostró que la rotación aportaba poco, porque el relé ve qué referencia nueva sustituye a la vieja en la misma petición (X-17), y abría muchos casos de fallo: respuestas perdidas, varias rotaciones sin leer, referencias antiguas retenidas (X-07, X-24).)* El coste: quien guarde el tráfico del relé puede seguir a la pareja durante todo el vínculo por la referencia. Pasa a la EIPD (RD-06).
-* **`write_proof` (X-11):** en cada `put_envelope`, la app de ella firma con su clave de escritura la operación, la referencia del buzón, el número del sobre y el hash del sobre. El relé comprueba la firma con la clave pública que registró al emparejar y **solo acepta un número mayor que el último que aceptó**. Así, repetir una petición antigua no sirve. Él no tiene la clave de escritura, así que no puede sustituir ni borrar el sobre de ella, solo cerrar el vínculo.
-* **`read_proof`:** un secreto de 256 bits derivado del secreto compartido, que solo tiene la app de él. El relé guarda solo su hash. Leer no cambia nada en el buzón, así que repetir una lectura solo devuelve el mismo sobre cifrado.
-* **`close_proof`:** la firma, con la clave de cierre de quien cierra, de la operación y la referencia del buzón. El relé tiene las claves públicas de cierre de los dos. Cerrar es idempotente: repetir la petición no cambia nada.
-* **Sin sustitución.** Los verificadores se registran al emparejar y no se pueden cambiar. No hay operación para registrar un móvil nuevo en un buzón existente (D-10). Tras un cierre, el relé solo responde con el marcador de cierre (§6.4) y rechaza cualquier escritura.
+* **Referencia del buzón fija (D-13, decidido el 01-12):** se deriva con HKDF del secreto compartido al emparejar y no cambia mientras dure el vínculo. *(Antes rotaba como máximo cada 30 días, con la referencia siguiente dentro del sobre (H-01). La revisión externa mostró que la rotación aportaba poco, porque el servidor intermediario ve qué referencia nueva sustituye a la vieja en la misma petición (X-17), y abría muchos casos de fallo: respuestas perdidas, varias rotaciones sin leer, referencias antiguas retenidas (X-07, X-24).)* El coste: quien guarde el tráfico del servidor intermediario puede seguir a la pareja durante todo el vínculo por la referencia. Pasa a la EIPD (RD-06).
+* **`write_proof` (X-11):** en cada `put_envelope`, la app de ella firma con su clave de escritura la operación, la referencia del buzón, el número del sobre y el hash del sobre. El servidor intermediario comprueba la firma con la clave pública que registró al emparejar y **solo acepta un número mayor que el último que aceptó**. Así, repetir una petición antigua no sirve. Él no tiene la clave de escritura, así que no puede sustituir ni borrar el sobre de ella, solo cerrar el vínculo.
+* **`read_proof`:** un secreto de 256 bits derivado del secreto compartido, que solo tiene la app de él. El servidor intermediario guarda solo su hash. Leer no cambia nada en el buzón, así que repetir una lectura solo devuelve el mismo sobre cifrado.
+* **`close_proof`:** la firma, con la clave de cierre de quien cierra, de la operación y la referencia del buzón. El servidor intermediario tiene las claves públicas de cierre de los dos. Cerrar es idempotente: repetir la petición no cambia nada.
+* **Sin sustitución.** Los verificadores se registran al emparejar y no se pueden cambiar. No hay operación para registrar un móvil nuevo en un buzón existente (D-10). Tras un cierre, el servidor intermediario solo responde con el marcador de cierre (§6.4) y rechaza cualquier escritura.
 * Ninguna referencia ni prueba va en la URL, en cabeceras ni en cookies (CON-008 §5.3).
 
 ### 5.5. Concreción en el prototipo (04-12-2026)
@@ -276,13 +276,13 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 * **Registro del emparejamiento:** etiqueta, ranura (16 bytes), nonce de B (32 bytes) y las claves públicas de A y de B, cada una con su versión y su papel. El código de 6 cifras sale del hash del registro, no del secreto compartido, para que las dos apps puedan mostrarlo antes de la prueba de posesión. Su seguridad descansa en el compromiso previo.
 * **`write_proof`** firma el hash del sobre, no el sobre entero.
 * **Contenido:** se rechaza cualquier campo o alcance que no esté previsto, aunque llegue cifrado y firmado (CON-007 §10.1).
-* **Creación del buzón:** al terminar el emparejamiento, la app de ella pide `crear_buzon` con los verificadores: su clave pública de escritura, el hash del secreto de lectura y las claves públicas de cierre de los dos. El relé borra la ranura en ese momento. Ella deriva el secreto de lectura solo para calcular ese hash y no lo guarda.
-* **Cierre visto por ella (corrige un hueco de §6.4):** cuando él cierra, la app de ella no consulta el buzón, solo escribe. Si el buzón está cerrado y la `write_proof` es válida, el relé responde «cerrado» al `put_envelope`; si no existe, `not_available`. En los dos casos, la app de ella pierde las claves del vínculo y conserva sus datos. Solo quien tiene la clave de escritura de ella se entera del cierre.
+* **Creación del buzón:** al terminar el emparejamiento, la app de ella pide `crear_buzon` con los verificadores: su clave pública de escritura, el hash del secreto de lectura y las claves públicas de cierre de los dos. El servidor intermediario borra la ranura en ese momento. Ella deriva el secreto de lectura solo para calcular ese hash y no lo guarda.
+* **Cierre visto por ella (corrige un hueco de §6.4):** cuando él cierra, la app de ella no consulta el buzón, solo escribe. Si el buzón está cerrado y la `write_proof` es válida, el servidor intermediario responde «cerrado» al `put_envelope`; si no existe, `not_available`. En los dos casos, la app de ella pierde las claves del vínculo y conserva sus datos. Solo quien tiene la clave de escritura de ella se entera del cierre.
 * **Primer contacto de él:** antes de ver el buzón por primera vez, un `not_available` no borra nada en la app de él: todavía no hay datos de ella que proteger.
 * **Estado neutro:** tras caducar la vigencia, la app de él sigue en neutro hasta que acepta un sobre nuevo.
-* **Respuestas del relé:** todas miden 12 288 caracteres, con un sobre en base64url y relleno.
+* **Respuestas del servidor intermediario:** todas miden 12 288 caracteres, con un sobre en base64url y relleno.
 * **Copia:** cabecera de 47 bytes («CONSONA-COPIA», versión, papel, sal de 16 bytes, iteraciones y nonce), autenticada como datos asociados; 256 KiB como máximo; solo se aceptan entre 100 000 y 10 millones de iteraciones, para que una copia manipulada no bloquee la app. El código de recuperación va en base32 de Crockford, 26 caracteres en grupos de 4, y admite las confusiones habituales (O por 0, I y L por 1). Se restaura solo en una app sin datos.
-* **Vínculo anterior:** al completar un emparejamiento nuevo, la app guarda el cierre del vínculo anterior en una lista de cierres pendientes y lo reintenta en cada apertura hasta que el relé lo acepta.
+* **Vínculo anterior:** al completar un emparejamiento nuevo, la app guarda el cierre del vínculo anterior en una lista de cierres pendientes y lo reintenta en cada apertura hasta que el servidor intermediario lo acepta.
 * **Sesión de visualización (D-C):** 5 minutos, provisional. La vista de los datos de ella se cierra sola y, para volver a verla, hay que desbloquear; al desbloquear se consulta el buzón.
 * **Passkey:** la piden confirmar el código, cambiar lo que se comparte, registrar o borrar una regla, crear una copia y, en la app de él, cerrar el vínculo y desbloquear la vista. Dejar de compartir no la pide (D-15).
 * **Concurrencia** ([revisión del código del 04-12](./CON-015_REVISION_CODIGO_2026-12-04.md)):
@@ -294,9 +294,9 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
   * La app de él descarta un sobre si su vigencia no es exactamente la emisión más 30 días, o si la emisión va más de 24 horas por delante de su reloj. Así un reloj adelantado en el móvil de ella, o atrasado en el de él antes de recibir nada, alarga la cota como mucho 24 horas.
   * Un retroceso del reloj de él de hasta 5 minutos no deja la vista en neutro. La vigencia se compara con la fecha más alta vista, así que tampoco alarga nada.
   * La app de ella avisa en el indicador si su reloj marca una hora anterior a la de su último envío, pero sigue enviando: bloquearlo le impediría hacer llegar una retirada parcial.
-* **Creación del buzón (RC-07 y RC-08):** el relé exige que la clave de escritura y las de cierre sean las publicadas en la ranura, y una firma de la app de ella con su clave de escritura. Repetir la misma petición, por una respuesta perdida, responde «ok».
-* **Respuestas del relé (RC-09, aceptado):** `put_envelope` y `close` distinguen «no existe» de «prueba no válida». Solo lo aprovecha quien ya conoce la referencia, que puede saberlo igualmente con `get_envelope`.
-* **Indicador tras un cierre (RC-10):** cuando el relé responde que el buzón está cerrado o no existe, la app de ella conserva solo la fecha de vigencia y muestra «pudo verlo como máximo hasta el {fecha}» hasta que pasa.
+* **Creación del buzón (RC-07 y RC-08):** el servidor intermediario exige que la clave de escritura y las de cierre sean las publicadas en la ranura, y una firma de la app de ella con su clave de escritura. Repetir la misma petición, por una respuesta perdida, responde «ok».
+* **Respuestas del servidor intermediario (RC-09, aceptado):** `put_envelope` y `close` distinguen «no existe» de «prueba no válida». Solo lo aprovecha quien ya conoce la referencia, que puede saberlo igualmente con `get_envelope`.
+* **Indicador tras un cierre (RC-10):** cuando el servidor intermediario responde que el buzón está cerrado o no existe, la app de ella conserva solo la fecha de vigencia y muestra «pudo verlo como máximo hasta el {fecha}» hasta que pasa.
 * **Doble cierre de él (RC-14):** si él pide cerrar y el cierre está pendiente, la app lo reintenta sin volver a pedir passkey.
 
 ## 6. Flujos
@@ -305,7 +305,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 
 1. Ella abre su app. Si hay algo que confirmar, la sugerencia aparece dentro de la app (JUA-42 §3).
 2. Al abrir, la app calcula el resultado de cada alcance, construye el sobre con el estado completo, aunque no haya cambios, y lo envía con `put_envelope`.
-3. El relé comprueba `write_proof` y el número, sustituye el sobre anterior y anota el día de actividad (D-06).
+3. El servidor intermediario comprueba `write_proof` y el número, sustituye el sobre anterior y anota el día de actividad (D-06).
 4. Antes de enviarlo, la app de ella guarda la fecha de vigencia de ese sobre, si es posterior a la que tenía, y la muestra en el indicador (§2.2). Si no hay red o el envío falla, el indicador dice «No se ha podido actualizar» y la fecha es un máximo: el sobre pudo llegar aunque se perdiera la respuesta.
 5. Sin red, no se reintenta en segundo plano. El siguiente sobre sale en la siguiente apertura (CON-008 §8, punto 6).
 
@@ -315,7 +315,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 2. Si hay un sobre con un número mayor que el último aceptado, la app comprueba la firma, lo descifra, comprueba que su fecha de vigencia no ha pasado, sustituye el resultado anterior por el nuevo y lo guarda. Lo que ya no está en el sobre se borra (JUA-42 §1.1). Un sobre con un número igual o menor, o con la vigencia pasada, se descarta sin cambiar nada.
 3. Si hay un marcador de cierre, o la respuesta es `not_available`, la app bloquea y borra los datos de ella y las claves del vínculo, como en una retirada (§6.4).
 4. Si no hay red, la app sigue con lo último que tiene, mientras esté vigente, y lo dice (CON-007 §6).
-5. **Vigencia (D-11, sustituye a la caducidad sin conexión de D-D):** al llegar la fecha de vigencia del último sobre aceptado, la app borra el resultado de ella y pasa al **estado neutro**, haya red o no y responda el relé o no. Es el mismo estado que tras una retirada: sin motivo y sin la fecha del último sobre. El vínculo sigue: en cuanto ella abre su app con conexión, sale un sobre nuevo y él vuelve a ver lo que ella comparte. Si el texto del estado neutro debe distinguir entre una retirada y una caducidad lo decide la persona experta, con V-08 (CON-013).
+5. **Vigencia (D-11, sustituye a la caducidad sin conexión de D-D):** al llegar la fecha de vigencia del último sobre aceptado, la app borra el resultado de ella y pasa al **estado neutro**, haya red o no y responda el servidor intermediario o no. Es el mismo estado que tras una retirada: sin motivo y sin la fecha del último sobre. El vínculo sigue: en cuanto ella abre su app con conexión, sale un sobre nuevo y él vuelve a ver lo que ella comparte. Si el texto del estado neutro debe distinguir entre una retirada y una caducidad lo decide la persona experta, con V-08 (CON-013).
 6. **Reloj (JUA-43, H-03):** la app guarda la fecha más alta que ha visto. Si el reloj del móvil marca una fecha anterior, da la vigencia por cumplida y borra, para que atrasar el reloj no la alargue. **Límite:** no detecta un reloj detenido a propósito, una restauración del almacenamiento ni una app modificada (X-15).
 7. **Sesión de visualización (X-15):** la vista de los datos de ella se cierra sola tras unos minutos en primer plano, los mismos de D-C (§8). Para volver a verla hace falta desbloquear, y al desbloquear se consulta el buzón. Así, una app abierta sin parar no deja de enterarse de una retirada. Mientras la vista está abierta, la vigencia se comprueba con el reloj local, sin red. No hay consultas en segundo plano.
 
@@ -323,7 +323,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 
 **Su consulta no renueva nada.** Que él consulte el buzón cada día no alarga la vigencia: solo un sobre nuevo de ella la renueva (X-05).
 
-**Por qué `not_available` también borra.** Tras una inactividad larga, el relé borra el buzón (JUA-42 §4.3) y ya no puede decir que ha existido. Ante la duda, la app protege los datos de ella. El coste es de disponibilidad: si el relé pierde un buzón por error, hay que emparejar de nuevo. Debe validarlo JUA-43.
+**Por qué `not_available` también borra.** Tras una inactividad larga, el servidor intermediario borra el buzón (JUA-42 §4.3) y ya no puede decir que ha existido. Ante la duda, la app protege los datos de ella. El coste es de disponibilidad: si el servidor intermediario pierde un buzón por error, hay que emparejar de nuevo. Debe validarlo JUA-43.
 
 ### 6.3. Corrección y borrado (ella)
 
@@ -339,15 +339,15 @@ Sigue JUA-42 §4.3.1:
    2. borra todo lo que sirve para leer, escribir o descifrar: claves de los sobres, de firma, de escritura y secreto de lectura. Si cierra él, borra también los datos de ella, los derivados y la caché;
    3. conserva solo la referencia del buzón y su clave de cierre, en un estado persistente de **cierre pendiente**. Con eso no se puede leer, ni compartir, ni reactivar el vínculo.
 3. Envía `close` con su `close_proof`. La señal es la misma venga de quien venga.
-4. El relé borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** ([EIPD](./CON-013_EIPD.md), 01-12): si la otra app se abre más tarde, el relé responde `not_available` y también borra (§6.2).
-5. Cuando el relé acepta el cierre, o responde con el marcador o `not_available`, la app borra la referencia y la clave de cierre, y el cierre deja de estar pendiente. Si no hay red o no hay respuesta, lo reintenta en cada apertura; repetirlo no cambia nada.
+4. El servidor intermediario borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** ([EIPD](./CON-013_EIPD.md), 01-12): si la otra app se abre más tarde, el servidor intermediario responde `not_available` y también borra (§6.2).
+5. Cuando el servidor intermediario acepta el cierre, o responde con el marcador o `not_available`, la app borra la referencia y la clave de cierre, y el cierre deja de estar pendiente. Si no hay red o no hay respuesta, lo reintenta en cada apertura; repetirlo no cambia nada.
 6. La otra app, al abrirse, ve el marcador y borra lo mismo. Ella conserva sus datos y pierde solo las claves del vínculo.
 
 **Si ella cierra sin conexión**, su app se lo dice (texto aprobado por producto el 03-12; lo revisan JUA-28 y JUA-44): «Se enviará cuando tengas conexión. Hasta entonces, tu pareja lo ve como máximo hasta el {fecha}», con la fecha de vigencia del último sobre aceptado (§2.2). Aunque la señal no llegue nunca, porque desinstala la app antes de reconectar, no sale ningún sobre nuevo y la app de él lo borra en esa fecha. Por eso la entrega del cierre no se promete, pero sí un límite (X-01, X-05).
 
 ### 6.5. Inactividad
 
-Si el relé no ve actividad en **90 días** (JUA-42 §4.3; [EIPD](./CON-013_EIPD.md), 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
+Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; [EIPD](./CON-013_EIPD.md), 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
 
 ## 7. Copia de seguridad
 
@@ -411,14 +411,14 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | Verificación en dos pasos en alojamiento, GitHub y registro del dominio; bloqueo del dominio en el registrador | Cuenta robada | No cubre al proveedor ni a nosotros. |
 | Pocas dependencias, fijadas en `package-lock.json`, instaladas con `npm ci` y revisadas antes de cada actualización | Dependencia comprometida | La revisión es humana y puede fallar. |
 | HSTS con precarga | Desvío del dominio a otro servidor sin certificado válido | No cubre a quien obtenga un certificado tras robar el dominio. |
-| Cabeceras estrictas: CSP `default-src 'self'`, `connect-src` con el relé exacto, `frame-ancestors 'none'`, sin `unsafe-inline` (CON-008 §8) | Inyección de scripts ajenos | Las sirve el mismo servidor. |
+| Cabeceras estrictas: CSP `default-src 'self'`, `connect-src` con el servidor intermediario exacto, `frame-ancestors 'none'`, sin `unsafe-inline` (CON-008 §8) | Inyección de scripts ajenos | Las sirve el mismo servidor. |
 | Código público y compilación reproducible | Que cualquiera pueda comprobar que lo publicado sale del código | Hay que fijar versiones y entorno de compilación. |
 | Huella publicada de cada versión, en el repositorio y fuera del servidor de la app; la app la muestra en «Acerca de» | Comparación manual | Solo protege a quien la compruebe. |
 | **Vigilancia externa:** un proceso automático, fuera de nuestro servidor, que descarga cada cierto tiempo los archivos que sirve la app y compara su huella con la publicada. Si no coinciden, avisa | Servidor atacado, cuenta robada, proveedor | No ve una versión distinta servida solo a una persona concreta. No cubre una dependencia comprometida. |
 
 **Lo honesto:** en la web, estas medidas reducen el riesgo, pero no lo eliminan. Una huella que muestra la propia app no es una verificación independiente: la comprobación vale si se hace fuera de ella. Una app nativa firmada por las tiendas reduce el riesgo de una versión distinta servida a una sola persona, pero **no** elimina el de una dependencia comprometida (X-19; antes este apartado decía que daba «la protección completa»). Se dice en el formulario de JUA-28 y en ADR-003.
 
-## 10. Relé
+## 10. Servidor intermediario
 
 ### 10.1. Requisitos (de CON-008 §5 y §7)
 
@@ -499,12 +499,12 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | Resultado de todos los alcances | IndexedDB de él | Retirada, cierre, `not_available` o vigencia cumplida. |
 | Número del último sobre aceptado y fecha más alta vista | IndexedDB de él | **No** al dejar de compartir un alcance: se conservan para que un sobre antiguo no reintroduzca lo retirado (X-13). Se borran con el cierre. |
 | Claves de los sobres, de firma, de escritura y secreto de lectura | IndexedDB de los dos | Al empezar el cierre, antes de enviarlo (§6.4). |
-| Referencia del buzón y clave de cierre | IndexedDB de los dos | Cuando el relé acepta el cierre (§6.4). |
+| Referencia del buzón y clave de cierre | IndexedDB de los dos | Cuando el servidor intermediario acepta el cierre (§6.4). |
 | Papelera | IndexedDB de ella | A los 30 días, o al vaciarla. |
 | Datos propios de ella | IndexedDB de ella | Cuando ella los borra. No se borran al cerrar el vínculo. |
 | Estado de la interfaz | Memoria de la app | Al bloquear: la app vuelve a la pantalla neutra. |
 | Caché del Service Worker | Cache Storage | Nunca tiene datos sensibles; se comprueba en JUA-17. |
-| Sobre y buzón | Relé | Sustitución, cierre o inactividad. |
+| Sobre y buzón | Servidor intermediario | Sustitución, cierre o inactividad. |
 
 **Dejar de compartir un alcance no es cerrar el vínculo (X-13).** Si ella deja de compartir, por ejemplo, el calendario, el sobre siguiente ya no lo trae y la app de él borra solo eso. El vínculo, las claves y el número siguen. Si ella deja de compartir todo, es un cierre (JUA-42 §4.3.1).
 
@@ -516,10 +516,10 @@ Las respuestas se adjuntan al expediente de JUA-22.
 | D-02 | Primitivas criptográficas | Solo Web Crypto: X25519 y Ed25519 con versión mínima, P-256 para todos, o las dos. Web Crypto más una librería (libsodium). | **Decidido (26-11): X25519 y Ed25519 de Web Crypto, con versión mínima del navegador** (§5.1). Ya las tienen Chrome, Firefox (desde la 130) y Safari (Ed25519 desde la 17; X25519 desde principios de 2025). Sin librerías de terceros; PBKDF2 basta para la copia (§7). Lo confirma el prototipo. |
 | D-03 | Persistencia en iOS | Exigir instalarla. Recomendarla. Exigirla solo en iPhone. | **Decidido (26-11): se exige en iPhone y iPad y se recomienda en Android** (§4.2). **Ampliada el 03-12: se exige también en Android**, porque Chrome no garantiza la persistencia sin instalar (banco de dispositivos). Con botón de instalación visible. |
 | D-04 | Actualización de la PWA | `autoUpdate` (hoy). Aviso y actualización al aceptar. Aviso solo en la app de ella. | **Decidido (26-11): automática**, como hoy. En una PWA, la manual no protege frente a un código malicioso, porque es el código nuevo el que decide si espera (§9.2). La protección está en §9.3. |
-| D-05 | Proveedor del relé | §10.3. | **Pendiente** del dictamen de JUA-22 y de las respuestas del proveedor (§10.3). |
-| D-06 | Actividad en el relé | Fecha y hora. Solo el día. Solo la semana. | **Decidido (26-11): solo el día, sobrescrito.** Basta para la inactividad de 90 días y no guarda historial. |
+| D-05 | Proveedor del servidor intermediario | §10.3. | **Pendiente** del dictamen de JUA-22 y de las respuestas del proveedor (§10.3). |
+| D-06 | Actividad en el servidor intermediario | Fecha y hora. Solo el día. Solo la semana. | **Decidido (26-11): solo el día, sobrescrito.** Basta para la inactividad de 90 días y no guarda historial. |
 | D-07 | ¿Quién invita? | Él (es quien usa Consona primero). Ella. Cualquiera. | **Decidido (26-11): cualquiera de los dos.** El consentimiento y la confirmación del código siempre se hacen en la app de ella (§5.2). |
-| D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | ~~Decidido (26-11): sí, como hecho neutro.~~ **Sustituida el 01-12 por D-10:** un móvil nuevo exige emparejar de nuevo, y ella lo confirma. Ya no hay marca en el relé. |
+| D-08 | ¿Aviso a ella si el móvil de él cambia? | Sí, al abrir su app. No. | ~~Decidido (26-11): sí, como hecho neutro.~~ **Sustituida el 01-12 por D-10:** un móvil nuevo exige emparejar de nuevo, y ella lo confirma. Ya no hay marca en el servidor intermediario. |
 | D-09 | ¿Cómo saber cuánto se usa? | Ninguna métrica. Historial por buzón. Totales semanales sin referencia al buzón. | **Decidido (01-12): totales semanales** (§10.4), con un umbral mínimo de 10 buzones (EIPD). Un historial por buzón seguiría el ciclo de ella. El uso cualitativo se mide fuera de la app (JUA-58). **Ajustada el mismo día:** cierres y borrados por inactividad, solo como total del piloto (X-18). |
 | D-10 | ¿Se recupera el vínculo desde una copia? | Sí, con época en el contador. No: la copia restaura solo datos propios. | **Decidido (01-12): no** (§7). Móvil nuevo, emparejamiento nuevo, con el código y la confirmación de ella. Resuelve X-02, X-03, X-06 y X-16. Desaparecen la época, D-08 y casi toda la copia de él. |
 | D-11 | ¿Cómo deja de valer un sobre si ella no envía otro? | Caducidad sin conexión en el móvil de él (D-D). Vigencia firmada en el sobre. | **Decidido (01-12): vigencia firmada de 30 días** (§5.3, §6.2). Él pasa al estado neutro sin explicación; ella ve hasta qué fecha lo ve él (§2.2). Resuelve X-05 y X-15. Sustituye a D-D. |
@@ -537,7 +537,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | # | Riesgo | Medida propuesta | Residual |
 |---|---|---|---|
 | R-01 | El servidor se hace pasar por uno de los dos al emparejar. | Código de 6 cifras con compromiso previo (§5.2). | Que no lo comparen de verdad. La app debe hacerlo obligatorio y claro. |
-| R-02 | El servidor devuelve un sobre antiguo con datos ya borrados. | Número creciente dentro del sobre y vigencia de 30 días (§5.3). | Un relé malicioso puede ocultar el sobre más reciente hasta que caduque el anterior. Sin recuperación del vínculo (D-10), ya no hace falta guardar el número en la copia (D-A). |
+| R-02 | El servidor devuelve un sobre antiguo con datos ya borrados. | Número creciente dentro del sobre y vigencia de 30 días (§5.3). | Un servidor intermediario malicioso puede ocultar el sobre más reciente hasta que caduque el anterior. Sin recuperación del vínculo (D-10), ya no hace falta guardar el número en la copia (D-A). |
 | R-03 | Él escribe sobres falsos en nombre de ella. | Firma de ella y `write_proof` (§5.4). | Ninguno relevante. |
 | R-04 | Código servido o dependencia modificados para sacar claves. | Cuentas protegidas, dependencias revisadas y vigilancia externa (§9.3). | Una dependencia comprometida que pase la revisión; una versión distinta servida solo a una persona. Igual con actualización manual o automática (§9.2). |
 | R-05 | Desbloqueo forzado o código del móvil conocido. | Ninguna técnica completa. | JUA-42 §5. |
@@ -545,9 +545,9 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-07 | Copia de él usada por otra persona. | La copia de él ya no lleva nada del vínculo (D-10). | Ninguno: con la copia no se puede leer el buzón. |
 | R-08 | Aperturas de ella correlacionadas con la regla. | Sobre en cada apertura y tamaño fijo (JUA-42 §4.5). | Correlación débil; lo evalúa la EIPD. |
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03); copia (§7). | Disponibilidad, no privacidad. |
-| R-10 | `not_available` por error del relé borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
+| R-10 | `not_available` por error del servidor intermediario borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
 | R-11 | Con pocas parejas, los totales semanales señalan a una pareja concreta. | Solo semanas, sin referencias, y umbral mínimo para consultarlos (§10.4). | Umbral de 10 buzones (EIPD). |
-| R-12 | El relé ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10). | No se registra ninguna IP. | Lo puede ver quien observe el relé en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |
+| R-12 | El servidor intermediario ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10). | No se registra ninguna IP. | Lo puede ver quien observe el servidor intermediario en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |
 
 ## 14. Qué falta para cerrar JUA-47
 

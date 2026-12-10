@@ -22,7 +22,7 @@ test('laboratorio: hay cinco guiones y todos terminan sin errores', async () => 
   for (const g of GUIONES) await correr(g.nombre)
 })
 
-test('laboratorio, recorrido normal: él ve el resultado; el relé solo guarda bytes de tamaño fijo', async () => {
+test('laboratorio, recorrido normal: él ve el resultado; el servidor intermediario solo guarda bytes de tamaño fijo', async () => {
   const { final, fotos } = await correr('Recorrido normal')
   assert.equal(fotos[0].ella.compartidos.length, 0, 'emparejar no es consentir')
   assert.equal(final.el.vista, 'mostrando')
@@ -41,8 +41,8 @@ test('laboratorio, sin conexión: él sigue viendo hasta que vuelve la red; lueg
   assert.equal(final.rele.buzones[0].cerrado, true)
 })
 
-test('laboratorio, relé que repite: el calendario retirado no vuelve', async () => {
-  const { final, lab } = await correr('El relé repite un sobre antiguo')
+test('laboratorio, servidor intermediario que repite: el calendario retirado no vuelve', async () => {
+  const { final, lab } = await correr('El servidor intermediario repite un sobre antiguo')
   assert.equal(final.el.vista, 'mostrando')
   assert.ok(!final.el.resumen.some((l) => l.startsWith('Calendario')))
   assert.equal(lab.el.d.ultimoMotivo, 'repetido-o-antiguo')

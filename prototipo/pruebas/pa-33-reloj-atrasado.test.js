@@ -1,5 +1,5 @@
 /**
- * PA-33 (AM-40, H-03) y PA-29 (AM-35, D-11), la parte sin relé.
+ * PA-33 (AM-40, H-03) y PA-29 (AM-35, D-11), la parte sin servidor intermediario.
  *
  * PA-33: él atrasa el reloj del móvil por debajo de la fecha más alta vista.
  * Resultado exigido: la app da la vigencia por cumplida.

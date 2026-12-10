@@ -1,7 +1,7 @@
 # JUA-42 — Revisión arquitectónica del modelo E
 
 **Estado:** borrador de decisión. Respuestas de producto del 17-11-2026 y revisión del 19-11-2026. Preguntas para la revisión jurídica (§4.6) actualizadas el 24-11-2026. Revisión de producto del 25-11-2026: §4.2 y §8. Decisiones del 26-11-2026: quién puede deshacer el vínculo (§4.3.1, JUA-55) y correo de la §7 (descartado). §4.6 cerrada el 26-11-2026 para la revisión jurídica (JUA-22). Correcciones del 03-12-2026, por las decisiones D-10 a D-15 de CON-030 tras la revisión externa de seguridad: tabla y diagrama del §2 (qué ve el servidor y qué recibe él) y copia de seguridad del §8 (el vínculo ya no se recupera).
-El relé cifrado que propone este documento se formalizó en **ADR-003, aceptada con condiciones el 26-11-2026** ([docs/governance/ADR-003_RELE_CIFRADO_MODELO_E.md](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md)), que modifica ADR-001, ADR-002 y la línea base. CON-008 queda pendiente de reescribir. **No habilita** datos reales, persistencia, emparejamiento ni piloto.
+El servidor intermediario con cifrado de extremo a extremo que propone este documento se formalizó en **ADR-003, aceptada con condiciones el 26-11-2026** ([docs/governance/ADR-003_RELE_CIFRADO_MODELO_E.md](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md)), que modifica ADR-001, ADR-002 y la línea base. CON-008 queda pendiente de reescribir. **No habilita** datos reales, persistencia, emparejamiento ni piloto.
 **Relacionado:** JUA-13 (puerta del modelo E), JUA-28 (formulario de consentimiento), JUA-29 (ADR-003, excepción a ADR-001), JUA-41 (app de ella), JUA-43 (modelo de amenazas), JUA-44 (EIPD y violencia tecnológica), JUA-22 (revisión jurídica), JUA-47 (arquitectura definitiva).
 
 > Este documento no es asesoramiento jurídico. El §4.6 ordena las preguntas para la revisión profesional de JUA-22; no las responde.
@@ -12,7 +12,7 @@ El relé cifrado que propone este documento se formalizó en **ADR-003, aceptada
 |---|---|---|---|
 | 1 | ¿Puede ella guardar sus datos en su dispositivo? | Sí: todo lo que ha compartido. Si borra un dato, se borra también en el dispositivo de él, con aviso previo y posibilidad de deshacer. | Decidido (19-11). Falta fijar retención (§1). |
 | 2 | ¿Cómo pasan los datos al dispositivo de él? | Por el servidor, cifrados de extremo a extremo. Un sobre con el estado completo en cada apertura de su app. El buzón guarda solo el último, lo conserva hasta que llega otro y no caduca mientras el vínculo esté activo. | Decidido (19-11), sujeto a ADR-003 y a la revisión jurídica (§4). |
-| 3 | ¿Alta a distancia, confirmaciones o las dos? | Las dos. Primera versión: solo relé, sin QR (opción 3). | Decidido (19-11). |
+| 3 | ¿Alta a distancia, confirmaciones o las dos? | Las dos. Primera versión: solo servidor intermediario, sin QR (opción 3). | Decidido (19-11). |
 | 4 | ¿Avisos en el dispositivo de ella? | Sugerencias dentro de la app para el piloto. | Decidido (17-11, §3). |
 | 5 | ¿Qué puede afirmar la app sobre quién confirmó? | Desbloqueo del dispositivo antes de confirmar. | Decidido (19-11, §5). |
 | — | ¿Quién puede deshacer el vínculo? | Los dos. Para ella, deshacer el vínculo es retirar el consentimiento: un solo gesto. Él tiene el suyo, con desbloqueo. | Decidido (26-11, §4.3.1). |
@@ -96,7 +96,7 @@ En el alta, ella decide en su app qué comparte, da su consentimiento y la app e
 | ADR-001 §2 | El servicio no puede «recibir, inferir, almacenar, indexar, **transmitir** o registrar» datos de ciclo. Ninguna excepción para contenido cifrado. | ADR-003: excepción para transmitir y guardar temporalmente sobres cifrados de extremo a extremo, con las salvaguardas de §4.4 y §4.5. |
 | ADR-001 §4 | Prohíbe «peticiones de seguimiento recurrentes del dispositivo receptor». | ADR-003 debe aclarar que el sobre en cada apertura sale del dispositivo de ella, solo cuando ella abre la app, y no es seguimiento. |
 | Línea base §5 | La comodidad no justifica excepciones distintas de la aprobada. | Justificarla por soberanía y viabilidad (la fuente es ella), no por comodidad. |
-| CON-008 §0 y §2 | Relé de estados técnicos opacos; rechaza cualquier campo de ciclo. | Nuevo tipo de mensaje: sobre opaco de tamaño fijo, y buzón con borrado por inactividad (§4.3). El rechazo de campos semánticos se mantiene: el servidor solo ve el sobre. |
+| CON-008 §0 y §2 | Servidor intermediario de estados técnicos opacos; rechaza cualquier campo de ciclo. | Nuevo tipo de mensaje: sobre opaco de tamaño fijo, y buzón con borrado por inactividad (§4.3). El rechazo de campos semánticos se mantiene: el servidor solo ve el sobre. |
 | JUA-29 | Excepción limitada al alta a distancia. | Ampliar a alta y confirmaciones, y a toda la vida del vínculo. |
 
 **La promesa a ella (19-11).** Propuesta de producto: «Tú decides sobre tus datos, que van cifrados punto a punto y no podemos leer». Revisión:
@@ -186,7 +186,7 @@ Requisitos mínimos (los detalla CON-015 / JUA-43):
 | Momento del envío | La hora de la confirmación es la fecha de inicio de la regla. | Sobre en cada apertura. | Ella puede abrir más la app en los días previstos, porque las sugerencias aparecen en el intervalo (SUG-02). La correlación es más débil, pero existe. Lo evalúa la EIPD. |
 | Frecuencia | Un sobre al mes parece una confirmación. | Sobre en cada apertura. | Igual que el anterior. |
 | Vínculo entre envíos | Reconstruir el calendario de la pareja. | Buzón con referencia rotatoria; solo el último sobre. | El servidor sabe que un buzón existe y cuándo recibe y entrega sobres. |
-| Dirección IP | Identificar y encadenar los envíos. | No registrar IP; proveedor que lo permita (CON-008 §7.2). | El proveedor de red la ve en tránsito. Más adelante, un relé que oculte la IP (Oblivious HTTP, RFC 9458). |
+| Dirección IP | Identificar y encadenar los envíos. | No registrar IP; proveedor que lo permita (CON-008 §7.2). | El proveedor de red la ve en tránsito. Más adelante, un servidor intermediario que oculte la IP (Oblivious HTTP, RFC 9458). |
 | Tamaño | Distinguir alta, confirmación y corrección. | Tamaño fijo (§4.4, punto 4). | Ninguno relevante. |
 
 **Opciones descartadas:** el envío inmediato solo al confirmar, porque permite inferir la fecha de inicio y ADR-001 §2 prohíbe inferirla, y el retraso aleatorio hasta la siguiente apertura, porque retrasa la confirmación y con un sobre en cada apertura no hace falta. Si la EIPD lo pide, se puede añadir el retraso.
@@ -219,7 +219,7 @@ La primera versión del modelo E, tal como queda tras el 19-11:
 
 **A. Papeles y proveedor**
 
-1. ¿Qué papel tiene Consona en el relé (responsable del tratamiento, art. 4.7) y qué papel tiene el proveedor de alojamiento (encargado, art. 28)? ¿Qué región y qué subencargados son aceptables? Si alguno está fuera del EEE, ¿qué exige el capítulo V? Mientras Consona sea un piloto personal y no una entidad, ¿quién es el responsable y qué obligaciones asume como persona física?
+1. ¿Qué papel tiene Consona en el servidor intermediario (responsable del tratamiento, art. 4.7) y qué papel tiene el proveedor de alojamiento (encargado, art. 28)? ¿Qué región y qué subencargados son aceptables? Si alguno está fuera del EEE, ¿qué exige el capítulo V? Mientras Consona sea un piloto personal y no una entidad, ¿quién es el responsable y qué obligaciones asume como persona física?
 2. **Tratamiento en los dispositivos.** La app guarda y calcula datos de salud de ella en el móvil de él, y Consona no puede acceder a ellos. ¿Es Consona responsable de ese tratamiento local porque lo hace su app? ¿Se aplica a él la excepción doméstica (art. 2.2.c)? ¿Cambia algo en el dispositivo de ella, que trata sus propios datos?
 
 **B. Consentimiento e información**
@@ -231,7 +231,7 @@ La primera versión del modelo E, tal como queda tras el 19-11:
 **C. Datos cifrados y metadatos**
 
 6. ¿Son datos personales los sobres para el servidor, que no puede descifrarlos? Si lo son, ¿que no pueda descifrarlos reduce obligaciones o solo riesgos?
-7. **Aperturas de la app (§4.5).** Con un sobre en cada apertura, el servidor ve cuándo abre ella su app. Como las sugerencias aparecen en el intervalo previsto de la regla (SUG-02), las aperturas pueden concentrarse en esos días. ¿Pueden ser esos metadatos datos de salud? ¿Bastan el tamaño fijo, la referencia rotatoria del buzón y no registrar la IP? ¿Hace falta desde la primera versión un retraso aleatorio o un relé que oculte la IP?
+7. **Aperturas de la app (§4.5).** Con un sobre en cada apertura, el servidor ve cuándo abre ella su app. Como las sugerencias aparecen en el intervalo previsto de la regla (SUG-02), las aperturas pueden concentrarse en esos días. ¿Pueden ser esos metadatos datos de salud? ¿Bastan el tamaño fijo, la referencia rotatoria del buzón y no registrar la IP? ¿Hace falta desde la primera versión un retraso aleatorio o un servidor intermediario que oculte la IP?
 
 **D. Conservación y supresión**
 
@@ -264,9 +264,9 @@ La primera versión del modelo E, tal como queda tras el 19-11:
 | Opción | Presencia | Servidor ve contenido | Metadatos de ciclo | Encaje con ADR-001 | Complejidad |
 |---|---|---|---|---|---|
 | 1. Solo QR o proximidad | En el alta y en cada confirmación | No | No | Encaja | Baja |
-| 2. Relé solo para el alta (JUA-29 original) | En cada confirmación | No (cifrado) | Bajos: un solo envío | ADR-003 limitado | Media |
-| **3. Relé para alta y confirmaciones** | Nunca | No (cifrado) | Mitigados con un sobre en cada apertura (§4.5) | ADR-003 amplio | Alta |
-| 4. Opción 3 + QR cuando están juntos | Nunca obligatoria | No (cifrado) | Como la 3 cuando se usa el relé | ADR-003 amplio | Alta |
+| 2. Servidor intermediario solo para el alta (JUA-29 original) | En cada confirmación | No (cifrado) | Bajos: un solo envío | ADR-003 limitado | Media |
+| **3. Servidor intermediario para alta y confirmaciones** | Nunca | No (cifrado) | Mitigados con un sobre en cada apertura (§4.5) | ADR-003 amplio | Alta |
+| 4. Opción 3 + QR cuando están juntos | Nunca obligatoria | No (cifrado) | Como la 3 cuando se usa el servidor intermediario | ADR-003 amplio | Alta |
 
 **Decisión (19-11): opción 3 para la primera versión.** La opción 4 queda para más adelante: añade una vía sin metadatos cuando están juntos, a cambio de un segundo mecanismo que probar.
 

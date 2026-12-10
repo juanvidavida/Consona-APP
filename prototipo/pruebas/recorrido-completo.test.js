@@ -1,5 +1,5 @@
 /**
- * Recorrido completo a través del relé: emparejar, compartir, leer, dejar de
+ * Recorrido completo a través del servidor intermediario: emparejar, compartir, leer, dejar de
  * compartir un alcance y cerrar. Sirve de base a las PA de la fase 3.
  */
 

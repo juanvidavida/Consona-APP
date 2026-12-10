@@ -47,7 +47,7 @@ test('PA-46 con la app: dos aperturas a la vez envían los sobres 1 y 2, y él a
   const m = await mundoEmparejado()
   const r = await Promise.all([m.ella.abrir(AHORA), m.ella.abrir(AHORA)])
   assert.deepEqual(r.map((x) => x.numero).sort(), [1, 2])
-  assert.ok(r.every((x) => x.enviado), 'el relé acepta los dos')
+  assert.ok(r.every((x) => x.enviado), 'el servidor intermediario acepta los dos')
   assert.equal(m.ella.d.emisor.numero, 2)
   assert.equal(m.ella.indicador().noActualizado, false)
   await m.el.abrir(AHORA)
@@ -74,7 +74,7 @@ test('PA-46 con la app: si ella deja de compartir mientras se emite, el sobre no
   })
   assert.equal(await m.ella.abrir(AHORA), null)
   assert.equal(m.ella.d.estado, 'sin_vinculo')
-  assert.equal(m.rele.volcar().buzones[Object.keys(m.rele.volcar().buzones)[0]].ultimoNumero, 0, 'ningún sobre llegó al relé')
+  assert.equal(m.rele.volcar().buzones[Object.keys(m.rele.volcar().buzones)[0]].ultimoNumero, 0, 'ningún sobre llegó al servidor intermediario')
   assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo')
 })
 

@@ -1,6 +1,6 @@
 /**
  * Escenarios del modelo E de la matriz de CON-007 (M-01 a M-06), de extremo a
- * extremo con las dos apps y el relé.
+ * extremo con las dos apps y el servidor intermediario.
  */
 
 import { test } from 'node:test'
@@ -32,7 +32,7 @@ test('M-02: retirada parcial; el calendario se borra y un sobre anterior no lo d
   await m.ella.abrir(AHORA)
   assert.equal((await m.el.abrir(AHORA)).alcances.calendario, undefined)
 
-  m.malicioso.modos.repetirSobre = true // el relé vuelve a entregar el primer sobre, con calendario
+  m.malicioso.modos.repetirSobre = true // el servidor intermediario vuelve a entregar el primer sobre, con calendario
   const vista = await m.el.abrir(AHORA)
   assert.equal(vista.alcances.calendario, undefined)
   assert.equal(m.el.d.ultimoMotivo, 'repetido-o-antiguo')
@@ -50,7 +50,7 @@ test('M-03: cierre sin conexión; no promete la entrega; se envía al volver la 
   assert.equal((await m.el.abrir(AHORA)).vista, 'sin-vinculo')
 })
 
-test('M-04: vigencia; con el relé repitiendo el sobre y el reloj atrasado, él pasa a neutro', async () => {
+test('M-04: vigencia; con el servidor intermediario repitiendo el sobre y el reloj atrasado, él pasa a neutro', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(m.reloj.ahora)
   await m.el.abrir(m.reloj.ahora)

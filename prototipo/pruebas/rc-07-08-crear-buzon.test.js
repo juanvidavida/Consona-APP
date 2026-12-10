@@ -65,7 +65,7 @@ test('RC-08: si se pierde la respuesta a crear_buzon, el reintento termina el em
   await hastaVerificado(m)
   m.malicioso.modos.perderRespuestas.add('crear_buzon')
   await assert.rejects(m.ella.completarVinculo(), /Respuesta perdida/)
-  assert.equal(Object.keys(m.rele.volcar().buzones).length, 1, 'el relé sí lo creó')
+  assert.equal(Object.keys(m.rele.volcar().buzones).length, 1, 'el servidor intermediario sí lo creó')
 
   m.malicioso.modos.perderRespuestas.clear()
   await m.ella.completarVinculo()

@@ -7,7 +7,7 @@
  * - Al abrir, calcula el resultado de lo que comparte, emite un sobre y lo envía.
  *   El estado del emisor se guarda antes de enviar.
  * - El indicador dice qué comparte y hasta cuándo lo ve él (D-11).
- * - Si el relé responde que el buzón está cerrado o ya no existe, pierde las
+ * - Si el servidor intermediario responde que el buzón está cerrado o ya no existe, pierde las
  *   claves del vínculo y conserva sus datos (§6.4).
  * - Acciones sensibles, con passkey (§8): confirmar el código, cambiar lo que
  *   comparte, registrar o borrar una regla y crear una copia.
@@ -62,7 +62,7 @@ export class AppElla {
 
   /**
    * Abre una sesión de emparejamiento. Si había otra sin terminar, cuenta como
-   * fallo (un relé que corta el emparejamiento deja sesiones a medias). Lanza un
+   * fallo (un servidor intermediario que corta el emparejamiento deja sesiones a medias). Lanza un
    * error durante el bloqueo; `sesion.aviso` indica si hay que avisar (H-07).
    */
   nuevaSesion() {
@@ -122,7 +122,7 @@ export class AppElla {
       publicaEscritura: s.participante.publicas.escritura,
       pruebaCreacion: await firmarCreacion(s.participante.privadas.escritura, datosBuzon),
     })
-    if (r.estado !== 'ok') throw new Error('El relé no crea el buzón')
+    if (r.estado !== 'ok') throw new Error('El servidor intermediario no crea el buzón')
 
     // El vínculo anterior, si lo hay, se cierra (§5.2)
     if (this.d.estado === 'compartiendo') {
@@ -212,7 +212,7 @@ export class AppElla {
     const pruebaEscritura = await firmarEscritura(privadaEscritura, { referencia, numero, sobre })
     // Si mientras tanto dejó de compartir, el sobre no sale
     if (this.d.estado !== 'compartiendo' || this.d.referencia !== referencia) return null
-    // La fecha del indicador se guarda ANTES de enviar: si el relé guarda el sobre y la
+    // La fecha del indicador se guarda ANTES de enviar: si el servidor intermediario guarda el sobre y la
     // respuesta se pierde, él puede verlo hasta esta fecha. El indicador da siempre la más
     // lejana que pudo salir (peor caso), también con dos envíos a la vez (CON-030 §2.2)
     if (!this.d.vigenciaHasta || vigencia > this.d.vigenciaHasta) this.d.vigenciaHasta = vigencia
@@ -223,7 +223,7 @@ export class AppElla {
         return { enviado: true, numero }
       }
       if (r.estado === 'cerrado' || r.estado === 'not_available') {
-        // Si el relé mintiera, él podría seguir viendo el último sobre hasta su vigencia:
+        // Si el servidor intermediario mintiera, él podría seguir viendo el último sobre hasta su vigencia:
         // ella conserva esa fecha para que el indicador lo diga (RC-10)
         this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
         return { enviado: false, cerrado: true }
@@ -237,7 +237,7 @@ export class AppElla {
 
   /**
    * El indicador permanente (CON-030 §2.2): qué comparte y hasta cuándo lo ve él.
-   * Tras un cierre que llegó por el relé, «pudo verlo como máximo hasta el {fecha}»
+   * Tras un cierre que llegó por el servidor intermediario, «pudo verlo como máximo hasta el {fecha}»
    * hasta que pase esa fecha (RC-10).
    */
   indicador(ahoraMs = this.reloj()) {
@@ -257,7 +257,7 @@ export class AppElla {
 
   // --- Salir ----------------------------------------------------------------
 
-  /** Dejar de compartir: sin passkey (D-15). Cierre pendiente hasta que el relé lo acepte (X-01). */
+  /** Dejar de compartir: sin passkey (D-15). Cierre pendiente hasta que el servidor intermediario lo acepte (X-01). */
   async dejarDeCompartir() {
     if (this.d.estado !== 'compartiendo') return null
     const { referencia, privadas, vigenciaHasta } = this.d
@@ -280,7 +280,7 @@ export class AppElla {
     const { referencia } = this.d
     if (await this.enviarCierre(referencia, this.d.privadaCierre)) {
       // Otro reintento a la vez pudo terminar antes (RC-03). Ella conserva la fecha:
-      // si él no tiene conexión, o el relé siguiera entregando el último sobre, él puede
+      // si él no tiene conexión, o el servidor intermediario siguiera entregando el último sobre, él puede
       // verlo hasta su vigencia, y el indicador lo dice (CON-030 §2.2, RC-10)
       if (this.d.estado === 'cierre_pendiente' && this.d.referencia === referencia) {
         this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
@@ -291,7 +291,7 @@ export class AppElla {
     return { enviado: false, hasta: this.d.vigenciaHasta }
   }
 
-  /** Cierres de vínculos anteriores que aún no llegaron al relé (§5.2). */
+  /** Cierres de vínculos anteriores que aún no llegaron al servidor intermediario (§5.2). */
   async enviarCierresPendientes() {
     const quedan = []
     for (const c of this.d.cierresPendientes) if (!(await this.enviarCierre(c.referencia, c.privadaCierre))) quedan.push(c)

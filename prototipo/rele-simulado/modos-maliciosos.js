@@ -1,11 +1,11 @@
 /**
- * Un relé que se porta mal (CON-015 §8.1). Envuelve al relé honesto y altera lo
+ * Un servidor intermediario que se porta mal (CON-015 §8.1). Envuelve al servidor intermediario honesto y altera lo
  * que pasa por él, sin poder descifrar ni firmar nada: es lo que podría hacer
- * quien opera el relé, el proveedor o un atacante que lo controle.
+ * quien opera el servidor intermediario, el proveedor o un atacante que lo controle.
  *
  * Modos, que se pueden activar y desactivar en cualquier momento:
  * - `inaccesible`: no responde a nada (sin conexión).
- * - `perderRespuestas`: un conjunto de operaciones que el relé aplica, pero cuya
+ * - `perderRespuestas`: un conjunto de operaciones que el servidor intermediario aplica, pero cuya
  *   respuesta se pierde por el camino.
  * - `noDisponible`: responde `not_available` a toda lectura.
  * - `repetirSobre`: entrega siempre el primer sobre que vio, aunque haya otros.

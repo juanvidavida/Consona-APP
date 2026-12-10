@@ -31,7 +31,7 @@ test('PA-21: una app de él recién instalada no recibe nada sin un emparejamien
 
   const nueva = await nuevaAppEl(m.red)
   assert.equal((await nueva.abrir(AHORA)).vista, 'sin-vinculo')
-  // Ni adivinando: sin el secreto de lectura, el relé no entrega el sobre
+  // Ni adivinando: sin el secreto de lectura, el servidor intermediario no entrega el sobre
   assert.deepEqual(await m.red('get_envelope', { referencia: m.ella.d.referencia, lectura: aleatorios(32) }), { estado: 'not_available' })
 })
 

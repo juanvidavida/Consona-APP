@@ -1,8 +1,8 @@
-# Consona — ADR-003: Relé cifrado de extremo a extremo entre el dispositivo de ella y el de él
+# Consona — ADR-003: Servidor intermediario con cifrado de extremo a extremo entre el dispositivo de ella y el de él
 
 **Estado:** **ACEPTADA CON CONDICIONES**
 **Fecha de decisión:** 26 de noviembre de 2026
-**Decisión:** relé cifrado de extremo a extremo para el alta y las confirmaciones, durante toda la vida del vínculo. No autoriza datos reales, despliegue ni piloto hasta cumplir las condiciones de §7.
+**Decisión:** servidor intermediario con cifrado de extremo a extremo para el alta y las confirmaciones, durante toda la vida del vínculo. No autoriza datos reales, despliegue ni piloto hasta cumplir las condiciones de §7.
 **Incidencia:** JUA-29. Amplía su alcance original, limitado al alta a distancia.
 **Modifica:** ADR-001 §2, §3, §4 y §6; ADR-002 §3, §5 (punto 7) y §7 (P8); línea base §3 y §5; CON-008 §0 y §2 (detalle en §5).
 **Se apoya en:** [revisión arquitectónica del modelo E](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (JUA-42) y [arquitectura de la primera versión](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030, JUA-47).
@@ -18,7 +18,7 @@ Desde entonces han cambiado tres cosas:
 
 1. **Ella tiene su propia app** y es la fuente de sus datos (CON-008 §0.1, decisión del 13-11-2026). Los registra, los corrige y confirma cada regla en su móvil.
 2. **Hay que llevar esos datos al móvil de él.** Con ADR-001, las únicas vías son que él teclee las fechas de ella, que se parece a los modelos C y D no aprobados, o un traspaso por QR que exige estar juntos en el alta y en cada confirmación.
-3. **La revisión arquitectónica (JUA-42) eligió el 19-11-2026 la opción 3:** un relé cifrado de extremo a extremo para el alta y las confirmaciones, durante toda la vida del vínculo. Esa opción necesita este ADR.
+3. **La revisión arquitectónica (JUA-42) eligió el 19-11-2026 la opción 3:** un servidor intermediario con cifrado de extremo a extremo para el alta y las confirmaciones, durante toda la vida del vínculo. Esa opción necesita este ADR.
 
 ## 2. Decisión
 
@@ -47,8 +47,8 @@ Se autoriza una **segunda excepción** a ADR-001 §2: el servicio de Consona pue
 
 La línea base (§5) dice que la comodidad no justifica excepciones. Esta no se justifica por comodidad, sino por tres motivos:
 
-1. **Soberanía de ella.** Sin relé, los datos de ella llegan al móvil de él porque él los teclea o porque se los dicta. Con el relé, la fuente es siempre ella, y lo que él ve es exactamente lo que ella comparte.
-2. **Control efectivo.** Con ADR-001, ella no puede corregir ni borrar a distancia un dato del móvil de él (CON-008 §0). Con el relé, lo que corrige o borra llega al móvil de él la próxima vez que lo abre (JUA-42 §1.1). La retirada del consentimiento ya era posible y no cambia.
+1. **Soberanía de ella.** Sin servidor intermediario, los datos de ella llegan al móvil de él porque él los teclea o porque se los dicta. Con el servidor intermediario, la fuente es siempre ella, y lo que él ve es exactamente lo que ella comparte.
+2. **Control efectivo.** Con ADR-001, ella no puede corregir ni borrar a distancia un dato del móvil de él (CON-008 §0). Con el servidor intermediario, lo que corrige o borra llega al móvil de él la próxima vez que lo abre (JUA-42 §1.1). La retirada del consentimiento ya era posible y no cambia.
 3. **Viabilidad.** Muchas parejas no viven juntas o no coinciden cuando empieza la regla. Un traspaso que exige presencia física dejaría fuera a esas parejas, o empujaría a la entrada indirecta por parte de él.
 
 **Lo que se pierde, y se dice.** La promesa a ella pasa de «tus datos nunca nos llegan» a «tus datos viajan cifrados de extremo a extremo y no podemos leerlos» (JUA-42 §4.2). Es cierta para el contenido, con dos límites: el servicio ve metadatos (que llega un sobre y cuándo), y «no podemos leerlos» depende de que el código servido sea el publicado (CON-030 §9).
@@ -79,31 +79,31 @@ Vigentes desde la aceptación, el 26-11-2026. Cada documento afectado lleva una 
 | ADR-001 §2 | El servicio no puede «recibir, inferir, almacenar, indexar, transmitir o registrar» datos de ciclo. | Se añade: «salvo la transmisión y el almacenamiento temporal de sobres cifrados de extremo a extremo que autoriza ADR-003, con sus salvaguardas». Recibir, inferir, indexar y registrar siguen prohibidos. |
 | ADR-001 §2 | «No existirá […] copia de seguridad […] que reciba dichos datos.» | Se aclara: Consona no hace ni guarda copias. Cada persona puede crear una copia cifrada de lo suyo y guardarla donde quiera. La de él nunca lleva datos de ella (JUA-42 §8). |
 | ADR-001 §3, punto 3 | «Los datos de ciclo no atraviesan este servicio.» | «Los datos de ciclo solo atraviesan este servicio cifrados de extremo a extremo, y el servicio no puede leerlos (ADR-003).» |
-| ADR-001 §3, punto 4 | Los datos «no se sincronizan con el servicio ni con otros dispositivos». | Se transmiten del dispositivo de ella al de él, solo por el relé cifrado de ADR-003. No se sincronizan con ningún otro dispositivo. |
+| ADR-001 §3, punto 4 | Los datos «no se sincronizan con el servicio ni con otros dispositivos». | Se transmiten del dispositivo de ella al de él, solo por el servidor intermediario con cifrado de extremo a extremo de ADR-003. No se sincronizan con ningún otro dispositivo. |
 | ADR-001 §4 | Prohíbe «peticiones de seguimiento recurrentes del dispositivo receptor». | Se aclara: el sobre sale del móvil de ella solo cuando ella abre su app, y el de él lo lee solo cuando él abre la suya. No hay sondeo, segundo plano ni push. No es seguimiento. |
-| ADR-001 §6 | La excepción «no debe ampliarse implícitamente a cuentas, notificaciones de fase, calendarios compartidos ni sincronización». | Se mantiene, y se añade: el relé de ADR-003 es la única ampliación, y no se extiende a otros destinatarios, mensajería ni avisos del servidor. |
+| ADR-001 §6 | La excepción «no debe ampliarse implícitamente a cuentas, notificaciones de fase, calendarios compartidos ni sincronización». | Se mantiene, y se añade: el servidor intermediario de ADR-003 es la única ampliación, y no se extiende a otros destinatarios, mensajería ni avisos del servidor. |
 | ADR-002 §3 | Las variables «se conservan exclusivamente en el dispositivo», el servicio no las «recibe, deduce, almacena ni registra», y los metadatos de calidad «no salen del dispositivo». | Las variables consentidas, su fecha y su fuente viajan dentro del sobre cifrado al dispositivo de él. El servicio solo guarda el sobre, sin poder leerlo. La fase estimada y la cobertura no salen nunca. |
-| ADR-002 §5, punto 7 | Historial «sin exportación, sincronización […]». | Salvo el relé cifrado hacia el dispositivo de él, con el alcance consentido, y la copia cifrada de ella. |
+| ADR-002 §5, punto 7 | Historial «sin exportación, sincronización […]». | Salvo el servidor intermediario con cifrado de extremo a extremo hacia el dispositivo de él, con el alcance consentido, y la copia cifrada de ella. |
 | ADR-002 §7, P8 | Las variables, inferencias y contenido «no salen del dispositivo». | Las variables consentidas solo salen cifradas de extremo a extremo hacia el dispositivo de él. Las inferencias y los derivados no salen nunca. |
 | Línea base §3 («Datos de ciclo y variables») y §5 | «Exclusivamente en el dispositivo que los conserva»; sin «almacenamiento remoto». | En los dispositivos de ella y de él. El servicio solo guarda el último sobre cifrado, de forma temporal (ADR-003). |
-| CON-008 §0, §0.1 y §2 | El control no tiene datos de ciclo; relé de estados opacos; rechazo de cualquier campo de ciclo. | Lo enumera JUA-42 §6. El rechazo de campos semánticos se mantiene: el servicio solo ve el sobre. |
+| CON-008 §0, §0.1 y §2 | El control no tiene datos de ciclo; servidor intermediario de estados opacos; rechazo de cualquier campo de ciclo. | Lo enumera JUA-42 §6. El rechazo de campos semánticos se mantiene: el servicio solo ve el sobre. |
 
 ## 6. Alternativas consideradas
 
 | Opción (JUA-42 §4.7) | Por qué no |
 |---|---|
 | 1. Solo QR o proximidad, sin servidor | Exige estar juntos en cada confirmación. Es la **alternativa si alguna condición de §7 resulta inviable** (§8). |
-| 2. Relé solo para el alta (JUA-29 original) | Las confirmaciones seguirían exigiendo presencia, y la corrección y el borrado a distancia no serían posibles. |
-| 4. Relé más QR cuando están juntos | Añade una vía sin metadatos, pero también un segundo mecanismo que probar. Queda para más adelante. |
+| 2. Servidor intermediario solo para el alta (JUA-29 original) | Las confirmaciones seguirían exigiendo presencia, y la corrección y el borrado a distancia no serían posibles. |
+| 4. Servidor intermediario más QR cuando están juntos | Añade una vía sin metadatos, pero también un segundo mecanismo que probar. Queda para más adelante. |
 | Que él teclee las fechas de ella | Ella deja de ser la fuente, y se acerca a los modelos C y D, no aprobados. |
 
 ## 7. Condiciones vinculantes antes de datos reales o piloto
 
-Como en ADR-001 §5, la aceptación no autoriza implementar con datos reales, desplegar el relé ni empezar un piloto. Las condiciones son acumulativas y se suman a C1–C10 de ADR-001 y P1–P8 de ADR-002. Si el dictamen jurídico (A1) o la EIPD (A2) imponen cambios, este ADR se revisa con una versión nueva antes de seguir.
+Como en ADR-001 §5, la aceptación no autoriza implementar con datos reales, desplegar el servidor intermediario ni empezar un piloto. Las condiciones son acumulativas y se suman a C1–C10 de ADR-001 y P1–P8 de ADR-002. Si el dictamen jurídico (A1) o la EIPD (A2) imponen cambios, este ADR se revisa con una versión nueva antes de seguir.
 
 | ID | Condición | Evidencia |
 |---|---|---|
-| A1 | Revisión jurídica (JUA-22) | Dictamen sobre las preguntas de JUA-42 §4.6, sin objeciones que impidan el relé o con las condiciones que imponga. |
+| A1 | Revisión jurídica (JUA-22) | Dictamen sobre las preguntas de JUA-42 §4.6, sin objeciones que impidan el servidor intermediario o con las condiciones que imponga. |
 | A2 | EIPD y evaluación de violencia tecnológica (JUA-44) | Plazos fijados ({N} días de papelera, inactividad, marcador de cierre) y evaluación de la correlación entre aperturas y regla. **01-12-2026: plazos fijados en el primer borrador de la [EIPD](../security/CON-013_EIPD.md)** (papelera, 30 días; inactividad, 90; marcador de cierre, 30) y correlación valorada como riesgo residual bajo (RD-05). La condición se cumple cuando la EIPD esté revisada. **03-12-2026:** la EIPD revisada sube RD-05 a medio y deja RD-01, RD-02 y RD-04 en alto; la vigencia del sobre (30 días) sustituye a la caducidad sin conexión. |
 | A3 | Modelo de amenazas (JUA-43) | Evaluación de los riesgos R-01 a R-10 de CON-030 §13, con R-02 resuelto. |
 | A4 | Arquitectura revisada (JUA-47) | CON-030 revisado por producto, seguridad e ingeniería, con D-05 decidido. |

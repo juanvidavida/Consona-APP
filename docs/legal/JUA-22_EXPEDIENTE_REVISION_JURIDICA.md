@@ -39,8 +39,8 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 |---|---|
 | Ella | Titular de los datos. Los registra en su móvil y decide qué comparte. |
 | Él | Recibe en su móvil lo que ella comparte. También es usuario, con sus propios datos (pregunta 5, sobre los datos de él). |
-| Consona | Publica las apps y opera el servidor de relé. |
-| Proveedor de alojamiento | Aloja el relé. Por decidir; requisitos en el apartado 10 de CON-030. |
+| Consona | Publica las apps y opera el servidor intermediario. |
+| Proveedor de alojamiento | Aloja el servidor intermediario. Por decidir; requisitos en el apartado 10 de CON-030. |
 
 ### 3.2. Qué datos, dónde y durante cuánto tiempo
 
@@ -90,7 +90,7 @@ No tiene cuentas, ni correo, teléfono o nombres. No usa cookies, analítica, te
 |---|---|
 | ADR-001: control local, consentimiento y revocación | Aceptada con condiciones (14-09-2026) |
 | ADR-002: aprendizaje local de variables | Aceptada con condiciones (16-09-2026). **Fuera de la primera versión:** el aprendizaje local no se activará hasta cumplir sus condiciones (P1 a P8). |
-| ADR-003: relé cifrado de extremo a extremo | Aceptada con condiciones (26-11-2026). Su condición A1 es este dictamen. |
+| ADR-003: servidor intermediario con cifrado de extremo a extremo | Aceptada con condiciones (26-11-2026). Su condición A1 es este dictamen. |
 
 Las tres decisiones dicen expresamente que no autorizan datos reales ni piloto mientras no se cumplan sus condiciones, entre ellas esta revisión. Si el dictamen pide cambios, se revisan.
 
@@ -112,7 +112,7 @@ Orden de lectura recomendado. Todos están en el repositorio público del proyec
 |---|---|---|
 | 1 | Este expediente | Todo. |
 | 2 | [Revisión arquitectónica del modelo E](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) | **Apartado 4.6, las preguntas.** Después: apartados 0 (resumen), 2 (flujos), 4.2 (la promesa a ella), 4.3 (conservación) y 8 (copias). |
-| 3 | [ADR-003: relé cifrado](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md) | La excepción, su justificación, las salvaguardas y las condiciones. |
+| 3 | [ADR-003: servidor intermediario con cifrado de extremo a extremo](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md) | La excepción, su justificación, las salvaguardas y las condiciones. |
 | 4 | [ADR-001: control local y consentimiento](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ADR-001_CONTROL_LOCAL_Y_CONSENTIMIENTO.md) | La decisión de base, con las notas de ADR-003. |
 | 5 | [ADR-002: aprendizaje local](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ADR-002_APRENDIZAJE_LOCAL_Y_VARIABILIDAD_PREMENSTRUAL.md) | Apartados 3 (datos) y 7 (condiciones). |
 | 6 | [CON-007: retirada, borrado y sin conexión](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) | Qué pasa al retirar el consentimiento y qué no se puede prometer. |

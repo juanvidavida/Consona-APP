@@ -1,11 +1,11 @@
 /**
- * Pruebas de posesión ante el relé (CON-030 §5.4, X-11).
+ * Pruebas de posesión ante el servidor intermediario (CON-030 §5.4, X-11).
  *
  * - write_proof: la app de ella firma, con su clave de escritura, la operación,
- *   la referencia del buzón, el número del sobre y el hash del sobre. El relé lo
+ *   la referencia del buzón, el número del sobre y el hash del sobre. El servidor intermediario lo
  *   comprueba con la clave pública registrada al emparejar y solo acepta un
- *   número mayor que el último (eso lo hace el relé, fase 3).
- * - read_proof: un secreto de 256 bits que solo tiene la app de él. El relé
+ *   número mayor que el último (eso lo hace el servidor intermediario, fase 3).
+ * - read_proof: un secreto de 256 bits que solo tiene la app de él. El servidor intermediario
  *   guarda solo su hash. Leer no cambia nada en el buzón.
  * - close_proof: firma, con la clave de cierre de quien cierra, de la operación
  *   y la referencia del buzón. Cerrar es idempotente.
@@ -50,17 +50,17 @@ export async function firmarEscritura(privadaEscritura, datos) {
   return new Uint8Array(await crypto.subtle.sign('Ed25519', privadaEscritura, await mensajeEscritura(datos)))
 }
 
-/** Lo que comprueba el relé en un put_envelope. */
+/** Lo que comprueba el servidor intermediario en un put_envelope. */
 export async function verificarEscritura(publicaEscritura, firma, datos) {
   return verificarEd25519(publicaEscritura, firma, await mensajeEscritura(datos))
 }
 
-/** Lo que guarda el relé para comprobar read_proof: solo el hash. */
+/** Lo que guarda el servidor intermediario para comprobar read_proof: solo el hash. */
 export function hashLectura(secretoLectura) {
   return sha256(secretoLectura)
 }
 
-/** Lo que comprueba el relé en un get_envelope. */
+/** Lo que comprueba el servidor intermediario en un get_envelope. */
 export async function verificarLectura(hashGuardado, secretoLectura) {
   return iguales(await sha256(secretoLectura), hashGuardado)
 }
@@ -74,7 +74,7 @@ export async function firmarCreacion(privadaEscritura, datos) {
   return new Uint8Array(await crypto.subtle.sign('Ed25519', privadaEscritura, mensajeCreacion(datos)))
 }
 
-/** Lo que comprueba el relé en un crear_buzon. */
+/** Lo que comprueba el servidor intermediario en un crear_buzon. */
 export function verificarCreacion(publicaEscritura, firma, datos) {
   return verificarEd25519(publicaEscritura, firma, mensajeCreacion(datos))
 }
@@ -84,7 +84,7 @@ export async function firmarCierre(privadaCierre, referencia) {
   return new Uint8Array(await crypto.subtle.sign('Ed25519', privadaCierre, concatenar(ETIQUETA_CIERRE, referencia)))
 }
 
-/** Lo que comprueba el relé en un close, con cada una de las dos claves públicas de cierre. */
+/** Lo que comprueba el servidor intermediario en un close, con cada una de las dos claves públicas de cierre. */
 export function verificarCierre(publicaCierre, firma, referencia) {
   return verificarEd25519(publicaCierre, firma, concatenar(ETIQUETA_CIERRE, referencia))
 }
