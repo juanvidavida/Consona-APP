@@ -239,6 +239,8 @@ sequenceDiagram
   > ES: Estamos terminando de cerrar el vínculo anterior. Vuelve a intentarlo cuando tengas conexión.
   > CA: Estem acabant de tancar el vincle anterior. Torna-ho a provar quan tinguis connexió.
 
+  Con una red lenta, la respuesta a un envío del vínculo anterior puede llegar cuando ya hay uno nuevo: la app la ignora, porque solo cuenta la respuesta del vínculo actual.
+
   Mientras no pase la fecha de vigencia del último sobre del vínculo anterior, el indicador (§2.2) lo sigue diciendo, también durante y después del emparejamiento nuevo:
   > ES: Vínculo anterior: pudo verlo como máximo hasta el 28 de diciembre.
   > CA: Vincle anterior: ho va poder veure com a màxim fins al 28 de desembre.
