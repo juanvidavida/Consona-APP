@@ -75,7 +75,7 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 
 * Si alguien activó algo desde su móvil sin que lo supiera, lo ve la siguiente vez que abre la app.
 * Tras una ruptura, le recuerda que sigue compartiendo.
-* **Hasta cuándo lo ve él (D-11, 01-12).** Debajo, la fecha de vigencia del último sobre aceptado: «Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión». Si el envío falla: «No se ha podido actualizar. Tu pareja lo ve hasta el 28 de diciembre». Él no ve ningún contador (CON-030 §2.2). La revisión externa pedía, además, mostrar si hay un cierre pendiente de enviar: lo hace el texto de CON-030 §6.4.
+* **Hasta cuándo lo ve él (D-11, 01-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app, la más lejana que él puede ver (peor caso desde el 09-12): «Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión». Si el envío falla: «No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el 28 de diciembre». Él no ve ningún contador (CON-030 §2.2). La revisión externa pedía, además, mostrar si hay un cierre pendiente de enviar: lo hace el texto de CON-030 §6.4.
 
 ### V-05. Alta a distancia (E-06)
 

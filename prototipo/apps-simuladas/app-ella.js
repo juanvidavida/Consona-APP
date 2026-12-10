@@ -201,11 +201,13 @@ export class AppElla {
     const pruebaEscritura = await firmarEscritura(privadaEscritura, { referencia, numero, sobre })
     // Si mientras tanto dejó de compartir, el sobre no sale
     if (this.d.estado !== 'compartiendo' || this.d.referencia !== referencia) return null
+    // La fecha del indicador se guarda ANTES de enviar: si el relé guarda el sobre y la
+    // respuesta se pierde, él puede verlo hasta esta fecha. El indicador da siempre la más
+    // lejana que pudo salir (peor caso), también con dos envíos a la vez (CON-030 §2.2)
+    if (!this.d.vigenciaHasta || vigencia > this.d.vigenciaHasta) this.d.vigenciaHasta = vigencia
     try {
       const r = await this.red('put_envelope', { referencia, numero, sobre, pruebaEscritura })
       if (r.estado === 'ok') {
-        // Con dos envíos a la vez, la vigencia que se muestra es la más lejana
-        if (!this.d.vigenciaHasta || vigencia > this.d.vigenciaHasta) this.d.vigenciaHasta = vigencia
         this.d.ultimoEnvioFallido = false
         return { enviado: true, numero }
       }

@@ -99,13 +99,13 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
 
   Si alguien activó algo desde su móvil sin que ella lo supiera, lo ve la siguiente vez que abre la app. Tras una ruptura, le recuerda que sigue compartiendo. El texto final lo revisa la persona experta de JUA-44.
 * **Se calcula en local** con el consentimiento por alcance y la fecha en que aceptó cada uno (§4.1). No necesita red.
-* **Hasta cuándo lo ve él (D-11, decidido el 01-12).** Debajo, la fecha de vigencia del último sobre que el relé ha aceptado (§5.3), no la de la última apertura:
+* **Hasta cuándo lo ve él (D-11, decidido el 01-12; peor caso desde el 09-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app (§5.3), no la de la última apertura. Se guarda antes de enviarlo: si el relé guarda el sobre y la respuesta se pierde, él puede verlo hasta esa fecha, así que el indicador nunca dice menos de lo que él puede ver:
   > ES: Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión.
   > CA: La teva parella ho veu fins al 31 de desembre. Es renova cada vegada que obres Consona amb connexió.
 
-  Si el último envío ha fallado, o ella abrió la app sin conexión, la fecha no se renueva y lo dice:
-  > ES: No se ha podido actualizar. Tu pareja lo ve hasta el 28 de diciembre.
-  > CA: No s'ha pogut actualitzar. La teva parella ho veu fins al 28 de desembre.
+  Si no ha llegado la confirmación del último envío, o ella abrió la app sin conexión, lo dice, y la fecha pasa a ser un máximo:
+  > ES: No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el 28 de diciembre.
+  > CA: No s'ha pogut actualitzar. La teva parella pot veure-ho com a màxim fins al 28 de desembre.
 
   * Es una fecha y no una cuenta atrás de días: se entiende de un vistazo y no cambia mientras la app está abierta.
   * **«Hasta» es un máximo.** Si ella deja de compartir antes, la app de él lo borra en cuanto se abre con conexión (§6.4).
@@ -306,7 +306,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 1. Ella abre su app. Si hay algo que confirmar, la sugerencia aparece dentro de la app (JUA-42 §3).
 2. Al abrir, la app calcula el resultado de cada alcance, construye el sobre con el estado completo, aunque no haya cambios, y lo envía con `put_envelope`.
 3. El relé comprueba `write_proof` y el número, sustituye el sobre anterior y anota el día de actividad (D-06).
-4. Si el relé lo acepta, la app de ella guarda la fecha de vigencia de ese sobre y la muestra en el indicador (§2.2). Si no hay red o el envío falla, la fecha no cambia y el indicador dice «No se ha podido actualizar».
+4. Antes de enviarlo, la app de ella guarda la fecha de vigencia de ese sobre, si es posterior a la que tenía, y la muestra en el indicador (§2.2). Si no hay red o el envío falla, el indicador dice «No se ha podido actualizar» y la fecha es un máximo: el sobre pudo llegar aunque se perdiera la respuesta.
 5. Sin red, no se reintenta en segundo plano. El siguiente sobre sale en la siguiente apertura (CON-008 §8, punto 6).
 
 ### 6.2. Lectura (él)

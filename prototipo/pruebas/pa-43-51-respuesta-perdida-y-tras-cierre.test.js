@@ -1,6 +1,7 @@
 /**
  * PA-43 (D-13): el relé aplica un put_envelope y pierde la respuesta. El
- * indicador dice «No se ha podido actualizar» con la fecha anterior. En la
+ * indicador dice «No se ha podido actualizar» con la fecha del sobre que pudo
+ * salir, la más lejana que él puede ver (peor caso, actualizado el 09-12). En la
  * siguiente apertura sale un sobre con un número mayor y el estado queda coherente.
  *
  * PA-51 (AM-49): tras un cierre, el relé solo devuelve el marcador y rechaza
@@ -11,9 +12,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { firmarEscritura } from '../protocolo/pruebas-posesion.js'
-import { mundoEmparejado } from './ayudas-rele.js'
+import { MS_DIA, mundoEmparejado } from './ayudas-rele.js'
 
-test('PA-43: respuesta perdida; el indicador no se renueva; la siguiente apertura lo arregla', async () => {
+test('PA-43: respuesta perdida; el indicador avisa con la fecha más lejana; la siguiente apertura lo arregla', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(m.reloj.ahora)
   const hastaAnterior = m.ella.indicador().hasta
@@ -21,7 +22,8 @@ test('PA-43: respuesta perdida; el indicador no se renueva; la siguiente apertur
   m.reloj.avanzar(1)
   m.malicioso.modos.perderRespuestas.add('put_envelope')
   assert.deepEqual(await m.ella.abrir(m.reloj.ahora), { enviado: false, numero: 2 })
-  assert.deepEqual(m.ella.indicador(), { compartes: ['fase', 'cuentaAtras'], hasta: hastaAnterior, noActualizado: true })
+  const peorCaso = new Date(Date.parse(hastaAnterior) + MS_DIA).toISOString()
+  assert.deepEqual(m.ella.indicador(), { compartes: ['fase', 'cuentaAtras'], hasta: peorCaso, noActualizado: true })
   assert.equal(m.rele.buzones.values().next().value.ultimoNumero, 2, 'el relé sí lo aplicó')
 
   m.malicioso.modos.perderRespuestas.clear()
@@ -30,6 +32,25 @@ test('PA-43: respuesta perdida; el indicador no se renueva; la siguiente apertur
   assert.equal(m.ella.indicador().noActualizado, false)
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
   assert.equal(m.el.d.lector.ultimoNumero, 3)
+})
+
+test('PA-43: con una respuesta perdida, al dejar de compartir el indicador da la fecha más lejana que él puede ver', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+
+  // El relé guarda el sobre, pero ella no recibe la respuesta; él sí lo recoge
+  m.reloj.avanzar(1)
+  m.malicioso.modos.perderRespuestas.add('put_envelope')
+  assert.equal((await m.ella.abrir(m.reloj.ahora)).enviado, false)
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
+  const vigenciaDeEl = m.el.d.lector.contenido.vigencia
+
+  // Ella deja de compartir sin conexión: el aviso de «sin actualizar» desaparece
+  m.malicioso.modos.inaccesible = true
+  await m.ella.dejarDeCompartir()
+  const indicador = m.ella.indicador()
+  assert.equal(indicador.cierrePendiente, true)
+  assert.ok(indicador.hasta >= vigenciaDeEl, `«como máximo hasta» ${indicador.hasta} no puede ser anterior a lo que él ve (${vigenciaDeEl})`)
 })
 
 test('PA-51: tras el cierre, el relé solo devuelve el marcador, rechaza escrituras y cerrar es idempotente', async () => {
