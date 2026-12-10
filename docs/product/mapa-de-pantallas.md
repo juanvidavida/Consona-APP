@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.1 · 1 dic 2026 |
+| Versión | v0.5.2 · 10 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -31,6 +31,7 @@
 | 2.4 | 2 · Comprender | Fuentes | JUA-31 | PENDIENTE | Nueva el 11-11-2026 (D-21). |
 | C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. |
 | C.2 | Control | Estados de retirada | CON-007 §3.8, §6 | BLOQUEADA | **Nueva** respecto al inventario de JUA-26. |
+| C.3 | Control | Ayuda de la app de él: si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) | ESPECIFICADA | Nueva el 10-12-2026. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
 | X.1 | Condicionada | Datos semilla: fechas pasadas confirmadas | Definición §5–6 · ADR-001 | BLOQUEADA | Pregunta de anticoncepción primero. |
 | X.2 | Condicionada | Dispositivo receptor y coordinación | JUA-21 (CON-008) · JUA-5 | BLOQUEADA | Solo estructura; no fija la vinculación. |
 | X.3 | Condicionada | Aprendizaje local y patrones (fuera de Hoy) | ADR-002 · JUA-14 | BLOQUEADA | Sin wireframe: requiere decisión propia. |
@@ -120,6 +121,14 @@ Estado («Sin autorización activa») · alcances en este dispositivo, uno a uno
 ### C.2 · Estados de retirada — BLOQUEADA (CON-007 §6)
 Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable · C · borrado local ejecutado. Prohibido: «Los datos se han eliminado de todos los dispositivos».
 
+### C.3 · Ayuda: si pierdes el móvil — ESPECIFICADA (CON-030 §5.2)
+En la app de él, desde Control de datos. Solo texto: el cierre del vínculo lo envía la app de ella y no necesita el móvil perdido, así que esta pantalla no ofrece ninguna acción.
+
+> ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.
+> CA: Si perds el mòbil, demana-li que deixi de compartir o que us torneu a emparellar.
+
+Sin avisos a ella desde la app: es algo que hablan entre los dos.
+
 ### X.1 · Datos semilla — BLOQUEADA (ADR-001 C9)
 Pregunta de método hormonal primero (No / Sí, cuál / Prefiero no decir) · último inicio de sangrado (solo fechas pasadas, sin texto libre) · *(P-2 validada)* duraciones habituales de ciclo y sangrado, opcionales, con «No lo sé» → sangrado días 1–5 (D-15 · JUA-28) · fechas anteriores (3–6 máx.) · no se muestran como historial navegable.
 
@@ -148,6 +157,7 @@ Todas las pantallas cumplen: sin nombres · sin historial (salvo el calendario 1
 | 1.3 | Leer «sin fecha reciente» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
 | A.2 | Que el aviso revele a terceros que se espera la regla; que lo reciba otra persona. |
 | C.2 | Prometer un borrado remoto inmediato. |
+| C.3 | Que suene a culpa o alarma; que la app ofrezca avisarla a ella en lugar de dejar que lo hablen. |
 | X.1 | Lista de fechas visible como historial. |
 | X.2 | Que la vinculación revele identidad o ubicación. |
 
@@ -200,3 +210,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.4.3 | 11 nov 2026 | Orden de las tarjetas de la home: «Qué pasa en su cuerpo», «Qué no asumir» y «Cómo acompañar» (especificación del panel v1.1.3, D-22). |
 | v0.5.0 | 12 nov 2026 | Cuenta atrás de la regla y calendario 1.3 (Panel v1.2.0; D-19 resuelta; D-23). App mínima de la persona afectada: pantallas 0.2, A.1 y A.2 (JUA-41; D-24). Estimaciones sin confirmar a partir del último inicio confirmado (CA-05). Textos en `home-prevision-v0.1.0.md` (A10 de JUA-16). |
 | v0.5.1 | 1 dic 2026 | Calendario 1.3 sin marcas de reglas «sin confirmar» y estado «sin fecha reciente» (Panel v1.4.0; CON-013, decisiones V-01 y V-03 de JUA-44). |
+| v0.5.2 | 10 dic 2026 | Nueva pantalla C.3 en la app de él: ayuda si pierde el móvil (CON-030 §5.2, un vínculo a la vez). |
