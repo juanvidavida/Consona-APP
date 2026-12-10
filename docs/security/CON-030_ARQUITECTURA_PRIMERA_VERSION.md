@@ -351,7 +351,7 @@ Sigue JUA-42 §4.3.1:
    2. borra todo lo que sirve para leer, escribir o descifrar: claves de los sobres, de firma, de escritura y secreto de lectura. Si cierra él, borra también los datos de ella, los derivados y la caché;
    3. conserva solo la referencia del buzón y su clave de cierre, en un estado persistente de **cierre pendiente**. Con eso no se puede leer, ni compartir, ni reactivar el vínculo.
 3. Envía `close` con su `close_proof`. La señal es la misma venga de quien venga.
-4. El servidor intermediario borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** ([EIPD](./CON-013_EIPD.md), 01-12): si la otra app se abre más tarde, el servidor intermediario responde `not_available` y también borra (§6.2).
+4. El servidor intermediario borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** ([EIPD](./CON-013_EIPD.md), 01-12), contados desde el inicio del día del cierre: el servidor intermediario guarda el día, no la hora (G-18). Así dura como mucho 30 días; si la otra app se abre más tarde, el servidor intermediario responde `not_available` y también borra (§6.2).
 5. Cuando el servidor intermediario acepta el cierre, o responde con el marcador o `not_available`, la app borra la referencia y la clave de cierre, y el cierre deja de estar pendiente. Si no hay red o no hay respuesta, lo reintenta en cada apertura; repetirlo no cambia nada.
 6. La otra app, al abrirse, ve el marcador y borra lo mismo. Ella conserva sus datos y pierde solo las claves del vínculo.
 
@@ -448,7 +448,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | Tabla | Campos | Vida |
 |---|---|---|
 | `pairing_slot` | referencia de la ranura, mensajes del emparejamiento | Minutos; se borra al terminar. |
-| `mailbox` | referencia del buzón (fija), clave pública de escritura, hash de lectura, claves públicas de cierre, número del último sobre aceptado, sobre o marcador de cierre, día de última actividad (D-06) | Hasta el cierre o la inactividad. |
+| `mailbox` | referencia del buzón (fija), clave pública de escritura, hash de lectura, claves públicas de cierre, número del último sobre aceptado, sobre o marcador de cierre (con solo el día del cierre), día de última actividad (D-06) | Hasta el cierre o la inactividad. |
 | `dedup` | `event_ref` | Corta (CON-008 §4). |
 | `weekly_metrics` | semana ISO, nombre del contador, total (§10.4) | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD). |
 | `pilot_totals` | nombre del contador, total acumulado (§10.4) | Igual que `weekly_metrics`. |

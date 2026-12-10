@@ -12,7 +12,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { AHORA, emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
+import { AHORA, MS_DIA, emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
 
 test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y el día de actividad', async () => {
   const m = await mundo()
@@ -25,10 +25,34 @@ test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y e
   }
   const volcado = m.rele.volcar()
   const [buzon] = Object.values(volcado.buzones)
-  assert.deepEqual(Object.keys(buzon).sort(), ['cerradoMs', 'cierres', 'diaActividad', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero'])
+  assert.deepEqual(Object.keys(buzon).sort(), ['cierres', 'diaActividad', 'diaCierre', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero'])
   assert.match(buzon.diaActividad, /^\d{4}-\d{2}-\d{2}$/, 'solo el día, sin hora')
   const texto = JSON.stringify(volcado)
   for (const prohibido of ['ip', 'IP', 'hora', 'userAgent', 'cabecera']) assert.equal(texto.includes(`"${prohibido}`), false, prohibido)
+})
+
+test('PA-11 y G-18: del cierre, el servidor intermediario guarda solo el día, y el marcador no pasa de 30 días', async () => {
+  const m = await mundo()
+  await emparejarPorRele(m)
+  await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
+  await m.ella.abrir(m.reloj.ahora)
+  // Cierre a última hora del día: con la hora exacta, el marcador duraría hasta la misma hora 30 días después
+  const inicioDelDia = Math.floor(m.reloj.ahora / MS_DIA) * MS_DIA
+  const finDelDia = inicioDelDia + MS_DIA - 1000
+  m.reloj.ahora = finDelDia
+  await m.ella.dejarDeCompartir()
+
+  const [buzon] = Object.values(m.rele.volcar().buzones)
+  assert.equal(buzon.diaCierre, new Date(finDelDia).toISOString().slice(0, 10), 'solo el día, sin hora')
+  assert.equal(JSON.stringify(m.rele.volcar()).includes(String(finDelDia)), false, 'la hora exacta no se guarda en ningún sitio')
+
+  m.reloj.avanzar(29)
+  m.rele.mantenimiento()
+  assert.equal(m.rele.buzones.size, 1, 'a los 29 días el marcador sigue')
+  // 30 días desde el inicio del día del cierre: un segundo después de medianoche, ya no está
+  m.reloj.ahora = inicioDelDia + 30 * MS_DIA + 1000
+  m.rele.mantenimiento()
+  assert.equal(m.rele.buzones.size, 0, 'el marcador no dura más de 30 días')
 })
 
 test('PA-11: los totales semanales no llevan referencias ni cierres; los cierres solo van en el total', async () => {

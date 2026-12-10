@@ -8,7 +8,8 @@
  * - un buzón por pareja, con referencia fija (D-13), que guarda solo el último
  *   sobre, el número del último aceptado y los verificadores de las pruebas de
  *   posesión, fijados al crear el buzón (D-10);
- * - marcador de cierre durante 30 días; borrado tras 90 días sin envíos de ella;
+ * - marcador de cierre durante 30 días, con solo el día del cierre (como el de
+ *   actividad, contado desde el inicio de ese día); borrado tras 90 días sin envíos de ella;
  * - del uso, solo el día de la última actividad de cada buzón, sobrescrito (D-06),
  *   y totales sin referencias (§10.4): por semana, salvo cierres y borrados por
  *   inactividad, que solo se cuentan en total. No se consultan con menos de 10 buzones.
@@ -149,7 +150,7 @@ export class Rele {
     const existente = this.buzones.get(clave)
     if (existente) {
       const mismo =
-        existente.cerradoMs === null &&
+        existente.diaCierre === null &&
         iguales(existente.publicaEscritura, publicaEscritura) &&
         iguales(existente.hashLectura, hashLectura) &&
         iguales(existente.cierres[0], cierreElla) &&
@@ -172,7 +173,7 @@ export class Rele {
       cierres: [cierreElla, cierreEl],
       ultimoNumero: 0,
       sobre: null,
-      cerradoMs: null,
+      diaCierre: null,
       diaActividad: dia(this.reloj()),
     })
     this.ranuras.delete(aBase64url(ranura))
@@ -187,7 +188,7 @@ export class Rele {
     if (!b) return NO_DISPONIBLE
     if (!(await verificarEscritura(b.publicaEscritura, pruebaEscritura, { referencia, numero, sobre }))) return ERROR
     // Solo quien tiene la clave de escritura de ella se entera del cierre (CON-030 §6.4)
-    if (b.cerradoMs !== null) return { estado: 'cerrado' }
+    if (b.diaCierre !== null) return { estado: 'cerrado' }
     if (numero <= b.ultimoNumero) return ERROR
     b.sobre = sobre
     b.ultimoNumero = numero
@@ -201,7 +202,7 @@ export class Rele {
     // Sin buzón o con una prueba que no vale, la misma respuesta: no se revela si existe
     if (!b || !(await verificarLectura(b.hashLectura, lectura))) return NO_DISPONIBLE
     this.contar('sobresConsultados')
-    if (b.cerradoMs !== null) return { estado: 'cerrado' }
+    if (b.diaCierre !== null) return { estado: 'cerrado' }
     // Leer no cuenta como actividad: solo los envíos de ella mantienen vivo el buzón (§6.5).
     // Si no, mientras él consultara, sus datos cifrados no se borrarían nunca
     return b.sobre ? { estado: 'sobre', sobre: b.sobre } : { estado: 'vacio' }
@@ -212,8 +213,9 @@ export class Rele {
     if (!b) return NO_DISPONIBLE
     const valida = (await Promise.all(b.cierres.map((c) => verificarCierre(c, pruebaCierre, referencia)))).some(Boolean)
     if (!valida) return ERROR
-    if (b.cerradoMs === null) {
-      b.cerradoMs = this.reloj()
+    if (b.diaCierre === null) {
+      // Solo el día, no la hora: el servidor intermediario no guarda horas por buzón (G-18)
+      b.diaCierre = dia(this.reloj())
       b.sobre = null
       this.totales.cierres += 1
     }
@@ -227,8 +229,8 @@ export class Rele {
     const ahora = this.reloj()
     for (const [k, r] of this.ranuras) if (ahora - r.creadaMs >= PLAZOS.ranuraMs) this.ranuras.delete(k)
     for (const [k, b] of this.buzones) {
-      if (b.cerradoMs !== null) {
-        if (ahora - b.cerradoMs >= PLAZOS.marcadorCierreDias * MS_DIA) this.buzones.delete(k)
+      if (b.diaCierre !== null) {
+        if (ahora - Date.parse(b.diaCierre) >= PLAZOS.marcadorCierreDias * MS_DIA) this.buzones.delete(k)
       } else if (ahora - Date.parse(b.diaActividad) >= PLAZOS.inactividadDias * MS_DIA) {
         this.buzones.delete(k)
         this.totales.borradosInactividad += 1
@@ -248,7 +250,7 @@ export class Rele {
     const ahora = this.reloj()
     const semana = semanaIso(ahora)
     const c = this.semanales.get(semana) ?? { sobresEnviados: 0, sobresConsultados: 0, emparejamientos: 0 }
-    const abiertos = [...this.buzones.values()].filter((b) => b.cerradoMs === null)
+    const abiertos = [...this.buzones.values()].filter((b) => b.diaCierre === null)
     c.buzonesExistentes = abiertos.length
     c.activos30 = abiertos.filter((b) => ahora - Date.parse(b.diaActividad) < 30 * MS_DIA).length
     this.semanales.set(semana, c)
@@ -256,7 +258,7 @@ export class Rele {
 
   /** Las métricas, solo si hay al menos 10 buzones (EIPD). */
   consultarMetricas() {
-    const abiertos = [...this.buzones.values()].filter((b) => b.cerradoMs === null).length
+    const abiertos = [...this.buzones.values()].filter((b) => b.diaCierre === null).length
     if (abiertos < PLAZOS.umbralMetricas) return null
     return { semanales: Object.fromEntries(this.semanales), totales: { ...this.totales } }
   }
