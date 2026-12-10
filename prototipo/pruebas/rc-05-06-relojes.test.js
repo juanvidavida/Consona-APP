@@ -14,6 +14,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
+import { MAX_SALTO } from '../protocolo/claves.js'
 import { aceptarSobre, vistaActual } from '../protocolo/lector.js'
 import { MARGEN_EMISION_MS, TOLERANCIA_RELOJ_MS, VIGENCIA_DIAS, evaluarEmision, evaluarVigencia } from '../protocolo/vigencia.js'
 import { AHORA, ALCANCES_MINIMOS, MS_DIA, vinculo } from './ayudas.js'
@@ -89,4 +90,39 @@ test('RC-06: retrasar el reloj dentro de la tolerancia no alarga la vigencia', (
   const r = evaluarVigencia({ vigencia, ahoraMs: AHORA - 2 * 60_000, maxVistoMs: AHORA })
   assert.deepEqual([r.vigente, r.motivo], [false, 'caducada'])
   assert.equal(r.maxVistoMs, AHORA, 'la fecha más alta vista no baja')
+})
+
+// --- Reloj de él adelantado y salto máximo: fallan en el sentido prudente (revisión del 08-12) ---
+
+test('Reloj de él adelantado una sola vez: su app no muestra nada hasta que la hora real alcanza esa fecha', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
+  // Una sola apertura con el reloj un año adelantado
+  const adelantado = m.reloj.ahora + 365 * MS_DIA
+  await m.el.abrir(adelantado)
+  // De vuelta a la hora real, ella sigue enviando cada 30 días, y la app de él no muestra nada
+  for (m.reloj.avanzar(30); m.reloj.ahora < adelantado; m.reloj.avanzar(30)) {
+    await m.ella.abrir(m.reloj.ahora)
+    assert.notEqual((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando', 'no muestra nada hasta alcanzar esa fecha')
+    assert.ok(m.ella.indicador().hasta, 'la app de ella sigue dando la fecha: no puede saberlo')
+  }
+  // Cuando la hora real alcanza la fecha que vio, vuelve a mostrar
+  await m.ella.abrir(m.reloj.ahora)
+  assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
+})
+
+test('Salto máximo: un sobre más de 10 000 números por delante del último aceptado se descarta', async () => {
+  const v = await vinculo()
+  const primero = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre
+  let estado = (await aceptarSobre(v.lector, primero, { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA })).estado
+  // Ella emite 10 001 sobres sin que él lea ninguno. Basta con adelantar el número: la app de
+  // él descarta el sobre por el salto antes de derivar ninguna clave
+  v.emisor.estado = { ...v.emisor.estado, numero: v.emisor.estado.numero + MAX_SALTO }
+  const lejano = (await v.emisor.emitir({ alcances: ALCANCES_MINIMOS, ahora: AHORA })).sobre
+  const r = await aceptarSobre(estado, lejano, { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA })
+  assert.equal(r.aceptado, false)
+  assert.equal(r.motivo, 'salto-excesivo')
+  estado = r.estado
+  assert.equal(vistaActual(estado, AHORA).vista, 'mostrando', 'sigue mostrando el último que aceptó, hasta su vigencia')
 })
