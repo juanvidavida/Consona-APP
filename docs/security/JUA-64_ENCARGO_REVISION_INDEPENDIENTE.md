@@ -1,12 +1,14 @@
 # Consona: paquete para la revisión de seguridad independiente
 
-**Fecha:** 04-12-2026
+**Fecha:** 10-12-2026
 
 ## Qué se pide
 
-Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 205 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
+Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 227 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
 
 **Copia con versión:** este texto es el mismo que el del paquete que se comparte con la persona revisora. Esta copia queda fijada en cada commit del repositorio, para que el informe pueda citar exactamente la versión que se revisó.
+
+**Terminología:** desde el 09-12-2026 los documentos dicen «servidor intermediario» donde antes decían «relé» (traducción literal de *relay*). Los nombres del código no cambian: `rele-simulado/`, `Rele`, `ReleMalicioso`.
 
 **El informe debería incluir:**
 
@@ -24,7 +26,7 @@ El formato, el criterio de severidad y las condiciones están al final, en «Ent
 
 - la interfaz y los textos de las apps;
 - el cálculo del ciclo: el prototipo usa un estimador provisional, y la seguridad no depende de él, solo de qué viaja;
-- la infraestructura real del relé y del alojamiento, que aún no existe;
+- la infraestructura real del servidor intermediario y del alojamiento, que aún no existe;
 - un pentest;
 - los aspectos jurídicos y de violencia de género, que revisan otras personas, aunque los comentarios sobre ellos son bienvenidos.
 
@@ -38,7 +40,7 @@ Consona es una aplicación web (PWA) en castellano y catalán que enseña a la p
 
 - **Ella** es la titular de los datos de salud: las fechas de su regla. Tiene una app mínima donde los registra y decide qué comparte.
 - **Él** es quien acompaña y usa la app principal. Recibe solo lo que ella comparte.
-- **Cómo viajan los datos (modelo E):** los datos de ella se quedan en su móvil; al de él solo pasa lo que ella decide compartir, cifrado de extremo a extremo, a través de un relé que no puede leerlos. Sin cuentas, correo ni teléfono.
+- **Cómo viajan los datos (modelo E):** los datos de ella se quedan en su móvil; al de él solo pasa lo que ella decide compartir, cifrado de extremo a extremo, a través de un servidor intermediario que no puede leerlos. Sin cuentas, correo ni teléfono.
 
 **Estado:** no hay datos reales, ni servidor desplegado, ni apps con el protocolo integrado. Hay un prototipo de la interfaz y un prototipo técnico del protocolo, los dos con datos ficticios. El piloto con datos reales está bloqueado hasta cumplir varias condiciones, entre ellas esta revisión.
 
@@ -46,21 +48,21 @@ Consona es una aplicación web (PWA) en castellano y catalán que enseña a la p
 
 ## Arquitectura y protocolo, en resumen
 
-Dos PWA en orígenes distintos y un relé con una sola ruta `POST`. La app de ella calcula lo que comparte, lo cifra y lo firma; el relé guarda solo el último sobre; la app de él lo comprueba y lo muestra mientras esté vigente.
+Dos PWA en orígenes distintos y un servidor intermediario con una sola ruta `POST`. La app de ella calcula lo que comparte, lo cifra y lo firma; el servidor intermediario guarda solo el último sobre; la app de él lo comprueba y lo muestra mientras esté vigente.
 
 ```mermaid
 flowchart LR
   ella["<b>App de ella</b><br/>Registra fechas y decide qué comparte<br/>Calcula fase y previsión de 35 días<br/>Firma cada sobre y fija su vigencia<br/>Claves: firma, escritura y cierre<br/>Datos cifrados con PRF del desbloqueo"]
-  rele["<b>Relé de Consona</b><br/>Un buzón por pareja, con referencia fija<br/>Guarda solo el último sobre o el cierre<br/>Comprueba pruebas de posesión y número<br/>No puede descifrar; sin IP ni logs propios"]
+  rele["<b>Servidor intermediario de Consona</b><br/>Un buzón por pareja, con referencia fija<br/>Guarda solo el último sobre o el cierre<br/>Comprueba pruebas de posesión y número<br/>No puede descifrar; sin IP ni logs propios"]
   el["<b>App de él</b><br/>Solo muestra el resultado recibido<br/>Acepta un sobre si la firma es válida,<br/>su número es mayor y sigue vigente<br/>A los 30 días sin sobre: estado neutro<br/>Claves: lectura, descifrado y cierre"]
   ella -- "Cada apertura: sobre cifrado y firmado" --> rele
   rele -- "Al abrir o volver: último sobre, con read_proof" --> el
   ella -.-|"Código de 6 cifras comparado en persona o por teléfono"| el
 ```
 
-*Solo la app de ella escribe; el relé guarda un sobre que no puede leer.*
+*Solo la app de ella escribe; el servidor intermediario guarda el sobre sin leerlo.*
 
-El emparejamiento también pasa por el relé, pero lo que lo protege es el código que las dos personas comparan fuera de él. Cualquiera de los dos puede cerrar el vínculo.
+El emparejamiento también pasa por el servidor intermediario, pero lo que lo protege es el código que las dos personas comparan fuera de él. Cualquiera de los dos puede cerrar el vínculo.
 
 | Pieza | Diseño | CON-030 |
 | --- | --- | --- |
@@ -68,8 +70,8 @@ El emparejamiento también pasa por el relé, pero lo que lo protege es el códi
 | Claves | Una por uso, con etiqueta HKDF propia. Secreto compartido borrado tras el emparejamiento. Ninguna clave del vínculo va en la copia, así que todas son no extraíbles. | §5.1 |
 | Sobre | Resultado de cada alcance compartido (fase y cuenta atrás de 35 días; calendario solo si lo comparte). AES-256-GCM con una clave por sobre, encadenada con HKDF. Firma Ed25519 de ella. Tamaño fijo. | §5.3 |
 | Vigencia | Fecha firmada, 30 días tras la emisión. Un número creciente impide repetir sobres antiguos. La app de él guarda la fecha más alta vista para que atrasar el reloj no la alargue. | §5.3, §6.2 |
-| Buzón y pruebas | Referencia fija. `write_proof` firma el número del sobre y el relé solo acepta números mayores; `read_proof` es un token de 256 bits; `close_proof`, una firma idempotente. Sin sustitución de credenciales. | §5.4 |
-| Cierre | Cierre pendiente: se borran al momento las claves de lectura y escritura y se conserva solo la capacidad de cerrar, que se reintenta. Marcador de 30 días en el relé. | §6.4 |
+| Buzón y pruebas | Referencia fija. `write_proof` firma el número del sobre y el servidor intermediario solo acepta números mayores; `read_proof` es un token de 256 bits; `close_proof`, una firma idempotente. Sin sustitución de credenciales. | §5.4 |
+| Cierre | Cierre pendiente: se borran al momento las claves de lectura y escritura y se conserva solo la capacidad de cerrar, que se reintenta. Marcador de 30 días en el servidor intermediario. | §6.4 |
 | Copia | Solo datos propios, nunca el vínculo. PBKDF2-HMAC-SHA-256 (600 000 iteraciones) sobre un código aleatorio de 128 bits; AES-256-GCM con la cabecera como datos asociados. | §7 |
 | Almacenamiento | IndexedDB cifrada; clave envuelta con PRF de WebAuthn si hay soporte. Verificación local completa de cada aserción. | §4.2, §8 |
 | Código servido | Actualización automática, dependencias fijadas, CSP estricta, HSTS, huellas publicadas y vigilancia externa. | §9 |
@@ -88,7 +90,7 @@ El diseño ya ha pasado dos revisiones, ninguna humana e independiente. La segun
 | # | Decisión | Hallazgos que resuelve |
 | --- | --- | --- |
 | D-10 | El vínculo nunca se recupera desde una copia. Un móvil nuevo, de ella o de él, exige emparejar de nuevo con su confirmación. | X-02, X-03, X-06, X-16 |
-| D-11 | Cada sobre lleva una fecha de vigencia firmada por ella: 30 días. Pasada esa fecha, la app de él deja de mostrar nada, aunque el relé responda. | X-05, X-15 |
+| D-11 | Cada sobre lleva una fecha de vigencia firmada por ella: 30 días. Pasada esa fecha, la app de él deja de mostrar nada, aunque el servidor intermediario responda. | X-05, X-15 |
 | D-12 | A él solo le llega el resultado de cada alcance, calculado en el móvil de ella. Las fechas de reglas anteriores solo viajan si ella comparte el calendario o el historial. | X-10 |
 | D-13 | La referencia del buzón es fija durante el vínculo. La clave se encadena en cada sobre. | X-07, X-17, X-24 |
 | D-14 | En el piloto, la clave en reposo se deriva del desbloqueo (PRF de WebAuthn), si el prototipo confirma soporte en PWA instaladas. | X-08 |
@@ -98,7 +100,7 @@ Los hallazgos que no requerían decisión de producto (X-01, X-04, X-11, X-12, X
 
 **Lo que el código del prototipo cambió del diseño (04-12, CON-030 §5.5):**
 
-- **Hueco en el cierre:** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el relé responde «cerrado» a un `put_envelope` con una `write_proof` válida.
+- **Hueco en el cierre:** cuando él cerraba, la app de ella no se enteraba, porque solo escribe en el buzón. Ahora el servidor intermediario responde «cerrado» a un `put_envelope` con una `write_proof` válida.
 - **Compromiso obligatorio:** la app que invita no puede completar el emparejamiento sin comprobar el compromiso.
 - **Claves X25519 solo en memoria:** Safari no las guarda en IndexedDB (devuelve `null`), y el diseño ya no las guardaba; ahora es una regla explícita.
 
@@ -115,14 +117,14 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 
 **Emparejamiento (CON-030 §5.2; G-01 a G-05)**
 
-1. ¿El registro autenticado (claves X25519 y Ed25519, papeles, versión, ranura y nonce), el compromiso previo y el código de 6 cifras bastan frente a un relé malicioso que se pone en medio? ¿Es correcta la derivación del código (64 bits del hash del registro reducidos a 6 cifras)?
+1. ¿El registro autenticado (claves X25519 y Ed25519, papeles, versión, ranura y nonce), el compromiso previo y el código de 6 cifras bastan frente a un servidor intermediario malicioso que se pone en medio? ¿Es correcta la derivación del código (64 bits del hash del registro reducidos a 6 cifras)?
 2. ¿Es suficiente el límite de tres intentos, con una hora de espera? La prueba de posesión final confirma que las dos apps tienen el mismo secreto, pero no protege frente a quien se pone en medio, que puede calcular las dos (G-04): ¿aporta algo más o sobra?
 3. ¿Recomiendan un análisis formal del emparejamiento, por ejemplo con ProVerif o Tamarin, antes del piloto?
 
 **Sobre, vigencia y buzón (§5.3 a §6.2; G-06 a G-13 y G-18 a G-21)**
 
 4. ¿Es correcta la construcción del sobre: AES-256-GCM con una clave de un solo uso, firma Ed25519 de ella, datos asociados con versión, referencia y número, HKDF con una etiqueta por uso y un salto máximo de 10 000? ¿Falta ligar algo?
-5. ¿La vigencia firmada de 30 días, con la fecha más alta vista por el reloj, limita de verdad lo que puede hacer un relé que oculta el sobre más reciente?
+5. ¿La vigencia firmada de 30 días, con la fecha más alta vista por el reloj, limita de verdad lo que puede hacer un servidor intermediario que oculta el sobre más reciente?
 6. ¿La clave encadenada en cada sobre, con el secreto compartido borrado tras el emparejamiento, da el secreto hacia delante que se describe?
 7. ¿Las pruebas de posesión (`write_proof` firmada con el número del sobre, `read_proof` como token estático, `close_proof` idempotente) resisten la repetición? ¿Es aceptable un token de lectura estático?
 8. ¿Qué se pierde con la referencia fija del buzón frente a la rotación que había antes?
@@ -142,7 +144,7 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 
 14. ¿Faltan amenazas o actores? ¿Las severidades y los residuales son razonables?
 15. ¿Las 51 pruebas (PA-01 a PA-51) demuestran lo que dicen? ¿Qué prueba falta? Las escribió el mismo equipo que el código, y la revisión del 04-12 ya encontró dos que no lo hacían (RC-01 y RC-02).
-16. ¿El código del prototipo hace lo que dice CON-030? ¿Hay algo en él que contradiga el diseño o lo debilite, en especial en el emparejamiento, en lo que acepta la app de él y en el relé?
+16. ¿El código del prototipo hace lo que dice CON-030? ¿Hay algo en él que contradiga el diseño o lo debilite, en especial en el emparejamiento, en lo que acepta la app de él y en el servidor intermediario?
 17. ¿Son adecuadas las decisiones RC-05 a RC-10 de la revisión del código, ya aplicadas? En especial el margen de 24 horas de RC-05, la tolerancia de 5 minutos de RC-06 y que la app de ella avise de un reloj atrasado en lugar de dejar de enviar.
 
 ## Documentos, en orden de lectura
@@ -161,7 +163,7 @@ Todos están en el repositorio público del proyecto. En esta copia, los enlaces
 | 8 | [Matriz de pruebas de CON-007](./CON-007_MATRIZ_DE_PRUEBAS.md) | Escenarios M-01 a M-06. |
 | 9 | [EIPD](./CON-013_EIPD.md) | Contexto. Apartado 4: riesgos, en especial RD-03 (acceso de terceros) y RD-04 (retirada). |
 | 10 | [Revisión arquitectónica JUA-42](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) | Opcional. Por qué se eligió este diseño (modelo E): §4.4 (cifrado) y §4.5 (lo que ve el servidor). |
-| 11 | [ADR-003: relé cifrado](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md) | Opcional. La excepción que permite el relé y sus salvaguardas (§4). |
+| 11 | [ADR-003: servidor intermediario cifrado](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md) | Opcional. La excepción que permite el servidor intermediario y sus salvaguardas (§4). |
 | 12 | [Prototipo técnico](../../prototipo/README.md) | Su README es la guía: orden de lectura del código, cómo ejecutar las pruebas y el laboratorio, dónde está cada una de las 51 PA y lo que el prototipo no hace. |
 | 13 | [Resultados en dispositivos](../../prototipo/banco-dispositivos/resultados/README.md) | PRF, passkeys, protección contra código ajeno y almacenamiento, en un Android, un iPhone y un Mac. |
 
@@ -173,24 +175,24 @@ Con los documentos 1 y 2 basta para empezar; el 4 dice lo que ya se encontró en
 git clone https://github.com/juanvidavida/Consona-APP.git
 cd Consona-APP
 npm ci
-npm run test:protocolo     # 205 pruebas, unos segundos
+npm run test:protocolo     # 227 pruebas, unos segundos
 npm run test:cobertura     # las mismas, con cobertura mínima
 ```
 
-**Para verlo funcionar** (opcional; solo hace falta Node 24 o posterior, sin instalar nada más): descargar el proyecto con `git clone` o con **Code → Download ZIP** en GitHub, ejecutar `node prototipo/laboratorio/servir.mjs` en su carpeta y abrir http://localhost:4310 en un navegador reciente. Es el laboratorio del protocolo: una página que hace funcionar el mismo código del prototipo y muestra lado a lado la app de ella, el relé y la app de él: qué guarda cada uno, qué ve cada persona y por qué la app de él acepta o descarta cada sobre. Se pueden provocar casos (cortar la red, atrasar el reloj de él, un relé que repite sobres u oculta un cierre) o ejecutar uno de sus cinco guiones. Datos sintéticos; no guarda nada y solo funciona en el propio ordenador.
+**Para verlo funcionar** (opcional; solo hace falta Node 24 o posterior, sin instalar nada más): descargar el proyecto con `git clone` o con **Code → Download ZIP** en GitHub, ejecutar `node prototipo/laboratorio/servir.mjs` en su carpeta y abrir http://localhost:4310 en un navegador reciente. Es el laboratorio del protocolo: una página que hace funcionar el mismo código del prototipo y muestra lado a lado la app de ella, el servidor intermediario y la app de él: qué guarda cada uno, qué ve cada persona y por qué la app de él acepta o descarta cada sobre. Se pueden provocar casos (cortar la red, atrasar el reloj de él, un servidor intermediario que repite sobres u oculta un cierre) o ejecutar uno de sus cinco guiones. Datos sintéticos; no guarda nada y solo funciona en el propio ordenador.
 
 ## Pruebas, límites y supuestos
 
-**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un relé simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 205 pruebas; GitHub Actions exige una cobertura mínima (hoy, 98,7 % de líneas y 89,2 % de ramas) y CodeQL analiza el código en cada cambio: el 04-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
+**Las 40 pruebas automáticas ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un servidor intermediario simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 227 pruebas; GitHub Actions exige una cobertura mínima (hoy, 99,0 % de líneas y 90,1 % de ramas) y CodeQL analiza el código en cada cambio: el 10-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
 
-| Conjunto | Qué cubre | Estado (04-12) |
+| Conjunto | Qué cubre | Estado (10-12) |
 | --- | --- | --- |
 | PA-01 a PA-51 | Una o más pruebas por amenaza: emparejamiento, sobres, metadatos, acceso físico, código servido, copias, retirada y hallazgos de las dos revisiones | Las 40 automáticas pasan; PA-38 y PA-46 se corrigieron el 04-12 (RC-01, RC-02). De las 6 de dispositivo, hechas en parte. Pendientes: 2 de revisión (proveedor y textos) y 2 que dependen de las apps publicadas |
 | M-01 a M-06 | Lo propio de este diseño (modelo E): resultado por alcance, retirada parcial, cierre sin conexión, vigencia, salida sin passkey, nuevo vínculo | Pasan |
 | A, R, O, S | Autorización, retirada, borrado y caso sin conexión del protocolo original | Pendientes de las apps reales (JUA-18) |
 | Generativas | 25 secuencias al azar de 60 pasos, con seis invariantes | Pasan, con recuento de cobertura |
 
-Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierres, cambios de alcance, nuevos emparejamientos, respuestas perdidas y relojes atrasados, y comprueban los invariantes en cada paso. Para comprobar que detectan fallos, se estropearon a propósito dos cosas: con la vigencia desactivada en la app de él falló un invariante, y con el marcador de cierre ignorado, otro, en 6 de las 25 secuencias.
+Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierres, cambios de alcance, nuevos emparejamientos, respuestas perdidas y relojes atrasados, y comprueban los invariantes en cada paso. Para comprobar que detectan fallos, se estropearon a propósito dos cosas: con la vigencia desactivada en la app de él falló un invariante, en 1 de las 25 secuencias, y con el marcador de cierre ignorado, otro, en 2 de las 25 (comprobado de nuevo el 10-12).
 
 **Supuestos del modelo:**
 
@@ -202,18 +204,18 @@ Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierre
 
 - En una PWA, quien sirve el código puede cambiarlo; una versión distinta servida a una sola persona no la detecta la vigilancia externa.
 - La vigencia no prueba que el sobre sea el último que ella envió, y una app de él modificada puede ignorarla.
-- El relé ve en directo qué dos IP acceden al mismo buzón.
+- El servidor intermediario ve en directo qué dos IP acceden al mismo buzón.
 - Lo que él copie fuera de la app (capturas, notas) queda fuera de cualquier borrado.
 - La vista de apps abiertas del móvil muestra los datos aunque la página los tape: una web no puede impedir esa captura (banco de dispositivos).
 - La passkey se sincroniza con la cuenta de Google o de iCloud, y el gestor de contraseñas muestra la dirección de la web.
 - Con relojes desfasados, la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo: su indicador sigue diciendo hasta cuándo los ve él.
 - JavaScript no garantiza tiempo constante ni permite borrar un secreto de la memoria.
-- El relé es simulado: no hay servicio desplegado, y el esquema formal de los mensajes (`consona-coordination-v1`) está por escribir.
+- El servidor intermediario es simulado: no hay servicio desplegado, y el esquema formal de los mensajes (`consona-coordination-v1`) está por escribir.
 - No se valida la forma interna de cada alcance, solo qué alcances llegan (RC-13).
 - Faltan pruebas en dispositivo: PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone y PA-46 con Web Locks en un navegador real.
 - El diseño, el código, las pruebas y las revisiones anteriores los ha hecho un equipo de una persona, con ayuda de IA. Ninguna revisión ha sido independiente hasta ahora.
 
-**Pendiente de terceros:** el proveedor del relé (logs, región y subencargados, CON-030 §10.3), el dictamen jurídico y la revisión de la persona experta en violencia tecnológica.
+**Pendiente de terceros:** el proveedor del servidor intermediario (logs, región y subencargados, CON-030 §10.3), el dictamen jurídico y la revisión de la persona experta en violencia tecnológica.
 
 ## Entregable y condiciones
 
