@@ -11,8 +11,10 @@
  * - marcador de cierre durante 30 días, con solo el día del cierre (como el de
  *   actividad, contado desde el inicio de ese día); borrado tras 90 días sin envíos de ella;
  * - del uso, solo el día de la última actividad de cada buzón, sobrescrito (D-06),
- *   y totales sin referencias (§10.4): por semana, salvo cierres y borrados por
- *   inactividad, que solo se cuentan en total. No se consultan con menos de 10 buzones.
+ *   y el día de creación, para la duración agrupada; se borra al cerrar (D3a);
+ * - métricas: solo totales de todo el piloto, sin referencias ni semanas, y nada
+ *   sobre aperturas (§10.4, D3a): emparejamientos, activos, cierres, borrados por
+ *   inactividad y duración de los vínculos por tramos.
  * - respuestas de tamaño fijo y errores genéricos. `get_envelope` no dice si un
  *   buzón existe a quien no tiene la prueba de lectura. `put_envelope` y `close`
  *   sí distinguen «no existe» (`not_available`) de «prueba no válida» (`error`),
@@ -38,19 +40,25 @@ export const PLAZOS = Object.freeze({
   ranuraMs: 10 * 60 * 1000,
   marcadorCierreDias: 30,
   inactividadDias: 90,
-  umbralMetricas: 10,
 })
+
+/** Tramos de duración de los vínculos, en días (§10.4, D3a). Sin fechas: solo el tramo. */
+export const TRAMOS_DURACION = Object.freeze([
+  ['menosDe1Semana', 7],
+  ['de1a4Semanas', 28],
+  ['de1a3Meses', 90],
+  ['masDe3Meses', Infinity],
+])
+
+const tramosVacios = () => Object.fromEntries(TRAMOS_DURACION.map(([nombre]) => [nombre, 0]))
 
 const MS_DIA = 86_400_000
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 
-/** Semana ISO 8601 de un instante, como «2001-W09». */
-export function semanaIso(ms) {
-  const d = new Date(Math.floor(ms / MS_DIA) * MS_DIA)
-  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)) // el jueves de esa semana
-  const inicioAno = Date.UTC(d.getUTCFullYear(), 0, 1)
-  const semana = Math.ceil(((d - inicioAno) / MS_DIA + 1) / 7)
-  return `${d.getUTCFullYear()}-W${String(semana).padStart(2, '0')}`
+/** Tramo de un vínculo que duró de `desde` a `hasta` (días AAAA-MM-DD). */
+function tramo(desde, hasta) {
+  const dias = (Date.parse(hasta) - Date.parse(desde)) / MS_DIA
+  return TRAMOS_DURACION.find(([, limite]) => dias < limite)[0]
 }
 
 const ERROR = { estado: 'error' }
@@ -62,8 +70,8 @@ export class Rele {
     this.reloj = reloj
     this.ranuras = new Map() // clave: ranura en base64url
     this.buzones = new Map() // clave: referencia en base64url
-    this.semanales = new Map() // clave: semana ISO → contadores
-    this.totales = { cierres: 0, borradosInactividad: 0 }
+    // Totales de todo el piloto (§10.4, D3a): sin referencias, sin semanas, nada sobre aperturas
+    this.totales = { emparejamientos: 0, cierres: 0, borradosInactividad: 0, duracionTerminados: tramosVacios() }
   }
 
   /** La única entrada: texto JSON de la petición → texto JSON de tamaño fijo. */
@@ -176,9 +184,10 @@ export class Rele {
       sobre: null,
       diaCierre: null,
       diaActividad: dia(this.reloj()),
+      diaCreacion: dia(this.reloj()),
     })
     this.ranuras.delete(aBase64url(ranura))
-    this.contar('emparejamientos')
+    this.totales.emparejamientos += 1
     return { estado: 'ok' }
   }
 
@@ -194,7 +203,6 @@ export class Rele {
     b.sobre = sobre
     b.ultimoNumero = numero
     b.diaActividad = dia(this.reloj())
-    this.contar('sobresEnviados')
     return { estado: 'ok' }
   }
 
@@ -202,7 +210,6 @@ export class Rele {
     const b = this.buzones.get(aBase64url(referencia))
     // Sin buzón o con una prueba que no vale, la misma respuesta: no se revela si existe
     if (!b || !(await verificarLectura(b.hashLectura, lectura))) return NO_DISPONIBLE
-    this.contar('sobresConsultados')
     if (b.diaCierre !== null) return { estado: 'cerrado' }
     // Leer no cuenta como actividad: solo los envíos de ella mantienen vivo el buzón (§6.5).
     // Si no, mientras él consultara, sus datos cifrados no se borrarían nunca
@@ -219,6 +226,9 @@ export class Rele {
       b.diaCierre = dia(this.reloj())
       b.sobre = null
       this.totales.cierres += 1
+      // La duración se suma a su tramo, y el día de creación se borra
+      this.totales.duracionTerminados[tramo(b.diaCreacion, b.diaCierre)] += 1
+      b.diaCreacion = null
     }
     return { estado: 'ok' }
   }
@@ -235,33 +245,23 @@ export class Rele {
       } else if (ahora - Date.parse(b.diaActividad) >= PLAZOS.inactividadDias * MS_DIA) {
         this.buzones.delete(k)
         this.totales.borradosInactividad += 1
+        // Duró hasta su último envío
+        this.totales.duracionTerminados[tramo(b.diaCreacion, b.diaActividad)] += 1
       }
     }
   }
 
-  contar(nombre) {
-    const semana = semanaIso(this.reloj())
-    const c = this.semanales.get(semana) ?? { sobresEnviados: 0, sobresConsultados: 0, emparejamientos: 0 }
-    c[nombre] += 1
-    this.semanales.set(semana, c)
-  }
-
-  /** Recuentos al cerrar la semana: buzones existentes y con actividad en los últimos 30 días. */
-  cerrarSemana() {
-    const ahora = this.reloj()
-    const semana = semanaIso(ahora)
-    const c = this.semanales.get(semana) ?? { sobresEnviados: 0, sobresConsultados: 0, emparejamientos: 0 }
-    const abiertos = [...this.buzones.values()].filter((b) => b.diaCierre === null)
-    c.buzonesExistentes = abiertos.length
-    c.activos30 = abiertos.filter((b) => ahora - Date.parse(b.diaActividad) < 30 * MS_DIA).length
-    this.semanales.set(semana, c)
-  }
-
-  /** Las métricas, solo si hay al menos 10 buzones (EIPD). */
+  /**
+   * Las métricas del piloto, solo para quien opera el servidor intermediario (no hay operación
+   * en `atender`). Sin umbral: lo sustituye el consentimiento del estudio (D3a). Con pocas
+   * parejas siempre cabe alguna deducción: no se afirma que sean anónimas.
+   */
   consultarMetricas() {
-    const abiertos = [...this.buzones.values()].filter((b) => b.diaCierre === null).length
-    if (abiertos < PLAZOS.umbralMetricas) return null
-    return { semanales: Object.fromEntries(this.semanales), totales: { ...this.totales } }
+    const hoy = dia(this.reloj())
+    const abiertos = [...this.buzones.values()].filter((b) => b.diaCierre === null)
+    const duracionActivos = tramosVacios()
+    for (const b of abiertos) duracionActivos[tramo(b.diaCreacion, hoy)] += 1
+    return structuredClone({ ...this.totales, activos: abiertos.length, duracionActivos })
   }
 
   /** Copia de todo lo que guarda el servidor intermediario, para inspeccionarlo en las pruebas (PA-08, PA-11). */
@@ -269,7 +269,6 @@ export class Rele {
     return structuredClone({
       ranuras: Object.fromEntries(this.ranuras),
       buzones: Object.fromEntries(this.buzones),
-      semanales: Object.fromEntries(this.semanales),
       totales: this.totales,
     })
   }

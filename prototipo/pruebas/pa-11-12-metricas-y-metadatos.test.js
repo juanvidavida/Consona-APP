@@ -2,17 +2,18 @@
  * PA-11 (AM-09, AM-10, AM-12) y PA-12 (AM-12).
  *
  * PA-11: semana sintética con envíos, lecturas y un cierre. En el servidor intermediario, por
- * buzón solo existe el día de la última actividad; los totales semanales no
- * llevan referencias ni cierres; los cierres solo suman en el total del piloto.
- * No hay IP ni horas.
+ * buzón solo existen el día de la última actividad y el de creación (que se borra al
+ * cerrar). Las métricas son totales de todo el piloto, sin referencias ni semanas, y
+ * no cuentan aperturas. No hay IP ni horas.
  *
- * PA-12: con menos de 10 buzones, las métricas no devuelven cifras.
+ * PA-12: la duración de los vínculos solo se da por tramos, sin fechas, para los
+ * terminados (cerrados o borrados por inactividad) y los activos (D3a, 09-12).
  */
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { AHORA, MS_DIA, emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
+import { MS_DIA, emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
 
 test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y el día de actividad', async () => {
   const m = await mundo()
@@ -25,8 +26,9 @@ test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y e
   }
   const volcado = m.rele.volcar()
   const [buzon] = Object.values(volcado.buzones)
-  assert.deepEqual(Object.keys(buzon).sort(), ['cierres', 'diaActividad', 'diaCierre', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero'])
+  assert.deepEqual(Object.keys(buzon).sort(), ['cierres', 'diaActividad', 'diaCierre', 'diaCreacion', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero'])
   assert.match(buzon.diaActividad, /^\d{4}-\d{2}-\d{2}$/, 'solo el día, sin hora')
+  assert.match(buzon.diaCreacion, /^\d{4}-\d{2}-\d{2}$/, 'solo el día, sin hora')
   const texto = JSON.stringify(volcado)
   for (const prohibido of ['ip', 'IP', 'hora', 'userAgent', 'cabecera']) assert.equal(texto.includes(`"${prohibido}`), false, prohibido)
 })
@@ -55,31 +57,58 @@ test('PA-11 y G-18: del cierre, el servidor intermediario guarda solo el día, y
   assert.equal(m.rele.buzones.size, 0, 'el marcador no dura más de 30 días')
 })
 
-test('PA-11: los totales semanales no llevan referencias ni cierres; los cierres solo van en el total', async () => {
+test('PA-11: las métricas son totales del piloto, sin referencias ni semanas, y no cuentan aperturas', async () => {
   const m = await mundo()
   await emparejarPorRele(m)
   await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
-  await m.ella.abrir(AHORA)
-  await m.el.abrir(AHORA)
-  await m.ella.dejarDeCompartir()
-  m.rele.cerrarSemana()
-
-  const { semanales, totales } = m.rele.volcar()
-  for (const semana of Object.values(semanales)) {
-    assert.deepEqual(Object.keys(semana).sort(), ['activos30', 'buzonesExistentes', 'emparejamientos', 'sobresConsultados', 'sobresEnviados'])
+  for (let d = 0; d < 5; d++) {
+    await m.ella.abrir(m.reloj.ahora)
+    await m.el.abrir(m.reloj.ahora)
+    m.reloj.avanzar(1)
   }
-  assert.deepEqual(totales, { cierres: 1, borradosInactividad: 0 })
   const referencia = m.rele.buzones.keys().next().value
-  assert.equal(JSON.stringify(semanales).includes(referencia), false)
+  await m.ella.dejarDeCompartir()
+
+  const metricas = m.rele.consultarMetricas()
+  assert.deepEqual(Object.keys(metricas).sort(), ['activos', 'borradosInactividad', 'cierres', 'duracionActivos', 'duracionTerminados', 'emparejamientos'])
+  assert.equal(metricas.emparejamientos, 1)
+  assert.equal(metricas.cierres, 1)
+  assert.equal(metricas.activos, 0)
+  const texto = JSON.stringify(metricas)
+  assert.equal(texto.includes(referencia), false, 'sin referencias')
+  assert.doesNotMatch(texto, /\d{4}-(\d{2}|W\d{2})/, 'sin fechas ni semanas')
+  assert.doesNotMatch(texto, /sobre|apertura|consulta/i, 'nada sobre aperturas de ella ni consultas de él')
+  // Al cerrar, el día de creación se borra del buzón
+  assert.equal(m.rele.buzones.get(referencia).diaCreacion, null)
 })
 
-test('PA-12: con 9 buzones no hay cifras; con 10, sí', async () => {
+test('PA-12: la duración de los vínculos solo va por tramos, para los terminados y los activos', async () => {
   const m = await mundo()
-  for (let i = 0; i < 10; i++) {
-    if (i === 9) assert.equal(m.rele.consultarMetricas(), null, 'con 9 buzones, nada')
-    await emparejarPorRele({ ella: await nuevaAppElla(m.red), el: await nuevaAppEl(m.red) })
+  const pareja = async () => {
+    const p = { ella: await nuevaAppElla(m.red, () => m.reloj.ahora), el: await nuevaAppEl(m.red, () => m.reloj.ahora) }
+    await emparejarPorRele(p)
+    await p.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
+    await p.ella.abrir(m.reloj.ahora)
+    return p
   }
+  const cierra = await pareja()
+  const olvida = await pareja()
+  const sigue = await pareja()
+  m.reloj.avanzar(3)
+  await cierra.ella.dejarDeCompartir() // 3 días
+  m.reloj.avanzar(10)
+  await olvida.ella.abrir(m.reloj.ahora) // último envío a los 13 días, y después nada
+  for (let d = 0; d < 120; d += 30) {
+    m.reloj.avanzar(30)
+    await sigue.ella.abrir(m.reloj.ahora)
+  }
+  m.rele.mantenimiento()
+
   const metricas = m.rele.consultarMetricas()
-  assert.ok(metricas)
-  assert.equal(Object.values(metricas.semanales)[0].emparejamientos, 10)
+  assert.equal(metricas.emparejamientos, 3)
+  assert.equal(metricas.cierres, 1)
+  assert.equal(metricas.borradosInactividad, 1)
+  assert.equal(metricas.activos, 1)
+  assert.deepEqual(metricas.duracionTerminados, { menosDe1Semana: 1, de1a4Semanas: 1, de1a3Meses: 0, masDe3Meses: 0 })
+  assert.deepEqual(metricas.duracionActivos, { menosDe1Semana: 0, de1a4Semanas: 0, de1a3Meses: 0, masDe3Meses: 1 })
 })

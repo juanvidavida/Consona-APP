@@ -76,7 +76,7 @@ test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay by
     await p.el.abrir(m.reloj.ahora)
   }
 
-  const CAMPOS = ['cierres', 'diaActividad', 'diaCierre', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero']
+  const CAMPOS = ['cierres', 'diaActividad', 'diaCierre', 'diaCreacion', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero']
   assert.equal(m.rele.buzones.size, 3)
   for (const b of m.rele.buzones.values()) {
     assert.deepEqual(Object.keys(b).sort(), CAMPOS, 'solo los campos previstos (G-18)')
@@ -85,8 +85,9 @@ test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay by
   assert.equal(m.rele.ranuras.size, 0, 'las ranuras se borran al crear el buzón')
 
   // Ningún dato de ella ni ninguna clave secreta, en ningún formato
-  // Sin los días de actividad y de cierre, que son fechas y no datos de ella
-  const buzones = [...m.rele.buzones.values()].map((b) => Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'diaActividad' && k !== 'diaCierre')))
+  // Sin los días de actividad, cierre y creación, que son fechas y no datos de ella
+  const DIAS = ['diaActividad', 'diaCierre', 'diaCreacion']
+  const buzones = [...m.rele.buzones.values()].map((b) => Object.fromEntries(Object.entries(b).filter(([k]) => !DIAS.includes(k))))
   const volcado = JSON.stringify({ buzones, totales: m.rele.totales }, (_, v) => (v instanceof Uint8Array ? aBase64url(v) : v))
   // Las palabras se buscan en los bytes y en los campos de texto, no en el base64: en unos
   // 33 000 caracteres de base64 aleatorio, «fase» aparece por azar unas 2 veces de cada 1 000
