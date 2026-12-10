@@ -133,3 +133,36 @@ test('Un vínculo a la vez: el indicador conserva hasta cuándo pudo verlo la pa
   m.reloj.ahora = Date.parse(hastaAnterior)
   assert.equal(m.ella.indicador().anterior, undefined)
 })
+
+test('Un vínculo a la vez: una respuesta tardía del vínculo anterior no afecta al nuevo', async () => {
+  const m = await mundoEmparejado()
+  await m.ella.abrir(m.reloj.ahora)
+
+  // Red lenta: el siguiente envío de ella se queda en camino hasta que se suelta
+  const redReal = m.ella.red
+  let soltar
+  const puerta = new Promise((r) => (soltar = r))
+  let retenido = false
+  m.ella.red = async (op, campos) => {
+    if (op === 'put_envelope' && !retenido) {
+      retenido = true
+      await puerta
+    }
+    return redReal(op, campos)
+  }
+  const aperturaLenta = m.ella.abrir(m.reloj.ahora)
+  while (!retenido) await new Promise((r) => setImmediate(r))
+
+  // Mientras tanto, ella cierra y se empareja con otro móvil de él
+  assert.deepEqual(await m.ella.dejarDeCompartir(), { enviado: true })
+  const movilNuevo = await nuevaAppEl(m.red, () => m.reloj.ahora)
+  await emparejarPorRele({ ella: m.ella, el: movilNuevo })
+  const referenciaNueva = m.ella.d.referencia
+
+  // Llega el envío antiguo: el servidor intermediario responde que aquel buzón está cerrado
+  soltar()
+  await aperturaLenta
+  assert.equal(m.ella.d.estado, 'compartiendo', 'el vínculo nuevo sigue activo')
+  assert.deepEqual(m.ella.d.referencia, referenciaNueva)
+  assert.equal(m.ella.d.ultimoEnvioFallido, false)
+})

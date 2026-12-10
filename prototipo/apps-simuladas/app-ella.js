@@ -238,8 +238,12 @@ export class AppElla {
     // respuesta se pierde, él puede verlo hasta esta fecha. El indicador da siempre la más
     // lejana que pudo salir (peor caso), también con dos envíos a la vez (CON-030 §2.2)
     if (!this.d.vigenciaHasta || vigencia > this.d.vigenciaHasta) this.d.vigenciaHasta = vigencia
+    // Tras esperar a la red, la respuesta solo cuenta si el vínculo sigue siendo el mismo: con
+    // una red lenta, la de un vínculo ya cerrado no debe afectar al nuevo (CON-030 §5.2)
+    const mismoVinculo = () => this.d.estado === 'compartiendo' && this.d.referencia === referencia
     try {
       const r = await this.red('put_envelope', { referencia, numero, sobre, pruebaEscritura })
+      if (!mismoVinculo()) return { enviado: false, otroVinculo: true }
       if (r.estado === 'ok') {
         this.d.ultimoEnvioFallido = false
         return { enviado: true, numero }
@@ -252,6 +256,7 @@ export class AppElla {
       }
     } catch (error) {
       if (!(error instanceof ErrorDeRed)) throw error
+      if (!mismoVinculo()) return { enviado: false, otroVinculo: true }
     }
     this.d.ultimoEnvioFallido = true
     return { enviado: false, numero }
