@@ -24,7 +24,13 @@
  *   ranura y una firma de la app de ella (RC-07); repetir la misma petición, por
  *   una respuesta perdida, responde «ok» (RC-08).
  *
- * No recibe ni guarda IP, cabeceras ni horas por buzón. El reloj se inyecta.
+ * - límites (§10.1, revisión del 08-12): tamaño de la petición antes de leerla, ranuras
+ *   abiertas a la vez, ritmo de `pair_open` por origen y limpieza de lo caducado como
+ *   mucho una vez por minuto, no en cada petición.
+ *
+ * No recibe ni guarda IP, cabeceras ni horas por buzón. El «origen» del límite de ritmo
+ * es opaco: en el servidor real, un hash de la IP con una sal diaria, solo en memoria
+ * (§10.1). El reloj se inyecta.
  *
  * Pruebas: PA-04, PA-09, PA-11, PA-12, PA-13, PA-37, PA-51, rc-07-08-crear-buzon.test.js y las del recorrido completo.
  *
@@ -34,12 +40,23 @@
 import { aBase64url, aleatorios, iguales } from '../protocolo/codificacion.js'
 import { decodificarPublicas } from '../protocolo/emparejamiento.js'
 import { verificarCierre, verificarCreacion, verificarEscritura, verificarLectura } from '../protocolo/pruebas-posesion.js'
-import { respuesta, validarPeticion } from './esquema.js'
+import { TAMANO_RESPUESTA, respuesta, validarPeticion } from './esquema.js'
 
 export const PLAZOS = Object.freeze({
   ranuraMs: 10 * 60 * 1000,
   marcadorCierreDias: 30,
   inactividadDias: 90,
+})
+
+/** Límites frente al abuso (§10.1). Pensados para un piloto pequeño. */
+export const LIMITES = Object.freeze({
+  // La petición más grande es un put_envelope: el sobre en base64url y poco más. Cabe en el
+  // tamaño de las respuestas, y lo que pase de ahí se rechaza sin leerlo
+  tamanoPeticion: TAMANO_RESPUESTA,
+  ranurasAbiertas: 1000,
+  pairOpenPorOrigen: 10,
+  ventanaOrigenMs: 10 * 60 * 1000,
+  mantenimientoCadaMs: 60 * 1000,
 })
 
 /** Tramos de duración de los vínculos, en días (§10.4, D3a). Sin fechas: solo el tramo. */
@@ -70,18 +87,28 @@ export class Rele {
     this.reloj = reloj
     this.ranuras = new Map() // clave: ranura en base64url
     this.buzones = new Map() // clave: referencia en base64url
+    this.aperturasPorOrigen = new Map() // clave: origen opaco → { desdeMs, cuenta }; solo en memoria
+    this.ultimoMantenimientoMs = -Infinity
     // Totales de todo el piloto (§10.4, D3a): sin referencias, sin semanas, nada sobre aperturas
     this.totales = { emparejamientos: 0, cierres: 0, borradosInactividad: 0, duracionTerminados: tramosVacios() }
   }
 
-  /** La única entrada: texto JSON de la petición → texto JSON de tamaño fijo. */
-  async atender(texto) {
-    this.mantenimiento()
+  /**
+   * La única entrada: texto JSON de la petición → texto JSON de tamaño fijo.
+   * @param {string} texto la petición
+   * @param {string | null} [origen] opaco, solo para el límite de ritmo (§10.1); null en las pruebas
+   */
+  async atender(texto, origen = null) {
+    // Lo caducado se limpia como mucho una vez por minuto: así el coste de cada petición no
+    // crece con el número de ranuras o buzones (revisión del 08-12)
+    if (this.reloj() - this.ultimoMantenimientoMs >= LIMITES.mantenimientoCadaMs) this.mantenimiento()
+    // Demasiado grande: se rechaza antes de leerla
+    if (typeof texto !== 'string' || texto.length > LIMITES.tamanoPeticion) return respuesta(ERROR)
     // Todo dentro del try: pase lo que pase, la respuesta es el error de tamaño fijo
     try {
       const p = validarPeticion(texto)
       if (!p) return respuesta(ERROR)
-      return respuesta(await this[`op_${p.op}`](p.campos))
+      return respuesta(await this[`op_${p.op}`](p.campos, origen))
     } catch {
       return respuesta(ERROR)
     }
@@ -94,7 +121,19 @@ export class Rele {
     return r && this.reloj() - r.creadaMs < PLAZOS.ranuraMs ? r : null
   }
 
-  op_pair_open() {
+  op_pair_open(_campos, origen) {
+    const ahora = this.reloj()
+    // Ranuras abiertas a la vez, en todo el servidor intermediario: las caducadas no cuentan
+    let abiertas = 0
+    for (const r of this.ranuras.values()) if (ahora - r.creadaMs < PLAZOS.ranuraMs) abiertas++
+    if (abiertas >= LIMITES.ranurasAbiertas) return ERROR
+    // Ritmo por origen: 10 cada 10 minutos
+    if (origen !== null) {
+      const c = this.aperturasPorOrigen.get(origen)
+      const vigente = c && ahora - c.desdeMs < LIMITES.ventanaOrigenMs ? c : { desdeMs: ahora, cuenta: 0 }
+      if (vigente.cuenta >= LIMITES.pairOpenPorOrigen) return ERROR
+      this.aperturasPorOrigen.set(origen, { desdeMs: vigente.desdeMs, cuenta: vigente.cuenta + 1 })
+    }
     const ranura = aleatorios(16)
     this.ranuras.set(aBase64url(ranura), { creadaMs: this.reloj(), compromiso: null, publicasA: null, publicasB: null, nonce: null, pruebas: {} })
     return { estado: 'ok', ranura }
@@ -243,6 +282,8 @@ export class Rele {
   /** Borra ranuras caducadas, marcadores de cierre de más de 30 días y buzones inactivos 90 días. */
   mantenimiento() {
     const ahora = this.reloj()
+    this.ultimoMantenimientoMs = ahora
+    for (const [k, c] of this.aperturasPorOrigen) if (ahora - c.desdeMs >= LIMITES.ventanaOrigenMs) this.aperturasPorOrigen.delete(k)
     for (const [k, r] of this.ranuras) if (ahora - r.creadaMs >= PLAZOS.ranuraMs) this.ranuras.delete(k)
     for (const [k, b] of this.buzones) {
       if (b.diaCierre !== null) {

@@ -41,10 +41,10 @@ export class ReleMalicioso {
     this.ultimoSobre = null
   }
 
-  async atender(texto) {
+  async atender(texto, origen = null) {
     if (this.modos.inaccesible) throw new ErrorDeRed()
     const op = JSON.parse(texto).op
-    const real = await this.rele.atender(texto)
+    const real = await this.rele.atender(texto, origen)
     if (this.modos.perderRespuestas.has(op)) throw new ErrorDeRed('Respuesta perdida')
     if (this.modos.ilegibles.has(op)) return '<html>Inicia sesión en la red wifi</html>'
     if (this.modos.alterarEmparejamiento && typeof op === 'string' && op.startsWith('pair_')) {

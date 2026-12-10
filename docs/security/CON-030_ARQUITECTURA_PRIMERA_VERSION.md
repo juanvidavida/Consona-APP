@@ -433,6 +433,11 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 * **Respuestas de tamaño fijo (JUA-43, H-09):** un sobre, un marcador de cierre, `not_available` y la respuesta a un `put_envelope` tienen el mismo tamaño, con relleno. Así no se distinguen en el tráfico cifrado. **Límite:** no oculta cuándo ni con qué frecuencia se conecta cada uno, ni los códigos de estado.
 * Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales de §10.4.
 * Limitación de peticiones sin guardar IP: por ejemplo, contadores en memoria con un hash de la IP y una sal diaria, que se borran al día siguiente. Debe validarlo JUA-43.
+* **Límites concretos (10-12, revisión del 08-12; el prototipo los aplica en `rele-simulado/rele.js`):**
+  * Una petición de más de 12 KiB, el tamaño de las respuestas, en el que cabe un sobre, se rechaza antes de leerla.
+  * Como mucho 1 000 ranuras de emparejamiento abiertas a la vez en todo el servidor intermediario, y 10 `pair_open` cada 10 minutos por origen (el hash de la IP con sal diaria, solo en memoria).
+  * Lo caducado (ranuras, marcadores, buzones inactivos y contadores de origen) se limpia como mucho una vez por minuto, no en cada petición, para que el coste de cada petición no crezca con lo guardado.
+  * **Límite:** quien abra muchas ranuras desde muchos orígenes puede impedir emparejar a todos durante 10 minutos. Es disponibilidad, no privacidad, y el servidor intermediario ya podía negarse a todo.
 
 ### 10.2. Modelo de datos
 
