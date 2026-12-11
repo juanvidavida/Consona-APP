@@ -39,3 +39,4 @@ landing-servidor/config.php
 # Páginas generadas del banco de dispositivos (se suben al alojamiento, no a git)
 prototipo/banco-dispositivos/salida/
 salida-entrega
+__pycache__/

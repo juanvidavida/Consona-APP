@@ -52,7 +52,7 @@ if (!isset($_GET['idioma'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consona — Próximamente</title>
   <meta name="description" content="Consona: educación sobre el ciclo menstrual para parejas. Próximamente.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self'; base-uri 'none'">
   <link rel="canonical" href="https://consonaapp.com/">
   <link rel="alternate" hreflang="es" href="https://consonaapp.com/">
   <link rel="alternate" hreflang="ca" href="https://consonaapp.com/ca/">

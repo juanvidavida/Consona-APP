@@ -37,6 +37,23 @@ En la raíz de `httpdocs` **no puede haber un `index.html`**. Si lo hubiera, el 
 
 `suscribir.php` y `baja.php` cargan `../consona-privado/lib.php`. Plesk lo permite porque `open_basedir` vale `/var/www/vhosts/consonaapp.com/:/tmp/`.
 
+## Cabeceras de seguridad (revisión del 08-12, CE-02)
+
+Las cabeceras HTTP de la landing (CSP con `frame-ancestors`, HSTS y otras) salen de `CABECERAS`, en `landing-fuente/build.py`, que escribe dos archivos. No se editan a mano:
+
+* `landing/.htaccess`, para Apache: va en `httpdocs/` con lo demás. Es un archivo oculto. Si en `httpdocs/` ya hubiera un `.htaccess`, juntar los dos.
+* `landing-servidor/nginx.conf`, para nginx: en Plesk, consonaapp.com > Configuración de Apache y nginx > «Directivas adicionales de nginx», pegar su contenido. Hace falta porque nginx puede servir los archivos estáticos sin pasar por Apache. Quita la cabecera que venga de Apache o de PHP y pone la suya, para que salga una sola vez.
+
+Después de subir los dos, comprobar el sitio real desde el ordenador:
+
+```
+python3 landing-fuente/comprobar_cabeceras.py https://consonaapp.com
+```
+
+Hace cinco peticiones espaciadas (portada en PHP, páginas estáticas y una fuente) y dice qué cabecera falta, se repite o tiene otro valor.
+
+**HSTS por fases (decidido el 11-12):** ahora, un año y solo consonaapp.com. Antes del piloto, comprobar que todos los subdominios tienen HTTPS (los de las apps, los de pruebas y los que crea Plesk, como el del correo web), pasar `HSTS` en `build.py` a `max-age=63072000; includeSubDomains; preload`, subirlo y apuntar el dominio en hstspreload.org. Salir de esa lista tarda meses.
+
 ## Instalación desde cero
 
 1. **Requisitos en Plesk** (comprobados el 30-10-2026): PHP 8.3 FPM con `pdo_mysql`, MariaDB 10.11 y certificado SSL con redirección a HTTPS.

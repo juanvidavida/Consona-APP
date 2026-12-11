@@ -31,5 +31,13 @@ jobs:
         run: npm run test:cobertura
       - name: Banco de dispositivos se genera
         run: npm run banco:preparar
+      # La landing publicada sale de build.py: lo generado tiene que estar al día (CE-02)
+      - name: Landing generada al día
+        run: |
+          python3 landing-fuente/build.py > /dev/null
+          git diff --exit-code -- landing landing-servidor
+          test -z "$(git status --porcelain -- landing landing-servidor)"
+      - name: Cabeceras de la landing
+        run: python3 -m unittest discover -s landing-fuente -p "test_*.py"
       - name: Estilo del código del prototipo y de la entrega
         run: npx eslint prototipo src/motor scripts/entrega vite.config.js
