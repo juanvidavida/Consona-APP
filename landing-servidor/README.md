@@ -58,8 +58,8 @@ Hace cinco peticiones espaciadas (portada en PHP, páginas estáticas y una fuen
 
 1. **Requisitos en Plesk** (comprobados el 30-10-2026): PHP 8.3 FPM con `pdo_mysql`, MariaDB 10.11 y certificado SSL con redirección a HTTPS.
 2. **Base de datos:** en *Databases › Add Database*:
-   - nombre `admin_consona_avisos`, con el prefijo `admin_` que pone Plesk;
-   - usuario `consona_avisos`, con contraseña generada y guardada en un gestor de contraseñas;
+   - un nombre propio (Plesk le antepone un prefijo); el nombre completo va en `config.php`;
+   - un usuario propio, con contraseña generada y guardada en un gestor de contraseñas; también va en `config.php`;
    - desmarcar «User has access to all databases within the selected subscription».
 
    Después, en la pestaña SQL de phpMyAdmin, ejecutar `schema.sql`.
@@ -75,7 +75,7 @@ Para pasar de la primera versión (una página con los tres idiomas y baja con t
    - **borrar `index.html`**;
    - subir `index.php`, `gracias.html`, `baja.html`, `baja-hecha.html`, `error.html`, `privacidad.html`, `suscribir.php` y `baja.php`, reemplazando los que ya existan;
    - subir las carpetas `ca/` y `en/`.
-3. En phpMyAdmin, pestaña SQL, sobre `admin_consona_avisos`:
+3. En phpMyAdmin, pestaña SQL, sobre la base de datos de los avisos:
 
    ```sql
    ALTER TABLE suscripciones DROP COLUMN token_baja;

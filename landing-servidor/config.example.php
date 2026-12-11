@@ -7,10 +7,11 @@
 
 return [
     // Base de datos creada en Plesk (Databases > Add Database), MariaDB 10.11.
-    // Plesk antepone "admin_" al nombre de la base de datos; si también lo
-    // antepone al usuario, poner aquí el nombre completo.
-    'dsn' => 'mysql:host=localhost;port=3306;dbname=admin_consona_avisos;charset=utf8mb4',
-    'usuario' => 'consona_avisos',
+    // Plesk antepone un prefijo al nombre de la base de datos; si también lo
+    // antepone al usuario, poner aquí el nombre completo. Los nombres reales
+    // están solo en el config.php del servidor.
+    'dsn' => 'mysql:host=localhost;port=3306;dbname=NOMBRE_DE_LA_BASE;charset=utf8mb4',
+    'usuario' => 'USUARIO',
     'clave' => 'CAMBIAR',
 
     // Secreto para la huella de la IP. Generar con:
