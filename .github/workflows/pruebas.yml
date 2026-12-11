@@ -23,6 +23,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      # Auditoría de dependencias (revisión del 08-12, CE-04): ningún aviso en lo que llega
+      # al móvil; en las herramientas de desarrollo y construcción, ninguno alto ni crítico
+      - name: Auditoría de dependencias
+        run: |
+          npm audit --omit=dev
+          npm audit --audit-level=high
       - name: Motor local
         run: npm run test:motor
       # Ejecuta las pruebas del protocolo y falla si la cobertura baja de 95 % de
