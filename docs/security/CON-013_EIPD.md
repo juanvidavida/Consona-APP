@@ -93,7 +93,8 @@ Son los plazos que JUA-42, CON-030 y ADR-003 (condición A2) dejaron a la EIPD. 
 
 | Plazo | Decisión | Por qué |
 |---|---|---|
-| Papelera de la app de ella ({N}) | **30 días** | Basta para deshacer un borrado por error. Solo existe en su móvil. |
+| ~~Papelera de la app de ella ({N})~~ | ~~30 días~~ **Desaparece (11-12, revisión del 08-12, PD-01)** | Borrar es borrar: menos datos en su móvil y menos código. |
+| Fechas de la regla en el móvil de ella | **6 ciclos** (7 inicios), desde el 11-12 (PD-01) | Son las que usan la estimación y el calendario. Antes se guardaban todas, sin límite. |
 | Inactividad del buzón | **90 días** | Cubre unas vacaciones largas; después, el buzón se borra sin marcador. Un cambio de móvil ya no lo necesita: exige emparejar de nuevo (D-10). |
 | Marcador de cierre | **30 días** | Igual que la vigencia del sobre. Si la app de él se abre más tarde, el servidor intermediario responde `not_available` y también borra (CON-030 §6.2). |
 | Vigencia de cada sobre (D-11; sustituye a la caducidad sin conexión, D-D) | **30 días** desde su emisión | Limita a un mes el tiempo en que él puede seguir viendo un estado que ella no renueva, aunque aísle su móvil o el servidor intermediario oculte un cierre. Ella ve la fecha en su app. |
