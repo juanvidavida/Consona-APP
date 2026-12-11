@@ -167,6 +167,9 @@ if aid_of("rueda-ciclo-", False):
     DATA["rue"] = quote_blocks(aid_of("rueda-ciclo-"), "RUE")
     assert set(DATA["rue"]) == {"RUE-0%d" % i for i in range(1, 10)}, sorted(DATA["rue"])
 tpl = open(TPL, encoding="utf-8").read()
+# Las maquetas usan las fuentes del sistema y no piden nada a otros sitios (revisión del 08-12, PD-06).
+# Solo la plantilla v1, congelada, carga todavía Google Fonts.
+assert "fonts.googleapis.com" not in tpl or TPL.endswith("plantilla-maqueta-v1.html"), "La plantilla carga fuentes de Google"
 assert "/*__DATA__*/null" in tpl, "La plantilla no tiene el marcador /*__DATA__*/null"
 out = tpl.replace("/*__DATA__*/null", json.dumps(DATA, ensure_ascii=False))
 
