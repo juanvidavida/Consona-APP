@@ -574,7 +574,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03). Sin copia (D3b): vuelve a apuntar su última regla. | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del servidor intermediario borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
 | R-11 | Con pocas parejas, los totales señalan a una pareja concreta. | Solo totales de todo el piloto, sin referencias ni semanas, y nada sobre aperturas (§10.4, D3a). | Consentimiento del estudio, que lo dice (D3a; sustituye al umbral de 10 buzones). |
-| R-12 | El servidor intermediario ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10). | No se registra ninguna IP. | Lo puede ver quien observe el servidor intermediario en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |
+| R-12 | El servidor intermediario ve en directo qué dos conexiones acceden al mismo buzón: qué dos IP forman una pareja (JUA-43, H-10), y cuál es la de ella (revisión del 08-12, US-11): solo la app de ella envía sobres (`put_envelope`), y en el emparejamiento sus claves públicas miden distinto que las de él (130 bytes frente a 66). | No se registra ninguna IP ni el cuerpo de las peticiones (§10.1). Quien observe la red no lo distingue (peticiones de tamaño fijo). Consta en la EIPD (RD-06). | Lo puede ver quien observe el servidor intermediario en directo. Para una versión posterior, un intermediario que oculte la IP (por ejemplo, Oblivious HTTP). |
 
 ## 14. Qué falta para cerrar JUA-47
 
