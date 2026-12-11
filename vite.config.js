@@ -2,8 +2,23 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+import { CSP_META } from './scripts/entrega/cabeceras.js'
+
+/**
+ * La CSP también dentro de la página, por si el servidor no envía las cabeceras (CE-01,
+ * CON-030 §9.3). Solo al construir: el servidor de desarrollo de Vite usa código en línea.
+ */
+const cspEnLaPagina = {
+  name: 'consona-csp',
+  apply: 'build',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP_META }, injectTo: 'head-prepend' },
+  ],
+}
+
 export default defineConfig({
   plugins: [
+    cspEnLaPagina,
     react(),
     VitePWA({
       registerType: 'autoUpdate',
