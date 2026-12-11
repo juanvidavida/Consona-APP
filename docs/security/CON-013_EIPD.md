@@ -118,7 +118,7 @@ Son los plazos que JUA-42, CON-030 y ADR-003 (condición A2) dejaron a la EIPD. 
 | Revisión de seguridad humana independiente | JUA-43 | Por buscar. La revisión externa del 01-12 la hizo otra IA y no la sustituye. |
 | Prototipo de PRF en iOS y Android (D-14) | JUA-47 | Pendiente. Decide qué móviles pueden participar. |
 | Plan de contingencia: desactivar funciones y avisar | JUA-46 | Pendiente. |
-| Registro de actividades de tratamiento | — | Pendiente. |
+| Registro de actividades de tratamiento | — | Hecho el de la landing (11-12, [registro](../legal/REGISTRO_ACTIVIDADES_TRATAMIENTO.md)); las actividades de la app, antes del piloto. |
 
 ## 7. Consultas
 
