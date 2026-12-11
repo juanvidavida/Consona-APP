@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { CABECERAS, CSP, CSP_META, htaccess, nginx } from './cabeceras.js'
-import { comprobarConstruccion, huellas, leerHuellas } from './comprobar.js'
+import { archivos, comprobarConstruccion, huellas, leerHuellas } from './comprobar.js'
 import { comprobarServido } from './comprobar-servido.js'
 
 const metaCsp = `<meta http-equiv="Content-Security-Policy" content="${CSP_META.replaceAll("'", '&#39;')}">`
@@ -57,6 +57,7 @@ for (const [caso, cambios, esperado] of [
   ['con otra CSP', { 'index.html': htmlBueno.replace("script-src &#39;self&#39;", "script-src &#39;self&#39; &#39;unsafe-inline&#39;") }, 'index.html: la CSP no es la de cabeceras.js'],
   ['con la CSP después de un script', { 'index.html': htmlBueno.replace(metaCsp, '').replace('</head>', `${metaCsp}</head>`) }, 'index.html: la CSP va después de un script o un enlace'],
   ['con un script en línea', { 'index.html': htmlBueno.replace('</head>', '<script>alert(1)</script></head>') }, 'index.html: script en línea'],
+  ['con un script en línea en mayúsculas', { 'index.html': htmlBueno.replace('</head>', '<SCRIPT>alert(1)</SCRIPT></head>') }, 'index.html: script en línea'],
   ['con un estilo en línea', { 'index.html': htmlBueno.replace('</head>', '<style>p{}</style></head>') }, 'index.html: estilo en línea'],
   ['con un atributo style', { 'index.html': htmlBueno.replace('<div id="root">', '<div id="root" style="color:red">') }, 'index.html: atributo style'],
   ['con un manejador en línea', { 'index.html': htmlBueno.replace('<div id="root">', '<div id="root" onclick="x()">') }, 'index.html: manejador de eventos en línea'],
@@ -87,16 +88,18 @@ test('PA-22: las huellas cubren todos los archivos, en orden, y se leen de vuelt
 
 /** Un alojamiento de prueba que sirve una carpeta con las cabeceras dadas. */
 async function servir(dir, cabeceras) {
+  // Solo sirve los archivos de la carpeta: la URL no se usa para construir rutas
+  const servibles = new Set(await archivos(dir))
   const servidor = createServer(async (req, res) => {
-    const ruta = req.url === '/' ? 'index.html' : decodeURIComponent(req.url.slice(1))
-    try {
-      const cuerpo = await readFile(join(dir, ruta))
-      res.writeHead(200, cabeceras)
-      res.end(cuerpo)
-    } catch {
+    const pedida = req.url === '/' ? 'index.html' : req.url.slice(1)
+    const ruta = [...servibles].find((r) => r === pedida)
+    if (!ruta) {
       res.writeHead(404)
       res.end()
+      return
     }
+    res.writeHead(200, cabeceras)
+    res.end(await readFile(join(dir, ruta)))
   })
   await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok))
   return { base: `http://127.0.0.1:${servidor.address().port}`, cerrar: () => new Promise((ok) => servidor.close(ok)) }

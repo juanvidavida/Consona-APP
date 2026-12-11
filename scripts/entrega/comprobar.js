@@ -54,21 +54,21 @@ export async function comprobarConstruccion(carpeta) {
   const todos = await archivos(carpeta)
   for (const ruta of todos.filter((r) => r.endsWith('.html'))) {
     const html = await readFile(join(carpeta, ruta), 'utf8')
-    const meta = /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(html)
+    const meta = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i.exec(html)
     if (!meta) problemas.push(`${ruta}: falta la CSP`)
     else {
       if (entidades(meta[1]) !== CSP_META) problemas.push(`${ruta}: la CSP no es la de cabeceras.js`)
       // En la página, la CSP solo se aplica a lo que viene después
-      const primero = html.search(/<(script|link|style)\b/)
+      const primero = html.search(/<(script|link|style)\b/i)
       if (primero !== -1 && primero < meta.index) problemas.push(`${ruta}: la CSP va después de un script o un enlace`)
     }
     // Un <script> sin src es código en línea: la CSP lo bloquearía
-    for (const s of html.matchAll(/<script\b([^>]*)>/g)) {
-      if (!/\ssrc=/.test(s[1])) problemas.push(`${ruta}: script en línea`)
+    for (const s of html.matchAll(/<script\b([^>]*)>/gi)) {
+      if (!/\ssrc\s*=/i.test(s[1])) problemas.push(`${ruta}: script en línea`)
     }
-    if (/<style\b/.test(html)) problemas.push(`${ruta}: estilo en línea`)
-    if (/\sstyle=/.test(html)) problemas.push(`${ruta}: atributo style`)
-    if (/\son[a-z]+=/.test(html)) problemas.push(`${ruta}: manejador de eventos en línea`)
+    if (/<style\b/i.test(html)) problemas.push(`${ruta}: estilo en línea`)
+    if (/\sstyle\s*=/i.test(html)) problemas.push(`${ruta}: atributo style`)
+    if (/\son[a-z]+\s*=/i.test(html)) problemas.push(`${ruta}: manejador de eventos en línea`)
   }
   if (!todos.includes('.htaccess')) problemas.push('falta .htaccess')
   else {
