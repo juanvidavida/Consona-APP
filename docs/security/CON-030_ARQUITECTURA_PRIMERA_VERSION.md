@@ -427,6 +427,10 @@ En una PWA, lo que decide si una versión nueva espera a que la persona acepte, 
 
 Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo que la manual y hace llegar antes las correcciones de seguridad.
 
+**Consecuencia que se dice a ella (11-12, revisión del 08-12, CE-05).** Con la actualización automática, una versión nueva toma el control sin aviso. Una versión alterada servida solo a ella (AM-27) puede, además, sustituirse por la honrada en la visita siguiente, sin dejar rastro en su móvil: después no se puede saber qué código se ejecutó. Consta en la EIPD (RD-03) y se dice en el consentimiento. Ejemplo de texto, pendiente de JUA-28 y de la persona experta de JUA-44:
+> ES: La app se actualiza sola, sin avisarte. Si alguien con acceso a nuestro servidor te sirviera una versión alterada, podrías no notarlo, y en la visita siguiente podría volver la normal sin dejar rastro.
+> CA: L'app s'actualitza sola, sense avisar-te. Si algú amb accés al nostre servidor et servís una versió alterada, podries no notar-ho, i a la visita següent podria tornar la normal sense deixar rastre.
+
 ### 9.3. Medidas
 
 | Medida | Qué cubre | Límite |
