@@ -12,6 +12,9 @@ Escribe en landing/:
     index.php              portada en castellano, con detección de idioma
     gracias.html, baja.html, baja-hecha.html, error.html, privacidad.html
     ca/…, en/…             las mismas páginas en catalán e inglés
+    .htaccess              cabeceras de seguridad para Apache
+
+Y en landing-servidor/nginx.conf, las mismas cabeceras para nginx (CE-02).
 
 No toca suscribir.php, baja.php, fonts/, favicon.svg ni apple-touch-icon.png,
 que se mantienen a mano (el logo de origen está en docs/marca/).
@@ -451,7 +454,64 @@ ESTILO = """    /* Inter (SIL Open Font License 1.1, ver /fonts/LICENSE.txt), se
     .legal a { color: var(--acento); }
 """
 
-CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self';"
+# --- Cabeceras de seguridad (revisión del 08-12, CE-02; CON-030 §9.3) ---------
+#
+# Un solo sitio para la CSP de cada página y para las cabeceras que envía el
+# servidor: frame-ancestors y HSTS no valen en una etiqueta <meta>, solo como
+# cabecera. Se escriben en landing/.htaccess (Apache) y en
+# landing-servidor/nginx.conf (las «directivas adicionales de nginx» de Plesk,
+# porque nginx puede servir los archivos estáticos sin pasar por Apache).
+
+CSP_DIRECTIVAS = [
+    "default-src 'none'",
+    "style-src 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "form-action 'self'",
+    "base-uri 'none'",
+    "frame-ancestors 'none'",
+]
+
+# La de cada página: sin frame-ancestors, que en <meta> no vale.
+CSP = "; ".join(d for d in CSP_DIRECTIVAS if not d.startswith("frame-ancestors"))
+
+# Fase 1 (decidido el 11-12): un año, solo consonaapp.com. Fase 2, antes del
+# piloto: comprobar que todos los subdominios tienen HTTPS, pasar a
+# "max-age=63072000; includeSubDomains; preload" y apuntar el dominio en
+# hstspreload.org.
+HSTS = "max-age=31536000"
+
+CABECERAS = {
+    "Content-Security-Policy": "; ".join(CSP_DIRECTIVAS),
+    "Strict-Transport-Security": HSTS,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+}
+
+AVISO = "# Generado por landing-fuente/build.py desde CABECERAS. No editar a mano."
+
+
+def comillas(v):
+    return '"' + v.replace('"', '\\"') + '"'
+
+
+def htaccess():
+    # «Header set» (y no «always set») sustituye a las que pone PHP en suscribir.php y
+    # baja.php, en lugar de repetirlas.
+    lineas = [AVISO, "<IfModule mod_headers.c>"]
+    lineas += [f"  Header set {k} {comillas(v)}" for k, v in CABECERAS.items()]
+    lineas += ["</IfModule>", ""]
+    return "\n".join(lineas)
+
+
+def nginx():
+    # proxy_hide_header quita la que venga de Apache o de PHP: así sale una sola vez.
+    lineas = [AVISO]
+    for k, v in CABECERAS.items():
+        lineas += [f"proxy_hide_header {k};", f"add_header {k} {comillas(v)} always;"]
+    return "\n".join(lineas + [""])
 
 # --- Plantilla ---------------------------------------------------------------
 
@@ -677,6 +737,11 @@ def main():
     antiguo = RAIZ / "index.html"
     if antiguo.exists():
         antiguo.unlink()
+    (RAIZ / ".htaccess").write_text(htaccess(), encoding="utf-8")
+    escritos.append(Path(".htaccess"))
+    servidor = RAIZ.parent / "landing-servidor" / "nginx.conf"
+    servidor.write_text(nginx(), encoding="utf-8")
+    print(servidor.relative_to(RAIZ.parent))
     for ruta_escrita in escritos:
         print(ruta_escrita)
 
