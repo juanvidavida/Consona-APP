@@ -164,7 +164,7 @@ Este apartado adapta el protocolo a la [arquitectura de la primera versión](./C
 | Categoría | Qué incluye | Regla |
 |---|---|---|
 | **Solo dentro del sobre cifrado** | El resultado de cada alcance que ella comparte: fase de cada día con su rótulo y previsión de 35 días, cuenta atrás en intervalo y franja de edad. Las fechas y duraciones de sus reglas anteriores, **solo si comparte el calendario o el historial**. Las variables consentidas, cuando se activen. | Viajan cifradas de extremo a extremo y firmadas por ella. El servidor intermediario no puede leerlas. El receptor recibe solo lo que corresponde a un alcance que ella comparte (CON-030 §5.3, D-12). |
-| **Nunca fuera del móvil de ella** | Los alcances y su consentimiento, la fecha en que aceptó cada uno, la papelera, las sugerencias y las fechas de reglas anteriores si no comparte el calendario ni el historial. | No viajan, ni cifrados. El receptor no sabe qué ha decidido ella no compartir (CON-015, D-B). |
+| **Nunca fuera del móvil de ella** | Los alcances y su consentimiento, la fecha en que aceptó cada uno, las sugerencias y las fechas de reglas anteriores si no comparte el calendario ni el historial. | No viajan, ni cifrados. El receptor no sabe qué ha decidido ella no compartir (CON-015, D-B). |
 | **Prohibido, incluso cifrado** | Lo del apartado 2.1: deseo, actividad o consentimiento sexual, límites, disponibilidad, notas libres, nombres, contactos, ubicación o conducta. También la observación de la pareja, las inferencias y cualquier dato del aprendizaje local. | No existe campo para ellos en el sobre. Un sobre que los traiga se rechaza (CON-007 S-03; CON-015 PA-50). |
 | **Metadatos que ve el servidor intermediario** | La referencia fija del buzón, el número del sobre, que llega un sobre de tamaño fijo y cuándo, la IP en tránsito (sin registrarla) y el día de la última actividad. | Son los únicos. La referencia y las pruebas no van en la URL, cabeceras ni cookies (CON-030 §5.4). |
 
@@ -206,7 +206,7 @@ Fijados por la [EIPD](./CON-013_EIPD.md) y CON-030 el 01-12-2026:
 | Vigencia de cada sobre | 30 días desde su emisión | El receptor pasa a `neutro_por_vigencia` y borra el resultado, responda el servidor intermediario o no. Sustituye a la caducidad sin conexión. |
 | Marcador de cierre | 30 días | El servidor intermediario borra el buzón; después responde `not_available`, que también borra. |
 | Inactividad del buzón | 90 días | El servidor intermediario borra el buzón sin marcador. |
-| Papelera de ella | 30 días | Se vacía. |
+| ~~Papelera de ella~~ | — | Desaparece el 11-12 (revisión del 08-12, PD-01): borrar es borrar. |
 | Ranura de emparejamiento | 10 minutos | Se borra. |
 
 **Lo que se puede afirmar al receptor desconectado** (apartado 6): «hasta el {fecha}» es un máximo para la app de Consona de él, no para lo que haya copiado fuera de ella ni para una app modificada. Lo que nunca se puede afirmar sigue igual: un borrado remoto inmediato o confirmado.

@@ -35,7 +35,7 @@
 ```mermaid
 flowchart LR
   subgraph E["Móvil de ella"]
-    EUI["Interfaz: consentimiento,<br/>fechas, papelera, sugerencias"]
+    EUI["Interfaz: consentimiento,<br/>fechas, sugerencias"]
     EM["Motor local"]
     ES["Almacén local cifrado"]
     EC["Cripto y desbloqueo"]
@@ -151,13 +151,13 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 
 | Dato | Móvil de ella | Servidor intermediario | Móvil de él |
 |---|---|---|---|
-| Fechas de inicio y duraciones | Sí | Solo dentro del sobre, y solo si ella comparte el calendario o el historial (D-12) | Solo si ella comparte el calendario o el historial, y solo las que muestra esa pantalla (§5.3) |
+| Fechas de inicio y duraciones | Sí, las de los últimos 6 ciclos: 7 inicios (11-12, PD-01) | Solo dentro del sobre, y solo si ella comparte el calendario o el historial (D-12) | Solo si ella comparte el calendario o el historial, y solo las que muestra esa pantalla (§5.3) |
 | Resultado de cada alcance: fase de hoy y previsión de 35 días con sus rótulos, cuenta atrás en intervalo | Calculado al enviar, no guardado | Solo dentro del sobre | Sí, el del último sobre vigente |
 | Variables consentidas | Sí | Solo dentro del sobre | Sí, si el alcance lo permite |
 | Consentimiento por alcance | Sí | No | No. Solo recibe el resultado de los alcances que ella comparte (D-B) |
 | Fecha de aceptación de cada alcance (§2.2) | Sí | No | No |
 | Registro de cambios recientes, 90 días (§2.2) | Sí, hasta «borrar todo» | No | No |
-| Papelera (30 días) | Sí | No | No |
+| ~~Papelera (30 días)~~ | **Desaparece (11-12, PD-01):** borrar es borrar | — | — |
 | Fase, día, ventana, estimación | Calculadas, no guardadas | No | No las calcula: muestra el resultado del sobre |
 | Aplazamiento de sugerencias | Sí | No | No |
 | Claves privadas del vínculo | Sí | Nunca | Sí |
@@ -357,7 +357,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 
 ### 6.3. Corrección y borrado (ella)
 
-Ella cambia o borra un dato, tras desbloquear el móvil. Lo borrado pasa a la papelera local. El siguiente sobre ya no lo incluye y, al leerlo, la app de él lo borra (JUA-42 §1.1).
+Ella cambia o borra un dato, tras desbloquear el móvil. Lo borrado se borra al momento: no hay papelera (11-12, revisión del 08-12, PD-01). Su móvil guarda solo los últimos 6 ciclos (7 inicios de regla), los que usan la estimación y el calendario: al apuntar una regla nueva, la más antigua se borra. El siguiente sobre ya no lo incluye y, al leerlo, la app de él lo borra (JUA-42 §1.1).
 
 ### 6.4. Cierre del vínculo (cualquiera de los dos)
 
@@ -542,7 +542,8 @@ Para la duración, cada buzón guarda el día de su creación (§10.2), que se b
 | Número del último sobre aceptado y fecha más alta vista | IndexedDB de él | **No** al dejar de compartir un alcance: se conservan para que un sobre antiguo no reintroduzca lo retirado (X-13). Se borran con el cierre. |
 | Claves de los sobres, de firma, de escritura y secreto de lectura | IndexedDB de los dos | Al empezar el cierre, antes de enviarlo (§6.4). |
 | Referencia del buzón y clave de cierre | IndexedDB de los dos | Cuando el servidor intermediario acepta el cierre (§6.4). |
-| Papelera | IndexedDB de ella | A los 30 días, o al vaciarla. |
+| ~~Papelera~~ | — | Desaparece (11-12, PD-01). |
+| Inicios de regla de más de 6 ciclos | IndexedDB de ella | Al apuntar o cambiar sus reglas: solo quedan los 7 más recientes (PD-01). |
 | Datos propios de ella | IndexedDB de ella | Cuando ella los borra. No se borran al cerrar el vínculo. |
 | Estado de la interfaz | Memoria de la app | Al bloquear: la app vuelve a la pantalla neutra. |
 | Caché del Service Worker | Cache Storage | Nunca tiene datos sensibles; se comprueba en JUA-17. |

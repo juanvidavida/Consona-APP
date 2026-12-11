@@ -46,14 +46,14 @@ Un **dictamen escrito** sobre la primera versión del modelo E, que incluya:
 
 | Datos | Móvil de ella | Servidor de Consona | Móvil de él | Conservación |
 |---|---|---|---|---|
-| Fechas de inicio de la regla y duraciones (datos de salud, art. 9 RGPD) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Solo si ella comparte el calendario o el historial | Historial de 6 ciclos |
+| Fechas de inicio de la regla y duraciones (datos de salud, art. 9 RGPD) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Solo si ella comparte el calendario o el historial | Historial de 6 ciclos, también en su móvil (11-12) |
 | Resultado de lo que ella comparte: fase de cada día y previsión de 35 días, con sus rótulos, calculados en su móvil | Se calcula al enviar, no se guarda | Solo cifrado de extremo a extremo; no puede leerlo | Sí, si ella lo consiente | Cada mensaje vale 30 días; lo sustituye el siguiente |
 | Variables consentidas (previstas, sin aprobar): tres categorías físicas candidatas (dolor o calambres, hinchazón y cansancio), con intensidad simple y registradas solo por ella. La app actual no las registra | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Historial de 6 ciclos, como las fechas (EIPD; CON-009 puede reducirlo) |
 | Franja de edad (opcional; solo para destacar contenido educativo) | Sí | Solo cifrados de extremo a extremo; no puede leerlos | Sí, si ella lo consiente | Mientras esté vigente el consentimiento |
 | Consentimiento por alcance: qué acepta compartir ella, cada cosa por separado (fase, cuenta atrás, calendario, franja de edad y cada variable) | Sí | No | No: solo recibe el resultado de lo que ella comparte | Mientras esté vigente |
 | Datos de él: el vínculo (claves y referencia del buzón) y ajustes de la app (por definir) | — | Solo la referencia del buzón, que no cambia mientras dure el vínculo; nada que lo identifique | Sí | El vínculo, mientras exista; los ajustes, por definir |
 | Fase y estimaciones | Calculadas, no guardadas | Solo cifradas, dentro del mensaje | Las recibe calculadas | Como el resultado |
-| Datos borrados por ella | En una papelera local | No | No | 30 días (EIPD) |
+| Datos borrados por ella | Se borran al momento: no hay papelera (11-12) | No | No | — |
 | Último mensaje cifrado de cada pareja («sobre») | — | Sí, solo el último | — | Hasta que llega otro o se cierra el vínculo; se borra tras 90 días sin uso (EIPD) |
 | Marcador de cierre del vínculo | — | Sí, sin indicar quién lo cerró | — | 30 días (EIPD) |
 | Material de emparejamiento | — | Sí | — | 10 minutos |

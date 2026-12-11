@@ -20,6 +20,9 @@
  *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
  *   abrir otra sesión durante una hora.
  * - Sin copia de seguridad (D3b): si pierde el móvil, vuelve a apuntar su última regla.
+ * - Historial local de 6 ciclos (revisión del 08-12, PD-01): guarda solo los últimos
+ *   REGLAS_GUARDADAS inicios, los que usan la estimación y el calendario. Lo más antiguo
+ *   se borra al apuntar o cambiar sus reglas. Sin papelera: borrar es borrar.
  * - Registro de cambios recientes (revisión del 08-12, V-04): emparejamientos, lo que
  *   empieza o deja de compartir y los cierres, de los últimos 90 días, para que ella vea
  *   lo que alguien haya hecho con su móvil. El indicador dice desde cuándo comparte
@@ -43,7 +46,7 @@ import { crearColaLocal } from '../protocolo/bloqueo.js'
 import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo, registrarInicio } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
 import { firmarCierre, firmarCreacion, firmarEscritura, hashLectura } from '../protocolo/pruebas-posesion.js'
-import { calcularAlcances } from '../protocolo/resultado.js'
+import { HISTORIAL_MAX, calcularAlcances } from '../protocolo/resultado.js'
 import { EmisorSobres } from '../protocolo/sobre.js'
 import { TOLERANCIA_RELOJ_MS } from '../protocolo/vigencia.js'
 import { ErrorDeRed } from '../rele-simulado/red.js'
@@ -56,6 +59,16 @@ const MS_DIA = 86_400_000
 
 /** Cuánto se guarda el registro de cambios recientes. */
 export const REGISTRO_DIAS = 90
+
+/**
+ * Inicios de regla que guarda su móvil (PD-01): 6 ciclos completos, es decir, 7 inicios.
+ * Son los que usan la estimación (hasta 6 duraciones de ciclo) y el calendario (6 reglas
+ * anteriores), así que recortar no cambia lo que ven ella ni él.
+ */
+export const REGLAS_GUARDADAS = HISTORIAL_MAX + 1
+
+/** Las reglas en orden, solo las REGLAS_GUARDADAS más recientes. */
+const recortar = (reglas) => [...reglas].sort((a, b) => (a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : 0)).slice(-REGLAS_GUARDADAS)
 
 /** Los alcances que están activos en `compartidos`. */
 const activos = (compartidos) => Object.keys(compartidos).filter((k) => compartidos[k])
@@ -248,7 +261,7 @@ export class AppElla {
     const deja = antes.filter((k) => !despues.includes(k))
     const hoy = dia(this.reloj())
     this.desde = Object.fromEntries(despues.map((k) => [k, this.desde[k] ?? hoy]))
-    this.datos = { reglas, compartidos, franjaEdad }
+    this.datos = { reglas: recortar(reglas), compartidos, franjaEdad }
     if (empieza.length) this.anotar('empieza-a-compartir', empieza)
     if (deja.length) this.anotar('deja-de-compartir-alcances', deja)
   }
@@ -256,7 +269,7 @@ export class AppElla {
   /** Confirma el inicio de una regla. Con passkey. */
   async registrarRegla(regla) {
     await this.desbloqueo.exigir()
-    this.datos.reglas = [...this.datos.reglas.filter((r) => r.inicio !== regla.inicio), regla]
+    this.datos.reglas = recortar([...this.datos.reglas.filter((r) => r.inicio !== regla.inicio), regla])
   }
 
   /** Borra una regla. Con passkey. El sobre siguiente ya no la incluye (§6.3). */
