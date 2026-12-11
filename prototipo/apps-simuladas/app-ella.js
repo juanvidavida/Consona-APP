@@ -26,8 +26,8 @@
  *   cada alcance.
  * - Vista con desbloqueo (D-C): sus datos se ven unos minutos tras desbloquear con passkey.
  * - Salida rápida (US-07): cierra la vista al momento, sin red y sin anotar nada; para volver
- *   a ver sus datos hace falta la passkey. La interfaz, además, cambia la página por la de
- *   un buscador sin dejar la app en «Atrás».
+ *   a ver sus datos hace falta la passkey. La interfaz, después, abre un buscador delante;
+ *   la app no puede cerrarse sola y queda debajo, bloqueada (CON-030 §2.2).
  * - Ayuda (US-07): el 016 y otros recursos, escritos en la app (ayuda.js), sin red ni rastro.
  * - Borrar todo (US-07): con passkey. Cierra el vínculo y borra sus fechas, lo que comparte y
  *   el registro. Sin conexión, solo queda lo necesario para enviar el cierre; al enviarse,
@@ -381,8 +381,9 @@ export class AppElla {
   /**
    * Salida rápida (US-07): cierra la vista al momento. No espera a nada, no llama al servidor
    * intermediario y no se anota en el registro; un envío o un cierre en curso siguen solos.
-   * La interfaz cambia la página por la de un buscador con `location.replace`, para que
-   * «Atrás» no vuelva a la app (CON-030 §2.2).
+   * La interfaz, primero, vacía la pantalla y, después, abre un buscador delante (en el
+   * navegador, con `location.replace`). La app no puede cerrarse sola: queda debajo,
+   * bloqueada (CON-030 §2.2).
    */
   salidaRapida() {
     this.vistaHastaMs = null

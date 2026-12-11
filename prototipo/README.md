@@ -167,7 +167,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **El cálculo de la fase es provisional** (P-5), no el motor auditado (JUA-48).
 * **La passkey de las pruebas es sintética.** La verificación con passkeys de verdad se ha hecho en el banco de dispositivos.
 * **JavaScript no garantiza tiempo constante** ni permite borrar de forma fiable un secreto de la memoria; el código lo intenta donde puede (comparaciones sin salida temprana, `fill(0)` del secreto compartido).
-* **Pendiente en dispositivo:** PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone y PA-46 con Web Locks reales.
+* **Pendiente en dispositivo:** PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone, PA-46 con Web Locks reales y la salida rápida (US-07): cómo se abre el buscador delante de la app instalada y que el selector de apps muestre la pantalla vacía (CON-030 §2.2).
 * **Relojes desfasados:** la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo.
 * **Fuera del prototipo:** PA-14 y PA-16, que son revisiones, y PA-22 y PA-24, que dependen de las apps publicadas.
 
