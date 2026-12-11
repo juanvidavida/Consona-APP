@@ -31,5 +31,5 @@ jobs:
         run: npm run test:cobertura
       - name: Banco de dispositivos se genera
         run: npm run banco:preparar
-      - name: Estilo del código del prototipo
-        run: npx eslint prototipo src/motor
+      - name: Estilo del código del prototipo y de la entrega
+        run: npx eslint prototipo src/motor scripts/entrega vite.config.js

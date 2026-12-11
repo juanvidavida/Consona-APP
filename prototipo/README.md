@@ -116,9 +116,9 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-19 | Dispositivo | [Banco de dispositivos](./banco-dispositivos/resultados/README.md), sección 7 | Hecho en Android e iPhone: la vista de apps muestra el dato aunque se tape |
 | PA-20 | Automática y dispositivo | [`pa-03-20-passkey.test.js`](./pruebas/pa-03-20-passkey.test.js), [`webauthn.test.js`](./pruebas/webauthn.test.js) y banco, sección 5 | Pasa; en dispositivo, verificación local correcta en Android, iPhone y Mac |
 | PA-21 | Automática | [`pa-13-21-referencia-fija-y-movil-nuevo.test.js`](./pruebas/pa-13-21-referencia-fija-y-movil-nuevo.test.js) | Pasa |
-| PA-22 | Fuera del prototipo | Compilación reproducible de las apps publicadas | Pendiente de las apps reales |
+| PA-22 | Automática (CI) | [Entrega](../.github/workflows/entrega.yml): dos construcciones desde cero con `npm ci` | Pasa con la app actual, en el mismo entorno (11-12, CE-01); falta en entornos distintos y con las apps reales |
 | PA-23 | Dispositivo | Banco, sección 6 | Hecho en Android y en Safari y Chrome del Mac |
-| PA-24 | Fuera del prototipo | Vigilancia externa del código servido | Pendiente de definir (CON-030 §9.3) |
+| PA-24 | Automática y fuera del prototipo | [`scripts/entrega/entrega.test.js`](../scripts/entrega/entrega.test.js): `comprobar-servido.js` detecta un archivo cambiado y una cabecera que falta o se repite | La comparación pasa (11-12, CE-01); falta programarla fuera del servidor de la app |
 | PA-25 | Automática | [`pa-06-25-32-41-42-47-movil-nuevo.test.js`](./pruebas/pa-06-25-32-41-42-47-movil-nuevo.test.js) | Pasa |
 | PA-26 | — | — | Retirada el 10-12 (D3b: sin copia de seguridad) |
 | PA-27 | Dispositivo | Banco, paso opcional del README | Sin hacer |
@@ -169,7 +169,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 * **JavaScript no garantiza tiempo constante** ni permite borrar de forma fiable un secreto de la memoria; el código lo intenta donde puede (comparaciones sin salida temprana, `fill(0)` del secreto compartido).
 * **Pendiente en dispositivo:** PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone, PA-46 con Web Locks reales y la salida rápida (US-07): cómo se abre el buscador delante de la app instalada y que el selector de apps muestre la pantalla vacía (CON-030 §2.2).
 * **Relojes desfasados:** la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo.
-* **Fuera del prototipo:** PA-14 y PA-16, que son revisiones, y PA-22 y PA-24, que dependen de las apps publicadas.
+* **Fuera del prototipo:** PA-14 y PA-16, que son revisiones. PA-22 y PA-24 tienen ya su parte automática en `scripts/entrega/` (CE-01); lo demás depende de las apps publicadas.
 
 ## Lo que debe respetar la interfaz real
 

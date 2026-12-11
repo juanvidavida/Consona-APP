@@ -439,6 +439,14 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | Huella publicada de cada versión, en el repositorio y fuera del servidor de la app; la app la muestra en «Acerca de» | Comparación manual | Solo protege a quien la compruebe. |
 | **Vigilancia externa:** un proceso automático, fuera de nuestro servidor, que descarga cada cierto tiempo los archivos que sirve la app y compara su huella con la publicada. Si no coinciden, avisa | Servidor atacado, cuenta robada, proveedor | No ve una versión distinta servida solo a una persona concreta. No cubre una dependencia comprometida. |
 
+**Estado (11-12, revisión del 08-12, CE-01).** Hecho lo mínimo, en [`scripts/entrega/`](../../scripts/entrega/README.md):
+* **Cabeceras versionadas:** una sola fuente (`cabeceras.js`) genera el `.htaccess`, las directivas de nginx de Plesk y la CSP dentro de `index.html`, que vale aunque nginx sirva los archivos sin pasar por Apache. CSP sin código en línea, con `connect-src 'self'` hasta que exista el servidor intermediario, cuyo origen exacto se añadirá entonces. La construcción se rechaza si la CSP falta, cambia o va después de un script, o si hay código en línea. Comprobado en Chrome: la app funciona con ella.
+* **HSTS** del subdominio de la app, sin `includeSubDomains` ni precarga. La precarga es una decisión para todo el dominio y va con la página de presentación (CE-02).
+* **Compilación reproducible y huellas publicadas:** en cada PR y en main, CI construye dos veces desde cero con `npm ci`, exige los mismos archivos (PA-22, en el mismo entorno) y publica las huellas SHA-256 de `dist/` en el resumen de la ejecución y como artefacto, fuera del servidor de la app.
+* **Comparación con lo servido:** `comprobar-servido.js` descarga lo que sirve el alojamiento y lo compara con las huellas y las cabeceras. Es la base de la vigilancia externa (PA-24), que falta programar fuera del servidor de la app.
+* **Fuera del piloto:** atestaciones de GitHub o Sigstore, mostrar la huella en «Acerca de» y un verificador externo a la app. Sin este último, una versión servida solo a una persona (AM-27) no se puede detectar (pregunta 13 de JUA-64).
+* **Sigue a mano:** la subida a Plesk. Lo que une el commit con lo servido es la comparación del paso anterior, no el despliegue.
+
 **Lo honesto:** en la web, estas medidas reducen el riesgo, pero no lo eliminan. Una huella que muestra la propia app no es una verificación independiente: la comprobación vale si se hace fuera de ella. Una app nativa firmada por las tiendas reduce el riesgo de una versión distinta servida a una sola persona, pero **no** elimina el de una dependencia comprometida (X-19; antes este apartado decía que daba «la protección completa»). Se dice en el formulario de JUA-28 y en ADR-003.
 
 ## 10. Servidor intermediario

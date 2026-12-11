@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // Scripts de entrega (CE-01): se ejecutan con Node
+    files: ['scripts/entrega/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])
