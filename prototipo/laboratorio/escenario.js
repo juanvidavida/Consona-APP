@@ -53,6 +53,7 @@ export const MOTIVOS = {
   'emision-futura': 'descartado: emitido más de 24 horas por delante del reloj de él',
   caducada: 'descartado: ya caducó',
   'reloj-atrasado': 'descartado: el reloj de él va hacia atrás',
+  'reloj-no-valido': 'descartado: el reloj de él no da una hora válida',
 }
 
 /** Nombre legible de cada alcance. */
