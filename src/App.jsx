@@ -33,7 +33,7 @@ const consentPrinciples = [
   {
     number: '02',
     title: 'Control local',
-    text: 'Las fechas, cálculos y datos derivados solo pueden permanecer en el dispositivo que los conserva. No se envían a un servidor ni se sincronizan.'
+    text: 'Las fechas de la regla se guardan en el móvil de ella. Al de su pareja solo llega lo que ella decide compartir, cifrado de extremo a extremo: el servidor intermediario por el que pasa no puede leerlo. Nada se sincroniza ni tiene copia de seguridad.'
   },
   {
     number: '03',
@@ -240,7 +240,7 @@ function DataControlView({ showRevocationDetail, onToggleRevocationDetail }) {
         <ul>
           <li>Consentimiento sexual, deseo sexual, límites o disponibilidad.</li>
           <li>Mensajes, notas libres, contactos, nombres, ubicación o vigilancia de conducta.</li>
-          <li>Datos de ciclo o actividad enviados a servidores, analítica, telemetría o copias de seguridad.</li>
+          <li>Datos de ciclo que se puedan leer fuera de los dos móviles, analítica de uso, telemetría o copias de seguridad.</li>
         </ul>
       </section>
     </div>
