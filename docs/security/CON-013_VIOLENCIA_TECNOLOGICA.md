@@ -28,7 +28,7 @@
 | E-06 | **Él actúa desde el móvil de ella:** empareja, confirma o amplía alcances. | Desbloqueo con passkey antes de cada acción sensible. | Si conoce su código de desbloqueo o la obliga a desbloquear, no hay protección técnica. Ella podría no darse cuenta de lo que se ha activado. | AM-02, AM-23 |
 | E-07 | **Retirada que no se cumple:** él deja su móvil sin conexión para conservar los datos, o el servidor intermediario oculta el cierre. | Vigencia de 30 días firmada por ella en cada sobre: pasada esa fecha, su app deja de mostrarlos aunque el servidor intermediario responda (D-11). Ella ve en su app hasta qué fecha (V-04). | Hasta esa fecha. Una app modificada. | AM-35, AM-45 |
 | E-08 | ~~**Él consigue la copia de seguridad de ella** y su código.~~ | **Desaparece el 10-12 (D3b):** no hay copia de seguridad. | — | AM-31 |
-| E-09 | **Otra persona ve los datos** en un móvil desbloqueado o compartido. | Desbloqueo para ver tras unos minutos sin usar la app (D-C). | Mientras la app está abierta. | AM-21, AM-22 |
+| E-09 | **Otra persona ve los datos** en un móvil desbloqueado o compartido. | Desbloqueo para ver tras unos minutos sin usar la app (D-C). En la de ella, salida rápida y «borrar todo» con passkey (US-07). | Mientras la app está abierta. | AM-21, AM-22 |
 | E-10 | **La franja de edad revela la etapa vital** por el contenido que se destaca. | Opcional; solo destaca contenido educativo. | Lo que el contenido deja entrever. | AM-19 |
 | E-11 | ~~**El aviso de cambio de móvil** genera desconfianza o se usa para presionar.~~ | **Desaparece (D-10):** ya no hay aviso. Un móvil nuevo exige emparejar de nuevo, y ella lo confirma. | — | AM-20 |
 | E-12 | **Capturas o apuntes fuera de la app.** | Ninguno técnico. | Todo lo que él copie queda fuera del borrado. | AM-24 |
@@ -131,7 +131,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 * **Preguntas a ella, por separado** (lista de evaluación, JUA-58): si se ha sentido presionada para compartir, confirmar o no retirar; si alguna función le ha incomodado. Él no ve sus respuestas.
 * **Un contacto para avisar** de un uso indebido, fuera de la app.
 * **Procedimiento de contingencia** (JUA-46): desactivar una función para todo el piloto con una actualización.
-* Recursos de ayuda (016 y equivalentes) accesibles desde la app de ella, sin que aparezcan en la de él.
+* Recursos de ayuda (016 y equivalentes) accesibles desde la app de ella, sin que aparezcan en la de él. *Diseñados el 11-12 (revisión del 08-12, US-07; CON-030 §2.2), con la salida rápida y «borrar todo»: abrir la ayuda no llama al servidor intermediario ni deja rastro en la app. Modo señuelo: fuera. Los textos y el buscador de la salida rápida los revisa la persona experta.*
 * **Los casos pueden no comunicarse**, y una actualización no borra lo que él ya haya copiado. El veto ante un caso es necesario, pero no sustituye a compartir poco desde el principio (revisión externa, apartado 6). Las variables no se activan en el piloto inicial.
 * El contacto para avisar tiene que ser seguro para ella: que no deje rastro visible en su móvil ni en la app de él. Lo revisa la persona experta.
 
