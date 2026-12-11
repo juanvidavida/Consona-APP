@@ -5,7 +5,8 @@
  * PA-20 (AM-23, AM-51): con aserciones inválidas (ninguna, otro desafío, otro
  * origen, otro identificador de sitio, otra credencial, sin verificación del
  * usuario, firma alterada), se rechazan confirmar una regla, cambiar lo que
- * comparte y borrar. Dejar de compartir funciona sin aserción (D-15).
+ * comparte, borrar una regla y borrar todo (US-07). Dejar de compartir funciona
+ * sin aserción (D-15).
  */
 
 import { test } from 'node:test'
@@ -38,15 +39,20 @@ test('PA-03: la app de él no tiene ninguna acción para confirmar el código po
 })
 
 for (const alteracion of ALTERACIONES) {
-  test(`PA-20: con la aserción «${alteracion}», se rechazan las cuatro acciones sensibles`, async () => {
+  test(`PA-20: con la aserción «${alteracion}», se rechazan las acciones sensibles`, async () => {
     const m = await mundoEmparejado()
     const antes = structuredClone(m.ella.datos)
+    const registro = structuredClone(m.ella.registro)
+    const estado = m.ella.d.estado
     m.ella.desbloqueo.autenticador.alteracion = alteracion
 
     await assert.rejects(m.ella.registrarRegla({ inicio: '2001-03-01' }), ErrorDesbloqueo)
     await assert.rejects(m.ella.compartir({ compartidos: { fase: true, calendario: true } }), ErrorDesbloqueo)
     await assert.rejects(m.ella.borrarRegla(antes.reglas[0].inicio), ErrorDesbloqueo)
+    await assert.rejects(m.ella.borrarTodo(), ErrorDesbloqueo)
     assert.deepEqual(m.ella.datos, antes, 'nada ha cambiado')
+    assert.deepEqual(m.ella.registro, registro, 'el registro de cambios sigue entero')
+    assert.equal(m.ella.d.estado, estado, 'el vínculo sigue igual')
   })
 }
 

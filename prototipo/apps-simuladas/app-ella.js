@@ -24,6 +24,14 @@
  *   empieza o deja de compartir y los cierres, de los últimos 90 días, para que ella vea
  *   lo que alguien haya hecho con su móvil. El indicador dice desde cuándo comparte
  *   cada alcance.
+ * - Vista con desbloqueo (D-C): sus datos se ven unos minutos tras desbloquear con passkey.
+ * - Salida rápida (US-07): cierra la vista al momento, sin red y sin anotar nada; para volver
+ *   a ver sus datos hace falta la passkey. La interfaz, después, abre un buscador delante;
+ *   la app no puede cerrarse sola y queda debajo, bloqueada (CON-030 §2.2).
+ * - Ayuda (US-07): el 016 y otros recursos, escritos en la app (ayuda.js), sin red ni rastro.
+ * - Borrar todo (US-07): con passkey. Cierra el vínculo y borra sus fechas, lo que comparte y
+ *   el registro. Sin conexión, solo queda lo necesario para enviar el cierre; al enviarse,
+ *   nada.
  *
  * `this.d` es lo que la app guardaría de forma persistente; las pruebas lo
  * inspeccionan para comprobar qué queda en cada estado.
@@ -39,6 +47,8 @@ import { calcularAlcances } from '../protocolo/resultado.js'
 import { EmisorSobres } from '../protocolo/sobre.js'
 import { TOLERANCIA_RELOJ_MS } from '../protocolo/vigencia.js'
 import { ErrorDeRed } from '../rele-simulado/red.js'
+import { RECURSOS_AYUDA } from './ayuda.js'
+import { MINUTOS_VISTA } from './desbloqueo.js'
 import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
@@ -66,6 +76,7 @@ export class AppElla {
     // Persistente, fuera del vínculo: no se borra al cerrar (US-05)
     this.registro = []
     this.sesion = null
+    this.vistaHastaMs = null // solo en memoria: al cerrar la app, hay que desbloquear otra vez (D-C)
   }
 
   /** Cambio de estado comprobado contra la máquina de estados. */
@@ -352,6 +363,37 @@ export class AppElla {
     }
   }
 
+  // --- Vista, salida rápida y ayuda (D-C, US-07) ----------------------------
+
+  /** Lo que se ve en pantalla (D-C): sus datos, solo durante unos minutos tras desbloquear. */
+  pantalla(ahoraMs = this.reloj()) {
+    if (this.vistaHastaMs === null || ahoraMs >= this.vistaHastaMs) return { vista: 'bloqueada' }
+    return { vista: 'mostrando', datos: this.datos, indicador: this.indicador(ahoraMs) }
+  }
+
+  /** Desbloquear para ver: con passkey. */
+  async desbloquearVista(ahoraMs = this.reloj()) {
+    await this.desbloqueo.exigir()
+    this.vistaHastaMs = ahoraMs + MINUTOS_VISTA * 60_000
+    return this.pantalla(ahoraMs)
+  }
+
+  /**
+   * Salida rápida (US-07): cierra la vista al momento. No espera a nada, no llama al servidor
+   * intermediario y no se anota en el registro; un envío o un cierre en curso siguen solos.
+   * La interfaz, primero, vacía la pantalla y, después, abre un buscador delante (en el
+   * navegador, con `location.replace`). La app no puede cerrarse sola: queda debajo,
+   * bloqueada (CON-030 §2.2).
+   */
+  salidaRapida() {
+    this.vistaHastaMs = null
+  }
+
+  /** Recursos de ayuda (US-07): escritos en la app, sin red ni rastro (ayuda.js). */
+  ayuda() {
+    return RECURSOS_AYUDA
+  }
+
   // --- Salir ----------------------------------------------------------------
 
   /**
@@ -387,9 +429,11 @@ export class AppElla {
     if (await this.enviarCierre(referencia, this.d.privadaCierre)) {
       // Otro reintento a la vez pudo terminar antes (RC-03). Ella conserva la fecha:
       // si él no tiene conexión, o el servidor intermediario siguiera entregando el último sobre, él puede
-      // verlo hasta su vigencia, y el indicador lo dice (CON-030 §2.2, RC-10)
+      // verlo hasta su vigencia, y el indicador lo dice (CON-030 §2.2, RC-10).
+      // Tras «borrar todo», no queda ni la fecha (US-07)
       if (this.d.estado === 'cierre_pendiente' && this.d.referencia === referencia) {
-        this.cambiar({ estado: 'sin_vinculo', vigenciaHasta: this.d.vigenciaHasta })
+        const borrar = this.d.borrarAlCerrar
+        this.cambiar({ estado: 'sin_vinculo', ...(borrar ? {} : { vigenciaHasta: this.d.vigenciaHasta }) })
       }
       return { enviado: true }
     }
@@ -397,4 +441,36 @@ export class AppElla {
     return { enviado: false, hasta: this.d.vigenciaHasta }
   }
 
+  /**
+   * Borrar todo (US-07): con passkey, para que quien tenga su móvil desbloqueado no pueda
+   * borrar el registro de cambios. Cancela un emparejamiento en curso o cierra el vínculo, y
+   * borra sus fechas, lo que comparte, el registro y la fecha del vínculo anterior. Sin
+   * conexión, solo quedan la referencia, la clave de cierre y la fecha hasta la que él lo ve,
+   * para el aviso «Cerrando el vínculo»; al enviarse el cierre, nada (reintentarCierre).
+   * Se conserva el límite de intentos (H-07): no dice nada de su ciclo, y borrarlo
+   * permitiría saltárselo.
+   */
+  async borrarTodo() {
+    await this.desbloqueo.exigir()
+    // El estado se lee después de la passkey: mientras tanto pudo cambiar
+    if (this.d.estado === 'emparejando') this.cancelarEmparejamiento()
+    if (this.d.estado === 'compartiendo') {
+      const { referencia, privadas, vigenciaHasta } = this.d
+      this.cambiar({ estado: 'cierre_pendiente', referencia, privadaCierre: privadas.cierre, vigenciaHasta })
+    }
+    if (this.d.estado === 'cierre_pendiente') {
+      // Mismo estado: solo se queda con lo necesario para enviar el cierre
+      const { referencia, privadaCierre, vigenciaHasta } = this.d
+      this.d = { estado: 'cierre_pendiente', referencia, privadaCierre, vigenciaHasta, borrarAlCerrar: true }
+    } else {
+      // Ya sin vínculo: se va también la fecha del vínculo anterior
+      this.d = { estado: 'sin_vinculo' }
+    }
+    this.datos = { reglas: [], compartidos: {}, franjaEdad: undefined }
+    this.desde = {}
+    this.registro = []
+    this.vistaHastaMs = null
+    // Sin vínculo, no hay cierre que enviar
+    return this.d.estado === 'cierre_pendiente' ? this.reintentarCierre() : null
+  }
 }
