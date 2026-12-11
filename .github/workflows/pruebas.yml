@@ -39,5 +39,9 @@ jobs:
           test -z "$(git status --porcelain -- landing landing-servidor)"
       - name: Cabeceras de la landing
         run: python3 -m unittest discover -s landing-fuente -p "test_*.py"
+      - name: PHP de la landing
+        run: |
+          for f in landing/*.php landing-servidor/*.php; do php -l "$f"; done
+          php landing-servidor/pruebas.php
       - name: Estilo del código del prototipo y de la entrega
         run: npx eslint prototipo src/motor scripts/entrega vite.config.js

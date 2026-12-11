@@ -6,7 +6,7 @@ La landing tiene una página por idioma (castellano en la raíz, catalán en `/c
 |---|---|---|
 | `landing-fuente/build.py` | Plantillas y textos de las páginas en los tres idiomas | No se despliega |
 | `landing/` | Lo que genera `build.py`, más `suscribir.php`, `baja.php` y `fonts/` | `httpdocs/` (público) |
-| `landing-servidor/` | `lib.php`, el esquema y el ejemplo de configuración | `consona-privado/` (privado) |
+| `landing-servidor/` | `lib.php`, el esquema y el ejemplo de configuración; `pruebas.php` y `nginx.conf` | `lib.php` va a `consona-privado/` (privado); `pruebas.php` no se sube |
 
 ## Cambiar un texto
 
@@ -42,7 +42,7 @@ En la raíz de `httpdocs` **no puede haber un `index.html`**. Si lo hubiera, el 
 Las cabeceras HTTP de la landing (CSP con `frame-ancestors`, HSTS y otras) salen de `CABECERAS`, en `landing-fuente/build.py`, que escribe dos archivos. No se editan a mano:
 
 * `landing/.htaccess`, para Apache: va en `httpdocs/` con lo demás. Es un archivo oculto. Si en `httpdocs/` ya hubiera un `.htaccess`, juntar los dos.
-* `landing-servidor/nginx.conf`, para nginx: en Plesk, consonaapp.com > Configuración de Apache y nginx > «Directivas adicionales de nginx», pegar su contenido. Hace falta porque nginx puede servir los archivos estáticos sin pasar por Apache. Quita la cabecera que venga de Apache o de PHP y pone la suya, para que salga una sola vez.
+* `landing-servidor/nginx.conf`, para nginx: **solo si nginx sirve los archivos estáticos sin pasar por Apache** (en Plesk, la opción «Servir archivos estáticos directamente con nginx»). Entonces se pega en consonaapp.com > Configuración de Apache y nginx > «Directivas adicionales de nginx». Quita la cabecera que venga de Apache o de PHP y pone la suya, para que salga una sola vez. **En consonaapp.com no hace falta (comprobado el 11-12):** con solo el `.htaccess`, la portada, las páginas estáticas y las fuentes llevan todas las cabeceras, una vez cada una.
 
 Después de subir los dos, comprobar el sitio real desde el ordenador:
 
@@ -53,6 +53,11 @@ python3 landing-fuente/comprobar_cabeceras.py https://consonaapp.com
 Hace cinco peticiones espaciadas (portada en PHP, páginas estáticas y una fuente) y dice qué cabecera falta, se repite o tiene otro valor.
 
 **HSTS por fases (decidido el 11-12):** ahora, un año y solo consonaapp.com. Antes del piloto, comprobar que todos los subdominios tienen HTTPS (los de las apps, los de pruebas y los que crea Plesk, como el del correo web), pasar `HSTS` en `build.py` a `max-age=63072000; includeSubDomains; preload`, subirlo y apuntar el dominio en hstspreload.org. Salir de esa lista tarda meses.
+
+## Límite de envíos y correos ajenos (revisión del 08-12, CE-03)
+
+* **Límite por IP:** 5 altas o bajas por hora. En IPv6 cuenta el bloque /64, no la dirección entera: quien tiene IPv6 suele disponer de todo un /64 y, si no, podría saltárselo cambiando de dirección (`consona_prefijo_ip` en `lib.php`; pruebas en `pruebas.php`, que ejecuta la integración continua).
+* **Riesgo aceptado (decidido el 11-12):** cualquiera puede apuntar o dar de baja un correo ajeno; por ejemplo, él el de ella, que recibiría después un aviso que no pidió. No hay doble confirmación: el alta en el piloto será consciente y voluntaria. La política de privacidad ya lo dice («Si alguien te apuntó sin tu permiso»).
 
 ## Instalación desde cero
 

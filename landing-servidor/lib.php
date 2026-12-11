@@ -10,7 +10,8 @@
  * código debe cumplir:
  *  - Solo se guardan el correo, el idioma y la fecha del alta. Sin nombre.
  *  - La IP se guarda solo para limitar envíos y se borra en 24 horas. Se guarda
- *    como huella HMAC, no en claro.
+ *    como huella HMAC, no en claro. En IPv6, la del bloque /64, no la dirección
+ *    entera (revisión del 08-12, CE-03).
  *  - Cualquiera puede borrar su correo con el formulario de baja.
  *
  * Compatible con PHP 7.4 o superior.
@@ -77,10 +78,32 @@ function consona_redirigir(string $pagina, string $idioma): void
     exit;
 }
 
-/** Huella de la IP: HMAC con un secreto del servidor, para no guardarla en claro. */
+/**
+ * Lo que cuenta para el límite de envíos: la dirección IPv4 entera o, en IPv6,
+ * el bloque /64. Quien tiene IPv6 suele disponer de todo un /64 y podría
+ * cambiar de dirección para saltarse el límite (revisión del 08-12, CE-03).
+ * Una IPv4 escrita como IPv6 (::ffff:a.b.c.d) cuenta como IPv4. Un valor que no
+ * es una IP cuenta como «''»: todos esos van juntos.
+ */
+function consona_prefijo_ip(string $ip): string
+{
+    $binaria = @inet_pton($ip);
+    if ($binaria === false) {
+        return '';
+    }
+    if (strlen($binaria) === 4) {
+        return inet_ntop($binaria);
+    }
+    if (substr($binaria, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {
+        return inet_ntop(substr($binaria, 12));
+    }
+    return inet_ntop(substr($binaria, 0, 8) . str_repeat("\0", 8)) . '/64';
+}
+
+/** Huella de la IP (su /64 en IPv6): HMAC con un secreto del servidor, para no guardarla en claro. */
 function consona_huella_ip(): string
 {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $ip = consona_prefijo_ip((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
     return hash_hmac('sha256', $ip, consona_config()['secreto_ip']);
 }
 
