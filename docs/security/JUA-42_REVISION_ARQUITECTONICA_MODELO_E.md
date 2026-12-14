@@ -117,6 +117,11 @@ Y en «Más información» del formulario (JUA-28):
 > ES: Solo vemos que llega un mensaje cifrado y cuándo, no lo que contiene. Guardamos solo el último, hasta que llega uno nuevo. Si ninguno de los dos abre Consona en {plazo}, borramos el mensaje y el vínculo, y para volver a compartir hará falta emparejar de nuevo.
 > CA: Només veiem que arriba un missatge xifrat i quan, no què conté. En guardem només l'últim, fins que n'arriba un de nou. Si cap dels dos obre Consona en {termini}, esborrem el missatge i el vincle, i per tornar a compartir caldrà emparellar-vos de nou.
 
+**Frente a quién protege el cifrado (14-12, revisión del 08-12, G-01).** Va también en «Más información», junto al aviso de la actualización sin aviso (CON-030 §9.2, CE-05). Lo revisan JUA-28 y la persona experta de JUA-44:
+
+> ES: El cifrado te protege frente a nosotros y frente a quien vea la red, no frente a tu pareja: lo que compartes, él lo ve en su app.
+> CA: El xifratge et protegeix davant nostre i de qui vegi la xarxa, no davant la teva parella: el que comparteixes, ell ho veu a la seva app.
+
 ### 4.3. Buzón (decidido el 19-11)
 
 Un servidor solo puede pasar un mensaje sin guardarlo si los dos tienen la app abierta a la vez, así que las confirmaciones necesitan un buzón. **Decisión:** el servidor guarda el último sobre cifrado y se lo entrega a él cada vez que abre la app. Cada sobre nuevo sustituye al anterior (§4.4, punto 5): como mucho hay un sobre por pareja.
