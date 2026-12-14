@@ -35,6 +35,7 @@ const OPERACIONES = {
   pair_reveal: 'revela sus claves y su nonce',
   pair_poll: 'consulta la ranura',
   pair_confirm: 'confirma el código y envía su prueba',
+  pair_cancel: 'cancela el emparejamiento y borra la ranura',
   crear_buzon: 'crea el buzón',
   put_envelope: 'envía un sobre',
   get_envelope: 'consulta el buzón',

@@ -67,13 +67,29 @@ export class SesionEmparejamiento {
     }
   }
 
+  /** Termina la sesión y cuenta como fallo. Devuelve la promesa del borrado de la ranura. */
   fallar() {
-    if (this.paso === 'fallido') return
+    if (this.paso === 'fallido') return this.borrado ?? Promise.resolve()
     this.participante = null
     this.resultado = null
     this.resultadoPendiente = null
     this.paso = 'fallido'
     this.alFallar()
+    return this.borrarRanura()
+  }
+
+  /**
+   * Pide al servidor intermediario que borre la ranura (CON-030 §5.2, G-09), una sola vez.
+   * Sin red o con la ranura ya borrada no pasa nada: caduca sola a los 10 minutos.
+   */
+  borrarRanura() {
+    this.borrado ??= this.ranura
+      ? this.red('pair_cancel', { ranura: this.ranura }).then(
+          () => {},
+          () => {},
+        )
+      : Promise.resolve()
+    return this.borrado
   }
 
   /**
@@ -191,12 +207,13 @@ export class SesionEmparejamiento {
     this.paso = 'confirmado'
   }
 
-  /** El código no coincide, o la persona cancela: se descarta todo. */
+  /** El código no coincide, o la persona cancela: se descarta todo, también la ranura. */
   cancelar() {
     this.participante = null
     this.resultado = null
     this.resultadoPendiente = null
-    this.paso = 'cancelado'
+    if (this.paso !== 'fallido') this.paso = 'cancelado'
+    return this.borrarRanura()
   }
 
   /** Comprueba la prueba de posesión de la otra app. Devuelve false si aún no ha llegado. */

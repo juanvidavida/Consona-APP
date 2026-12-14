@@ -79,12 +79,16 @@ export class AppEl {
     return this.sesion
   }
 
-  /** El código no coincide o él cancela: cuenta como fallo (H-07). */
+  /**
+   * El código no coincide o él cancela: cuenta como fallo (H-07) y borra la ranura en el
+   * servidor intermediario (G-09). Devuelve la promesa de ese borrado, que nunca falla.
+   */
   cancelarEmparejamiento() {
     if (this.intentos.enCurso) this.intentos = registrarFallo(this.intentos, this.reloj())
-    this.sesion?.cancelar()
+    const borrado = this.sesion?.cancelar()
     this.sesion = null
     if (this.d.estado === 'emparejando') this.cambiar({ estado: 'sin_vinculo' })
+    return borrado ?? Promise.resolve()
   }
 
   /** Tras verificar la prueba de posesión de ella: guarda el vínculo nuevo y cierra el anterior. */

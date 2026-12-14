@@ -29,6 +29,7 @@ export const OPERACIONES = Object.freeze({
   pair_reveal: { ranura: b64(LONGITUD_RANURA), publicas: b64([66, 130]), nonce: b64(32) },
   pair_poll: { ranura: b64(LONGITUD_RANURA) },
   pair_confirm: { ranura: b64(LONGITUD_RANURA), papel: PAPEL, prueba: b64(32) },
+  pair_cancel: { ranura: b64(LONGITUD_RANURA) },
   crear_buzon: {
     ranura: b64(LONGITUD_RANURA),
     referencia: b64(32),
