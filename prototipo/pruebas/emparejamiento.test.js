@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 
 import { aBytes, aleatorios, concatenar } from '../protocolo/codificacion.js'
 import {
+  LONGITUD_RANURA,
   codificarPublicas,
   completarEmparejamiento,
   crearParticipante,
@@ -59,7 +60,7 @@ test('dos apps con el mismo papel no se pueden emparejar', async () => {
   const una = await crearParticipante('ella')
   const otra = await crearParticipante('ella')
   await assert.rejects(
-    completarEmparejamiento({ participante: una, soyInvitante: false, ranura: aleatorios(16), publicasOtro: codificarPublicas(otra.publicas), nonceB: aleatorios(32) }),
+    completarEmparejamiento({ participante: una, soyInvitante: false, ranura: aleatorios(LONGITUD_RANURA), publicasOtro: codificarPublicas(otra.publicas), nonceB: aleatorios(32) }),
     /mismo papel/,
   )
 })
@@ -82,6 +83,6 @@ test('una clave de intercambio de orden pequeño se rechaza (RFC 7748 §6.1)', a
   const el = await crearParticipante('el')
   const maliciosa = codificarPublicas({ ...el.publicas, intercambio: new Uint8Array(32) }) // el punto 0
   // Como app invitada, para llegar al cálculo del secreto (la que invita se detendría antes, en el compromiso)
-  await assert.rejects(completarEmparejamiento({ participante: ella, soyInvitante: false, ranura: aleatorios(16), publicasOtro: maliciosa, nonceB: aleatorios(32) }))
+  await assert.rejects(completarEmparejamiento({ participante: ella, soyInvitante: false, ranura: aleatorios(LONGITUD_RANURA), publicasOtro: maliciosa, nonceB: aleatorios(32) }))
   assert.equal(aBytes(maliciosa).length, 66)
 })

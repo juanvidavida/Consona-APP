@@ -12,6 +12,7 @@ import assert from 'node:assert/strict'
 
 import { aleatorios, concatenar } from '../protocolo/codificacion.js'
 import {
+  LONGITUD_RANURA,
   codificarPublicas,
   codigoCorto,
   completarEmparejamiento,
@@ -26,7 +27,7 @@ import { sha256 } from '../protocolo/codificacion.js'
 test('PA-02: con un servidor intermediario en medio, los dos códigos difieren y las pruebas de posesión no verifican', async () => {
   const ella = await crearParticipante('ella') // A, invita
   const el = await crearParticipante('el') // B, invitado
-  const ranura = aleatorios(16)
+  const ranura = aleatorios(LONGITUD_RANURA)
 
   // El servidor intermediario suplanta a cada una con claves suyas
   const relComoEl = await crearParticipante('el')
@@ -56,7 +57,7 @@ test('PA-02: con un servidor intermediario en medio, los dos códigos difieren y
 test('PA-02: el código cambia si cambia el papel o la versión en el registro', async () => {
   const ella = await crearParticipante('ella')
   const el = await crearParticipante('el')
-  const ranura = aleatorios(16)
+  const ranura = aleatorios(LONGITUD_RANURA)
   const nonceB = aleatorios(32)
   const publicasA = codificarPublicas(ella.publicas)
   const publicasB = codificarPublicas(el.publicas)

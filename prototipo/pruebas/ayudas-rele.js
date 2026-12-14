@@ -50,13 +50,16 @@ export async function mundo() {
   return { reloj, rele, malicioso, red, ella: await nuevaAppElla(red, ahora), el: await nuevaAppEl(red, ahora) }
 }
 
-/** Emparejamiento completo a través del servidor intermediario. Devuelve los dos códigos, que deben coincidir. */
-export async function emparejarPorRele({ ella, el }, { invita = 'ella' } = {}) {
+/**
+ * Emparejamiento completo a través del servidor intermediario. Devuelve los dos códigos, que deben coincidir.
+ * `pasarInvitacion` imita cómo llega el código de invitación a la otra persona (tecleado, pegado…).
+ */
+export async function emparejarPorRele({ ella, el }, { invita = 'ella', pasarInvitacion = (codigo) => codigo } = {}) {
   const sElla = ella.nuevaSesion()
   const sEl = el.nuevaSesion()
   const [a, b] = invita === 'ella' ? [sElla, sEl] : [sEl, sElla]
 
-  await b.unirse(await a.invitar())
+  await b.unirse(pasarInvitacion(await a.invitar()))
   assert.equal(await a.avanzar(), 'esperando-revelacion')
   assert.equal(await b.avanzar(), 'codigo')
   assert.equal(await a.avanzar(), 'codigo')

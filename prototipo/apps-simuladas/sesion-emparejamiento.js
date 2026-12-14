@@ -2,7 +2,7 @@
  * Un emparejamiento a través del servidor intermediario, desde una de las dos apps (CON-030 §5.2).
  *
  * Pasos, invite quien invite (D-07):
- *   invitar() o unirse(ranura) → avanzar() hasta tener el código → la persona
+ *   invitar() o unirse(códigoDeInvitación) → avanzar() hasta tener el código → la persona
  *   compara el código y confirma → confirmar() → verificarOtro().
  * Después, la app de ella crea el buzón y las dos guardan el vínculo (app-ella.js, app-el.js).
  *
@@ -13,6 +13,7 @@
  */
 
 import { deBase64url } from '../protocolo/codificacion.js'
+import { aCodigoInvitacion, deCodigoInvitacion } from '../protocolo/codigo-invitacion.js'
 import { ErrorDeRed } from '../rele-simulado/red.js'
 import {
   codificarPublicas,
@@ -75,17 +76,24 @@ export class SesionEmparejamiento {
     this.alFallar()
   }
 
-  /** La app que invita (A): abre la ranura. Devuelve la ranura, que se comparte como código de invitación. */
+  /**
+   * La app que invita (A): abre la ranura. Devuelve el código de invitación («K7QM-4TXR»), que
+   * la app muestra con un botón «Copiar» (CON-030 §5.2).
+   */
   async invitar() {
     this.participante = await crearParticipante(this.papel)
     this.ranura = deBase64url((await this.exigirOk('pair_open')).ranura)
     this.soyInvitante = true
     this.paso = 'esperando-compromiso'
-    return this.ranura
+    return aCodigoInvitacion(this.ranura)
   }
 
-  /** La app invitada (B): se compromete en la ranura. */
-  async unirse(ranura) {
+  /**
+   * La app invitada (B): se compromete en la ranura del código de invitación, tecleado o pegado.
+   * Un código mal escrito da error sin enviar nada: se puede volver a escribir.
+   */
+  async unirse(codigoInvitacion) {
+    const ranura = deCodigoInvitacion(codigoInvitacion)
     this.participante = await crearParticipante(this.papel)
     this.ranura = ranura
     const c = await prepararCompromiso(this.participante, ranura)

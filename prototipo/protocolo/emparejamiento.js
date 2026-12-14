@@ -27,7 +27,8 @@ import { ETIQUETAS, claveHmac, derivarBits, derivarDelSecretoCompartido } from '
 
 export const VERSION_PROTOCOLO = 1
 export const PAPELES = Object.freeze({ ella: 1, el: 2 })
-export const LONGITUD_RANURA = 16
+/** La ranura es también el código de invitación: 40 bits, 8 caracteres (codigo-invitacion.js, 14-12). */
+export const LONGITUD_RANURA = 5
 export const LONGITUD_NONCE = 32
 
 const LONGITUD_CLAVE_PUBLICA = 32
