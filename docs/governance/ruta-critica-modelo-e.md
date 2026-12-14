@@ -94,6 +94,21 @@ Requiere:
 
 Un piloto personalizado solo puede considerarse si todas las condiciones de ADR-001 C1–C10 y ADR-002 P1–P8 aplicables están documentadas, implementadas, probadas y revisadas. El piloto es exclusivamente para personas adultas y no convierte la aplicación en un método anticonceptivo ni en una herramienta diagnóstica.
 
+**Documentos que tienen que existir antes del piloto (14-12-2026, revisión del 08-12, PD-02).** Sin todos ellos, revisados, no empieza. Salvo el registro y los de las consultas, se redactan después del dictamen de JUA-22, que responde a sus preguntas. Solo en castellano y catalán.
+
+| Documento | Depende de |
+|---|---|
+| Política de privacidad de la app | Dictamen de JUA-22 (pregunta 12, sobre los derechos) |
+| Consentimiento de ella (JUA-28) | Dictamen de JUA-22 (pregunta 3) y revisión de la persona experta de JUA-44 |
+| Base jurídica e información para él | Dictamen de JUA-22 (preguntas 2 y 5) |
+| Procedimiento para ejercer derechos sin identificar a nadie (arts. 11 y 12) | Dictamen de JUA-22 (pregunta 12) |
+| Contratos de encargo (art. 28) con el proveedor del servidor intermediario y los demás encargados | Elección del proveedor (CON-030 §10.3) y dictamen de JUA-22 (pregunta 1) |
+| Registro de actividades con los tratamientos de la app (art. 30) | Hecho para la web; se amplía con la arquitectura final |
+| Condiciones de uso, con la prohibición expresa de usarla para vigilar, controlar o presionar (N-02) | Revisión de la persona experta de JUA-44 |
+| Hoja informativa y consentimiento de las consultas y de la evaluación del piloto | Hechos el 14-12 (PD-07); los revisan JUA-22 y JUA-44 |
+
+Los documentos de cumplimiento se guardan fuera del repositorio público y se publican en la web cuando toca (decidido el 11-12).
+
 ## 4. Trabajo paralelo permitido ahora
 
 | Carril | Puede avanzar sin datos reales | Condición |

@@ -1,7 +1,7 @@
 # Consona — Expediente para la revisión jurídica del modelo E
 
 **Para:** la persona o entidad que haga la revisión jurídica independiente.
-**Fecha:** 26 de noviembre de 2026; actualizado el 1 y el 3 de diciembre de 2026. **Estado:** expediente preparado. Faltan tres documentos, que se enumeran en el apartado 7.
+**Fecha:** 26 de noviembre de 2026; actualizado el 1, el 3 y el 14 de diciembre de 2026. **Estado:** expediente preparado. Faltan nueve documentos, que se enumeran en el apartado 7; uno de ellos ya está en borrador.
 **Incidencia interna:** JUA-22 (CON-010).
 
 > Este expediente presenta el proyecto y ordena la documentación. No contiene asesoramiento jurídico: es lo que se somete a revisión. Ningún tratamiento descrito aquí está en marcha. No hay datos reales, servidor desplegado ni piloto.
@@ -133,6 +133,14 @@ Orden de lectura recomendado. Todos están en el repositorio público del proyec
 | Formulario de consentimiento (JUA-28) | Textos provisionales en el documento 2 (apartados 1.1, 4.2 y 4.3.1) | Después del dictamen, con sus condiciones. |
 | Política de privacidad de la app | Sin redactar | Después del dictamen (pregunta 12, sobre los derechos). |
 | Respuestas del proveedor de alojamiento | Preguntas preparadas en el apartado 10.3 de CON-030 | Antes de elegirlo (pregunta 1, sobre los papeles y el proveedor). |
+| Base jurídica e información para él | Sin redactar | Después del dictamen (preguntas 2 y 5). |
+| Procedimiento para ejercer derechos sin identificar a nadie | Sin redactar | Después del dictamen (pregunta 12). |
+| Contratos de encargo (art. 28) | Sin firmar | Con el proveedor elegido (pregunta 1). |
+| Condiciones de uso, con la prohibición de usar la app para vigilar, controlar o presionar | Sin redactar | Con la revisión de la persona experta en violencia (documento 10). |
+| Registro de actividades (art. 30) | Hecho para la web (fuera del repositorio); falta la app | Con la arquitectura final. |
+| Hoja informativa y consentimiento de las consultas y de la evaluación del piloto | Borrador del 14-12 (fuera del repositorio) | Para revisar con la pregunta 16. |
+
+Todos son condición previa del piloto (puerta 5 de la [ruta crítica](../governance/ruta-critica-modelo-e.md)).
 
 La política de privacidad de la lista de aviso de la web, que ya funciona, está en consonaapp.com/privacidad.html. Es un tratamiento distinto, pero sirve de referencia para la lista del piloto (pregunta 16, sobre la lista de evaluación del piloto).
 
