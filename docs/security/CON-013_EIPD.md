@@ -122,7 +122,7 @@ Son los plazos que JUA-42, CON-030 y ADR-003 (condición A2) dejaron a la EIPD. 
 
 ## 7. Consultas
 
-* **A las interesadas (art. 35.9).** Antes del piloto, conversaciones con algunas parejas y, por separado, con algunas mujeres, sobre el consentimiento, la vista previa y lo que ve él. Durante el piloto, preguntas a ella por separado (CON-013 §6).
+* **A las interesadas (art. 35.9).** Antes del piloto, conversaciones con algunas parejas y, por separado, con algunas mujeres, sobre el consentimiento, la vista previa y lo que ve él. Durante el piloto, preguntas a ella por separado (CON-013 §6). **Decidido el 14-12 (revisión del 08-12, PD-07):** conversaciones previas y cuestionarios, sin entrevistas grabadas, con consentimiento explícito de cada persona por separado. La hoja informativa, el consentimiento y los plazos están preparados fuera del repositorio, en castellano y catalán, y se revisan con JUA-22 y JUA-44 antes del primer contacto.
 * **Persona experta en violencia de género o tecnológica:** revisa CON-013 y los riesgos RD-01 y RD-02.
 * **Revisión jurídica:** dictamen de JUA-22, que incluye esta EIPD si se acuerda (pregunta 14).
 * **Delegado o delegada de protección de datos:** no hay. Si el dictamen lo considera necesario, se designa.
