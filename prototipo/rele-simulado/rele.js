@@ -192,6 +192,17 @@ export class Rele {
   }
 
   /**
+   * «No coincide», cancelar o un fallo en cualquiera de las dos apps (CON-030 §5.2, G-09 de la
+   * revisión del 08-12): borra la ranura. Quien conozca el código de invitación también puede
+   * hacerlo, como ya podía estropear el emparejamiento (límite aceptado el 10-12, G-02).
+   */
+  op_pair_cancel({ ranura }) {
+    if (!this.ranuraViva(ranura)) return ERROR
+    this.ranuras.delete(aBase64url(ranura))
+    return { estado: 'ok' }
+  }
+
+  /**
    * Lo pide la app de ella al terminar el emparejamiento. Borra la ranura.
    *
    * RC-07: las claves de escritura y de cierre tienen que ser las que se

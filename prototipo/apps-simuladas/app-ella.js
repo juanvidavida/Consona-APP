@@ -187,12 +187,16 @@ export class AppElla {
     return { sesion: this.nuevaSesion() }
   }
 
-  /** El código no coincide o ella cancela: cuenta como fallo (H-07). */
+  /**
+   * El código no coincide o ella cancela: cuenta como fallo (H-07) y borra la ranura en el
+   * servidor intermediario (G-09). Devuelve la promesa de ese borrado, que nunca falla.
+   */
   cancelarEmparejamiento() {
     if (this.intentos.enCurso) this.intentos = registrarFallo(this.intentos, this.reloj())
-    this.sesion?.cancelar()
+    const borrado = this.sesion?.cancelar()
     this.sesion = null
     this.volverASinVinculo()
+    return borrado ?? Promise.resolve()
   }
 
   /** Ella confirma que el código coincide: con passkey (§5.2, §8). */

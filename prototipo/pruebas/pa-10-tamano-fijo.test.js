@@ -50,13 +50,16 @@ test('PA-10: todas las peticiones de las apps miden lo mismo: emparejar, enviar,
     tamanos.set(op, new Set([...(tamanos.get(op) ?? []), texto.length]))
     return atender(texto, origen)
   }
+  // Un intento cancelado antes (G-09): también pide al servidor intermediario que borre la ranura
+  await m.ella.nuevaSesion().invitar()
+  await m.ella.cancelarEmparejamiento()
   await emparejarPorRele(m)
   await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true, calendario: true } })
   await m.ella.abrir(AHORA)
   await m.el.abrir(AHORA)
   await m.ella.dejarDeCompartir()
 
-  for (const op of ['pair_open', 'pair_commit', 'pair_key', 'pair_reveal', 'pair_poll', 'pair_confirm', 'crear_buzon', 'put_envelope', 'get_envelope', 'close']) {
+  for (const op of ['pair_open', 'pair_commit', 'pair_key', 'pair_reveal', 'pair_poll', 'pair_confirm', 'pair_cancel', 'crear_buzon', 'put_envelope', 'get_envelope', 'close']) {
     assert.ok(tamanos.has(op), `${op} se ha usado`)
   }
   const todos = new Set([...tamanos.values()].flatMap((s) => [...s]))

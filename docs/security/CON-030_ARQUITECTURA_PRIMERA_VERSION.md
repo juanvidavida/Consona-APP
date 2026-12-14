@@ -136,7 +136,7 @@ CON-008 se diseñó para un servidor intermediario de estados sin contenido. Con
 
 | Operación (CON-008 §5.1) | Primera versión |
 |---|---|
-| `bootstrap` | Se divide en `pair_open`, `pair_commit`, `pair_key` y `pair_reveal` (§5.2). |
+| `bootstrap` | Se divide en `pair_open`, `pair_commit`, `pair_key`, `pair_reveal`, `pair_poll`, `pair_confirm` y `pair_cancel` (§5.2). |
 | `transition` | `put_envelope` (solo ella) y `close` (cualquiera de los dos, §6.4). |
 | `retrieve` | `get_envelope` (él, al abrir su app). |
 | Campos nuevos | `envelope`: blob opaco de tamaño fijo. `envelope_number`: número del sobre, en claro (§5.4). `write_proof`, `read_proof` y `close_proof`: pruebas de posesión (§5.4). |
@@ -243,7 +243,7 @@ sequenceDiagram
 * **Compromiso previo.** Cuando B se compromete, todavía no conoce las claves de A. Cuando A envía las suyas, ya no puede cambiar las de B. El compromiso cubre todas las claves públicas de B, no solo la de intercambio.
 * **Código de 6 cifras.** Se deriva con HKDF del hash del registro completo, tomando 64 bits y reduciéndolos a 6 cifras. Así, el código es uniforme y cambia si cambia cualquier clave, el papel o la versión. Con el compromiso, un atacante en medio tiene, en cada intento, una probabilidad de uno entre un millón de que los dos códigos coincidan. El protocolo se inspira en ZRTP (RFC 6189), pero no hereda sus garantías: hay que demostrarlas para este diseño en la revisión independiente.
 * **Validación.** Cada app rechaza un secreto X25519 nulo (RFC 7748, §6.1) y cualquier mensaje con una versión, un papel o una longitud de clave inesperados.
-* **Confirmación de los dos.** Cada persona confirma en su app que el código coincide; en la app de ella, con desbloqueo. «No coincide» en cualquiera de las dos aborta, borra las claves del intento y la ranura.
+* **Confirmación de los dos.** Cada persona confirma en su app que el código coincide; en la app de ella, con desbloqueo. «No coincide» en cualquiera de las dos aborta, borra las claves del intento y la ranura. Para borrar la ranura, la app pide `pair_cancel` al servidor intermediario; lo hace también al cancelar y cuando la sesión falla. Sin red, la ranura caduca sola a los 10 minutos (14-12, revisión del 08-12, G-09: hasta entonces solo se borraba en la app).
 * **Emparejad juntos (14-12, revisión del 08-12, PD-03).** Las pantallas de emparejamiento de las dos apps, la que invita y la invitada, lo dicen antes de mostrar el código de invitación:
   > ES: Emparejad los dos juntos, con los dos móviles delante.
   > CA: Emparelleu-vos tots dos junts, amb els dos mòbils al davant.
