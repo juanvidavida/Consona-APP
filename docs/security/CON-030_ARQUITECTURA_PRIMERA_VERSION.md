@@ -80,6 +80,11 @@ flowchart LR
 * Es solo de lectura. No hay botones de él que funcionen.
 * El código de esa vista se carga solo cuando ella la abre (un fragmento aparte de la compilación). En el uso diario, la app sigue siendo mínima, y la vista forma parte de la misma huella publicada (§9).
 * **Antes de consentir**, también sirve para ver qué vería él con cada alcance activado. Refuerza el consentimiento informado (JUA-28).
+* **Exactamente lo que le llega (14-12, N-01 del benchmarking de apps de pareja):** la vista previa usa la misma función que el envío, con los alcances que ella esté eligiendo, y una prueba comprueba que coincide con lo que muestra la app de él el mismo día. No pide passkey, porque no cambia nada, y funciona antes de emparejar. Si ella todavía no ha apuntado ninguna regla, usa reglas inventadas y lo dice:
+  > ES: Ejemplo con datos inventados: todavía no has apuntado ninguna regla.
+  > CA: Exemple amb dades inventades: encara no has apuntat cap regla.
+
+  El texto final lo revisan JUA-28 y la persona experta de JUA-44.
 
 **Por qué no por web.** Para que una web le muestre lo que ve él con sus datos, habría que enviarlos a otro sitio, y eso rompe el modelo. Por web solo se puede enseñar una demostración con datos ficticios, que es útil para conocer Consona, pero no dice qué ve él de ella. Puede añadirse como enlace aparte.
 
