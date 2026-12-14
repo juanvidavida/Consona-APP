@@ -211,6 +211,8 @@ Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de o
 
 **Algoritmos (D-02):** X25519 para el intercambio y Ed25519 para las firmas, de Web Crypto. Al abrirse, la app comprueba que el navegador los tiene. Si no, pide actualizar el móvil antes de emparejar y no ofrece otra vía: un solo código que mantener y probar.
 
+**Postcuántico (14-12, revisión del 08-12, G-07).** X25519 no resiste a un ordenador cuántico. Quien guarde hoy los mensajes del emparejamiento, también el propio servidor intermediario o el alojamiento, podría descifrar después todo el vínculo («guardar ahora, descifrar después», AM-59 de CON-015). La parte simétrica (HKDF con SHA-256 y AES-256-GCM, con claves de 256 bits) no tiene ese problema. Cuando los navegadores que exige la app ofrezcan ML-KEM-768 en Web Crypto, el emparejamiento pasará a un intercambio híbrido, por ejemplo X-Wing (X25519 más ML-KEM-768), sin librerías de terceros (D-02). Un TLS híbrido en el servidor intermediario (§10.1) protege frente a quien grabe la red, pero no frente a quien opera el servidor o el alojamiento, que ven los mensajes del emparejamiento dentro del TLS: la protección de verdad es la del emparejamiento.
+
 ### 5.2. Emparejamiento verificado
 
 El intercambio de claves pasa por el servidor (JUA-42 §4.4, punto 2). Un servidor malicioso podría sustituir las claves y leer los sobres. Lo impide el código de 6 cifras que los dos comparan, pero solo si el servidor no puede probar claves hasta dar con el mismo código. Para eso hace falta un **compromiso previo**, como en ZRTP:
@@ -471,6 +473,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 * **Un solo dominio neutro (10-12, revisión del 08-12):** el servidor intermediario tiene un único dominio, el mismo para las dos apps, que no dice nada del papel. Los subdominios de las dos apps tampoco (nada de «ella» o «el»). **Límite:** él conoce el subdominio de su propia app, así que, cuando el móvil de ella pide archivos al suyo (al instalarla o al actualizarse), quien vea la red de casa puede saber que ella usa Consona.
 * Esquema cerrado con `additionalProperties: false` y tamaño máximo estricto. El sobre debe tener exactamente el tamaño fijado. La operación tiene que ser un texto de la lista, y cada campo se busca solo entre los propios del esquema, nunca entre los heredados (10-12).
 * Sin cookies, sin CORS abierto, `Cache-Control: no-store` y errores genéricos que no dicen si un buzón existe.
+* **TLS 1.3 con intercambio híbrido (X25519MLKEM768) cuando el proveedor lo ofrezca (14-12, revisión del 08-12, G-07).** Es un criterio a favor, no eliminatorio: solo protege frente a quien grabe la red, no frente al operador ni al alojamiento (§5.1, «Postcuántico»). **Comprobado el 14-12 con dos conexiones:** el alojamiento actual negocia X25519 y rechaza una conexión que solo ofrece el híbrido.
 * **Respuestas y peticiones de tamaño fijo (JUA-43, H-09; peticiones desde el 10-12):** un sobre, un marcador de cierre, `not_available` y la respuesta a un `put_envelope` tienen el mismo tamaño, con relleno. Las peticiones de las apps, también: un envío, una consulta, un cierre o un paso del emparejamiento miden lo mismo (12 288 caracteres, con un campo `relleno` que el servidor intermediario ignora). Así no se distinguen en el tráfico cifrado, tampoco desde el router de casa. **Límite:** no oculta cuándo ni con qué frecuencia se conecta cada uno, ni los códigos de estado.
 * Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales de §10.4. **Tampoco fuera del código (11-12, US-09):** ni el servidor web, ni el cortafuegos de aplicación (por ejemplo, Imunify o ModSecurity, que suelen guardar el cuerpo de lo que bloquean), ni el panel, ni los errores de PHP. El cuerpo lleva el secreto de lectura (§5.4). Lo confirma el proveedor (§10.3, pregunta 8) y se comprueba antes del piloto.
 * Limitación de peticiones sin guardar IP: por ejemplo, contadores en memoria con un hash de la IP y una sal diaria, que se borran al día siguiente. Debe validarlo JUA-43.
@@ -513,6 +516,8 @@ La elección depende del dictamen de JUA-22 (pregunta 1).
 6. ¿Ofrecen contrato de encargo del tratamiento (art. 28 del RGPD)?
 7. ¿Se puede usar PHP con sesiones y cookies desactivadas, y fijar las cabeceras HTTP del subdominio?
 8. **(11-12, revisión del 08-12, US-09)** ¿Algún componente guarda el cuerpo de las peticiones POST, aunque sea solo de algunas: el servidor web, el cortafuegos de aplicación (Imunify, ModSecurity), el proxy, el panel o el soporte al diagnosticar? Si es así, ¿se puede desactivar para el subdominio, o cuánto tiempo se guarda y quién puede verlo? Una respuesta negativa no descarta al proveedor por sí sola: obliga a decidir entre cambiar de proveedor y la lectura por desafío (§5.4).
+
+9. **(14-12, revisión del 08-12, G-07)** ¿Tienen previsto ofrecer TLS con intercambio híbrido postcuántico (X25519MLKEM768)? Hoy el alojamiento compartido solo negocia X25519. No descarta al proveedor.
 
 Las respuestas se adjuntan al expediente de JUA-22.
 
