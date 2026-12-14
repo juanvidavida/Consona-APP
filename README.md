@@ -19,6 +19,7 @@ Para estados vivos, asignaciones y dependencias operativas, consultar [Linear �
 | Producto | [Panel principal «Hoy» v1.1.0](./docs/product/panel-principal-v1.1.0.md) | Especifica la home: fase, día, rueda del ciclo, indicaciones temporales, tarjetas de orientación y estados excepcionales. |
 | Producto | [Mapa de pantallas y wireframes](./docs/product/mapa-de-pantallas.md) | Inventario de pantallas por capas, navegación y wireframes de baja fidelidad (JUA-26). |
 | Seguridad | [Índice de seguridad](./docs/security/README.md) | Reúne el protocolo de CON-007 y el contrato técnico de CON-008. |
+| Seguridad | [Cómo avisar de un fallo](./SECURITY.md) | Aviso privado de vulnerabilidades: canal, plazos y qué probar. |
 | Taxonomía | [Contrato taxonómico local v1](./docs/taxonomy/consona-local-taxonomy-v1.0.0.md) | Define categorías locales cerradas, prohibiciones y validación sintética. |
 
 ## Desarrollo local
