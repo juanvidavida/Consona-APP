@@ -70,6 +70,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 |---|---|---|
 | §5.1 Inventario y derivación de claves (HKDF con etiqueta por uso) | [`protocolo/claves.js`](./protocolo/claves.js) | [`claves.test.js`](./pruebas/claves.test.js) |
 | §5.2 Emparejamiento: registro, compromiso, código de 6 cifras, prueba de posesión, límite de intentos | [`protocolo/emparejamiento.js`](./protocolo/emparejamiento.js) | [`emparejamiento.test.js`](./pruebas/emparejamiento.test.js), PA-01, PA-02, PA-38, PA-50 |
+| §5.2 Código de invitación: la ranura de 40 bits en 8 caracteres de base 32 de Crockford (14-12) | [`protocolo/codigo-invitacion.js`](./protocolo/codigo-invitacion.js) | [`codigo-invitacion.test.js`](./pruebas/codigo-invitacion.test.js), PA-04 |
 | §5.3 Sobre: formato fijo, cifrado, firma, cadena de claves, número | [`protocolo/sobre.js`](./protocolo/sobre.js) | PA-07, PA-08, PA-10, PA-46, PA-50 |
 | §5.3, §6.2 Vigencia de 30 días, fecha más alta vista y coherencia de fechas (D-11, H-03, RC-05, RC-06) | [`protocolo/vigencia.js`](./protocolo/vigencia.js) | [`vigencia-y-posesion.test.js`](./pruebas/vigencia-y-posesion.test.js), [`rc-05-06-relojes.test.js`](./pruebas/rc-05-06-relojes.test.js), PA-29, PA-33 |
 | §6.2 Qué acepta la app de él y cuándo pasa al estado neutro | [`protocolo/lector.js`](./protocolo/lector.js) | PA-05, PA-29, PA-33, PA-34, PA-45, PA-50 |

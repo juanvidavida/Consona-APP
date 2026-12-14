@@ -8,12 +8,14 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { aleatorios } from '../protocolo/codificacion.js'
+import { LONGITUD_RANURA } from '../protocolo/emparejamiento.js'
 import { emparejarPorRele, mundo } from './ayudas-rele.js'
 
 test('PA-04: una ranura de más de 10 minutos ya no admite el compromiso', async () => {
   const m = await mundo()
   const sesion = m.ella.nuevaSesion()
-  const ranura = await sesion.invitar()
+  await sesion.invitar()
+  const { ranura } = sesion
   m.reloj.ahora += 11 * 60 * 1000
   assert.deepEqual(await m.red('pair_commit', { ranura, compromiso: aleatorios(32) }), { estado: 'error' })
   assert.equal(m.rele.ranuras.size, 0)
@@ -23,10 +25,11 @@ test('PA-04: el código de invitación no sirve después de emparejar', async ()
   const m = await mundo()
   const sElla = m.ella.nuevaSesion()
   const sEl = m.el.nuevaSesion()
-  const ranura = await sElla.invitar()
+  const codigoInvitacion = await sElla.invitar()
+  const { ranura } = sElla
   m.ella.sesion = sElla
   m.el.sesion = sEl
-  await sEl.unirse(ranura)
+  await sEl.unirse(codigoInvitacion)
   await sElla.avanzar()
   await sEl.avanzar()
   await sElla.avanzar()
@@ -48,5 +51,5 @@ test('PA-04: el código de invitación no sirve después de emparejar', async ()
 test('PA-04: una ranura ajena o inventada da el mismo error genérico', async () => {
   const m = await mundo()
   await emparejarPorRele(m)
-  assert.deepEqual(await m.red('pair_poll', { ranura: aleatorios(16) }), { estado: 'error' })
+  assert.deepEqual(await m.red('pair_poll', { ranura: aleatorios(LONGITUD_RANURA) }), { estado: 'error' })
 })

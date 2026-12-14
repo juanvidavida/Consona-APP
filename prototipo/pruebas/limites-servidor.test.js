@@ -80,7 +80,7 @@ test('Lo caducado se limpia como mucho una vez por minuto, no en cada petición'
     limpiezas++
     mantenimiento()
   }
-  for (let i = 0; i < 100; i++) await rele.atender('{"op":"pair_poll","ranura":"AAAAAAAAAAAAAAAAAAAAAA"}')
+  for (let i = 0; i < 100; i++) await rele.atender('{"op":"pair_poll","ranura":"AAAAAAA"}')
   assert.equal(limpiezas, 1)
   ahora += LIMITES.mantenimientoCadaMs
   await rele.atender('{"op":"pair_open"}')

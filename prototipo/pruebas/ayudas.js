@@ -8,6 +8,7 @@
 
 import { aleatorios } from '../protocolo/codificacion.js'
 import {
+  LONGITUD_RANURA,
   codificarPublicas,
   completarEmparejamiento,
   crearParticipante,
@@ -27,7 +28,7 @@ export const HOY = '2001-03-01'
 export async function emparejar() {
   const ella = await crearParticipante('ella')
   const el = await crearParticipante('el')
-  const ranura = aleatorios(16)
+  const ranura = aleatorios(LONGITUD_RANURA)
 
   const { compromiso, nonce, publicas: publicasEl } = await prepararCompromiso(el, ranura)
   const publicasElla = codificarPublicas(ella.publicas)

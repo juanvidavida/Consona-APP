@@ -38,7 +38,7 @@
  */
 
 import { aBase64url, aleatorios, iguales } from '../protocolo/codificacion.js'
-import { decodificarPublicas } from '../protocolo/emparejamiento.js'
+import { LONGITUD_RANURA, decodificarPublicas } from '../protocolo/emparejamiento.js'
 import { verificarCierre, verificarCreacion, verificarEscritura, verificarLectura } from '../protocolo/pruebas-posesion.js'
 import { TAMANO_RESPUESTA, respuesta, validarPeticion } from './esquema.js'
 
@@ -82,9 +82,13 @@ const ERROR = { estado: 'error' }
 const NO_DISPONIBLE = { estado: 'not_available' }
 
 export class Rele {
-  /** @param {{ reloj: () => number }} opciones el reloj, en milisegundos, inyectado */
-  constructor({ reloj }) {
+  /**
+   * @param {{ reloj: () => number, azar?: (n: number) => Uint8Array }} opciones el reloj, en milisegundos,
+   *   inyectado; el azar, solo para probar que no se reparte una ranura en uso
+   */
+  constructor({ reloj, azar = aleatorios }) {
     this.reloj = reloj
+    this.azar = azar
     this.ranuras = new Map() // clave: ranura en base64url
     this.buzones = new Map() // clave: referencia en base64url
     this.aperturasPorOrigen = new Map() // clave: origen opaco → { desdeMs, cuenta }; solo en memoria
@@ -134,7 +138,10 @@ export class Rele {
       if (vigente.cuenta >= LIMITES.pairOpenPorOrigen) return ERROR
       this.aperturasPorOrigen.set(origen, { desdeMs: vigente.desdeMs, cuenta: vigente.cuenta + 1 })
     }
-    const ranura = aleatorios(16)
+    // La ranura es el código de invitación (40 bits, CON-030 §5.2): nunca se reparte una en uso
+    let ranura
+    do ranura = this.azar(LONGITUD_RANURA)
+    while (this.ranuraViva(ranura))
     this.ranuras.set(aBase64url(ranura), { creadaMs: this.reloj(), compromiso: null, publicasA: null, publicasB: null, nonce: null, pruebas: {} })
     return { estado: 'ok', ranura }
   }

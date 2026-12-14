@@ -108,8 +108,8 @@ test('G-01: la app que invita no acepta una revelación con el compromiso que le
   const m = await mundo()
   const sElla = m.ella.nuevaSesion()
   const sEl = m.el.nuevaSesion()
-  const ranura = await sElla.invitar()
-  await sEl.unirse(ranura)
+  await sEl.unirse(await sElla.invitar())
+  const { ranura } = sElla
   assert.equal(await sElla.avanzar(), 'esperando-revelacion') // guarda el compromiso de él
 
   // El servidor intermediario responde con claves suyas y un compromiso nuevo que encaja con ellas

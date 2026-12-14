@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 
 import { aleatorios, concatenar } from '../protocolo/codificacion.js'
 import { claveDelSobre } from '../protocolo/claves.js'
-import { completarEmparejamiento, crearParticipante, verificarCompromiso } from '../protocolo/emparejamiento.js'
+import { LONGITUD_RANURA, completarEmparejamiento, crearParticipante, verificarCompromiso } from '../protocolo/emparejamiento.js'
 import { aceptarSobre } from '../protocolo/lector.js'
 import { TAMANO_SOBRE, crearSobre, validarContenido } from '../protocolo/sobre.js'
 import { AHORA, ALCANCES_MINIMOS, vinculo } from './ayudas.js'
@@ -49,7 +49,7 @@ test('PA-50: un alcance o un campo desconocido en el contenido se rechaza, inclu
 
 test('PA-50: mensajes de emparejamiento malformados se rechazan', async () => {
   const ella = await crearParticipante('ella')
-  const ranura = aleatorios(16)
+  const ranura = aleatorios(LONGITUD_RANURA)
   assert.equal(await verificarCompromiso({ compromiso: aleatorios(32), ranura, publicasB: aleatorios(10), nonceB: aleatorios(32) }), false)
   assert.equal(await verificarCompromiso({ compromiso: aleatorios(32), ranura: aleatorios(3), publicasB: aleatorios(66), nonceB: aleatorios(32) }), false)
   await assert.rejects(completarEmparejamiento({ participante: ella, soyInvitante: false, ranura, publicasOtro: aleatorios(66), nonceB: aleatorios(32) }))

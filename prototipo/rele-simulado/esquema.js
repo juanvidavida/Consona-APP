@@ -14,6 +14,7 @@
  */
 
 import { aBase64url, deBase64url } from '../protocolo/codificacion.js'
+import { LONGITUD_RANURA } from '../protocolo/emparejamiento.js'
 import { TAMANO_SOBRE } from '../protocolo/sobre.js'
 
 const b64 = (longitudes) => ({ tipo: 'bytes', longitudes: [].concat(longitudes) })
@@ -23,13 +24,13 @@ const PAPEL = { tipo: 'papel' }
 /** Campos de cada operación. Las claves públicas de una app miden 66 bytes (él) o 130 (ella). */
 export const OPERACIONES = Object.freeze({
   pair_open: {},
-  pair_commit: { ranura: b64(16), compromiso: b64(32) },
-  pair_key: { ranura: b64(16), publicas: b64([66, 130]) },
-  pair_reveal: { ranura: b64(16), publicas: b64([66, 130]), nonce: b64(32) },
-  pair_poll: { ranura: b64(16) },
-  pair_confirm: { ranura: b64(16), papel: PAPEL, prueba: b64(32) },
+  pair_commit: { ranura: b64(LONGITUD_RANURA), compromiso: b64(32) },
+  pair_key: { ranura: b64(LONGITUD_RANURA), publicas: b64([66, 130]) },
+  pair_reveal: { ranura: b64(LONGITUD_RANURA), publicas: b64([66, 130]), nonce: b64(32) },
+  pair_poll: { ranura: b64(LONGITUD_RANURA) },
+  pair_confirm: { ranura: b64(LONGITUD_RANURA), papel: PAPEL, prueba: b64(32) },
   crear_buzon: {
-    ranura: b64(16),
+    ranura: b64(LONGITUD_RANURA),
     referencia: b64(32),
     publicaEscritura: b64(32),
     hashLectura: b64(32),
