@@ -85,6 +85,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | CON-015 §8.1 Servidor intermediario malicioso: inaccesible, respuestas perdidas, `not_available`, sobre repetido, cierre oculto | [`rele-simulado/modos-maliciosos.js`](./rele-simulado/modos-maliciosos.js) | PA-09, PA-29, PA-43, PA-44 |
 | §5.2 Emparejamiento a través del servidor intermediario | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
+| §2.1 Vista previa: lo que le llega a él, antes de compartir (N-01) | `vistaPrevia` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | [`n-01-vista-previa.test.js`](./pruebas/n-01-vista-previa.test.js) |
 | §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre, sesión de visualización (D-C, X-15) | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-30, PA-31, PA-44, PA-49 |
 | §7 Sin copia de seguridad (D3b, 10-12): un móvil nuevo empareja de nuevo y ella vuelve a apuntar su última regla | — | PA-06, PA-32 |
 | §8 Passkey antes de cada acción sensible; dejar de compartir sin ella (D-15) | [`apps-simuladas/desbloqueo.js`](./apps-simuladas/desbloqueo.js) | PA-03, PA-20, PA-30 |
@@ -175,6 +176,7 @@ CON-030 §5.5 recoge todo lo que el código ha concretado. Lo más relevante par
 ## Lo que debe respetar la interfaz real
 
 * **La app de él muestra los datos de ella solo desde `pantalla()`**, que aplica la sesión de visualización de 5 minutos (CON-030 §6.2, punto 7). `abrir()` también devuelve los alcances, para las pruebas, pero la interfaz no debe pintarlos desde ahí: se saltaría la sesión (revisión del 08-12).
+* **La vista previa de la app de ella sale de `vistaPrevia()`**, no de un cálculo aparte: así es exactamente lo que le llega a él (CON-030 §2.1, N-01). Si devuelve `ejemplo: true`, la pantalla tiene que decir que son datos inventados.
 * **Una respuesta que no se puede leer cuenta como fallo de red**, como en `rele-simulado/red.js`: un portal cautivo o un proxy no debe interrumpir la apertura ni un cierre pendiente.
 
 ## Reglas del código

@@ -42,6 +42,7 @@
  * Prototipo con datos sintéticos (CON-030_PLAN_PROTOTIPO.md). No habilita datos reales.
  */
 
+import { sumarDias } from '../../src/motor/fechas.js'
 import { crearColaLocal } from '../protocolo/bloqueo.js'
 import { evaluarIntentos, intentosIniciales, registrarExito, registrarFallo, registrarInicio } from '../protocolo/emparejamiento.js'
 import { exigirTransicion } from '../protocolo/estados.js'
@@ -55,6 +56,9 @@ import { MINUTOS_VISTA } from './desbloqueo.js'
 import { SesionEmparejamiento } from './sesion-emparejamiento.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
+
+/** Reglas inventadas para la vista previa cuando ella aún no ha apuntado ninguna: ciclos de 28 días. */
+const reglasDeEjemplo = (hoy) => [84, 56, 28, 0].map((d) => ({ inicio: sumarDias(hoy, -10 - d), duracion: 5 }))
 const MS_DIA = 86_400_000
 
 /** Cuánto se guarda el registro de cambios recientes. */
@@ -280,6 +284,19 @@ export class AppElla {
   async borrarRegla(inicio) {
     await this.desbloqueo.exigir()
     this.datos.reglas = this.datos.reglas.filter((r) => r.inicio !== inicio)
+  }
+
+  /**
+   * Vista previa (CON-030 §2.1, N-01): exactamente los alcances que llevaría el sobre si
+   * compartiera `compartidos` ahora, calculados en su móvil con la misma función que el envío.
+   * Sin red, sin passkey (no cambia nada) y sin guardar nada; también antes de emparejar.
+   * Si todavía no ha apuntado ninguna regla, usa reglas de ejemplo y lo dice (`ejemplo`).
+   */
+  vistaPrevia({ compartidos = this.datos.compartidos, ahoraMs = this.reloj() } = {}) {
+    const hoy = dia(ahoraMs)
+    const ejemplo = this.datos.reglas.length === 0
+    const reglas = ejemplo ? reglasDeEjemplo(hoy) : this.datos.reglas
+    return { ejemplo, alcances: calcularAlcances({ hoy, ...this.datos, reglas, compartidos }) }
   }
 
   // --- Envío ----------------------------------------------------------------
