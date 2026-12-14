@@ -211,7 +211,7 @@ Decididas el 01-12-2026, con la recomendación propuesta. Las decisiones que sig
 
 ## 8. Pruebas
 
-Las 51 pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) para no confundirlas con las de la [matriz de CON-007](./CON-007_MATRIZ_DE_PRUEBAS.md), que se citan como «CON-007 R-01», ni con los riesgos de CON-030 («R-01» entre paréntesis en el catálogo). La matriz de CON-007 las enlaza desde su apartado 4. **Ninguna se ha ejecutado todavía.**
+Las 51 pruebas de este apartado llevan el prefijo **PA** (prueba de amenaza) para no confundirlas con las de la [matriz de CON-007](./CON-007_MATRIZ_DE_PRUEBAS.md), que se citan como «CON-007 R-01», ni con los riesgos de CON-030 («R-01» entre paréntesis en el catálogo). La matriz de CON-007 las enlaza desde su apartado 4. **Desde el 04-12, el prototipo ejecuta las automáticas en cada cambio;** las de dispositivo y de revisión se hacen a mano. El estado de cada una está en la [guía del prototipo](../../prototipo/README.md#las-51-pruebas-de-con-015).
 
 ### 8.1. Reglas
 

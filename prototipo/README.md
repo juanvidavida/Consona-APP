@@ -147,7 +147,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-50 | Automática | [`pa-50-datos-malformados.test.js`](./pruebas/pa-50-datos-malformados.test.js) | Pasa |
 | PA-51 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
 
-Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban seis invariantes tras cada paso. Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas.
+Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban seis invariantes tras cada paso. Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas. Con el código del 14-12, ese mismo fallo hace saltar I5 en 2 de las 25 (1013 y 1024): las secuencias cambian cuando cambia el código, así que el número no es fijo, pero el fallo se sigue detectando.
 
 ## Lo que el código ha cambiado en el diseño
 

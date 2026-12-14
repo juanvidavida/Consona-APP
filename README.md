@@ -2,7 +2,7 @@
 
 Consona es una aplicación educativa orientada a conversación, empatía y comprensión del ciclo menstrual. El proyecto estudia un modelo personalizado **solo bajo las condiciones acumulativas de privacidad, control local y seguridad** definidas en sus ADR.
 
-> **Límite permanente:** datos de ciclo, variables consentidas e inferencias asociadas permanecen exclusivamente en el dispositivo que los conserva. La única excepción potencial es un servicio mínimo de consentimiento y revocación con referencias opacas; nunca recibe datos de ciclo, fases, síntomas, variables, contenido derivado, cuentas, analítica o telemetría.
+> **Límite permanente:** los datos de ciclo, las variables consentidas y las inferencias asociadas se quedan en el móvil de ella. Solo sale lo que ella decide compartir con él, cifrado de extremo a extremo y a través de un servidor intermediario que no puede leerlo ([ADR-003](./docs/governance/ADR-003_RELE_CIFRADO_MODELO_E.md)). Ese servidor nunca recibe nada de eso en claro, ni cuentas, analítica o telemetría.
 
 ## Estado de desarrollo
 
