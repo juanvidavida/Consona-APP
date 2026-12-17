@@ -181,6 +181,6 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 
 * Decidir V-08 con la persona experta, y validar con ella D-15 (salir sin passkey), el texto del estado neutro de él y los textos del indicador con la fecha de vigencia.
 * Validar con la persona experta lo decidido el 17-12 en D2 parte 2 (él puede deducir fechas y si pasa la fecha prevista; se mantiene y se le dice a ella junto a cada alcance, CON-030 §2.1) y valorar V-10 (registrar sin compartir).
-* Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22.
+* Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22. El [encargo](./JUA-44_ENCARGO_REVISION_EXPERTA.md) está preparado desde el 17-12.
 * ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2. Ajustes del 03-12: panel v1.5.0 y [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md).
 * La EIPD, que usa este documento para la proporcionalidad de cada alcance. Desde el 17-12 se guarda fuera del repositorio.
