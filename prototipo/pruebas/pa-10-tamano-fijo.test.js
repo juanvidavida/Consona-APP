@@ -66,9 +66,9 @@ test('PA-10: todas las peticiones de las apps miden lo mismo: emparejar, enviar,
 })
 
 test('PA-10: el relleno de una petición tiene que ser texto, y no cuenta como campo', () => {
-  const sinRelleno = '{"op":"pair_poll","ranura":"AAAAAAA"}'
-  assert.ok(validarPeticion(sinRelleno), 'sin relleno, también vale')
-  assert.ok(validarPeticion(sinRelleno.replace('}', ',"relleno":"..."}')))
-  assert.equal(validarPeticion(sinRelleno.replace('}', ',"relleno":3}')), null)
-  assert.equal(validarPeticion(sinRelleno.replace('}', ',"relleno":["."]}')), null)
+  const base = { op: 'pair_poll', ranura: 'AAAAAAA' }
+  assert.ok(validarPeticion(JSON.stringify(base)), 'sin relleno, también vale')
+  assert.ok(validarPeticion(JSON.stringify({ ...base, relleno: '...' })))
+  assert.equal(validarPeticion(JSON.stringify({ ...base, relleno: 3 })), null)
+  assert.equal(validarPeticion(JSON.stringify({ ...base, relleno: ['.'] })), null)
 })

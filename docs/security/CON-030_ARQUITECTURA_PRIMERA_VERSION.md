@@ -13,7 +13,7 @@
 |---|---|
 | Clientes | Dos PWA estáticas (React + Vite) del mismo repositorio y con el mismo motor local: la de él y una mínima para ella (D-01, decidido el 26-11). La de ella puede mostrar, si ella lo pide, lo que ve él (§2.1). **Cada app en su propio origen** (dos subdominios), con su CSP, su Service Worker y su passkey (JUA-43, H-06). Los nombres de los subdominios no dicen de quién es cada app (10-12, §10.1). |
 | Datos locales | IndexedDB, con cifrado en reposo. En el piloto, la clave se deriva del desbloqueo con la extensión PRF de WebAuthn si el prototipo confirma que funciona (D-14). Nada sensible en `localStorage`, cookies ni caché del Service Worker. |
-| Criptografía | Solo Web Crypto nativa, sin librerías de terceros: X25519, Ed25519, HKDF, AES-256-GCM y PBKDF2. La app exige un navegador que las tenga (D-02). |
+| Criptografía | Solo Web Crypto nativa, sin librerías de terceros: X25519, Ed25519, HKDF y AES-256-GCM (PBKDF2 solo lo usaba la copia, que salió del piloto el 10-12). La app exige un navegador que las tenga (D-02). |
 | Emparejamiento | Siempre por el servidor, verificado con un código de 6 cifras y un compromiso previo para que el servidor no pueda forzar el código (§5.2). **El vínculo no se recupera:** un móvil nuevo, de ella o de él, exige emparejar de nuevo (D-10). |
 | Qué recibe él | **Solo el resultado de cada alcance**, calculado en la app de ella: la fase y una previsión de 35 días con sus rótulos. Las fechas solo viajan si ella comparte el calendario o el historial (D-12, §5.3). |
 | Envío | **Un sobre al día como máximo**, en la primera apertura de ella, con solo la fecha. El servidor intermediario lo publica a las **01:01 peninsulares**: él no sabe a qué hora ni cuántas veces abre ella la app. Dejar de compartir un alcance sale y se publica al momento (§6.1; 17-12, revisión del 08-12, D2 parte 1). |
@@ -408,7 +408,7 @@ Sigue JUA-42 §4.3.1:
    2. borra todo lo que sirve para leer, escribir o descifrar: claves de los sobres, de firma, de escritura y secreto de lectura. Si cierra él, borra también los datos de ella, los derivados y la caché;
    3. conserva solo la referencia del buzón y su clave de cierre, en un estado persistente de **cierre pendiente**. Con eso no se puede leer, ni compartir, ni reactivar el vínculo.
 3. Envía `close` con su `close_proof`. La señal es la misma venga de quien venga.
-4. El servidor intermediario borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** ([EIPD](./CON-013_EIPD.md), 01-12), contados desde el inicio del día del cierre: el servidor intermediario guarda el día, no la hora (G-18). Así dura como mucho 30 días; si la otra app se abre más tarde, el servidor intermediario responde `not_available` y también borra (§6.2).
+4. El servidor intermediario borra el sobre y deja un **marcador de cierre** en el buzón durante un plazo limitado, para que la otra app lo vea al abrirse (CON-008 §7.1). El marcador dura **30 días** (EIPD, 01-12), contados desde el inicio del día del cierre: el servidor intermediario guarda el día, no la hora (G-18). Así dura como mucho 30 días; si la otra app se abre más tarde, el servidor intermediario responde `not_available` y también borra (§6.2).
 5. Cuando el servidor intermediario acepta el cierre, o responde con el marcador o `not_available`, la app borra la referencia y la clave de cierre, y el cierre deja de estar pendiente. Si no hay red o no hay respuesta, lo reintenta en cada apertura; repetirlo no cambia nada.
 6. La otra app, al abrirse, ve el marcador y borra lo mismo. Ella conserva sus datos y pierde solo las claves del vínculo.
 
@@ -416,7 +416,7 @@ Sigue JUA-42 §4.3.1:
 
 ### 6.5. Inactividad
 
-Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; [EIPD](./CON-013_EIPD.md), 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
+Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; EIPD, 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
 
 **Qué cuenta como actividad (10-12):** solo los envíos de ella, es decir, crear el buzón y cada sobre nuevo. Las lecturas de él no: si contaran, mientras él consultara, los datos cifrados de ella no se borrarían nunca, aunque ella hubiera dejado de usar la app.
 

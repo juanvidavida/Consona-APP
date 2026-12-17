@@ -199,7 +199,7 @@ Los estados del apartado 4 se mantienen como estados por alcance. Estos son los 
 
 ### 10.4. Plazos
 
-Fijados por la [EIPD](./CON-013_EIPD.md) y CON-030 el 01-12-2026:
+Fijados por la EIPD y CON-030 el 01-12-2026:
 
 | Plazo | Valor | Qué pasa al cumplirse |
 |---|---|---|

@@ -86,6 +86,8 @@ async function ejecutar(semilla) {
     }],
     ['él abre', 6, () => m.el.abrir(relojEl())],
     ['pasan días', 4, () => m.reloj.avanzar(Math.floor(azar() * 9))],
+    // Más de 30 días seguidos: sin esto, casi ninguna secuencia llega a que caduque un sobre (I1)
+    ['pasa más de un mes', 0.4, () => m.reloj.avanzar(31 + Math.floor(azar() * 10))],
     // Para que los envíos caigan a cualquier hora, antes y después de las 01:01
     ['pasan unas horas', 2, () => {
       m.reloj.ahora += Math.floor(azar() * 20) * 3_600_000
@@ -182,7 +184,8 @@ for (const semilla of SEMILLAS) {
 
 test('generativa: las secuencias cubren de verdad cada caso', (t) => {
   t.diagnostic(`cobertura: ${JSON.stringify(cobertura)}`)
-  assert.ok(cobertura.mostrando >= 250, 'él muestra datos a menudo (I1, I3)')
+  // 200 desde el 17-12: con «pasa más de un mes» hay más tiempo en neutro (antes, 250)
+  assert.ok(cobertura.mostrando >= 200, 'él muestra datos a menudo (I1, I3)')
   assert.ok(cobertura.neutro >= 30, 'y a veces pasa a neutro')
   assert.ok(cobertura.rechazados >= 10, 'y descarta sobres antiguos, caducados o repetidos')
   assert.ok(cobertura.i5 >= 3, 'I5 se comprueba alguna vez')
