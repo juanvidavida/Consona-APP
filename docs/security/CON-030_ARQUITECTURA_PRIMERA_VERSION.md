@@ -152,6 +152,11 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
   > CA: En pausa: la teva parella veu l'últim que vas compartir fins al 31 de desembre; després, res.
 
   Reanudar pide passkey, como volver a compartir, y envía al momento. Retirar algo durante la pausa sale enseguida y renueva la fecha, porque es lo único que se envía. Tras 90 días sin envíos, el vínculo queda cerrado (§6.5). **Límite:** el sobre del día, si ya salió al abrir la app, se publica a las 01:01 y alarga la fecha un día.
+* **Aviso al retirar algo (V-12, 17-12, revisión de la persona experta de JUA-44).** Cuando ella va a dejar de compartir una parte, antes de pedir la passkey la app le enseña cómo lo verá él a partir de entonces, con la misma función que la vista previa (§2.1), qué deja de ver y la opción de dejar de compartir del todo (`antesDeRetirar()` en el prototipo; sin red, sin passkey y sin cambiar nada). Textos de ejemplo; los revisan JUA-28 y la persona experta, y el catalán, JUA-66:
+  > ES: Así lo verá tu pareja a partir de ahora. Notará que ya no está el calendario. · Dejar de compartir del todo
+  > CA: Així ho veurà la teva parella a partir d'ara. Notarà que ja no hi és el calendari. · Deixar de compartir del tot
+
+  Retirar algo se sigue notando (US-04, inherente): el aviso hace que ella lo sepa antes de confirmar.
 * **Registrar sin compartir (V-10, 17-12, revisión de la persona experta de JUA-44).** Al apuntar una regla, o después, ella puede marcarla como «solo para mí». Cuenta para su estimación, pero no para lo que le llega a él: para él es como si no la hubiera apuntado, y pasada la fecha prevista ve «sin fecha reciente», como cuando no apunta nada. Pide passkey, como apuntar una regla. Marcar como «solo para mí» una regla ya compartida le llega a él con el sobre del día siguiente, como borrarla (§6.3). Textos de ejemplo; los revisan JUA-28 y la persona experta, y el catalán, JUA-66:
   > ES: Solo para mí: tu estimación la tiene en cuenta; para tu pareja es como si no la hubieras apuntado.
   > CA: Només per a mi: la teva estimació la té en compte; per a la teva parella és com si no l'haguessis apuntat.

@@ -30,6 +30,8 @@
  *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
  *   abrir otra sesión durante una hora.
  * - Sin copia de seguridad (D3b): si pierde el móvil, vuelve a apuntar su última regla.
+ * - Aviso al retirar algo (CON-013 V-12): antesDeRetirar() dice qué deja de ver él y cómo lo
+ *   verá a partir de entonces, para que ella lo sepa antes de confirmar.
  * - Registrar sin compartir (CON-013 V-10, revisión de la persona experta del 17-12): una regla
  *   puede ser «solo para mí». Cuenta para su estimación, pero no para lo que le llega a él,
  *   que la ignora en calcularAlcances: para él es como si no la hubiera apuntado.
@@ -332,6 +334,20 @@ export class AppElla {
     const ejemplo = this.datos.reglas.length === 0
     const reglas = ejemplo ? reglasDeEjemplo(hoy) : this.datos.reglas
     return { ejemplo, alcances: calcularAlcances({ hoy, ...this.datos, reglas, compartidos }) }
+  }
+
+  /**
+   * Antes de retirar algo que ya comparte (CON-013 V-12, revisión de la persona experta del
+   * 17-12): qué deja de ver él (`retiras`) y cómo lo verá a partir de entonces, con la misma
+   * función que la vista previa. La interfaz lo enseña antes de pedir la passkey, con la opción
+   * de dejar de compartir del todo: «Así lo verá tu pareja a partir de ahora. Notará que ya no
+   * está {lo que retiras}. · Dejar de compartir del todo». Sin red, sin passkey y sin cambiar
+   * nada. Si `compartidos` no retira nada, devuelve null.
+   */
+  antesDeRetirar({ compartidos, ahoraMs = this.reloj() }) {
+    const retiras = activos(this.datos.compartidos).filter((k) => !compartidos[k])
+    if (retiras.length === 0) return null
+    return { retiras, ...this.vistaPrevia({ compartidos, ahoraMs }) }
   }
 
   // --- Envío ----------------------------------------------------------------
