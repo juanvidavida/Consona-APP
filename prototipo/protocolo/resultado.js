@@ -3,7 +3,8 @@
  *
  * A la app de él solo le llega esto: la fase de cada día y la cuenta atrás de
  * los próximos 35 días, con sus rótulos, y, solo si ella comparte el
- * calendario, sus reglas anteriores (6 como máximo) y las previstas. La franja de
+ * calendario, sus reglas anteriores (6 como máximo) y las previstas. Una regla «solo para
+ * mí» no cuenta: para él es como si ella no la hubiera apuntado (CON-013 V-10). La franja de
  * edad no viaja: él no la necesita para acompañar (revisión del 08-12, D4). Un
  * alcance que ella no comparte, o que no tiene datos, no aparece (D-B): la app
  * de él no puede distinguir los dos casos.
@@ -90,14 +91,15 @@ function estimarDia(dias, ciclo, sangrado) {
  *
  * @param {object} p
  * @param {string} p.hoy fecha civil AAAA-MM-DD
- * @param {{inicio: string, duracion?: number}[]} p.reglas inicios confirmados por ella
+ * @param {{inicio: string, duracion?: number, soloParaMi?: boolean}[]} p.reglas inicios confirmados por ella
  * @param {{fase?: boolean, cuentaAtras?: boolean, calendario?: boolean}} p.compartidos
  * @param {number} [p.cicloDeclarado]
  * @param {number} [p.sangradoDeclarado]
  */
 export function calcularAlcances({ hoy, reglas = [], compartidos = {}, cicloDeclarado, sangradoDeclarado }) {
   const alcances = {}
-  const pasadas = reglas.filter((r) => diasEntre(r.inicio, hoy) >= 0).sort((a, b) => diasEntre(b.inicio, a.inicio))
+  // Las reglas «solo para mí» no salen nunca: ni en las fechas ni en lo que se calcula con ellas
+  const pasadas = reglas.filter((r) => !r.soloParaMi && diasEntre(r.inicio, hoy) >= 0).sort((a, b) => diasEntre(b.inicio, a.inicio))
 
   if (pasadas.length > 0 && (compartidos.fase || compartidos.cuentaAtras || compartidos.calendario)) {
     const ultima = pasadas.at(-1)
