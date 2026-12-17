@@ -140,6 +140,18 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
   * El texto final, en las dos lenguas, lo revisan JUA-28 y la persona experta de JUA-44.
 * **Nombre identificable (V-09, cambiado el 17-12).** La app de ella se llama «Consona Ella»: ella tiene soberanía sobre su teléfono, y el nombre dice qué app es (revisión de la persona experta de JUA-44). El icono, en JUA-41. *Antes (01-12): nombre e icono que no dijeran «ciclo», «regla» ni «Consona».*
 * **Mensajes contra la coerción (V-11, 17-12).** La bienvenida, el consentimiento y la ayuda de la app de ella dicen que Consona no es una app de control y que no tiene que aceptar presiones; la app de él, en su bienvenida, que presionarla no tiene cabida. Textos ES/CA en CON-013, V-11.
+* **Dos formas de dejar de compartir (V-08, 17-12, revisión de la persona experta de JUA-44).** Las dos, sin passkey (D-15). Textos de ejemplo; los revisan JUA-28 y la persona experta, y el catalán, JUA-66:
+  > ES: Dejar de compartir ya: tu pareja deja de verlo en cuanto abra su app con conexión.
+  > CA: Deixar de compartir ara: la teva parella deixa de veure-ho tan bon punt obri la seva app amb connexió.
+
+  > ES: Dejar que caduque: no se envía nada más. Tu pareja ve lo último hasta el 31 de diciembre y después, nada. Puedes reanudar o dejar de compartir cuando quieras.
+  > CA: Deixar que caduqui: no s'envia res més. La teva parella veu l'últim fins al 31 de desembre i després, res. Pots reprendre o deixar de compartir quan vulguis.
+
+  «Dejar que caduque» es una pausa dentro del vínculo (`dejarQueCaduque()` en el prototipo): no sale ningún envío más, salvo una retirada pendiente (§6.1), y ella sigue apuntando. El indicador lo dice:
+  > ES: En pausa: tu pareja ve lo último que compartiste hasta el 31 de diciembre; después, nada.
+  > CA: En pausa: la teva parella veu l'últim que vas compartir fins al 31 de desembre; després, res.
+
+  Reanudar pide passkey, como volver a compartir, y envía al momento. Retirar algo durante la pausa sale enseguida y renueva la fecha, porque es lo único que se envía. Tras 90 días sin envíos, el vínculo queda cerrado (§6.5). **Límite:** el sobre del día, si ya salió al abrir la app, se publica a las 01:01 y alarga la fecha un día.
 * **Salida rápida (11-12, revisión del 08-12, US-07).** Un botón siempre visible en la app de ella. Al pulsarlo, por este orden:
   1. **La app quita de la pantalla, al momento, todo dato de ella y se bloquea.** Para volver a ver algo hace falta la passkey (D-C, §8). Es el paso que protege.
   2. **Abre la página de un buscador conocido delante de la app.** En una app instalada, la web de fuera se abre encima (en iPhone, una ventana de Safari; en Android, una pestaña de Chrome); en el navegador, sustituye a la página con `location.replace`, para que «Atrás» no vuelva a la app. Sirve para disimular.
@@ -376,6 +388,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 4. El servidor intermediario comprueba `write_proof` y el número, y anota el día de actividad (D-06). **No entrega el sobre enseguida:** lo guarda como pendiente y lo publica a las **01:01 peninsulares** siguientes (§10.1). Hasta entonces, él sigue viendo el anterior. Uno más nuevo sustituye al pendiente. Uno `immediate` se publica al momento y descarta el pendiente. Un cierre borra los dos (§6.4): si ella abre la app para dejar de compartir, el sobre de esa apertura no le llega a él (US-12).
 5. Antes de enviarlo, la app de ella guarda la fecha de vigencia de ese sobre, si es posterior a la que tenía, y la muestra en el indicador (§2.2). Si no hay red o el envío falla, el indicador dice «No se ha podido actualizar» y la fecha es un máximo: el sobre pudo llegar aunque se perdiera la respuesta.
 6. Sin red, no se reintenta en segundo plano. El sobre sale en la siguiente apertura, aunque sea el mismo día (CON-008 §8, punto 6).
+7. **En pausa (V-08, «dejar que caduque», §2.2)** no sale nada, salvo una retirada pendiente.
 
 **Retraso.** Un cambio hecho después del sobre del día le llega a él la madrugada siguiente al envío del día siguiente: hasta casi 48 horas, si ella abre la app al día siguiente (aceptado por producto el 17-12). Mientras, él ve la estimación, con su rótulo.
 
@@ -419,7 +432,7 @@ Sigue JUA-42 §4.3.1:
 
 ### 6.5. Inactividad
 
-Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; EIPD, 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3.
+Si el servidor intermediario no ve actividad en **90 días** (JUA-42 §4.3; EIPD, 01-12), borra el buzón entero, sin marcador. Las apps lo tratan como en §6.2, punto 3. Una pausa de ella (V-08) de más de 90 días acaba así: al reanudar, su app ve que el vínculo ya no existe y conserva sus datos.
 
 **Qué cuenta como actividad (10-12):** solo los envíos de ella, es decir, crear el buzón y cada sobre nuevo. Las lecturas de él no: si contaran, mientras él consultara, los datos cifrados de ella no se borrarían nunca, aunque ella hubiera dejado de usar la app.
 
@@ -439,7 +452,7 @@ La app de ella lo dice al instalarla y en el «Más información» del indicador
 
 * En el alta, cada app crea una passkey con `userVerification: "required"` para su propio origen (H-06).
 * Antes de cada acción sensible (§0), la app pide una aserción y la comprueba entera en local, sin servidor de autenticación (X-08): un desafío aleatorio nuevo en cada petición, el origen y el identificador del sitio (RP ID) de esa app, el identificador de la credencial registrada, la firma con la clave pública guardada y las marcas de presencia (UP) y verificación (UV) del usuario.
-* **Dejar de compartir no pide passkey** (D-15, §6.4). Es la única acción de ella que solo reduce lo que se comparte y no da acceso a ningún dato.
+* **Dejar de compartir no pide passkey** (D-15, §6.4), en ninguna de sus dos formas (V-08); reanudar sí. Es la única acción de ella que solo reduce lo que se comparte y no da acceso a ningún dato.
 * **«Borrar todo» sí pide passkey** (11-12, US-07, §2.2). Si no la pidiera, quien tenga su móvil desbloqueado podría borrar el registro de cambios, que es lo que le cuenta a ella qué se hizo con su móvil. Para salir sin passkey están dejar de compartir y la salida rápida.
 * **También para ver (JUA-43, D-C):** al volver a la app tras unos minutos sin usarla, las dos apps piden desbloqueo antes de mostrar los datos de ella. Protege el móvil compartido o desbloqueado. Los minutos los fija el prototipo. En la app de ella, el prototipo lo aplica desde el 11-12, y la salida rápida cierra la vista al momento (US-07).
 * **Por comprobar** (JUA-42 §5): que funciona en una PWA instalada en iOS y en Android, y qué pasa si ella cambia de móvil o borra la passkey.

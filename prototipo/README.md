@@ -86,6 +86,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | §5.2 Emparejamiento a través del servidor intermediario | [`apps-simuladas/sesion-emparejamiento.js`](./apps-simuladas/sesion-emparejamiento.js) | [`recorrido-completo.test.js`](./pruebas/recorrido-completo.test.js), PA-21 |
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
 | §6.1, §10.1 Un sobre al día, emisión sin hora y publicación a las 01:01; las retiradas, al momento (D2 parte 1, 17-12) | `abrir` y `compartir` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js); [`rele-simulado/publicacion.js`](./rele-simulado/publicacion.js) | PA-52 |
+| §2.2 Dos formas de dejar de compartir: «dejar que caduque» (pausa) y reanudar (CON-013 V-08, 17-12) | `dejarQueCaduque` y `reanudar` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-53 |
 | §2.1 Vista previa: lo que le llega a él, antes de compartir (N-01) | `vistaPrevia` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | [`n-01-vista-previa.test.js`](./pruebas/n-01-vista-previa.test.js) |
 | §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre, sesión de visualización (D-C, X-15) | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-30, PA-31, PA-44, PA-49 |
 | §7 Sin copia de seguridad (D3b, 10-12): un móvil nuevo empareja de nuevo y ella vuelve a apuntar su última regla | — | PA-06, PA-32 |
@@ -95,7 +96,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | CON-007 §10 Escenarios propios de este diseño (modelo E) | Las dos apps y el servidor intermediario | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
 | CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
-## Las 52 pruebas de CON-015
+## Las 53 pruebas de CON-015
 
 | PA | Cómo | Dónde | Estado |
 |---|---|---|---|
@@ -149,6 +150,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-50 | Automática | [`pa-50-datos-malformados.test.js`](./pruebas/pa-50-datos-malformados.test.js) | Pasa |
 | PA-51 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
 | PA-52 | Automática | [`us-02-08-12-envio-diario.test.js`](./pruebas/us-02-08-12-envio-diario.test.js) | Pasa (17-12). Con el código anterior fallan 9 de sus 13 pruebas |
+| PA-53 | Automática | [`v-08-dejar-que-caduque.test.js`](./pruebas/v-08-dejar-que-caduque.test.js) | Pasa (17-12). V-08, «dejar que caduque» |
 
 **Publicación a las 01:01 en las pruebas.** Casi todas las pruebas de extremo a extremo tratan de otra cosa (cierre, vigencia, passkey…) y usan un servidor intermediario simulado que entrega cada sobre en cuanto llega (`publicarAlMomento` en [`pruebas/ayudas-rele.js`](./pruebas/ayudas-rele.js)). El servidor intermediario real no tiene esa opción. PA-52, PA-11, las pruebas generativas y el laboratorio usan la publicación real.
 

@@ -18,6 +18,11 @@
  *   comparte y registrar o borrar una regla.
  * - Dejar de compartir no pide passkey (D-15). Pasa a cierre pendiente: borra al
  *   momento lo que sirve para leer o escribir y reintenta el cierre (X-01).
+ * - Dejar que caduque (CON-013 V-08, revisión de la persona experta del 17-12): la otra forma
+ *   de dejar de compartir, una pausa dentro de «compartiendo». Sin passkey. No sale ningún
+ *   envío más, salvo una retirada pendiente; él ve lo último hasta su vigencia y después,
+ *   nada. Ella sigue apuntando. Reanudar pide passkey, como volver a compartir. Tras 90 días
+ *   sin envíos, el servidor intermediario borra el buzón y el vínculo queda cerrado (§6.5).
  * - Un vínculo a la vez (§5.2): solo se empareja sin vínculo ni cierre pendiente.
  *   emparejarDeNuevo() cierra antes el actual. La fecha hasta la que la pareja
  *   anterior pudo verlo se conserva para el indicador mientras no pase.
@@ -127,7 +132,7 @@ export class AppElla {
   /**
    * Lo que ella ve en «Cambios recientes»: de lo más nuevo a lo más antiguo, solo los
    * últimos REGISTRO_DIAS. Tipos: `emparejamiento`, `empieza-a-compartir`,
-   * `deja-de-compartir-alcances`, `deja-de-compartir` y `vinculo-cerrado`.
+   * `deja-de-compartir-alcances`, `deja-de-compartir`, `pausa`, `reanuda` y `vinculo-cerrado`.
    */
   cambiosRecientes(ahoraMs = this.reloj()) {
     return this.registro.filter((e) => ahoraMs - Date.parse(e.cuando) < REGISTRO_DIAS * MS_DIA).reverse()
@@ -322,6 +327,8 @@ export class AppElla {
     if (this.d.estado !== 'compartiendo') return null
     const hoy = dia(ahoraMs)
     const inmediato = this.d.retiradaPendiente === true
+    // En pausa (V-08) no sale nada, salvo una retirada: si no, él seguiría viendo lo que ella quitó
+    if (this.d.pausado && !inmediato) return { enviado: false, pausado: true }
     if (!inmediato && this.d.diaEnvio === hoy && !this.d.ultimoEnvioFallido) return { enviado: false, yaEnviadoHoy: true }
     // Se apunta antes de esperar a nada: otra apertura a la vez ya no envía
     this.d.diaEnvio = hoy
@@ -412,6 +419,8 @@ export class AppElla {
     if (this.d.estado === 'emparejando') return conAnterior.anterior ? { cerrado: true, hasta: anterior } : null
     if (this.d.estado !== 'compartiendo') return null
     return {
+      // «En pausa: tu pareja ve lo último que compartiste hasta el {fecha}; después, nada» (V-08)
+      ...(this.d.pausado ? { pausado: true } : {}),
       compartes: activos(this.datos.compartidos),
       // «Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo» (V-04)
       desde: { ...this.desde },
@@ -470,6 +479,31 @@ export class AppElla {
     this.olvidarLoCompartido()
     this.anotar('deja-de-compartir')
     return this.reintentarCierre()
+  }
+
+  /**
+   * «Dejar que caduque» (CON-013 V-08): sin passkey, como dejar de compartir (D-15). No sale
+   * ningún envío más; él ve lo último hasta su vigencia, que ella ve en el indicador.
+   */
+  dejarQueCaduque() {
+    if (this.d.estado !== 'compartiendo') return null
+    if (!this.d.pausado) {
+      this.d.pausado = true
+      this.anotar('pausa')
+    }
+    return { pausado: true, hasta: this.d.vigenciaHasta }
+  }
+
+  /** Reanudar tras «dejar que caduque»: con passkey, como volver a compartir. Envía al momento. */
+  async reanudar() {
+    await this.desbloqueo.exigir()
+    // El estado se lee después de la passkey: mientras tanto pudo cambiar
+    if (this.d.estado !== 'compartiendo' || !this.d.pausado) return null
+    this.d.pausado = false
+    // Lo de la pausa no ha salido: el envío de hoy sale ya, aunque hoy hubiera salido otro antes
+    this.d.diaEnvio = undefined
+    this.anotar('reanuda')
+    return this.abrir(this.reloj())
   }
 
   async enviarCierre(referencia, privadaCierre) {

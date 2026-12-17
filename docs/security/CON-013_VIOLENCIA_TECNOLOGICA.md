@@ -103,7 +103,7 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 * **«Dejar de compartir ya»:** el cierre de siempre. La app de él lo borra todo en cuanto abre con conexión.
 * **«Dejar que caduque»:** una pausa. No sale ningún envío más; él sigue viendo lo último hasta la fecha que ella ve en su indicador (30 días como mucho) y después, «No hay datos para mostrar». Ella puede volver a compartir o cerrar en cualquier momento. Es también la forma B de V-10.
 
-La app de él **no distingue una retirada de una caducidad** ni da más información: dice «No hay datos para mostrar» (antes, «El seguimiento no está disponible»). Se aplica en el prototipo en un PR aparte.
+La app de él **no distingue una retirada de una caducidad** ni da más información: dice «No hay datos para mostrar» (antes, «El seguimiento no está disponible»). **Aplicado en el prototipo el 17-12:** `dejarQueCaduque()` y `reanudar()` en la app de ella (CON-030 §2.2, G-30, PA-53).
 
 *Antes de la revisión:* lo decidía la persona experta. Desde el 01-12 había dos datos nuevos para ella:
 
@@ -211,7 +211,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 ## 8. Qué falta
 
 * ~~Decidir V-08 con la persona experta, y validar con ella D-15, el texto del estado neutro de él y los textos del indicador.~~ Hecho el 17-12 (revisión de la persona experta, identidad confidencial).
-* Aplicar en el prototipo V-08 (dos formas de dejar de compartir), V-10 (regla «solo para mí») y V-12 (aviso al retirar algo), cada una en su PR.
+* Aplicar en el prototipo V-10 (regla «solo para mí») y V-12 (aviso al retirar algo), cada una en su PR. V-08, hecho el 17-12.
 * Condiciones de uso claras y taxativas, conforme al ordenamiento jurídico español, con la revisión jurídica (JUA-22).
 * ~~Validar lo decidido en D2 parte 2 y valorar V-10.~~ Hecho el 17-12: valida D2 parte 2 («es inevitable que él pueda deducir») y decide V-10.
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22. El [encargo](./JUA-44_ENCARGO_REVISION_EXPERTA.md) está preparado desde el 17-12.
