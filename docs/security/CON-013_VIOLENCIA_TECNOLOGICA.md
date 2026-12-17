@@ -156,7 +156,7 @@ La app de él **no distingue una retirada de una caducidad** ni da más informac
   > ES: Así lo verá tu pareja a partir de ahora. Notará que ya no está {lo que retiras}. · Dejar de compartir del todo
   > CA: Així ho veurà la teva parella a partir d'ara. Notarà que ja no hi és {el que retires}. · Deixar de compartir del tot
 
-Retirar algo sigue notándose (US-04, inherente); el aviso hace que ella lo sepa antes. Se aplica en el prototipo en un PR aparte.
+Retirar algo sigue notándose (US-04, inherente); el aviso hace que ella lo sepa antes. **Aplicado en el prototipo el 17-12:** `antesDeRetirar()` en la app de ella (CON-030 §2.2).
 
 ## 4. Qué ve ella cuando él consulta, y qué no
 
@@ -211,7 +211,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 ## 8. Qué falta
 
 * ~~Decidir V-08 con la persona experta, y validar con ella D-15, el texto del estado neutro de él y los textos del indicador.~~ Hecho el 17-12 (revisión de la persona experta, identidad confidencial).
-* Aplicar en el prototipo V-12 (aviso al retirar algo). V-08 y V-10, hechos el 17-12.
+* ~~Aplicar en el prototipo V-08, V-10 y V-12.~~ Hechos el 17-12.
 * Condiciones de uso claras y taxativas, conforme al ordenamiento jurídico español, con la revisión jurídica (JUA-22).
 * ~~Validar lo decidido en D2 parte 2 y valorar V-10.~~ Hecho el 17-12: valida D2 parte 2 («es inevitable que él pueda deducir») y decide V-10.
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22. El [encargo](./JUA-44_ENCARGO_REVISION_EXPERTA.md) está preparado desde el 17-12.
