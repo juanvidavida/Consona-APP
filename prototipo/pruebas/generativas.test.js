@@ -104,6 +104,13 @@ async function ejecutar(semilla) {
       if (modo.startsWith('perder')) return m.malicioso.modos.perderRespuestas.add({ perderPut: 'put_envelope', perderGet: 'get_envelope', perderClose: 'close' }[modo])
       m.malicioso.modos[modo] = !m.malicioso.modos[modo]
     }],
+    // V-08: la pausa («dejar que caduque») y reanudar, que envía al momento
+    ['ella deja que caduque', 0.4, () => m.ella.dejarQueCaduque()],
+    ['ella reanuda', 0.4, async () => {
+      const antes = m.ella.d.emisor?.numero
+      await m.ella.reanudar()
+      if (m.ella.d.emisor && m.ella.d.emisor.numero !== antes) emitidos.set(m.ella.d.emisor.numero, compartidosActuales())
+    }],
     ['ella deja de compartir', 0.4, async () => {
       const r = await m.ella.dejarDeCompartir()
       if (r?.enviado) ellaCerro = true
