@@ -4,6 +4,9 @@
  * que ella comparte, cierres, relojes atrasados, nuevos emparejamientos y un
  * servidor intermediario que se porta mal de todas las formas que sabe.
  *
+ * El servidor intermediario publica como el real: a las 01:01, salvo las retiradas, que
+ * salen al momento (D2, parte 1). Ella envía como mucho un sobre al día, más las retiradas.
+ *
  * Tras cada paso se comprueban los invariantes:
  *   I1. Si él muestra datos, el sobre del que salen sigue vigente en su reloj, y
  *       como mucho 24 horas y 5 minutos más allá de su vigencia en la hora real
@@ -61,7 +64,7 @@ function modosApagados(malicioso) {
 async function ejecutar(semilla) {
   const azar = generador(semilla)
   const elegir = (lista) => lista[Math.floor(azar() * lista.length)]
-  const m = await mundoEmparejado()
+  const m = await mundoEmparejado({ publicarAlMomento: false })
   const traza = []
 
   // Lo que ella compartía al emitir cada número de sobre, por vínculo
@@ -83,7 +86,16 @@ async function ejecutar(semilla) {
     }],
     ['él abre', 6, () => m.el.abrir(relojEl())],
     ['pasan días', 4, () => m.reloj.avanzar(Math.floor(azar() * 9))],
-    ['ella cambia lo que comparte', 2, () => m.ella.compartir({ compartidos: Object.fromEntries(ALCANCES.filter(() => azar() < 0.5).map((a) => [a, true])) })],
+    // Para que los envíos caigan a cualquier hora, antes y después de las 01:01
+    ['pasan unas horas', 2, () => {
+      m.reloj.ahora += Math.floor(azar() * 20) * 3_600_000
+    }],
+    ['ella cambia lo que comparte', 2, async () => {
+      // Si es una retirada, sale un sobre al momento
+      const antes = m.ella.d.emisor?.numero
+      await m.ella.compartir({ compartidos: Object.fromEntries(ALCANCES.filter(() => azar() < 0.5).map((a) => [a, true])) })
+      if (m.ella.d.emisor && m.ella.d.emisor.numero !== antes) emitidos.set(m.ella.d.emisor.numero, compartidosActuales())
+    }],
     ['el servidor intermediario cambia de modo', 3, () => {
       const modo = elegir(['inaccesible', 'perderPut', 'perderGet', 'perderClose', 'repetirSobre', 'ocultarCierre', 'noDisponible', 'honesto', 'honesto'])
       if (modo === 'honesto') return apagarModos(m.malicioso)

@@ -20,6 +20,7 @@ import { TAMANO_SOBRE } from '../protocolo/sobre.js'
 const b64 = (longitudes) => ({ tipo: 'bytes', longitudes: [].concat(longitudes) })
 const ENTERO = { tipo: 'entero' }
 const PAPEL = { tipo: 'papel' }
+const BOOLEANO = { tipo: 'booleano' }
 
 /** Campos de cada operación. Las claves públicas de una app miden 66 bytes (él) o 130 (ella). */
 export const OPERACIONES = Object.freeze({
@@ -39,7 +40,8 @@ export const OPERACIONES = Object.freeze({
     cierreEl: b64(32),
     pruebaCreacion: b64(64),
   },
-  put_envelope: { referencia: b64(32), numero: ENTERO, sobre: b64(TAMANO_SOBRE), pruebaEscritura: b64(64) },
+  // `inmediato`: el sobre lleva una retirada y se publica al momento, no a las 01:01 (publicacion.js)
+  put_envelope: { referencia: b64(32), numero: ENTERO, sobre: b64(TAMANO_SOBRE), pruebaEscritura: b64(64), inmediato: BOOLEANO },
   get_envelope: { referencia: b64(32), lectura: b64(32) },
   close: { referencia: b64(32), pruebaCierre: b64(64) },
 })
@@ -80,6 +82,9 @@ export function validarPeticion(texto) {
     const valor = peticion[nombre]
     if (regla.tipo === 'entero') {
       if (!Number.isSafeInteger(valor) || valor < 1) return null
+      campos[nombre] = valor
+    } else if (regla.tipo === 'booleano') {
+      if (typeof valor !== 'boolean') return null
       campos[nombre] = valor
     } else if (regla.tipo === 'papel') {
       if (valor !== 'ella' && valor !== 'el') return null

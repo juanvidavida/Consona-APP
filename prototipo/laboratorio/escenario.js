@@ -19,6 +19,7 @@ import { aHex } from '../protocolo/codificacion.js'
 import { ReleMalicioso } from '../rele-simulado/modos-maliciosos.js'
 import { ErrorDeRed, crearRed } from '../rele-simulado/red.js'
 import { Rele } from '../rele-simulado/rele.js'
+import { HORA_PUBLICACION, diaPublicacion, instantePublicacion } from '../rele-simulado/publicacion.js'
 import { crearAutenticadorSintetico } from '../pruebas/autenticador-sintetico.js'
 import { sumarDias } from '../../src/motor/fechas.js'
 
@@ -168,14 +169,18 @@ export class Laboratorio {
 
   /** Ella elige qué comparte (con passkey). */
   async compartir(compartidos) {
-    await this.ella.compartir({ compartidos })
+    const r = await this.ella.compartir({ compartidos })
     const lista = Object.keys(compartidos).filter((k) => compartidos[k]).map((k) => NOMBRES_ALCANCE[k] ?? k)
-    this.anotar('nota', lista.length ? `Ella comparte: ${lista.join(', ')}. Se envía la próxima vez que abra su app.` : 'Ella no comparte ningún alcance.')
+    this.anotar('nota', lista.length ? `Ella comparte: ${lista.join(', ')}.` : 'Ella no comparte ningún alcance.')
+    if (r?.numero) this.anotar('nota', `Ha dejado de compartir algo: sale al momento el sobre n.º ${r.numero}, y el servidor intermediario lo publica sin esperar a las ${HORA_PUBLICACION}.`)
+    else this.anotar('nota', 'Va en el próximo sobre: como mucho uno al día, la primera vez que abra su app.')
   }
 
   async ellaAbre() {
     const r = await this.ella.abrir(this.ahora)
     if (r === null) this.anotar('nota', 'La app de ella se abre: no hay vínculo, no envía nada.')
+    else if (r.yaEnviadoHoy) this.anotar('nota', 'Hoy ya salió un sobre: lo que haya cambiado irá en el de mañana. Así un segundo envío no delata un cambio.')
+    else if (r.enviado && r.numero) this.anotar('nota', `Sale el sobre n.º ${r.numero}. El servidor intermediario lo guarda y lo publica a las ${HORA_PUBLICACION}: él no sabe a qué hora lo envió ella.`)
     else if (r.cerrado) this.anotar('nota', 'El servidor intermediario dice que el buzón está cerrado: ella pierde las claves del vínculo y conserva sus datos.')
     else if (r.enviado === false && !r.numero) this.anotar('nota', `El cierre no ha llegado. Él lo ve como máximo hasta el ${r.hasta?.slice(0, 10) ?? 'día en que caduque el último sobre'}.`)
     else if (r.enviado && !r.numero) this.anotar('nota', 'El cierre pendiente llega al servidor intermediario: ella pierde las claves que le quedaban.')
@@ -202,6 +207,12 @@ export class Laboratorio {
     const r = await this.el.cerrar()
     if (r === null) return this.anotar('nota', 'Él no tiene vínculo que cerrar.')
     this.anotar('nota', r.enviado ? 'Él cierra el vínculo y borra los datos de ella.' : 'Él cierra sin conexión: ya ha borrado los datos de ella; el cierre se reintentará.')
+  }
+
+  /** Avanza el reloj hasta un minuto después de las siguientes 01:01, cuando se publica lo pendiente. */
+  llegaLaPublicacion() {
+    this.ahora = instantePublicacion(diaPublicacion(this.ahora)) + 60_000
+    this.anotar('paso', `Llegan las ${HORA_PUBLICACION}: el servidor intermediario publica el último sobre pendiente.`)
   }
 
   pasanDias(n) {
@@ -295,6 +306,7 @@ export class Laboratorio {
       referencia: `${referencia.slice(0, 10)}…`,
       ultimoNumero: b.ultimoNumero,
       sobre: b.sobre ? { bytes: b.sobre.length, muestra: aHex(b.sobre.slice(0, 48)) } : null,
+      pendiente: b.pendiente ? { bytes: b.pendiente.sobre.length, diaPublicacion: b.pendiente.diaPublicacion } : null,
       cerrado: b.diaCierre !== null,
       diaActividad: b.diaActividad,
     }))
@@ -339,14 +351,18 @@ export function resumirAlcances(alcances) {
 export const GUIONES = [
   {
     nombre: 'Recorrido normal',
-    explica: 'Emparejar no es consentir. Al servidor intermediario solo llegan sobres cifrados de tamaño fijo; a él, solo el resultado de lo que ella comparte.',
+    explica: 'Emparejar no es consentir. Al servidor intermediario solo llegan sobres cifrados de tamaño fijo, como mucho uno al día, y los publica a las 01:01; a él, solo el resultado de lo que ella comparte.',
     pasos: [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase y la cuenta atrás', (lab) => lab.compartir({ fase: true, cuentaAtras: true })],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Él abre su app (todavía no se ha publicado)', (lab) => lab.elAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app', (lab) => lab.elAbre()],
       ['Pasan 3 días', (lab) => lab.pasanDias(3)],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Ella vuelve a abrir su app el mismo día', (lab) => lab.ellaAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app', (lab) => lab.elAbre()],
     ],
   },
@@ -357,6 +373,7 @@ export const GUIONES = [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase', (lab) => lab.compartir({ fase: true })],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app', (lab) => lab.elAbre()],
       ['Se corta la conexión', (lab) => lab.modo('inaccesible', true)],
       ['Ella deja de compartir', (lab) => lab.ellaDejaDeCompartir()],
@@ -373,9 +390,9 @@ export const GUIONES = [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase y el calendario', (lab) => lab.compartir({ fase: true, calendario: true })],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app', (lab) => lab.elAbre()],
-      ['Ella deja de compartir el calendario', (lab) => lab.compartir({ fase: true })],
-      ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Ella deja de compartir el calendario (sale al momento)', (lab) => lab.compartir({ fase: true })],
       ['Él abre su app', (lab) => lab.elAbre()],
       ['El servidor intermediario empieza a entregar siempre el primer sobre', (lab) => lab.modo('repetirSobre', true)],
       ['Él abre su app', (lab) => lab.elAbre()],
@@ -388,10 +405,12 @@ export const GUIONES = [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase', (lab) => lab.compartir({ fase: true })],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app', (lab) => lab.elAbre()],
       ['Él atrasa su reloj 5 días', (lab) => lab.atrasarRelojEl(5)],
       ['Él abre su app', (lab) => lab.elAbre()],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app (el sobre nuevo va 5 días por delante de su reloj)', (lab) => lab.elAbre()],
       ['Él pone su reloj en hora', (lab) => lab.corregirRelojEl()],
       ['Él abre su app', (lab) => lab.elAbre()],
@@ -399,13 +418,14 @@ export const GUIONES = [
   },
   {
     nombre: 'Ella no abre su app en 35 días',
-    explica: 'Cada sobre vale 30 días. Si ella no vuelve a abrir su app, la vista de él pasa a neutro, sin motivo ni fecha: no se distingue de una retirada.',
+    explica: 'Cada sobre vale 30 días desde el día en que ella lo envió. Si ella no vuelve a abrir su app, la vista de él pasa a neutro, sin motivo ni fecha: no se distingue de una retirada.',
     pasos: [
       ['Las dos apps se emparejan', (lab) => lab.emparejar()],
       ['Ella comparte la fase y la cuenta atrás', (lab) => lab.compartir({ fase: true, cuentaAtras: true })],
       ['Ella abre su app', (lab) => lab.ellaAbre()],
+      ['Llegan las 01:01', (lab) => lab.llegaLaPublicacion()],
       ['Él abre su app', (lab) => lab.elAbre()],
-      ['Pasan 29 días', (lab) => lab.pasanDias(29)],
+      ['Pasan 28 días (29 desde que ella lo envió)', (lab) => lab.pasanDias(28)],
       ['Él abre su app', (lab) => lab.elAbre()],
       ['Pasan 6 días más', (lab) => lab.pasanDias(6)],
       ['Él abre su app', (lab) => lab.elAbre()],

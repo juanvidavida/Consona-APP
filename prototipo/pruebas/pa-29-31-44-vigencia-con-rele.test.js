@@ -44,7 +44,9 @@ test('PA-31: ella no abre en 45 días; él, neutro el día 30; ella abre el 45 y
   assert.ok(vistas.slice(29).every((v) => v === 'neutro'), 'del 30 al 45, neutro aunque el servidor intermediario responde')
 
   await m.ella.abrir(m.reloj.ahora)
-  assert.equal(m.ella.indicador().hasta, new Date(m.reloj.ahora + 30 * 86_400_000).toISOString())
+  // La emisión lleva solo el día (D2, parte 1): 30 días desde el inicio de ese día
+  const inicioDelDia = Math.floor(m.reloj.ahora / 86_400_000) * 86_400_000
+  assert.equal(m.ella.indicador().hasta, new Date(inicioDelDia + 30 * 86_400_000).toISOString())
   assert.equal((await m.el.abrir(m.reloj.ahora)).vista, 'mostrando')
 })
 

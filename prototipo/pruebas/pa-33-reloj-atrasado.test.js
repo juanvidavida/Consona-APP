@@ -24,13 +24,16 @@ async function aceptado() {
   return r.estado
 }
 
+// La emisión lleva solo el día (D2, parte 1): la vigencia cuenta desde el inicio de ese día
+const INICIO_DEL_DIA = Math.floor(AHORA / MS_DIA) * MS_DIA
+
 test('PA-29: se muestra mientras está vigente y pasa a neutro al cumplirse, sin red', async () => {
   let estado = await aceptado()
-  const casiAlFinal = vistaActual(estado, AHORA + VIGENCIA_DIAS * MS_DIA - 1)
+  const casiAlFinal = vistaActual(estado, INICIO_DEL_DIA + VIGENCIA_DIAS * MS_DIA - 1)
   assert.equal(casiAlFinal.vista, 'mostrando')
   estado = casiAlFinal.estado
 
-  const cumplida = vistaActual(estado, AHORA + VIGENCIA_DIAS * MS_DIA)
+  const cumplida = vistaActual(estado, INICIO_DEL_DIA + VIGENCIA_DIAS * MS_DIA)
   assert.equal(cumplida.vista, 'neutro')
   assert.equal(cumplida.alcances, null)
   assert.equal(cumplida.estado.contenido, null, 'el resultado se borra')

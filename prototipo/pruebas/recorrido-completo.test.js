@@ -38,19 +38,25 @@ test('recorrido: el indicador de ella dice qué comparte y hasta cuándo lo ve �
   await m.ella.abrir(AHORA)
   const indicador = m.ella.indicador()
   assert.deepEqual(indicador.compartes, ['fase', 'cuentaAtras'])
-  assert.equal(indicador.hasta, '2001-03-31T10:00:00.000Z')
+  // La emisión lleva solo el día (D2, parte 1): 30 días desde el inicio de ese día
+  assert.equal(indicador.hasta, '2001-03-31T00:00:00.000Z')
   assert.equal(indicador.noActualizado, false)
 })
 
-test('recorrido: él cierra; ella lo ve al abrir y conserva sus datos', async () => {
+test('recorrido: él cierra; ella lo ve en su siguiente envío y conserva sus datos', async () => {
   const m = await mundoEmparejado()
   await m.ella.abrir(AHORA)
   await m.el.abrir(AHORA)
   assert.deepEqual(await m.el.cerrar(), { enviado: true })
   assert.deepEqual(m.el.d, { estado: 'sin_vinculo', cierresPendientes: [] })
 
-  assert.deepEqual(await m.ella.abrir(AHORA), { enviado: false, cerrado: true })
-  const hasta = new Date(AHORA + 30 * 86_400_000).toISOString()
+  // Ella se entera al enviar, y envía como mucho una vez al día (D2, parte 1): hoy ya envió
+  assert.deepEqual(await m.ella.abrir(AHORA), { enviado: false, yaEnviadoHoy: true })
+  assert.equal(m.ella.d.estado, 'compartiendo', 'hasta su siguiente envío, no lo sabe')
+  const manana = AHORA + 86_400_000
+  assert.deepEqual(await m.ella.abrir(manana), { enviado: false, cerrado: true })
+  // La fecha es la del sobre de mañana: se guarda antes de enviarlo, por si llegó a salir (peor caso)
+  const hasta = '2001-04-01T00:00:00.000Z'
   assert.deepEqual(m.ella.d, { estado: 'sin_vinculo', vigenciaHasta: hasta }, 'ella pierde las claves del vínculo; solo guarda la fecha (RC-10)')
   assert.deepEqual(m.ella.indicador(AHORA), { cerrado: true, hasta }, '«pudo verlo como máximo hasta el {fecha}»')
   assert.equal(m.ella.indicador(Date.parse(hasta)), null, 'y deja de decirlo al pasar esa fecha')

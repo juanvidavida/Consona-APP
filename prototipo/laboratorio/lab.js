@@ -115,6 +115,7 @@ function montarAcciones() {
     h('div', { class: 'fila' }, boton('Atrasar su reloj 1 día', () => lab.atrasarRelojEl(1)), boton('Atrasar 5 días', () => lab.atrasarRelojEl(5)), boton('Ponerlo en hora', () => lab.corregirRelojEl())),
   )
   $('acciones-tiempo').replaceChildren(
+    boton('Llegan las 01:01', () => lab.llegaLaPublicacion()),
     boton('Pasa 1 día', () => lab.pasanDias(1)),
     boton('Pasan 7 días', () => lab.pasanDias(7)),
     boton('Pasan 30 días', () => lab.pasanDias(30)),
@@ -171,7 +172,8 @@ function dibujar() {
           h('p', {}, h('span', { class: 'etiqueta' }, 'Último número'), ` ${b.ultimoNumero}`),
           h('p', {}, h('span', { class: 'etiqueta' }, 'Último día con actividad'), ` ${b.diaActividad}`),
           b.cerrado ? h('p', { class: 'aviso' }, 'Cerrado: marcador durante 30 días; el sobre se ha borrado.') : null,
-          b.sobre ? h('div', {}, h('span', { class: 'etiqueta' }, `Sobre (${b.sobre.bytes} bytes, siempre los mismos):`), h('code', { class: 'bytes' }, `${b.sobre.muestra.match(/.{1,8}/g).join(' ')} …`)) : null,
+          b.sobre ? h('div', {}, h('span', { class: 'etiqueta' }, `Sobre publicado (${b.sobre.bytes} bytes, siempre los mismos):`), h('code', { class: 'bytes' }, `${b.sobre.muestra.match(/.{1,8}/g).join(' ')} …`)) : null,
+          b.pendiente ? h('p', {}, h('span', { class: 'etiqueta' }, 'Sobre pendiente'), ` (${b.pendiente.bytes} bytes): se publica a las 01:01 del ${b.pendiente.diaPublicacion}. Del momento en que llegó, nada.`) : null,
         ),
       ),
     ),

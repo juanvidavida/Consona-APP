@@ -4,7 +4,12 @@
  * Estados del vínculo: sin_vinculo → emparejando → compartiendo → cierre_pendiente → sin_vinculo.
  * Cada cambio se comprueba contra la máquina de estados (estados.js).
  *
- * - Al abrir, calcula el resultado de lo que comparte, emite un sobre y lo envía.
+ * - Un sobre al día como máximo (D2, parte 1): al abrir, si hoy aún no ha salido ninguno,
+ *   calcula el resultado de lo que comparte, emite un sobre y lo envía. Lo que cambie después,
+ *   ese mismo día, va en el sobre del día siguiente: así un segundo envío no delata un cambio
+ *   (AM-09). El servidor intermediario lo publica a las 01:01 (publicacion.js).
+ * - Dejar de compartir un alcance no espera: sale al momento un sobre `inmediato`, que el
+ *   servidor intermediario publica sin esperar. Sin conexión, sale en la siguiente apertura.
  *   El estado del emisor se guarda antes de enviar.
  * - El indicador dice qué comparte y hasta cuándo lo ve él (D-11).
  * - Si el servidor intermediario responde que el buzón está cerrado o ya no existe, pierde las
@@ -272,6 +277,12 @@ export class AppElla {
     this.datos = { reglas: recortar(reglas), compartidos, franjaEdad }
     if (empieza.length) this.anotar('empieza-a-compartir', empieza)
     if (deja.length) this.anotar('deja-de-compartir-alcances', deja)
+    // Una retirada no espera al día siguiente: sale ya, y se publica al momento (D2, parte 1)
+    if (deja.length && this.d.estado === 'compartiendo') {
+      this.d.retiradaPendiente = true
+      return this.abrir(this.reloj())
+    }
+    return null
   }
 
   /** Confirma el inicio de una regla. Con passkey. */
@@ -301,11 +312,24 @@ export class AppElla {
 
   // --- Envío ----------------------------------------------------------------
 
-  /** Cada apertura: el cierre pendiente, si lo hay, o, si comparte, un sobre con el estado completo (§6.1). */
+  /**
+   * Cada apertura: el cierre pendiente, si lo hay, o, si comparte, un sobre con el estado
+   * completo (§6.1). Como mucho uno al día; otro solo si el anterior no llegó o si hay una
+   * retirada que enviar (D2, parte 1). Si hoy ya salió, devuelve { enviado: false, yaEnviadoHoy: true }.
+   */
   async abrir(ahoraMs) {
     if (this.d.estado === 'cierre_pendiente') return this.reintentarCierre()
     if (this.d.estado !== 'compartiendo') return null
+    const hoy = dia(ahoraMs)
+    const inmediato = this.d.retiradaPendiente === true
+    if (!inmediato && this.d.diaEnvio === hoy && !this.d.ultimoEnvioFallido) return { enviado: false, yaEnviadoHoy: true }
+    // Se apunta antes de esperar a nada: otra apertura a la vez ya no envía
+    this.d.diaEnvio = hoy
+    return this.enviar(ahoraMs, inmediato)
+  }
 
+  /** Emite y envía un sobre con el estado completo. `inmediato`: lleva una retirada. */
+  async enviar(ahoraMs, inmediato) {
     const alcances = calcularAlcances({ hoy: dia(ahoraMs), ...this.datos })
     const referencia = this.d.referencia
     // Si su reloj marca una hora anterior a la de su último envío, se avisa, pero se envía igual:
@@ -348,10 +372,11 @@ export class AppElla {
     // una red lenta, la de un vínculo ya cerrado no debe afectar al nuevo (CON-030 §5.2)
     const mismoVinculo = () => this.d.estado === 'compartiendo' && this.d.referencia === referencia
     try {
-      const r = await this.red('put_envelope', { referencia, numero, sobre, pruebaEscritura })
+      const r = await this.red('put_envelope', { referencia, numero, sobre, pruebaEscritura, inmediato })
       if (!mismoVinculo()) return { enviado: false, otroVinculo: true }
       if (r.estado === 'ok') {
         this.d.ultimoEnvioFallido = false
+        if (inmediato) this.d.retiradaPendiente = false
         return { enviado: true, numero }
       }
       if (r.estado === 'cerrado' || r.estado === 'not_available') {

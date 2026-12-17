@@ -40,10 +40,14 @@ export async function nuevaAppEl(red, reloj) {
   return new AppEl({ red, desbloqueo: await crearDesbloqueo('el'), reloj })
 }
 
-/** Un mundo de prueba: reloj, servidor intermediario, servidor intermediario malicioso y las dos apps, cada una con su passkey. */
-export async function mundo() {
+/**
+ * Un mundo de prueba: reloj, servidor intermediario, servidor intermediario malicioso y las dos apps, cada una con su passkey.
+ * `publicarAlMomento`: el servidor intermediario entrega cada sobre en cuanto llega, para las pruebas que no
+ * tratan de la hora de publicación (D2, parte 1). Las que sí, y las generativas, lo ponen a `false`.
+ */
+export async function mundo({ publicarAlMomento = true } = {}) {
   const reloj = { ahora: AHORA, avanzar(dias) { this.ahora += dias * MS_DIA } }
-  const rele = new Rele({ reloj: () => reloj.ahora })
+  const rele = new Rele({ reloj: () => reloj.ahora, publicarAlMomento })
   const malicioso = new ReleMalicioso(rele)
   const red = crearRed(malicioso)
   const ahora = () => reloj.ahora
@@ -83,8 +87,8 @@ export function reglasSinteticas(hace = 10) {
 }
 
 /** Mundo emparejado, con ella compartiendo fase y cuenta atrás. */
-export async function mundoEmparejado(opciones) {
-  const m = await mundo()
+export async function mundoEmparejado(opciones = {}) {
+  const m = await mundo(opciones)
   await emparejarPorRele(m, opciones)
   await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true, cuentaAtras: true } })
   return m

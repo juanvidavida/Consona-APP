@@ -60,9 +60,12 @@ test('PA-32: ella empieza en otro móvil y vuelve a apuntar sus reglas; no compa
   const borrada = nueva.datos.reglas.at(-1).inicio
   assert.ok(JSON.stringify(elNuevo.d.lector.contenido.alcances).includes(borrada))
 
+  // Un sobre al día (D2, parte 1): el borrado va en el de mañana
   await nueva.borrarRegla(borrada)
-  await nueva.abrir(AHORA)
-  await elNuevo.abrir(AHORA)
+  assert.deepEqual(await nueva.abrir(AHORA), { enviado: false, yaEnviadoHoy: true })
+  const manana = AHORA + 86_400_000
+  await nueva.abrir(manana)
+  await elNuevo.abrir(manana)
   assert.equal(JSON.stringify(elNuevo.d.lector.contenido.alcances).includes(borrada), false, 'el borrado llega')
 })
 

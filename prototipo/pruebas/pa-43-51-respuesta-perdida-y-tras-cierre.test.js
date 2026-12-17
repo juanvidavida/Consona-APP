@@ -66,7 +66,7 @@ test('PA-51: tras el cierre, el servidor intermediario solo devuelve el marcador
   // Aunque alguien conservara la clave de escritura, el buzón no vuelve a aceptar sobres
   const sobre = new Uint8Array(8293)
   const pruebaEscritura = await firmarEscritura(privadas.escritura, { referencia, numero: 99, sobre })
-  assert.deepEqual(await m.red('put_envelope', { referencia, numero: 99, sobre, pruebaEscritura }), { estado: 'cerrado' })
+  assert.deepEqual(await m.red('put_envelope', { referencia, numero: 99, sobre, pruebaEscritura, inmediato: false }), { estado: 'cerrado' })
 
   assert.deepEqual(await m.el.cerrar(), { enviado: true }, 'cerrar otra vez no da error')
   assert.equal(m.rele.totales.cierres, 1, 'y no cuenta dos cierres')

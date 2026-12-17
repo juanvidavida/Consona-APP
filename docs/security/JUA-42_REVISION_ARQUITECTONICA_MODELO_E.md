@@ -186,6 +186,8 @@ Requisitos mínimos (los detalla CON-015 / JUA-43):
 
 **Decisión (19-11): un sobre en cada apertura.** La app de ella envía un sobre de tamaño fijo con el estado completo cada vez que se abre. El servidor ve aperturas de la app, no confirmaciones.
 
+*Nota del 17-12-2026 (revisión de seguridad del 08-12, D2 parte 1):* pasa a **un sobre al día como máximo**, en la primera apertura; lo que ella cambie después va en el del día siguiente, y el servidor lo publica a las 01:01. El objetivo de esta sección se mantiene: el servidor ve días con apertura, no confirmaciones. El retraso que aquí se descartó se adopta por otro motivo: que él no sepa a qué hora ni cuántas veces abre ella la app. Una retirada de un alcance sale al momento. Detalle en [CON-030 §6.1](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md).
+
 | Metadato | Qué revelaría sin medidas | Medida decidida | Riesgo residual |
 |---|---|---|---|
 | Momento del envío | La hora de la confirmación es la fecha de inicio de la regla. | Sobre en cada apertura. | Ella puede abrir más la app en los días previstos, porque las sugerencias aparecen en el intervalo (SUG-02). La correlación es más débil, pero existe. Lo evalúa la EIPD. |

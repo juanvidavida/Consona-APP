@@ -25,6 +25,11 @@ test('laboratorio: hay cinco guiones y todos terminan sin errores', async () => 
 test('laboratorio, recorrido normal: él ve el resultado; el servidor intermediario solo guarda bytes de tamaño fijo', async () => {
   const { final, fotos } = await correr('Recorrido normal')
   assert.equal(fotos[0].ella.compartidos.length, 0, 'emparejar no es consentir')
+  // Hasta las 01:01, él no ve nada; el sobre espera en el servidor intermediario (D2, parte 1)
+  const antes = fotos.find((f) => f.paso.startsWith('Él abre su app (todavía'))
+  assert.equal(antes.el.vista, 'sin-datos')
+  assert.equal(antes.rele.buzones[0].pendiente.bytes, TAMANO_SOBRE)
+  // Dos aperturas el mismo día, un solo sobre
   assert.equal(final.el.vista, 'mostrando')
   assert.ok(final.el.resumen.some((l) => l.startsWith('Fase de hoy')))
   assert.equal(final.rele.buzones[0].sobre.bytes, TAMANO_SOBRE)
@@ -59,6 +64,6 @@ test('laboratorio, reloj atrasado: neutro mientras va atrasado; vuelve al ponerl
 
 test('laboratorio, 35 días sin abrir: el día 29 aún ve; el 35, neutro', async () => {
   const { fotos, final } = await correr('Ella no abre su app en 35 días')
-  assert.equal(fotos.find((f) => f.paso === 'Pasan 29 días').el.vista, 'mostrando')
+  assert.equal(fotos.find((f) => f.paso.startsWith('Pasan 28 días')).el.vista, 'mostrando')
   assert.equal(final.el.vista, 'neutro')
 })

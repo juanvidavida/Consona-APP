@@ -68,11 +68,12 @@ test('RC-05: la app de ella avisa si su reloj va hacia atrás, pero sigue envian
   await m.ella.abrir(AHORA)
   assert.equal(m.ella.indicador().relojDudoso, undefined)
 
-  const r = await m.ella.abrir(AHORA - 10 * 60 * 1000)
+  // Un sobre al día (D2, parte 1): el reloj vuelve al día anterior, así que es otro día y envía
+  const r = await m.ella.abrir(AHORA - MS_DIA)
   assert.equal(r.enviado, true, 'no se bloquea: una retirada parcial tiene que poder llegar')
   assert.equal(m.ella.indicador().relojDudoso, true)
 
-  await m.ella.abrir(AHORA + 60 * 60 * 1000)
+  await m.ella.abrir(AHORA + MS_DIA)
   assert.equal(m.ella.indicador().relojDudoso, undefined, 'con la hora otra vez por delante, el aviso desaparece')
 })
 

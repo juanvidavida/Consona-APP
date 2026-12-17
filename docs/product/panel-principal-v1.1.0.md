@@ -1,7 +1,7 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.5.2
+# Consona — Especificación UX del panel principal «Hoy» v1.5.3
 
-**Versión:** 1.5.2
-**Fecha:** 10 de diciembre de 2026 (v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.5.3
+**Fecha:** 17 de diciembre de 2026 (v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
@@ -202,7 +202,7 @@ Pantalla 1.3, con acceso desde «Hoy». Muestra las reglas pasadas que ella ha c
 | ID | Regla |
 |---|---|
 | IV-01 | **Qué comparte.** Una línea fija en la pantalla principal: «Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo», con un acceso directo a «Dejar de compartir» (V-04). Se calcula en local, sin red. |
-| IV-02 | **Hasta cuándo.** Debajo, la fecha de vigencia del último sobre que el servidor intermediario ha aceptado: «Tu pareja lo ve hasta el {fecha}. Se renueva cada vez que abres Consona con conexión» (SUG-06). La fecha cuenta desde el último sobre aceptado, no desde la última apertura. |
+| IV-02 | **Hasta cuándo.** Debajo, la fecha de vigencia del último sobre que el servidor intermediario ha aceptado: «Tu pareja lo ve hasta el {fecha}. Se renueva una vez al día, cuando abres Consona con conexión» (SUG-06; *v1.5.3: antes, «cada vez que abres»*). La fecha cuenta desde el último sobre aceptado, no desde la última apertura. |
 | IV-03 | **Si no se ha podido actualizar.** Si no ha llegado la confirmación del último envío, o ella abrió la app sin conexión, el texto lo dice y la fecha pasa a ser un máximo, porque el sobre pudo llegar aunque se perdiera la respuesta (v1.5.1, CON-030 §2.2): «No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el {fecha}». |
 | IV-04 | **Una fecha, no una cuenta atrás.** Se entiende de un vistazo y no cambia mientras la app está abierta. Sin colores de alarma ni iconos de aviso. |
 | IV-05 | **Es un máximo.** «Hasta» no afirma que él lo esté viendo ni que lo haya recibido (S-05). Si ella deja de compartir antes, la app de él lo borra en cuanto se abre con conexión. El «Más información» explica que es la app de Consona de él la que deja de mostrarlo en esa fecha, y que lo que él haya copiado fuera de la app, o una app modificada, queda fuera. |
@@ -312,6 +312,10 @@ El prototipo de JUA-5 (`src/App.jsx`, `src/App.css`) usa datos ficticios. Frente
 Estas diferencias se registran como tareas de implementación y se recogen en el mapa de pantallas (JUA-26).
 
 ## 9. Historial
+
+### [1.5.3] — 17 de diciembre de 2026
+
+- **IV-02:** «Se renueva una vez al día, cuando abres Consona con conexión». Desde el 17 de diciembre la app de ella envía como mucho un sobre al día y el servidor intermediario lo publica a las 01:01, para que él no sepa a qué hora ni cuántas veces la abre ella (CON-030 §6.1; revisión de seguridad del 08-12, D2 parte 1). El texto equivalente de SUG-06 en `app-ella-sugerencias-v0.1.1.md` se cambiará en la v0.1.2, como el de la v1.5.1.
 
 ### [1.5.2] — 10 de diciembre de 2026
 

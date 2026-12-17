@@ -189,7 +189,7 @@ Los estados del apartado 4 se mantienen como estados por alcance. Estos son los 
 |---|---|---|
 | `sin_vinculo` | `sin_vinculo` | No existe. |
 | `emparejando`: ranura abierta, 10 minutos como máximo. | `emparejando` | Ranura temporal. |
-| `compartiendo`: envía un sobre en cada apertura. Equivale a `autorizado` (4.1). | `sin_datos`: vinculado, sin sobre vigente. Equivale a `bloqueado_sin_autorizacion` (4.2). | `activo`, con el último sobre. |
+| `compartiendo`: envía un sobre en cada apertura; desde el 17-12, como mucho uno al día, y una retirada al momento (CON-030 §6.1). Equivale a `autorizado` (4.1). | `sin_datos`: vinculado, sin sobre vigente. Equivale a `bloqueado_sin_autorizacion` (4.2). | `activo`, con el último sobre. |
 | — | `mostrando`: sobre vigente. Equivale a `autorizado_activo`. | `activo` |
 | — | `neutro_por_vigencia`: pasó la vigencia sin un sobre nuevo. Muestra lo mismo que tras una retirada. Un sobre nuevo lo devuelve a `mostrando`. | `activo` |
 | `cierre_pendiente`: solo conserva la referencia y la clave de cierre. Equivale a `retirada_solicitada`. | `cierre_pendiente`, si cierra él. | `activo` hasta recibir el cierre. |

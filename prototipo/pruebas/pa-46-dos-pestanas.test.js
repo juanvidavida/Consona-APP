@@ -43,14 +43,24 @@ test('PA-46: con Web Locks del entorno (si existe) también se serializa', async
 
 // --- Con la app de ella (revisión del código del 04-12, RC-01) ---
 
-test('PA-46 con la app: dos aperturas a la vez envían los sobres 1 y 2, y él acepta el último', async () => {
+test('PA-46 con la app: dos aperturas a la vez el mismo día envían un solo sobre (D2, parte 1)', async () => {
   const m = await mundoEmparejado()
   const r = await Promise.all([m.ella.abrir(AHORA), m.ella.abrir(AHORA)])
+  assert.deepEqual(r, [{ enviado: true, numero: 1 }, { enviado: false, yaEnviadoHoy: true }])
+  assert.equal(m.ella.d.emisor.numero, 1)
+})
+
+// Dos envíos a la vez solo se dan en días distintos (un reloj que cambia en medio) o con una retirada
+const DIA = 86_400_000
+
+test('PA-46 con la app: dos aperturas a la vez envían los sobres 1 y 2, y él acepta el último', async () => {
+  const m = await mundoEmparejado()
+  const r = await Promise.all([m.ella.abrir(AHORA), m.ella.abrir(AHORA + DIA)])
   assert.deepEqual(r.map((x) => x.numero).sort(), [1, 2])
   assert.ok(r.every((x) => x.enviado), 'el servidor intermediario acepta los dos')
   assert.equal(m.ella.d.emisor.numero, 2)
   assert.equal(m.ella.indicador().noActualizado, false)
-  await m.el.abrir(AHORA)
+  await m.el.abrir(AHORA + DIA)
   assert.equal(m.el.d.lector.ultimoNumero, 2)
 })
 
@@ -59,7 +69,7 @@ test('PA-46 con la app: dos pestañas que comparten almacenamiento y bloqueo no 
   const pestanaB = new AppElla({ red: m.red, desbloqueo: m.ella.desbloqueo, bloqueo: m.ella.bloqueo, reloj: m.ella.reloj })
   pestanaB.d = m.ella.d // el mismo almacenamiento persistente
   pestanaB.datos = m.ella.datos
-  const r = await Promise.all([m.ella.abrir(AHORA), pestanaB.abrir(AHORA), m.ella.abrir(AHORA), pestanaB.abrir(AHORA)])
+  const r = await Promise.all([m.ella.abrir(AHORA), pestanaB.abrir(AHORA + DIA), m.ella.abrir(AHORA + 2 * DIA), pestanaB.abrir(AHORA + 3 * DIA)])
   assert.deepEqual(r.map((x) => x.numero).sort(), [1, 2, 3, 4])
   assert.equal(m.ella.d.emisor.numero, 4)
 })
