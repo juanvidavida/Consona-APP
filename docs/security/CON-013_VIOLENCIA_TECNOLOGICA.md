@@ -101,6 +101,25 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 * **La vigencia ya da una salida lenta.** Si ella deja de abrir su app, la de él pasa al estado neutro a los 30 días, sin explicar por qué. Ese estado es el mismo que tras una retirada (D-11). La experta decide si el texto de él debe distinguir una retirada de una caducidad, y si eso protege o expone a ella.
 * **Dejar de compartir no pide passkey** (D-15). La experta valida que eso ayuda a salir más de lo que facilita que otra persona corte la compartición desde su móvil.
 
+### V-10. Registrar sin compartir (E-03, E-05; propuesta del 17-12, para valorar)
+
+**Contexto.** La revisión de seguridad del 08-12 (D2) mostró que, si ella comparte la fase o la cuenta atrás, él puede deducir cuándo empieza cada regla que apunta, cuánto suelen durar sus ciclos y si pasa la fecha prevista sin que apunte una regla. Reducir lo que recibe él no lo evita, solo le quita precisión: se decidió mantenerlo y decírselo a ella junto a cada alcance (CON-030 §2.1). Hoy, si comparte la fase, ella no puede apuntar una regla sin que a él le llegue lo que se deduce de ella: solo puede no apuntarla, dejar de compartir o borrarla, y borrarla empeora su propia estimación.
+
+**Propuesta para valorar:** que ella pueda **registrar sin compartir**, quedándose algo para sí mientras sigue compartiendo. Dos formas posibles:
+
+* **A. Regla solo para ella.** Al apuntar una regla, puede marcarla como «solo para mí». Su estimación la usa; lo que le llega a él se calcula sin ella. Para él es igual que si no la hubiera apuntado: ve la estimación anterior y, pasada la fecha prevista, «sin fecha reciente» (S-02: no apuntar solo significa que falta información).
+* **B. Pausa.** Mientras está en pausa, sigue apuntando, pero lo que le llega a él no cambia. Se parece a la salida discreta de V-08, sin cerrar el vínculo, y la vigencia de 30 días limita cuánto dura.
+
+**Preguntas para la persona experta:**
+
+* ¿Protege a ella o la expone? Puede servirle para no dar explicaciones; también puede volverse otra cosa que él exija ver («enséñame lo que no me compartes»).
+* Para él, A es igual que no apuntar. ¿Basta con eso, o la estimación que se queda atrás le da otra señal que presione a ella?
+* ¿Hace falta que la app le diga a ella qué ve él mientras tanto (la vista previa ya lo haría)?
+
+**A favor:** respeta que ella decida sobre cada dato y le permite usar la app para sí sin dejar de compartir. **En contra:** más opciones y más texto en el momento de apuntar, y una diferencia entre lo que ella ve y lo que ve él que hay que explicar bien.
+
+**Sin decidir.** No es una corrección de la revisión sino producto nuevo: se valora con V-08 y US-03 de la revisión del 08-12 («usar la app solo para ella»). Si se adopta, cambian la app de ella (marca por regla o estado de pausa), el cálculo del sobre, la vista previa y CON-030 §2.1 y §6.1.
+
 ### V-09. Nombre e icono de la app de ella (E-14)
 
 **Decidido:** un nombre y un icono que no digan «ciclo», «regla» ni «Consona» de forma visible en la pantalla de inicio. El nombre concreto queda para JUA-41.
@@ -141,7 +160,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 |---|---|---|
 | E-01 Presión para consentir | Fuera de la app | Se mitiga (D-B, vista previa, V-04) y se acepta |
 | E-02 Presión para confirmar | Fuera de la app | Se mitiga (V-01) |
-| E-03 Vigilancia de un embarazo | La previsión lo sugiere; sin calendario ni historial, las fechas no le llegan (D-12) | Se mitiga (V-01, V-03, D-12); **veto a C si la experta o el piloto lo piden** |
+| E-03 Vigilancia de un embarazo | La previsión lo sugiere. Sin calendario ni historial, las fechas no viajan tal cual, pero con la fase o la cuenta atrás él puede reconstruirlas y saber si pasa la fecha prevista sin que ella apunte una regla (corregido el 17-12) | Se mitiga (V-01, V-03, D-12) y se le dice a ella junto a cada alcance (D2 parte 2, 17-12); V-10 para la experta; **veto a C si la experta o el piloto lo piden** |
 | E-04 Historial como reproche | Reglas confirmadas visibles | Se mitiga (V-03) |
 | E-05 Represalia tras retirar | Él sabe que fue ella | Se mitiga (D-15: salir sin passkey) y se acepta; V-08 para la experta |
 | E-06 Acciones desde el móvil de ella | Con su código de desbloqueo | Se mitiga (passkey, V-04) y se acepta |
@@ -157,6 +176,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 ## 8. Qué falta
 
 * Decidir V-08 con la persona experta, y validar con ella D-15 (salir sin passkey), el texto del estado neutro de él y los textos del indicador con la fecha de vigencia.
+* Validar con la persona experta lo decidido el 17-12 en D2 parte 2 (él puede deducir fechas y si pasa la fecha prevista; se mantiene y se le dice a ella junto a cada alcance, CON-030 §2.1) y valorar V-10 (registrar sin compartir).
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22.
 * ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2. Ajustes del 03-12: panel v1.5.0 y [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md).
 * La EIPD (`CON-013_EIPD.md`), que usa este documento para la proporcionalidad de cada alcance.
