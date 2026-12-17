@@ -87,6 +87,15 @@ flowchart LR
 
   El texto final lo revisan JUA-28 y la persona experta de JUA-44.
 
+**Lo que él puede deducir (17-12, revisión del 08-12, D2 parte 2).** Solo le llega lo que ella comparte, pero con eso él puede deducir más de lo que ve en pantalla, y las categorías se solapan: compartir solo la fase, durante unos meses, da casi lo mismo que el calendario de las reglas pasadas. Reducir lo que recibe él no lo evita, solo le quita precisión, así que se decidió mantenerlo y decírselo a ella **junto a cada alcance**, en la vista previa y en el consentimiento (JUA-28). Textos de ejemplo; los revisan JUA-28 y la persona experta de JUA-44, y el catalán, JUA-66. No dicen «retraso» (S-02): él no sabe si hay retraso, solo si ella ha apuntado una regla.
+
+| Alcance | ES | CA |
+|---|---|---|
+| Fase | Tu pareja verá tu fase de cada día y la de las próximas semanas. Con eso puede saber cuándo empieza cada regla que apuntes, cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla. | La teva parella veurà la teva fase de cada dia i la de les properes setmanes. Amb això pot saber quan comença cada regla que apuntis, quant solen durar els teus cicles i si passa la data prevista sense que apuntis cap regla. |
+| Cuenta atrás | Tu pareja verá cuántos días faltan, más o menos, para tu próxima regla. Con eso puede saber cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla. | La teva parella veurà quants dies falten, més o menys, per a la teva propera regla. Amb això pot saber quant solen durar els teus cicles i si passa la data prevista sense que apuntis cap regla. |
+| Calendario | Tu pareja verá las fechas y la duración de tus seis últimas reglas, y las previstas. Si una prevista desaparece sin que apuntes una regla, puede notarlo. | La teva parella veurà les dates i la durada de les teves sis últimes regles, i les previstes. Si una de prevista desapareix sense que apuntis cap regla, ho pot notar. |
+| Todos, debajo | Aunque no compartas el calendario, con la fase o la cuenta atrás tu pareja puede ir conociendo tus fechas con el tiempo. | Encara que no comparteixis el calendari, amb la fase o el compte enrere la teva parella pot anar coneixent les teves dates amb el temps. |
+
 **Por qué no por web.** Para que una web le muestre lo que ve él con sus datos, habría que enviarlos a otro sitio, y eso rompe el modelo. Por web solo se puede enseñar una demostración con datos ficticios, que es útil para conocer Consona, pero no dice qué ve él de ella. Puede añadirse como enlace aparte.
 
 **Límites que hay que decir en la vista:**
@@ -182,7 +191,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 
 Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de origen no deja un derivado atrás (CON-007 §7). En el móvil de él, el resultado del último sobre sustituye al anterior y se borra al caducar.
 
-**Lo que el resultado deja ver (D-12).** La fase de hoy con el día del ciclo deja deducir cuándo empezó la regla en curso, y la previsión, cuándo podría llegar la siguiente: es lo que él ve en pantalla y no se puede evitar. Lo que ya no llega a su móvil, si ella no comparte el calendario ni el historial, son las fechas y duraciones de sus reglas anteriores.
+**Lo que el resultado deja ver (D-12; corregido el 17-12, D2 parte 2).** La fase de hoy con el día del ciclo deja deducir cuándo empezó la regla en curso, y la previsión, cuándo podría llegar la siguiente: es lo que él ve en pantalla y no se puede evitar. Si ella no comparte el calendario ni el historial, las fechas y duraciones de sus reglas anteriores no viajan tal cual, **pero él puede reconstruirlas** si guarda lo que ve cada día: cada regla que ella apunta cambia la fase y el día del ciclo. Se le dice a ella junto a cada alcance (§2.1).
 
 ### 4.2. Almacenamiento
 
