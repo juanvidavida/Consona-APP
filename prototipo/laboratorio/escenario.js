@@ -59,7 +59,7 @@ export const MOTIVOS = {
 }
 
 /** Nombre legible de cada alcance. */
-export const NOMBRES_ALCANCE = { fase: 'fase', cuentaAtras: 'cuenta atrás', calendario: 'calendario', franjaEdad: 'franja de edad' }
+export const NOMBRES_ALCANCE = { fase: 'fase', cuentaAtras: 'cuenta atrás', calendario: 'calendario' }
 
 /** Cuatro ciclos de 29 días; la última regla, hace 10 días. */
 export function reglasSinteticas(hoy) {
@@ -340,7 +340,6 @@ export function resumirAlcances(alcances) {
     const prevista = alcances.calendario.previstas[0]
     lineas.push(`Calendario: ${alcances.calendario.anteriores.length} reglas anteriores${prevista ? `; próxima prevista del ${prevista.desde} al ${prevista.hasta}` : ''}`)
   }
-  if (alcances.franjaEdad) lineas.push(`Franja de edad: ${alcances.franjaEdad.franja}`)
   return lineas
 }
 

@@ -60,4 +60,4 @@ export async function vinculo() {
 }
 
 /** Alcances sintéticos mínimos para un sobre. */
-export const ALCANCES_MINIMOS = Object.freeze({ franjaEdad: { franja: 'sintética' } })
+export const ALCANCES_MINIMOS = Object.freeze({ fase: { dias: [{ fecha: '2001-03-01', fase: 'folicular', rotulo: 'normal' }] } })

@@ -26,7 +26,7 @@ test('PA-07: un sobre firmado por él no pasa ni el servidor intermediario ni su
     referencia: v.referencia,
     privadaFirma: v.el.privadas.cierre,
     emision: new Date(AHORA).toISOString(),
-    alcances: { franjaEdad: { franja: 'inventada por él' } },
+    alcances: { fase: { dias: [{ fecha: 'inventada por él' }] } },
   })
 
   // El servidor intermediario: la write_proof no verifica con la clave de escritura de ella

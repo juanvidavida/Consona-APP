@@ -20,13 +20,12 @@ test('PA-10: un sobre vacío, uno mínimo y uno con todos los alcances miden lo 
   const maximo = calcularAlcances({
     hoy: HOY,
     reglas,
-    compartidos: { fase: true, cuentaAtras: true, calendario: true, franjaEdad: true },
-    franjaEdad: 'sintética',
+    compartidos: { fase: true, cuentaAtras: true, calendario: true },
   })
-  assert.ok(maximo.fase && maximo.cuentaAtras && maximo.calendario && maximo.franjaEdad)
+  assert.ok(maximo.fase && maximo.cuentaAtras && maximo.calendario)
 
   const tamanos = []
-  for (const alcances of [{}, { franjaEdad: { franja: 'x' } }, maximo, maximo]) {
+  for (const alcances of [{}, { fase: { dias: [] } }, maximo, maximo]) {
     tamanos.push((await v.emisor.emitir({ alcances, ahora: AHORA })).sobre.length)
   }
   assert.deepEqual(tamanos, Array(4).fill(TAMANO_SOBRE))
@@ -34,7 +33,7 @@ test('PA-10: un sobre vacío, uno mínimo y uno con todos los alcances miden lo 
 
 test('PA-10: el contenido que no cabe se rechaza al crear el sobre, sin avanzar el número', async () => {
   const v = await vinculo()
-  const enorme = { franjaEdad: { franja: 'x'.repeat(10_000) } }
+  const enorme = { fase: { dias: [{ fecha: 'x'.repeat(10_000) }] } }
   await assert.rejects(v.emisor.emitir({ alcances: enorme, ahora: AHORA }), /no cabe/)
   assert.equal(v.emisor.estado.numero, 0)
 })

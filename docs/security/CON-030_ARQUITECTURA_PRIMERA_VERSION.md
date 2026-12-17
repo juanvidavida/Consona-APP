@@ -305,8 +305,8 @@ sequenceDiagram
   | Fase | La fase de cada día, desde hoy hasta 35 días después, con su rótulo («estimada», «sin fecha reciente»), el día del ciclo cuando se muestra y la ventana de la fase. Lo justo para pintar «Hoy» y la rueda (panel §3 y §3.1). |
   | Cuenta atrás | El intervalo de cada día de esos 35 (por ejemplo, «dentro de 3 a 7 días»). |
   | Calendario o historial | Solo si ella los comparte: las fechas de inicio y duración de las reglas anteriores, 6 como máximo, y las previstas en intervalo (panel §3.4). |
-  | Franja de edad | La franja. |
-  | Variables | Cuando se activen, lo que diga su consentimiento (CON-009). |
+  | ~~Franja de edad~~ | **Fuera (decidido el 09-12, aplicado el 17-12; revisión del 08-12, D4):** él no la necesita para acompañar. La app de ella ya no la pide, y la de él descarta un sobre que la traiga. |
+  | Variables | **Fuera del piloto** (09-12, D4): aún no existen. Cuando se activen, lo que diga su consentimiento (CON-009). |
 
   Un alcance que ella no comparte no aparece, ni siquiera vacío. **La previsión cubre 35 días** (confirmado por producto el 03-12), algo más que la vigencia, para que mientras el sobre esté vigente él tenga siempre la fase del día, también con diferencias de reloj. Ya no viajan las fechas y duraciones de seis ciclos para que la app de él calcule: aunque su app no las mostrara, una app modificada podría leerlas (X-10).
 * **Cifrado:** AES-256-GCM con nonce aleatorio de 96 bits. Cada clave cifra un solo sobre, así que no hay riesgo de repetir nonce con la misma clave. Datos asociados: versión del protocolo, referencia del buzón y número del sobre.
