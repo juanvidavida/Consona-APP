@@ -25,15 +25,15 @@ function contiene(bytes, buscado) {
 
 test('PA-08: el sobre no contiene en claro ningún dato, ni la referencia del buzón', async () => {
   const v = await vinculo()
-  const { sobre } = await v.emisor.emitir({ alcances: { franjaEdad: { franja: MARCA } }, ahora: AHORA })
+  const { sobre } = await v.emisor.emitir({ alcances: { fase: { dias: [{ fecha: MARCA }] } }, ahora: AHORA })
   assert.equal(sobre.length, TAMANO_SOBRE)
-  for (const texto of [MARCA, 'franjaEdad', 'alcances', 'vigencia', '2001-']) assert.equal(contiene(sobre, texto), false, texto)
+  for (const texto of [MARCA, 'dias', 'alcances', 'vigencia', '2001-']) assert.equal(contiene(sobre, texto), false, texto)
   assert.equal(contiene(sobre, v.referencia.slice(0, 8)), false, 'referencia del buzón')
 })
 
 test('PA-08: un byte cambiado en cualquier parte del sobre hace que se descarte', async () => {
   const v = await vinculo()
-  const { sobre } = await v.emisor.emitir({ alcances: { franjaEdad: { franja: MARCA } }, ahora: AHORA })
+  const { sobre } = await v.emisor.emitir({ alcances: { fase: { dias: [{ fecha: MARCA }] } }, ahora: AHORA })
   const opciones = { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA }
   assert.equal((await aceptarSobre(v.lector, sobre, opciones)).aceptado, true)
 
@@ -55,7 +55,7 @@ test('PA-08: un byte cambiado en cualquier parte del sobre hace que se descarte'
 
 test('PA-08: un sobre de otro buzón (otra referencia en los datos asociados) se descarta', async () => {
   const v = await vinculo()
-  const { sobre } = await v.emisor.emitir({ alcances: { franjaEdad: { franja: MARCA } }, ahora: AHORA })
+  const { sobre } = await v.emisor.emitir({ alcances: { fase: { dias: [{ fecha: MARCA }] } }, ahora: AHORA })
   const r = await aceptarSobre(v.lector, sobre, { referencia: aleatorios(32), publicaFirma: v.publicaFirma, ahoraMs: AHORA })
   assert.equal(r.aceptado, false)
 })

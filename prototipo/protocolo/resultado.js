@@ -3,7 +3,8 @@
  *
  * A la app de él solo le llega esto: la fase de cada día y la cuenta atrás de
  * los próximos 35 días, con sus rótulos, y, solo si ella comparte el
- * calendario, sus reglas anteriores (6 como máximo) y las previstas. Un
+ * calendario, sus reglas anteriores (6 como máximo) y las previstas. La franja de
+ * edad no viaja: él no la necesita para acompañar (revisión del 08-12, D4). Un
  * alcance que ella no comparte, o que no tiene datos, no aparece (D-B): la app
  * de él no puede distinguir los dos casos.
  *
@@ -90,12 +91,11 @@ function estimarDia(dias, ciclo, sangrado) {
  * @param {object} p
  * @param {string} p.hoy fecha civil AAAA-MM-DD
  * @param {{inicio: string, duracion?: number}[]} p.reglas inicios confirmados por ella
- * @param {{fase?: boolean, cuentaAtras?: boolean, calendario?: boolean, franjaEdad?: boolean}} p.compartidos
- * @param {string} [p.franjaEdad]
+ * @param {{fase?: boolean, cuentaAtras?: boolean, calendario?: boolean}} p.compartidos
  * @param {number} [p.cicloDeclarado]
  * @param {number} [p.sangradoDeclarado]
  */
-export function calcularAlcances({ hoy, reglas = [], compartidos = {}, franjaEdad, cicloDeclarado, sangradoDeclarado }) {
+export function calcularAlcances({ hoy, reglas = [], compartidos = {}, cicloDeclarado, sangradoDeclarado }) {
   const alcances = {}
   const pasadas = reglas.filter((r) => diasEntre(r.inicio, hoy) >= 0).sort((a, b) => diasEntre(b.inicio, a.inicio))
 
@@ -141,6 +141,5 @@ export function calcularAlcances({ hoy, reglas = [], compartidos = {}, franjaEda
     }
   }
 
-  if (compartidos.franjaEdad && franjaEdad) alcances.franjaEdad = { franja: franjaEdad }
   return alcances
 }

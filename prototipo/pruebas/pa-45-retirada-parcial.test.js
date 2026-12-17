@@ -14,10 +14,10 @@ test('PA-45: un sobre antiguo no reintroduce un alcance retirado', async () => {
   const v = await vinculo()
   const opciones = { referencia: v.referencia, publicaFirma: v.publicaFirma, ahoraMs: AHORA }
   const conCalendario = {
-    franjaEdad: { franja: 'sintética' },
+    fase: { dias: [] },
     calendario: { anteriores: [{ inicio: '2001-02-01', duracion: 5, referencia: false }], previstas: [] },
   }
-  const sinCalendario = { franjaEdad: { franja: 'sintética' } }
+  const sinCalendario = { fase: { dias: [] } }
 
   const antiguo = (await v.emisor.emitir({ alcances: conCalendario, ahora: AHORA })).sobre
   const nuevo = (await v.emisor.emitir({ alcances: sinCalendario, ahora: AHORA })).sobre

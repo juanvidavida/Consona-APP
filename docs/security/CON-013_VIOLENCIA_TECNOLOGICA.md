@@ -29,7 +29,7 @@
 | E-07 | **Retirada que no se cumple:** él deja su móvil sin conexión para conservar los datos, o el servidor intermediario oculta el cierre. | Vigencia de 30 días firmada por ella en cada sobre: pasada esa fecha, su app deja de mostrarlos aunque el servidor intermediario responda (D-11). Ella ve en su app hasta qué fecha (V-04). | Hasta esa fecha. Una app modificada. | AM-35, AM-45 |
 | E-08 | ~~**Él consigue la copia de seguridad de ella** y su código.~~ | **Desaparece el 10-12 (D3b):** no hay copia de seguridad. | — | AM-31 |
 | E-09 | **Otra persona ve los datos** en un móvil desbloqueado o compartido. | Desbloqueo para ver tras unos minutos sin usar la app (D-C). En la de ella, salida rápida y «borrar todo» con passkey (US-07). | Mientras la app está abierta. | AM-21, AM-22 |
-| E-10 | **La franja de edad revela la etapa vital** por el contenido que se destaca. | Opcional; solo destaca contenido educativo. | Lo que el contenido deja entrever. | AM-19 |
+| E-10 | **La franja de edad revela la etapa vital** por el contenido que se destaca. *Desaparece el 17-12: ya no se pide (V-06).* | Opcional; solo destaca contenido educativo. | Lo que el contenido deja entrever. | AM-19 |
 | E-11 | ~~**El aviso de cambio de móvil** genera desconfianza o se usa para presionar.~~ | **Desaparece (D-10):** ya no hay aviso. Un móvil nuevo exige emparejar de nuevo, y ella lo confirma. | — | AM-20 |
 | E-12 | **Capturas o apuntes fuera de la app.** | Ninguno técnico. | Todo lo que él copie queda fuera del borrado. | AM-24 |
 | E-13 | **Ruptura de la pareja.** Él conserva el acceso mientras ella no cierre. | Cualquiera de los dos puede cerrar. Indicador permanente con la fecha hasta la que lo ve él (V-04). Si ella deja de abrir su app, él deja de ver a los 30 días (D-11). | Si ella no se acuerda de cerrar y sigue abriendo su app, él sigue recibiendo datos. | — |
@@ -84,6 +84,8 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 ### V-06. Franja de edad (E-10)
 
 **Decidido: mantener**, opcional y desactivada por defecto. *La revisión externa proponía prescindir de ella al principio; producto la mantiene (01-12).*
+
+**Cambiado el 09-12 y aplicado el 17-12 (revisión del 08-12, D4): fuera.** Él no la necesita para acompañar. La app de ella ya no la pide, y la de él descarta un sobre que la traiga. E-10 desaparece.
 
 ### V-07. Aviso de cambio de móvil (E-11)
 
@@ -167,7 +169,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 | E-07 Retirada sin conexión | Hasta la vigencia, que ella ve | Se mitiga (D-11, V-04) |
 | E-08 Copia de ella | — | Desaparece (D3b, 10-12) |
 | E-09 Móvil compartido | Con la app abierta | Se mitiga (D-C) |
-| E-10 Franja de edad | Bajo | Se acepta (V-06) |
+| E-10 Franja de edad | — | Desaparece (V-06, 17-12) |
 | E-11 Aviso de cambio de móvil | — | Desaparece (D-10) |
 | E-12 Capturas | No evitable | Se acepta, con información a ella |
 | E-13 Ruptura | Si ella no cierra y sigue abriendo la app | Se mitiga (V-04, D-11) |

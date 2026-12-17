@@ -92,7 +92,7 @@ export class AppElla {
     // Persistente, fuera del vínculo: sobrevive a los cambios de estado (H-07)
     this.intentos = intentosIniciales()
     // Sus datos propios: siguen en su móvil aunque cierre el vínculo
-    this.datos = { reglas: [], compartidos: {}, franjaEdad: undefined }
+    this.datos = { reglas: [], compartidos: {} }
     // Desde qué día comparte cada alcance (V-04): va con lo compartido y se borra con ello
     this.desde = {}
     // Persistente, fuera del vínculo: no se borra al cerrar (US-05)
@@ -266,7 +266,7 @@ export class AppElla {
   // --- Sus datos y lo que comparte (con passkey) ----------------------------
 
   /** Cambia lo que comparte o sus datos. Con passkey (§8). */
-  async compartir({ reglas = this.datos.reglas, compartidos = this.datos.compartidos, franjaEdad = this.datos.franjaEdad } = {}) {
+  async compartir({ reglas = this.datos.reglas, compartidos = this.datos.compartidos } = {}) {
     await this.desbloqueo.exigir()
     const antes = activos(this.datos.compartidos)
     const despues = activos(compartidos)
@@ -274,7 +274,7 @@ export class AppElla {
     const deja = antes.filter((k) => !despues.includes(k))
     const hoy = dia(this.reloj())
     this.desde = Object.fromEntries(despues.map((k) => [k, this.desde[k] ?? hoy]))
-    this.datos = { reglas: recortar(reglas), compartidos, franjaEdad }
+    this.datos = { reglas: recortar(reglas), compartidos }
     if (empieza.length) this.anotar('empieza-a-compartir', empieza)
     if (deja.length) this.anotar('deja-de-compartir-alcances', deja)
     // Una retirada no espera al día siguiente: sale ya, y se publica al momento (D2, parte 1)
@@ -525,7 +525,7 @@ export class AppElla {
       // Ya sin vínculo: se va también la fecha del vínculo anterior
       this.d = { estado: 'sin_vinculo' }
     }
-    this.datos = { reglas: [], compartidos: {}, franjaEdad: undefined }
+    this.datos = { reglas: [], compartidos: {} }
     this.desde = {}
     this.registro = []
     this.vistaHastaMs = null

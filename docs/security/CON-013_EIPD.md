@@ -24,7 +24,7 @@ La descripción completa está en el expediente (apartados 3.1 a 3.5) y en CON-0
 
 | # | Operación | Datos | Dónde | Finalidad | Base jurídica prevista |
 |---|---|---|---|---|---|
-| T-1 | Registro en la app de ella | Fechas de inicio y duraciones; franja de edad (opcional); más adelante, variables | Su móvil | Que ella guarde sus fechas y decida qué comparte | Consentimiento explícito (art. 9.2.a), pendiente de dictamen (pregunta 3) |
+| T-1 | Registro en la app de ella | Fechas de inicio y duraciones; más adelante, variables. La franja de edad ya no se pide (17-12, D4) | Su móvil | Que ella guarde sus fechas y decida qué comparte | Consentimiento explícito (art. 9.2.a), pendiente de dictamen (pregunta 3) |
 | T-2 | Transmisión cifrada por el servidor intermediario | Sobre cifrado de tamaño fijo con el resultado de lo que ella comparte; marcador de cierre | Servidor de Consona y proveedor | Hacer llegar a él lo que ella comparte | La misma que T-1 (pregunta 6) |
 | T-3 | Recepción en la app de él | El resultado de cada alcance, calculado en el móvil de ella: fase y previsión de 35 días con sus rótulos y, solo si ella los comparte, calendario e historial (CON-030, D-12). Deja de mostrarse a los 30 días si no llega otro (D-11) | Móvil de él | Educación y estimación prudente de la fase | La misma que T-1; papel de él y de Consona por determinar (pregunta 2) |
 | T-4 | Datos propios de él | Claves del vínculo, referencia del buzón y ajustes | Móvil de él | Funcionamiento de la app | Por determinar (pregunta 5) |
@@ -48,7 +48,7 @@ La descripción completa está en el expediente (apartados 3.1 a 3.5) y en CON-0
 | Estimación de fase | Núcleo educativo: qué pasa en su cuerpo y qué no suponer. | Solo educación general, sin datos (modelo A). | Se mantiene, con incertidumbre explícita y sin aprendizaje local. **Se calcula en el móvil de ella y a él le llega solo el resultado**, sin las fechas de sus reglas anteriores (D-12). |
 | Cuenta atrás | Planificar con un intervalo. | Ninguna. | Se mantiene, en intervalo y con el texto neutro de V-01 (CON-013). |
 | Calendario e historial de 6 ciclos | Ver la variación entre ciclos. | Menos ciclos, o solo la previsión futura. No compartirlos al principio (revisión externa). | Opcional, **desactivado por defecto** y sin marcas de ausencia (V-03). Es el único alcance con el que las fechas de sus reglas llegan al móvil de él (D-12). |
-| Franja de edad | Destacar contenido educativo por etapa vital. | No pedirla. | Opcional, desactivada por defecto (V-06). |
+| Franja de edad | Destacar contenido educativo por etapa vital. | No pedirla. | **No pedirla** (decidido el 09-12 y aplicado el 17-12; revisión del 08-12, D4): él no la necesita para acompañar. Antes, opcional y desactivada por defecto (V-06). |
 | Variables (dolor, hinchazón, cansancio) | Educación sobre la propia experiencia de ella. | No incluirlas. | **Fuera de la primera versión** hasta aprobar la taxonomía y su consentimiento (JUA-10, JUA-6). |
 | Metadatos del servidor intermediario | Borrar buzones inactivos. | Ninguno, con un servidor intermediario. | Solo el día, sobrescrito (D-06). |
 | Métricas agregadas | Conocer el uso del piloto. | Ninguna métrica. | Totales de todo el piloto, sin referencias ni fechas, y nada sobre aperturas; la duración de los vínculos, por tramos (D-09 y D3a, 10-12). Sin umbral: lo sustituye el consentimiento del estudio. |

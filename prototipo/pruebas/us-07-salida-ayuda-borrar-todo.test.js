@@ -26,7 +26,7 @@ function contarLlamadas(app) {
   return llamadas
 }
 
-const vacio = { reglas: [], compartidos: {}, franjaEdad: undefined }
+const vacio = { reglas: [], compartidos: {} }
 
 test('D-C: sus datos solo se ven unos minutos tras desbloquear con passkey', async () => {
   const m = await mundoEmparejado()

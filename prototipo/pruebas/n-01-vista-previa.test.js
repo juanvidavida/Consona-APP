@@ -20,7 +20,6 @@ const COMBINACIONES = [
   { fase: true, cuentaAtras: true },
   { fase: true, cuentaAtras: true, calendario: true },
   { calendario: true },
-  { fase: true, franjaEdad: true },
   {},
 ]
 
@@ -28,7 +27,7 @@ for (const compartidos of COMBINACIONES) {
   test(`N-01: la vista previa es exactamente lo que le llega a él (${Object.keys(compartidos).join(', ') || 'nada'})`, async () => {
     const m = await mundo()
     await emparejarPorRele(m)
-    await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: {}, franjaEdad: 'sintética' })
+    await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: {} })
 
     // Antes de decidir, mira qué vería él
     const previa = m.ella.vistaPrevia({ compartidos, ahoraMs: AHORA })

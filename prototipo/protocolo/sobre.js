@@ -30,7 +30,8 @@ export const VERSION_SOBRE = 1
 /** Tamaño del contenido sin cifrar, con su prefijo de longitud. Provisional: lo fija el esquema del protocolo. */
 export const TAMANO_CONTENIDO = 8192
 export const TAMANO_SOBRE = 1 + 8 + 12 + (TAMANO_CONTENIDO + 16) + 64
-export const ALCANCES = Object.freeze(['fase', 'cuentaAtras', 'calendario', 'franjaEdad'])
+// Sin franja de edad desde el 17-12 (revisión del 08-12, D4): un sobre que la traiga se descarta
+export const ALCANCES = Object.freeze(['fase', 'cuentaAtras', 'calendario'])
 
 const ETIQUETA_FIRMA = utf8('consona/v1/firma-sobre')
 const CAMPOS_CONTENIDO = new Set(['v', 'numero', 'emision', 'vigencia', 'alcances'])

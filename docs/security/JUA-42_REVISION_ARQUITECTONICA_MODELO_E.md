@@ -264,7 +264,7 @@ La primera versión del modelo E, tal como queda tras el 19-11:
 **H. Calificación del producto y minimización**
 
 17. **Producto sanitario.** La app estima la fase y la próxima regla en el dispositivo, con fines educativos y nunca anticonceptivos ni diagnósticos. ¿Puede eso convertirla en producto sanitario (Reglamento UE 2017/745, regla 11 del anexo VIII)? ¿Qué finalidad declarada y qué avisos lo evitan?
-18. **Minimización (art. 5.1.c).** Él ve, si ella lo consiente, la fase estimada, una cuenta atrás de la regla y un calendario con las 6 últimas reglas (DA-10). Ella puede compartir también su franja de edad, que solo sirve para destacar contenido educativo. Su propio móvil conserva el mismo historial que el de él (§1.2). ¿Son proporcionados esos alcances y ese plazo? ¿Es suficiente que cada uno sea opcional y se consienta por separado?
+18. **Minimización (art. 5.1.c).** Él ve, si ella lo consiente, la fase estimada, una cuenta atrás de la regla y un calendario con las 6 últimas reglas (DA-10). Ella puede compartir también su franja de edad, que solo sirve para destacar contenido educativo *(nota del 17-12: ya no; revisión del 08-12, D4)*. Su propio móvil conserva el mismo historial que el de él (§1.2). ¿Son proporcionados esos alcances y ese plazo? ¿Es suficiente que cada uno sea opcional y se consienta por separado?
 
 ### 4.7. Opciones comparadas
 
