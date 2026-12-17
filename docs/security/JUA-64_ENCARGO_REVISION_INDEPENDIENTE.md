@@ -4,7 +4,7 @@
 
 ## Qué se pide
 
-Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 296 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
+Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 313 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
 
 **Copia con versión:** este texto es el mismo que el del paquete que se comparte con la persona revisora. Esta copia queda fijada en cada commit del repositorio, para que el informe pueda citar exactamente la versión que se revisó.
 
@@ -44,10 +44,13 @@ Consona es una aplicación web (PWA) en castellano y catalán que enseña a la p
 
 **Estado:** no hay datos reales, ni servidor desplegado, ni apps con el protocolo integrado. Hay un prototipo de la interfaz y un prototipo técnico del protocolo, los dos con datos ficticios. El piloto con datos reales está bloqueado hasta cumplir varias condiciones, entre ellas esta revisión.
 
-**Lo que más preocupa al proyecto** es que la relación puede ser de control: el diseño no supone que él actúe siempre a favor de ella (frontera FC-7 del modelo de amenazas). La evaluación de impacto (EIPD, que se entrega aparte) deja hoy tres riesgos residuales en nivel alto: control por la pareja, consentimiento que no es libre y retirada que no se cumple del todo. Lo que el diseño hace por ella:
+**Lo que más preocupa al proyecto** es que la relación puede ser de control: el diseño no supone que él actúe siempre a favor de ella (frontera FC-7 del modelo de amenazas). La evaluación de impacto (EIPD, que se entrega aparte) deja hoy dos riesgos residuales en nivel alto: consentimiento que no es libre y retirada que no se cumple del todo. El control por la pareja bajó a medio el 17-12, tras la revisión de una persona experta en violencia de género y tecnológica y los cambios que pidió. Lo que el diseño hace por ella:
 
 - **Ve antes de compartir exactamente lo que le llegará a él**, con la misma función que el envío, y junto a cada alcance, **lo que él puede deducir**: con la fase o la cuenta atrás, cuándo empieza cada regla que apunta, cuánto suelen durar sus ciclos y si pasa la fecha prevista sin que apunte una regla. Reducir lo que recibe él no lo evita, solo le quita precisión (CON-030 §2.1, G-09).
 - **Él no sabe a qué hora ni cuántas veces abre ella la app:** como mucho un sobre al día, publicado a las 01:01 (G-29).
+- **Dos formas de dejar de compartir**, las dos sin passkey: ya, o dejar que caduque, una pausa en la que no sale nada más (G-30).
+- **Puede apuntar una regla «solo para mí»**, que no cambia nada de lo que le llega a él (G-31).
+- Antes de retirar algo, ve cómo lo verá él; las dos apps dicen que Consona no es una app de control.
 - Un registro de cambios de 90 días, una salida rápida, ayuda (016) y «borrar todo» en su app (G-03, G-27, G-28).
 
 ## Arquitectura y protocolo, en resumen
@@ -72,17 +75,17 @@ El emparejamiento también pasa por el servidor intermediario, pero lo que lo pr
 | --- | --- | --- |
 | Emparejamiento | Código de invitación de 8 caracteres (40 bits), sin enlace ni QR. Compromiso previo sobre todas las claves públicas de la app invitada; cada app fija lo que recibe antes de enviar lo que depende de ello; código de 6 cifras derivado con HKDF del registro completo; confirmación en las dos apps (la de ella, con desbloqueo); prueba de posesión final; «no coincide» borra la ranura (`pair_cancel`); tres intentos fallidos bloquean una hora, también tras recargar. Un vínculo a la vez. Modelo ProVerif del emparejamiento. | §5.2 |
 | Claves | Una por uso, con etiqueta HKDF propia. Secreto compartido borrado tras el emparejamiento. No hay copia de seguridad: todas las claves del vínculo son no extraíbles. | §5.1 |
-| Sobre | Resultado de cada alcance compartido (fase y cuenta atrás de 35 días; calendario solo si lo comparte). AES-256-GCM con una clave por sobre, encadenada con HKDF. Firma Ed25519 de ella. Tamaño fijo. Como mucho uno al día, con la fecha de emisión sin hora; dejar de compartir un alcance sale al momento. | §5.3, §6.1 |
+| Sobre | Resultado de cada alcance compartido (fase y cuenta atrás de 35 días; calendario solo si lo comparte). AES-256-GCM con una clave por sobre, encadenada con HKDF. Firma Ed25519 de ella. Tamaño fijo. Como mucho uno al día, con la fecha de emisión sin hora; dejar de compartir un alcance sale al momento. Una regla «solo para mí» no entra en el cálculo. | §5.3, §6.1, §2.2 |
 | Vigencia | Fecha firmada, 30 días desde el día de emisión. Un número creciente impide repetir sobres antiguos. La app de él guarda la fecha más alta vista para que atrasar el reloj no la alargue. | §5.3, §6.2 |
 | Buzón y pruebas | Referencia fija. `write_proof` firma el número del sobre y el servidor intermediario solo acepta números mayores; `read_proof` es un token de 256 bits; `close_proof`, una firma idempotente. Sin sustitución de credenciales. Peticiones y respuestas de tamaño fijo, un solo dominio neutro y límites de tamaño y ritmo. El servidor intermediario publica cada sobre a las 01:01 peninsulares; una retirada, al momento. | §5.4, §10.1 |
-| Cierre | Cierre pendiente: se borran al momento las claves de lectura y escritura y se conserva solo la capacidad de cerrar, que se reintenta. Marcador de 30 días en el servidor intermediario. | §6.4 |
+| Cierre | Cierre pendiente: se borran al momento las claves de lectura y escritura y se conserva solo la capacidad de cerrar, que se reintenta. Marcador de 30 días en el servidor intermediario. La otra forma, «dejar que caduque», es una pausa: no sale nada más y la vigencia pone el límite. | §6.4, §2.2 |
 | Copia | **Ninguna en el piloto** (decidido el 10-12): si ella pierde el móvil, vuelve a apuntar su última regla y emparejan de nuevo. | §7 |
 | Almacenamiento | IndexedDB cifrada; clave envuelta con PRF de WebAuthn si hay soporte. Verificación local completa de cada aserción. El móvil de ella guarda sus 6 últimos ciclos, sin papelera. | §4.1, §4.2, §8 |
 | Código servido | Actualización automática, dependencias fijadas y auditadas en CI, CSP y cabeceras generadas desde una sola fuente, HSTS por fases, construcción comprobada en CI y huellas publicadas. Vigilancia externa por definir. | §9 |
 
 ## Decisiones recientes y revisiones previas
 
-El diseño ya ha pasado cuatro revisiones, ninguna independiente. La de IA del 01-12 y la humana del 08-12 cambiaron el protocolo; conviene revisar esos cambios con especial atención.
+El diseño ya ha pasado cuatro revisiones de seguridad, ninguna independiente, y una de violencia de género y tecnológica. La de IA del 01-12 y la humana del 08-12 cambiaron el protocolo; conviene revisar esos cambios con especial atención.
 
 | Fecha | Revisión | Resultado |
 | --- | --- | --- |
@@ -90,6 +93,7 @@ El diseño ya ha pasado cuatro revisiones, ninguna independiente. La de IA del 0
 | 01-12-2026 | Revisión interna asistida, por quien redactó el modelo de amenazas | 11 hallazgos (H-01 a H-11). Varias correcciones solo cubrían el caso sencillo. |
 | 04-12-2026 | Revisión del código del prototipo, asistida | 14 hallazgos (RC-01 a RC-14). Detalle más abajo. |
 | 08-12-2026 | Revisión humana de seguridad y privacidad, **no independiente**: la hizo una persona con relación personal con quien lleva el proyecto. Sobre el commit `f9db887` | 62 hallazgos y recomendaciones, 2 altos (MV-01 y US-01). Todavía no apto para datos reales. Qué se hizo con cada uno: [recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md). |
+| 17-12-2026 | Revisión de violencia de género y tecnológica, por una persona experta (identidad confidencial). No es de seguridad informática | Valida las medidas frente al control por la pareja y pide dos formas de dejar de compartir, registrar sin compartir, mensajes contra la coerción y un aviso al retirar algo. Aplicado en el prototipo (G-30, G-31). |
 
 **Decisiones de producto tomadas tras la revisión externa** (CON-030 §12):
 
@@ -135,7 +139,7 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 2. ¿Es suficiente el límite de tres intentos, con una hora de espera? Desde el 10-12 un intento cuenta aunque se recargue la app, y los que provoca un tercero también cuentan (límite aceptado). La prueba de posesión final confirma que las dos apps tienen el mismo secreto, pero no protege frente a quien se pone en medio, que puede calcular las dos (G-04): ¿aporta algo más o sobra?
 3. Hay un [modelo ProVerif](./proverif/README.md) del emparejamiento corregido, escrito por la revisión del 08-12 y ajustado por el proyecto: tres consultas verdaderas. ¿Es adecuado el modelo, con sus abstracciones? ¿Recomiendan ampliarlo, por ejemplo con Tamarin, antes del piloto?
 
-**Sobre, vigencia y buzón (§5.3 a §6.2; G-06 a G-13, G-18 a G-21 y G-29)**
+**Sobre, vigencia y buzón (§5.3 a §6.2; G-06 a G-13, G-18 a G-21, G-29 y G-31)**
 
 4. ¿Es correcta la construcción del sobre: AES-256-GCM con una clave de un solo uso, firma Ed25519 de ella, datos asociados con versión, referencia y número, HKDF con una etiqueta por uso y un salto máximo de 10 000? ¿Falta ligar algo?
 5. ¿La vigencia firmada de 30 días, con la fecha más alta vista por el reloj, limita de verdad lo que puede hacer un servidor intermediario que oculta el sobre más reciente?
@@ -143,12 +147,12 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 7. ¿Las pruebas de posesión (`write_proof` firmada con el número del sobre, `read_proof` como token estático, `close_proof` idempotente) resisten la repetición? ¿Es aceptable un token de lectura estático?
 8. ¿Qué se pierde con la referencia fija del buzón frente a la rotación que había antes?
 9. ¿El envío de como mucho un sobre al día, con la fecha sin hora y publicado a las 01:01, oculta de verdad a él cuándo y cuántas veces abre ella la app (G-29)? ¿Deja otra señal, por ejemplo la retirada de un alcance, que sale al momento?
-10. Con la fase o la cuenta atrás, él puede deducir las fechas de las reglas que ella apunta (G-09). ¿Ven alguna forma de limitarlo sin quitarle la información que le sirve para acompañar?
+10. Con la fase o la cuenta atrás, él puede deducir las fechas de las reglas que ella apunta (G-09). ¿Ven alguna forma de limitarlo sin quitarle la información que le sirve para acompañar? ¿Cumple la regla «solo para mí» lo que dice G-31, que para él sea igual que no haberla apuntado?
 
-**Cierre y retirada (§6.4 y CON-007 §10; G-14 a G-17)**
+**Cierre y retirada (§6.4, §2.2 y CON-007 §10; G-14 a G-17 y G-30)**
 
 11. ¿El cierre pendiente evita los fallos de un cierre sin conexión? ¿La máquina de estados del vínculo deja algún camino para reactivarlo?
-12. ¿Dejar la referencia y la clave de cierre fuera del envoltorio PRF, para que ella pueda salir sin passkey, abre algún riesgo?
+12. ¿Dejar la referencia y la clave de cierre fuera del envoltorio PRF, para que ella pueda salir sin passkey, abre algún riesgo? ¿Limita de verdad «dejar que caduque» lo que sigue viendo él (G-30), también si ella retira algo durante la pausa?
 
 **Almacenamiento, uso por ella y código servido (§2.2, §4.2, §8 y §9; G-22 a G-24, G-27 y G-28)**
 
@@ -159,7 +163,7 @@ Son los puntos donde el proyecto tiene menos certeza. El informe puede ir más a
 **Modelo de amenazas, pruebas y código (CON-015 y prototipo)**
 
 16. ¿Faltan amenazas o actores? ¿Las severidades y los residuales son razonables?
-17. ¿Las 52 pruebas (PA-01 a PA-52) demuestran lo que dicen? ¿Qué prueba falta? Las escribió el mismo equipo que el código: la revisión del 04-12 encontró dos que no lo hacían (RC-01 y RC-02), y la del 08-12, protecciones que ninguna prueba vigilaba (MV-08).
+17. ¿Las 54 pruebas (PA-01 a PA-54) demuestran lo que dicen? ¿Qué prueba falta? Las escribió el mismo equipo que el código: la revisión del 04-12 encontró dos que no lo hacían (RC-01 y RC-02), y la del 08-12, protecciones que ninguna prueba vigilaba (MV-08).
 18. ¿El código del prototipo hace lo que dice CON-030? ¿Hay algo en él que contradiga el diseño o lo debilite, en especial en el emparejamiento, en lo que acepta la app de él y en el servidor intermediario?
 19. ¿Son adecuadas las decisiones RC-05 a RC-10 de la revisión del código, ya aplicadas? En especial el margen de 24 horas de RC-05, la tolerancia de 5 minutos de RC-06 y que la app de ella avise de un reloj atrasado en lugar de dejar de enviar.
 
@@ -169,9 +173,9 @@ Todos, salvo la EIPD, están en el repositorio público del proyecto. En esta co
 
 | # | Documento | Qué leer |
 | --- | --- | --- |
-| 1 | [Garantías declaradas](./CON-030_GARANTIAS_DECLARADAS.md) | Todo: las garantías G-01 a G-29 (G-25 y G-26 se retiraron con la copia), frente a quién, con qué código, con qué prueba y con qué límites, y lo que el diseño no garantiza. |
+| 1 | [Garantías declaradas](./CON-030_GARANTIAS_DECLARADAS.md) | Todo: las garantías G-01 a G-31 (G-25 y G-26 se retiraron con la copia), frente a quién, con qué código, con qué prueba y con qué límites, y lo que el diseño no garantiza. |
 | 2 | [CON-030: arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | El documento principal: §4 (datos), §5 (claves, emparejamiento, sobre y buzón), §5.5 (lo que concretó el prototipo), §6 (flujos; §6.1, el envío diario), §8 (desbloqueo), §9 (código servido) y §12 (decisiones). |
-| 3 | [CON-015: modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) | Todo: activos, fronteras, actores, 63 amenazas en 10 bloques y 52 pruebas. |
+| 3 | [CON-015: modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) | Todo: activos, fronteras, actores, 63 amenazas en 10 bloques (AM-19 ya no aplica) y 54 pruebas. |
 | 4 | [Revisión del 08-12: recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md) | Qué se hizo con cada uno de sus 62 hallazgos, y lo que queda fuera. |
 | 5 | [Modelo ProVerif del emparejamiento](./proverif/README.md) | Qué comprueba, los ajustes y sus límites. Para la pregunta 3. |
 | 6 | [Revisión del código del prototipo](./CON-015_REVISION_CODIGO_2026-12-04.md) | Hallazgos RC-01 a RC-14, qué se hizo con cada uno y lo que ya se ha comprobado. |
@@ -182,8 +186,9 @@ Todos, salvo la EIPD, están en el repositorio público del proyecto. En esta co
 | 11 | EIPD (se entrega aparte, en PDF: es un documento de cumplimiento y no está en el repositorio) | Contexto. Apartado 4: riesgos, en especial RD-03 (acceso de terceros) y RD-04 (retirada). |
 | 12 | [Revisión arquitectónica JUA-42](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) | Opcional. Por qué se eligió este diseño (modelo E): §4.4 (cifrado) y §4.5 (lo que ve el servidor). |
 | 13 | [ADR-003: servidor intermediario cifrado](../governance/ADR-003_RELE_CIFRADO_MODELO_E.md) | Opcional. La excepción que permite el servidor intermediario y sus salvaguardas (§4). |
-| 14 | [Prototipo técnico](../../prototipo/README.md) | Su README es la guía: orden de lectura del código, cómo ejecutar las pruebas y el laboratorio, dónde está cada una de las 52 PA y lo que el prototipo no hace. |
+| 14 | [Prototipo técnico](../../prototipo/README.md) | Su README es la guía: orden de lectura del código, cómo ejecutar las pruebas y el laboratorio, dónde está cada una de las 54 PA y lo que el prototipo no hace. |
 | 15 | [Resultados en dispositivos](../../prototipo/banco-dispositivos/resultados/README.md) | PRF, passkeys, protección contra código ajeno y almacenamiento, en un Android, un iPhone y un Mac. |
+| 16 | [CON-013: evaluación de violencia tecnológica](./CON-013_VIOLENCIA_TECNOLOGICA.md) | Opcional. De dónde vienen G-30 y G-31: V-08 a V-12 y la revisión de la persona experta. |
 
 Con los documentos 1 y 2 basta para empezar; el 4 y el 6 dicen lo que ya se encontró, y el 14 lleva al código.
 
@@ -193,7 +198,7 @@ Con los documentos 1 y 2 basta para empezar; el 4 y el 6 dicen lo que ya se enco
 git clone https://github.com/juanvidavida/Consona-APP.git
 cd Consona-APP
 npm ci
-npm run test:protocolo     # 296 pruebas, unos segundos
+npm run test:protocolo     # 313 pruebas, unos segundos
 npm run test:cobertura     # las mismas, con cobertura mínima
 ```
 
@@ -201,16 +206,16 @@ npm run test:cobertura     # las mismas, con cobertura mínima
 
 ## Pruebas, límites y supuestos
 
-**Las 40 pruebas automáticas de amenaza ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un servidor intermediario simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 296 pruebas, más 13 de la entrega del código; GitHub Actions exige una cobertura mínima (hoy, 99,3 % de líneas y 93,3 % de ramas) y CodeQL analiza el código en cada cambio: el 17-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
+**Las 42 pruebas automáticas de amenaza ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un servidor intermediario simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 313 pruebas, más 13 de la entrega del código; GitHub Actions exige una cobertura mínima (hoy, 99,3 % de líneas y 93,6 % de ramas) y CodeQL analiza el código en cada cambio: el 17-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
 
 | Conjunto | Qué cubre | Estado (17-12) |
 | --- | --- | --- |
-| PA-01 a PA-52 | Una o más pruebas por amenaza: emparejamiento, sobres, metadatos, acceso físico, código servido, retirada, envío diario y hallazgos de las revisiones | Las 40 automáticas pasan; PA-38 y PA-46 se corrigieron el 04-12 (RC-01, RC-02). De las 6 de dispositivo, hechas en parte. Pendientes: 2 de revisión (proveedor y textos). Retiradas con la copia: PA-26, PA-41 y PA-42 |
+| PA-01 a PA-54 | Una o más pruebas por amenaza: emparejamiento, sobres, metadatos, acceso físico, código servido, retirada, envío diario, pausa, reglas «solo para mí» y hallazgos de las revisiones | Las 42 automáticas pasan; PA-38 y PA-46 se corrigieron el 04-12 (RC-01, RC-02). De las 6 de dispositivo, hechas en parte. Pendientes: 2 de revisión (proveedor y textos). Retiradas con la copia: PA-26, PA-41 y PA-42 |
 | M-01 a M-06 | Lo propio de este diseño (modelo E): resultado por alcance, retirada parcial, cierre sin conexión, vigencia, salida sin passkey, nuevo vínculo | Pasan |
 | A, R, O, S | Autorización, retirada, borrado y caso sin conexión del protocolo original | Pendientes de las apps reales (JUA-18) |
-| Generativas | 25 secuencias al azar de 60 pasos, con seis invariantes | Pasan, con recuento de cobertura |
+| Generativas | 25 secuencias al azar de 60 pasos, con siete invariantes | Pasan, con recuento de cobertura |
 
-Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierres, cambios de alcance, nuevos emparejamientos, respuestas perdidas y relojes atrasados, y comprueban los invariantes en cada paso. Para comprobar que detectan fallos, se estropearon a propósito dos cosas: con la vigencia desactivada en la app de él falló un invariante en 3 de las 25 secuencias, y con el marcador de cierre ignorado, otro, en 1 de las 25 (medido el 17-12). Las secuencias incluyen ya la publicación a las 01:01 y periodos de más de un mes.
+Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierres, cambios de alcance, nuevos emparejamientos, respuestas perdidas y relojes atrasados, y comprueban los invariantes en cada paso. Para comprobar que detectan fallos, se estropearon a propósito tres cosas: con la vigencia desactivada en la app de él falló un invariante en 8 de las 25 secuencias; con el marcador de cierre ignorado, otro, en 2 de las 25, y sin el filtro de las reglas «solo para mí», el séptimo, en 22 de las 25 (medido el 17-12). Las secuencias incluyen la publicación a las 01:01, periodos de más de un mes, la pausa y las reglas «solo para mí».
 
 **Supuestos del modelo:**
 
@@ -227,6 +232,7 @@ Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierre
 - Con la fase o la cuenta atrás, él puede deducir las fechas de las reglas que ella apunta y si pasa la fecha prevista sin que apunte una: se le dice a ella, no se evita (G-09).
 - Él ve qué días abre ella la app, y cuándo retira un alcance; el servidor intermediario, además, a qué hora llega cada petición (G-29).
 - Si ella pierde el móvil, vuelve a apuntar su última regla: no hay copia.
+- Una regla «solo para mí» no oculta que falta información: pasada la fecha prevista, él ve «sin fecha reciente», que puede leer como un retraso.
 - La vista de apps abiertas del móvil muestra los datos aunque la página los tape: una web no puede impedir esa captura (banco de dispositivos).
 - La passkey se sincroniza con la cuenta de Google o de iCloud, y el gestor de contraseñas muestra la dirección de la web.
 - Con relojes desfasados, la cota de 30 días puede alargarse hasta 24 horas, el margen que admite la app de él (RC-05). Si el reloj de ella va adelantado más de eso, la app de él descarta sus sobres y la de ella no puede saberlo: su indicador sigue diciendo hasta cuándo los ve él.
@@ -238,7 +244,7 @@ Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierre
 - Faltan pruebas en dispositivo: PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone, PA-46 con Web Locks en un navegador real, la estabilidad de la passkey y de PRF tras actualizar o restaurar, y la salida rápida.
 - El diseño, el código, las pruebas y las revisiones anteriores los ha hecho un equipo de una persona, con ayuda de IA. Ninguna revisión ha sido independiente hasta ahora: la humana del 08-12 la hizo una persona con relación personal con quien lleva el proyecto.
 
-**Pendiente de terceros:** el proveedor del servidor intermediario (logs, que nada registre cuerpos de petición, región y subencargados, CON-030 §10.3), el dictamen jurídico, la revisión de la persona experta en violencia tecnológica y la revisión clínica de los textos.
+**Pendiente de terceros:** el proveedor del servidor intermediario (logs, que nada registre cuerpos de petición, región y subencargados, CON-030 §10.3), el dictamen jurídico, las condiciones de uso que pidió la persona experta en violencia y la revisión clínica de los textos.
 
 ## Entregable y condiciones
 
