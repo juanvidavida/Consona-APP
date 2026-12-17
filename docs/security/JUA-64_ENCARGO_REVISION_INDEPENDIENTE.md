@@ -52,7 +52,7 @@ Consona es una aplicación web (PWA) en castellano y catalán que enseña a la p
 
 ## Arquitectura y protocolo, en resumen
 
-Dos PWA en orígenes distintos y un servidor intermediario con una sola ruta `POST`. La app de ella calcula lo que comparte, lo cifra y lo firma; el servidor intermediario guarda solo el último sobre; la app de él lo comprueba y lo muestra mientras esté vigente.
+Dos PWA en orígenes distintos y un servidor intermediario con una sola ruta `POST`. La app de ella calcula lo que comparte, lo cifra y lo firma; el servidor intermediario guarda el último sobre y lo publica a las 01:01; la app de él lo comprueba y lo muestra mientras esté vigente.
 
 ```mermaid
 flowchart LR
