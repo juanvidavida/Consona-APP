@@ -1,6 +1,6 @@
 # CON-013 — Evaluación de violencia tecnológica del modelo E
 
-**Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. V-10 (registrar sin compartir) se añadió el 17-12 como propuesta para valorar, también sin decidir. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md): a él solo le llega el resultado de lo que ella comparte (D-12), vigencia de 30 días con la fecha visible para ella (D-11), dejar de compartir sin passkey (D-15) y sin recuperación del vínculo (D-10). V-01 se ajusta y V-07 desaparece; el resto de decisiones V se mantiene. **Actualizado del 10 al 17-12-2026** con la revisión de seguridad y privacidad del 08-12 ([recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md)): sin copia (E-08 desaparece), sin franja de edad (V-06, E-10), E-03 corregido (con la fase él puede deducir las fechas; se le dice a ella), US-04 aceptado (V-08) y V-10 nueva.
+**Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. **Revisado el 17-12-2026 por la persona experta** (identidad confidencial; respuesta al [encargo](./JUA-44_ENCARGO_REVISION_EXPERTA.md)): valida D-15, el envío diario, emparejar en persona o a distancia, los textos, los criterios de veto, el seguimiento y los riesgos que quedan; decide V-08 y V-10, cambia V-09 y pide V-11, V-12, un canal de contacto y unas condiciones de uso taxativas. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. V-10 (registrar sin compartir) se añadió el 17-12 como propuesta para valorar, también sin decidir. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md): a él solo le llega el resultado de lo que ella comparte (D-12), vigencia de 30 días con la fecha visible para ella (D-11), dejar de compartir sin passkey (D-15) y sin recuperación del vínculo (D-10). V-01 se ajusta y V-07 desaparece; el resto de decisiones V se mantiene. **Actualizado del 10 al 17-12-2026** con la revisión de seguridad y privacidad del 08-12 ([recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md)): sin copia (E-08 desaparece), sin franja de edad (V-06, E-10), E-03 corregido (con la fase él puede deducir las fechas; se le dice a ella), US-04 aceptado (V-08) y V-10 nueva.
 **Incidencia:** JUA-44. Núcleo de P6 de ADR-002 y parte de C8 de ADR-001.
 **Parte de:** el [modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) (CON-015), sobre todo su bloque D, y la [arquitectura](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030).
 **Alimenta:** la EIPD y el expediente de revisión jurídica (JUA-22), que desde el 17-12 se guardan fuera del repositorio.
@@ -98,7 +98,14 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 * **A favor:** reduce el riesgo de represalia en el momento de salir.
 * **En contra:** la app de él mostraría datos cada vez más antiguos, y eso también se nota. Además, prolonga el tiempo en que él tiene sus datos.
 
-**Sin decidir:** lo decide la revisión. Desde el 01-12 hay dos datos nuevos para la persona experta:
+**Decidido el 17-12 (revisión de la persona experta del 17-12, identidad confidencial): ella elige entre dos formas de dejar de compartir.**
+
+* **«Dejar de compartir ya»:** el cierre de siempre. La app de él lo borra todo en cuanto abre con conexión.
+* **«Dejar que caduque»:** una pausa. No sale ningún envío más; él sigue viendo lo último hasta la fecha que ella ve en su indicador (30 días como mucho) y después, «No hay datos para mostrar». Ella puede volver a compartir o cerrar en cualquier momento. Es también la forma B de V-10.
+
+La app de él **no distingue una retirada de una caducidad** ni da más información: dice «No hay datos para mostrar» (antes, «El seguimiento no está disponible»). Se aplica en el prototipo en un PR aparte.
+
+*Antes de la revisión:* lo decidía la persona experta. Desde el 01-12 había dos datos nuevos para ella:
 
 * **La vigencia ya da una salida lenta.** Si ella deja de abrir su app, la de él pasa al estado neutro a los 30 días, sin explicar por qué. Ese estado es el mismo que tras una retirada (D-11). La experta decide si el texto de él debe distinguir una retirada de una caducidad, y si eso protege o expone a ella.
 * **Retirar un alcance se nota (aceptado el 17-12, revisión del 08-12, US-04).** Con categorías separadas, si ella deja de compartir una, él ve que ha desaparecido, y desde el 17-12 lo ve al momento. Es inherente: ocultarlo exigiría enseñarle datos que ella ya no comparte. La experta valora si V-08 o V-10 lo suavizan.
@@ -106,7 +113,9 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 
 ### V-09. Nombre e icono de la app de ella (E-14)
 
-**Decidido:** un nombre y un icono que no digan «ciclo», «regla» ni «Consona» de forma visible en la pantalla de inicio. El nombre concreto queda para JUA-41.
+**Cambiado el 17-12 (revisión de la persona experta del 17-12, identidad confidencial): nombre identificable, «Consona Ella».** Ella tiene soberanía sobre su teléfono: el nombre tiene que decir qué app es. Se descartan «Consona Control» y «Consona Monitor», que contradicen V-11. El icono, en JUA-41. La dirección y la passkey ya no necesitan ocultar «Consona»; los subdominios siguen sin decir de quién es cada app (CON-030 §10.1), que es otra cosa: que quien mira la red no sepa qué móvil es de ella.
+
+*Antes (01-12):* un nombre y un icono que no dijeran «ciclo», «regla» ni «Consona» de forma visible en la pantalla de inicio.
 
 **Hallazgo del banco de dispositivos (03-12-2026).** La passkey de la app de ella aparece en el gestor de contraseñas del sistema, con la dirección de la web y el nombre de usuario, y se sincroniza con los demás dispositivos de la cuenta: en la prueba, el Mac la mostraba como «Consona», con la dirección `pruebas-ella.consonaapp.com`. Para que V-09 sirva de algo, la app de ella necesita también una dirección (dominio o subdominio) y un nombre de usuario de passkey que no digan «Consona», «ciclo» ni «regla». Lo decide JUA-41, con la persona experta.
 
@@ -128,7 +137,26 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 
 **A favor:** respeta que ella decida sobre cada dato y le permite usar la app para sí sin dejar de compartir. **En contra:** más opciones y más texto en el momento de apuntar, y una diferencia entre lo que ella ve y lo que ve él que hay que explicar bien.
 
-**Sin decidir.** No es una corrección de la revisión sino producto nuevo: se valora con V-08 y US-03 de la revisión del 08-12 («usar la app solo para ella»). Si se adopta, cambian la app de ella (marca por regla o estado de pausa), el cálculo del sobre, la vista previa y CON-030 §2.1 y §6.1.
+**Decidido el 17-12 (revisión de la persona experta del 17-12, identidad confidencial): sí.** Ella puede apuntarlo todo y compartir menos. Se hacen las dos formas: **A, la regla «solo para mí»**, y **B, la pausa**, que es la opción «Dejar que caduque» de V-08. Se aplican en el prototipo en PRs aparte; cambian la app de ella, el cálculo del sobre, la vista previa y CON-030 §2.1 y §6.1.
+
+### V-11. Mensajes contra la coerción (E-01, E-02, E-05; decidido el 17-12)
+
+**Decidido (revisión de la persona experta del 17-12, identidad confidencial):** lo que él puede deducir es inevitable; la clave es que ella no tolere ninguna coerción. Las dos apps lo dicen con claridad, en la bienvenida y en el consentimiento; la de ella, también en la ayuda. Textos aprobados por producto el 17-12; el catalán lo revisa JUA-66:
+
+* **A él:**
+  > ES: Consona no es una app de control. Ves lo que ella decide compartir, y puede dejar de hacerlo cuando quiera. Presionarla para que comparta, apunte o te explique algo no tiene cabida aquí.
+  > CA: Consona no és una app de control. Veus el que ella decideix compartir, i pot deixar de fer-ho quan vulgui. Pressionar-la perquè comparteixi, apunti o t'expliqui res no hi té cabuda.
+* **A ella:**
+  > ES: Consona no es una app de control. Tú decides qué compartes y puedes dejar de hacerlo cuando quieras. No tienes que aceptar presiones ni nada que te haga sentir incómoda.
+  > CA: Consona no és una app de control. Tu decideixes què comparteixes i pots deixar de fer-ho quan vulguis. No has d'acceptar pressions ni res que et faci sentir incòmoda.
+
+### V-12. Avisar al retirar algo que ya compartía (E-05, US-04; decidido el 17-12)
+
+**Decidido (revisión de la persona experta del 17-12, identidad confidencial):** cuando ella deja de compartir una parte, la app le enseña antes cómo lo verá él a partir de entonces (la vista previa de CON-030 §2.1, con lo que queda) y le ofrece dejar de compartirlo todo:
+  > ES: Así lo verá tu pareja a partir de ahora. Notará que ya no está {lo que retiras}. · Dejar de compartir del todo
+  > CA: Així ho veurà la teva parella a partir d'ara. Notarà que ja no hi és {el que retires}. · Deixar de compartir del tot
+
+Retirar algo sigue notándose (US-04, inherente); el aviso hace que ella lo sepa antes. Se aplica en el prototipo en un PR aparte.
 
 ## 4. Qué ve ella cuando él consulta, y qué no
 
@@ -152,7 +180,10 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 ## 6. Seguimiento en el piloto
 
 * **Preguntas a ella, por separado** (lista de evaluación, JUA-58): si se ha sentido presionada para compartir, confirmar o no retirar; si alguna función le ha incomodado. Él no ve sus respuestas.
-* **Un contacto para avisar** de un uso indebido, fuera de la app.
+* **Un contacto para avisar** de un uso indebido, fuera de la app de él. *Decidido el 17-12 (revisión de la persona experta del 17-12, identidad confidencial):* en la ayuda de la app de ella, «Avisar de un problema o comentar», con la dirección hola@consonaapp.com para copiarla, sin botón que abra el correo, y un aviso de que el mensaje queda en su correo enviado si lo manda desde ese móvil. Para urgencias, el 112; para orientación, el 016. No se llama «denunciar»: en España, una denuncia es un trámite ante la policía o el juzgado. El buzón está en un proveedor que puede tratar los datos en Estados Unidos: lo dice la política de privacidad.
+  > ES: Avisar de un problema o comentar: escríbenos a hola@consonaapp.com. Si lo envías desde este móvil, el mensaje quedará en tu correo enviado. En una urgencia, llama al 112; para orientación, al 016.
+  > CA: Avisar d'un problema o comentar: escriu-nos a hola@consonaapp.com. Si l'envies des d'aquest mòbil, el missatge quedarà al teu correu enviat. En una urgència, truca al 112; per a orientació, al 016.
+* **Evaluación durante el piloto y al final** (17-12, a petición de la persona experta): una lista de preguntas preparada para los dos momentos, no solo al final.
 * **Procedimiento de contingencia** (JUA-46): desactivar una función para todo el piloto con una actualización.
 * Recursos de ayuda (016 y equivalentes) accesibles desde la app de ella, sin que aparezcan en la de él. *Diseñados el 11-12 (revisión del 08-12, US-07; CON-030 §2.2), con la salida rápida y «borrar todo»: abrir la ayuda no llama al servidor intermediario ni deja rastro en la app. Modo señuelo: fuera. Los textos y el buscador de la salida rápida los revisa la persona experta.*
 * **Los casos pueden no comunicarse**, y una actualización no borra lo que él ya haya copiado. El veto ante un caso es necesario, pero no sustituye a compartir poco desde el principio (revisión externa, apartado 6). Las variables no se activan en el piloto inicial.
@@ -175,12 +206,14 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 | E-11 Aviso de cambio de móvil | — | Desaparece (D-10) |
 | E-12 Capturas | No evitable | Se acepta, con información a ella |
 | E-13 Ruptura | Si ella no cierra y sigue abriendo la app | Se mitiga (V-04, D-11) |
-| E-14 Terceros ven la app | Por decidir | Se mitiga (V-09) |
+| E-14 Terceros ven la app | Quien vea su móvil sabe que usa Consona | Se acepta (V-09, 17-12): nombre identificable, «Consona Ella», por soberanía sobre su teléfono |
 
 ## 8. Qué falta
 
-* Decidir V-08 con la persona experta, y validar con ella D-15 (salir sin passkey), el texto del estado neutro de él y los textos del indicador con la fecha de vigencia.
-* Validar con la persona experta lo decidido el 17-12 en D2 parte 2 (él puede deducir fechas y si pasa la fecha prevista; se mantiene y se le dice a ella junto a cada alcance, CON-030 §2.1) y valorar V-10 (registrar sin compartir).
+* ~~Decidir V-08 con la persona experta, y validar con ella D-15, el texto del estado neutro de él y los textos del indicador.~~ Hecho el 17-12 (revisión de la persona experta, identidad confidencial).
+* Aplicar en el prototipo V-08 (dos formas de dejar de compartir), V-10 (regla «solo para mí») y V-12 (aviso al retirar algo), cada una en su PR.
+* Condiciones de uso claras y taxativas, conforme al ordenamiento jurídico español, con la revisión jurídica (JUA-22).
+* ~~Validar lo decidido en D2 parte 2 y valorar V-10.~~ Hecho el 17-12: valida D2 parte 2 («es inevitable que él pueda deducir») y decide V-10.
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22. El [encargo](./JUA-44_ENCARGO_REVISION_EXPERTA.md) está preparado desde el 17-12.
 * ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2. Ajustes del 03-12: panel v1.5.0 y [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md).
 * La EIPD, que usa este documento para la proporcionalidad de cada alcance. Desde el 17-12 se guarda fuera del repositorio.

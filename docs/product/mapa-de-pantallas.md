@@ -99,7 +99,7 @@ Sustituyen el bloque de fase; nunca muestran una fase no vigente.
 | 1.2a | Datos insuficientes | Falta información confirmada para mostrar el ciclo. | Ver qué falta | Generales, sin fase |
 | 1.2b | Datos antiguos | Actualiza el último inicio de sangrado confirmado para continuar. | Añadir fecha pasada (X.1) | Generales, sin fase |
 | 1.2c | Anticoncepción sin fases | Con este método no mostramos fases. | Leer sobre el método | Set `sinFases` (content.v2) |
-| 1.2d | Consentimiento retirado | El seguimiento no está disponible. | Revisar consentimiento | Ocultas o generales |
+| 1.2d | Consentimiento retirado | No hay datos para mostrar. *(17-12; antes, «El seguimiento no está disponible.»)* | Revisar consentimiento | Ocultas o generales |
 | 1.2e | Patrón sin evidencia | — (sin cambio visible) | — | Estado normal |
 | 1.2f | Fuera de vigencia | No podemos mostrar el ciclo con la información disponible. | Ver por qué | Rueda oculta |
 
