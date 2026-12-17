@@ -36,7 +36,7 @@ test('G-20: el servidor intermediario rechaza un sobre con un número que no es 
   for (const repetido of [numero, numero - 1]) {
     if (repetido < 1) continue
     const pruebaEscritura = await firmarEscritura(privadas.escritura, { referencia, numero: repetido, sobre })
-    assert.deepEqual(await m.red('put_envelope', { referencia, numero: repetido, sobre, pruebaEscritura }), { estado: 'error' })
+    assert.deepEqual(await m.red('put_envelope', { referencia, numero: repetido, sobre, pruebaEscritura, inmediato: false }), { estado: 'error' })
   }
   assert.equal(b.ultimoNumero, numero, 'el número no cambia')
 })
@@ -51,7 +51,7 @@ test('G-20: el servidor intermediario rechaza un sobre sin la prueba de escritur
   const otra = await crearParticipante('ella')
   const pruebaEscritura = await firmarEscritura(otra.privadas.escritura, { referencia, numero, sobre })
 
-  assert.deepEqual(await m.red('put_envelope', { referencia, numero, sobre, pruebaEscritura }), { estado: 'error' })
+  assert.deepEqual(await m.red('put_envelope', { referencia, numero, sobre, pruebaEscritura, inmediato: false }), { estado: 'error' })
   assert.equal(b.ultimoNumero, numero - 1, 'el buzón no cambia')
 })
 

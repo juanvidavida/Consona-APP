@@ -76,7 +76,7 @@ test('PA-08: al volcar todo lo que guarda el servidor intermediario, solo hay by
     await p.el.abrir(m.reloj.ahora)
   }
 
-  const CAMPOS = ['cierres', 'diaActividad', 'diaCierre', 'diaCreacion', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero']
+  const CAMPOS = ['cierres', 'diaActividad', 'diaCierre', 'diaCreacion', 'hashLectura', 'pendiente', 'publicaEscritura', 'sobre', 'ultimoNumero']
   assert.equal(m.rele.buzones.size, 3)
   for (const b of m.rele.buzones.values()) {
     assert.deepEqual(Object.keys(b).sort(), CAMPOS, 'solo los campos previstos (G-18)')

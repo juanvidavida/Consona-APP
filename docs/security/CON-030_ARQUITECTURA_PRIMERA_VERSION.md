@@ -16,7 +16,8 @@
 | Criptografía | Solo Web Crypto nativa, sin librerías de terceros: X25519, Ed25519, HKDF, AES-256-GCM y PBKDF2. La app exige un navegador que las tenga (D-02). |
 | Emparejamiento | Siempre por el servidor, verificado con un código de 6 cifras y un compromiso previo para que el servidor no pueda forzar el código (§5.2). **El vínculo no se recupera:** un móvil nuevo, de ella o de él, exige emparejar de nuevo (D-10). |
 | Qué recibe él | **Solo el resultado de cada alcance**, calculado en la app de ella: la fase y una previsión de 35 días con sus rótulos. Las fechas solo viajan si ella comparte el calendario o el historial (D-12, §5.3). |
-| Vigencia | Cada sobre lleva una fecha de vigencia firmada por ella: **30 días** desde su emisión. Cuenta la del último sobre que el servidor intermediario ha aceptado. Pasada esa fecha, la app de él deja de mostrar nada, aunque el servidor intermediario siga respondiendo (D-11, §6.2). La app de ella muestra hasta qué fecha lo ve él (§2.2). |
+| Envío | **Un sobre al día como máximo**, en la primera apertura de ella, con solo la fecha. El servidor intermediario lo publica a las **01:01 peninsulares**: él no sabe a qué hora ni cuántas veces abre ella la app. Dejar de compartir un alcance sale y se publica al momento (§6.1; 17-12, revisión del 08-12, D2 parte 1). |
+| Vigencia | Cada sobre lleva una fecha de vigencia firmada por ella: **30 días** desde el día de su emisión. Cuenta la del último sobre que el servidor intermediario ha aceptado. Pasada esa fecha, la app de él deja de mostrar nada, aunque el servidor intermediario siga respondiendo (D-11, §6.2). La app de ella muestra hasta qué fecha lo ve él (§2.2). |
 | Servidor intermediario | Un único origen, una ruta `POST`, un buzón por pareja con **referencia fija** mientras dure el vínculo (D-13), el último sobre y un marcador de cierre. Sin cuentas, correos, cookies ni logs de contenido o IP. |
 | Integridad | Proteger las cuentas y las dependencias, publicar la huella de cada versión y vigilar desde fuera que lo servido coincide con lo publicado (§9). |
 | Desbloqueo | Passkey local con verificación de usuario antes de confirmar, cambiar el consentimiento o borrar, y para ver los datos de ella al volver a la app tras unos minutos sin usarla (§8). **Para dejar de compartir, a ella le basta con tener el móvil desbloqueado, sin passkey** (D-15). |
@@ -108,10 +109,14 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
   > ES: Cambios recientes · 3 de marzo, 23:40: empezaste a compartir el calendario.
   > CA: Canvis recents · 3 de març, 23:40: vas començar a compartir el calendari.
 
-  **Pendiente de JUA-44:** la revisión propone además que ampliar lo compartido surta efecto con un retraso y un aviso en la siguiente apertura.
+  **Pendiente de JUA-44:** la revisión propone además que ampliar lo compartido surta efecto con un retraso y un aviso en la siguiente apertura. Desde el 17-12 el retraso ya existe: lo que ella amplía va en el sobre del día siguiente y él lo ve a las 01:01 (§6.1). Falta decidir el aviso.
 * **Hasta cuándo lo ve él (D-11, decidido el 01-12; peor caso desde el 09-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app (§5.3), no la de la última apertura. Se guarda antes de enviarlo: si el servidor intermediario guarda el sobre y la respuesta se pierde, él puede verlo hasta esa fecha, así que el indicador nunca dice menos de lo que él puede ver:
-  > ES: Tu pareja lo ve hasta el 31 de diciembre. Se renueva cada vez que abres Consona con conexión.
-  > CA: La teva parella ho veu fins al 31 de desembre. Es renova cada vegada que obres Consona amb connexió.
+  > ES: Tu pareja lo ve hasta el 31 de diciembre. Se renueva una vez al día, cuando abres Consona con conexión.
+  > CA: La teva parella ho veu fins al 31 de desembre. Es renova un cop al dia, quan obres Consona amb connexió.
+
+  **Cuándo le llegan los cambios (17-12, §6.1).** Lo que ella cambie no le llega a él al momento, salvo dejar de compartir. Texto de ejemplo; lo revisan JUA-28 y JUA-44, y el catalán, JUA-66:
+  > ES: Tu pareja no ve los cambios al momento: le llegan en uno o dos días, si abres Consona. Lo que dejes de compartir le llega enseguida.
+  > CA: La teva parella no veu els canvis al moment: li arriben en un o dos dies, si obres Consona. El que deixis de compartir li arriba de seguida.
 
   Si no ha llegado la confirmación del último envío, o ella abrió la app sin conexión, lo dice, y la fecha pasa a ser un máximo:
   > ES: No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el 28 de diciembre.
@@ -144,7 +149,7 @@ CON-008 se diseñó para un servidor intermediario de estados sin contenido. Con
 | `bootstrap` | Se divide en `pair_open`, `pair_commit`, `pair_key`, `pair_reveal`, `pair_poll`, `pair_confirm` y `pair_cancel` (§5.2). |
 | `transition` | `put_envelope` (solo ella) y `close` (cualquiera de los dos, §6.4). |
 | `retrieve` | `get_envelope` (él, al abrir su app). |
-| Campos nuevos | `envelope`: blob opaco de tamaño fijo. `envelope_number`: número del sobre, en claro (§5.4). `write_proof`, `read_proof` y `close_proof`: pruebas de posesión (§5.4). |
+| Campos nuevos | `envelope`: blob opaco de tamaño fijo. `envelope_number`: número del sobre, en claro (§5.4). `immediate`: el sobre lleva una retirada y se publica al momento (§6.1, 17-12). `write_proof`, `read_proof` y `close_proof`: pruebas de posesión (§5.4). |
 
 No hay operación para sustituir credenciales ni para recuperar un buzón: los verificadores se fijan al emparejar y no cambian (D-10).
 
@@ -299,7 +304,8 @@ sequenceDiagram
 * **Clave encadenada por sobre (JUA-43, H-05; D-13):** la clave del sobre *n* se deriva de la del sobre *n−1* con HKDF. La app de ella deriva la siguiente y borra la anterior en cada envío. La app de él, al aceptar el sobre *n*, avanza desde la última clave que tiene tantos pasos como haga falta y borra las intermedias. Quien obtenga la clave actual no puede leer sobres anteriores que alguien haya guardado, si la app de él ya los aceptó. **Límites:** una cadena simétrica no protege los sobres futuros si alguien roba la clave actual; para eso habría que emparejar de nuevo. Por la misma razón, tampoco protege los sobres que un servidor intermediario malicioso haya impedido aceptar a la app de él (devolviéndole un sobre antiguo) y haya guardado: si después roban el móvil de él, se pueden descifrar. Cubrirlo exigiría que la cadena avanzara también con el tiempo, y queda fuera del piloto (G-10). No se usa un protocolo como Double Ratchet: para un envío en un solo sentido sería mucha complejidad (X-12).
 * **Firma** de ella, con su clave de firma de los sobres, sobre el sobre cifrado y sus datos asociados.
 * **Tamaño fijo:** el máximo del contenido de la tabla, con todos los alcances y las variables de la taxonomía v1. Se fija en el esquema del protocolo.
-* **Número del sobre (JUA-43, H-02; D-10):** crece en uno en cada envío. La app de él solo acepta un sobre con un número mayor que el del último aceptado. Así, el servidor intermediario no puede devolverle un sobre antiguo con datos que ella ya borró, o con un alcance que ya no comparte (§13, R-02). Como el vínculo no se recupera nunca, el número no vuelve atrás y **ya no hace falta la época**: si ella cambia de móvil, empareja de nuevo y el número empieza de cero en un vínculo nuevo, con claves nuevas.
+* **Número del sobre (JUA-43, H-02; D-10):** crece en uno en cada envío. **No avanza a saltos** (decidido el 17-12, revisión del 08-12): con un sobre al día (§6.1), el número solo cuenta los días con envío y las retiradas, que él ya ve por la fecha y el servidor intermediario por las peticiones. La app de él solo acepta un sobre con un número mayor que el del último aceptado. Así, el servidor intermediario no puede devolverle un sobre antiguo con datos que ella ya borró, o con un alcance que ya no comparte (§13, R-02). Como el vínculo no se recupera nunca, el número no vuelve atrás y **ya no hace falta la época**: si ella cambia de móvil, empareja de nuevo y el número empieza de cero en un vínculo nuevo, con claves nuevas.
+* **Fecha de emisión, solo el día (17-12, revisión del 08-12, US-08):** sin hora, para que quien lea el sobre no sepa a qué hora lo envió ella. Es el inicio de ese día en UTC.
 * **Fecha de vigencia (D-11, decidido el 01-12):** 30 días después de la emisión, firmada por ella. La app de él deja de mostrar el sobre al llegar esa fecha, aunque el servidor intermediario siga respondiendo y aunque él consulte el buzón cada día (§6.2). Repetir un sobre no lo renueva: solo un sobre nuevo de ella, con un número mayor, trae una fecha nueva. Así se separan tres cosas que antes iban juntas: que el servidor intermediario responda, que el estado sea reciente y que ella lo siga autorizando (X-05).
   * **Qué no garantiza.** No prueba que el sobre sea el último que ella ha enviado: un servidor intermediario malicioso puede ocultar uno más reciente durante, como máximo, esos 30 días. No borra lo que una app modificada haya copiado. Y depende del reloj del móvil de él (§6.2, H-03).
 * **Dos pestañas a la vez (PA-46).** La app de ella construye y envía los sobres de uno en uno, con un bloqueo entre pestañas (Web Locks API), para que dos envíos no usen el mismo número ni la misma clave.
@@ -348,13 +354,20 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 
 ## 6. Flujos
 
-### 6.1. Envío en cada apertura (ella)
+### 6.1. Envío diario (ella)
+
+*Hasta el 17-12, un sobre en cada apertura (JUA-42 §4.5). Desde entonces, un sobre al día, para que él no sepa a qué hora ni cuántas veces abre ella la app (revisión del 08-12, US-02, US-08 y US-12; D2, parte 1). Sigue sin verse cuándo confirma ella una regla: el servidor intermediario ve los días con apertura, no los cambios.*
 
 1. Ella abre su app. Si hay algo que confirmar, la sugerencia aparece dentro de la app (JUA-42 §3).
-2. Al abrir, la app calcula el resultado de cada alcance, construye el sobre con el estado completo, aunque no haya cambios, y lo envía con `put_envelope`.
-3. El servidor intermediario comprueba `write_proof` y el número, sustituye el sobre anterior y anota el día de actividad (D-06).
-4. Antes de enviarlo, la app de ella guarda la fecha de vigencia de ese sobre, si es posterior a la que tenía, y la muestra en el indicador (§2.2). Si no hay red o el envío falla, el indicador dice «No se ha podido actualizar» y la fecha es un máximo: el sobre pudo llegar aunque se perdiera la respuesta.
-5. Sin red, no se reintenta en segundo plano. El siguiente sobre sale en la siguiente apertura (CON-008 §8, punto 6).
+2. **Si hoy aún no ha salido ningún sobre**, la app calcula el resultado de cada alcance, construye el sobre con el estado completo, aunque no haya cambios, y lo envía con `put_envelope`. Si ya salió, no envía nada: **lo que ella cambie después ese día va en el sobre del día siguiente.** Así un segundo envío no delata un cambio, por ejemplo que acaba de apuntar una regla (AM-09). La app no puede enviar con la app cerrada (no hay tareas en segundo plano ni avisos push), así que el sobre sale mientras ella la tiene abierta.
+3. **Dejar de compartir un alcance no espera:** sale al momento un sobre marcado como `immediate`, aunque ese día ya hubiera salido otro. Si no hay red, sale en la siguiente apertura. Es lo único que se envía fuera del sobre diario: el servidor intermediario sabe que ese día ella retiró algo, que habla de la relación, no de su ciclo. Ese sobre lleva el estado completo, así que, si ella amplió algo antes ese día, también llega al momento. Borrar o corregir una regla no es una retirada: va en el sobre del día siguiente (§6.3).
+4. El servidor intermediario comprueba `write_proof` y el número, y anota el día de actividad (D-06). **No entrega el sobre enseguida:** lo guarda como pendiente y lo publica a las **01:01 peninsulares** siguientes (§10.1). Hasta entonces, él sigue viendo el anterior. Uno más nuevo sustituye al pendiente. Uno `immediate` se publica al momento y descarta el pendiente. Un cierre borra los dos (§6.4): si ella abre la app para dejar de compartir, el sobre de esa apertura no le llega a él (US-12).
+5. Antes de enviarlo, la app de ella guarda la fecha de vigencia de ese sobre, si es posterior a la que tenía, y la muestra en el indicador (§2.2). Si no hay red o el envío falla, el indicador dice «No se ha podido actualizar» y la fecha es un máximo: el sobre pudo llegar aunque se perdiera la respuesta.
+6. Sin red, no se reintenta en segundo plano. El sobre sale en la siguiente apertura, aunque sea el mismo día (CON-008 §8, punto 6).
+
+**Retraso.** Un cambio hecho después del sobre del día le llega a él la madrugada siguiente al envío del día siguiente: hasta casi 48 horas, si ella abre la app al día siguiente (aceptado por producto el 17-12). Mientras, él ve la estimación, con su rótulo.
+
+**Límites.** Él sigue viendo qué días abre ella la app, porque solo esos días cambia el sobre. Dos pestañas abiertas a la vez pueden enviar dos sobres el mismo día: no delata ningún cambio. Si él cierra el vínculo, la app de ella se entera en su siguiente envío, es decir, al día siguiente: hasta entonces, su indicador dice que comparte, aunque él ya no reciba nada.
 
 ### 6.2. Lectura (él)
 
@@ -374,7 +387,7 @@ El [prototipo técnico](../../prototipo/README.md) (JUA-65, fases 2 a 4) impleme
 
 ### 6.3. Corrección y borrado (ella)
 
-Ella cambia o borra un dato, tras desbloquear el móvil. Lo borrado se borra al momento: no hay papelera (11-12, revisión del 08-12, PD-01). Su móvil guarda solo los últimos 6 ciclos (7 inicios de regla), los que usan la estimación y el calendario: al apuntar una regla nueva, la más antigua se borra. El siguiente sobre ya no lo incluye y, al leerlo, la app de él lo borra (JUA-42 §1.1).
+Ella cambia o borra un dato, tras desbloquear el móvil. En su móvil, lo borrado se borra al momento, y a él le llega con el sobre del día siguiente (§6.1): no hay papelera (11-12, revisión del 08-12, PD-01). Su móvil guarda solo los últimos 6 ciclos (7 inicios de regla), los que usan la estimación y el calendario: al apuntar una regla nueva, la más antigua se borra. El siguiente sobre ya no lo incluye y, al leerlo, la app de él lo borra (JUA-42 §1.1).
 
 ### 6.4. Cierre del vínculo (cualquiera de los dos)
 
@@ -483,6 +496,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 * **Respuestas y peticiones de tamaño fijo (JUA-43, H-09; peticiones desde el 10-12):** un sobre, un marcador de cierre, `not_available` y la respuesta a un `put_envelope` tienen el mismo tamaño, con relleno. Las peticiones de las apps, también: un envío, una consulta, un cierre o un paso del emparejamiento miden lo mismo (12 288 caracteres, con un campo `relleno` que el servidor intermediario ignora). Así no se distinguen en el tráfico cifrado, tampoco desde el router de casa. **Límite:** no oculta cuándo ni con qué frecuencia se conecta cada uno, ni los códigos de estado.
 * Sin logs de cuerpos, cabeceras, IP ni referencias. Sin analítica, APM ni informes de errores remotos. Las únicas métricas son los totales de §10.4. **Tampoco fuera del código (11-12, US-09):** ni el servidor web, ni el cortafuegos de aplicación (por ejemplo, Imunify o ModSecurity, que suelen guardar el cuerpo de lo que bloquean), ni el panel, ni los errores de PHP. El cuerpo lleva el secreto de lectura (§5.4). Lo confirma el proveedor (§10.3, pregunta 8) y se comprueba antes del piloto.
 * Limitación de peticiones sin guardar IP: por ejemplo, contadores en memoria con un hash de la IP y una sal diaria, que se borran al día siguiente. Debe validarlo JUA-43.
+* **Publicación a las 01:01 peninsulares (17-12, revisión del 08-12; `rele-simulado/publicacion.js`):** un sobre nuevo queda pendiente hasta las siguientes 01:01 en `Europe/Madrid`, y solo entonces lo entrega `get_envelope`. De la llegada guarda solo el día de publicación, no la hora (G-18). A esa hora no le afecta el cambio de hora, que va de 02:00 a 03:00. Uno marcado como `immediate` se publica al momento. **Frente a él, no frente al servidor intermediario:** quien lo opera ve a qué hora llega cada petición, y un servidor intermediario que colabore con él puede publicar antes.
 * **Límites concretos (10-12, revisión del 08-12; el prototipo los aplica en `rele-simulado/rele.js`):**
   * Una petición de más de 12 KiB, el tamaño de las respuestas, en el que cabe un sobre, se rechaza antes de leerla.
   * Como mucho 1 000 ranuras de emparejamiento abiertas a la vez en todo el servidor intermediario, y 10 `pair_open` cada 10 minutos por origen (el hash de la IP con sal diaria, solo en memoria).
@@ -494,7 +508,7 @@ Por eso se mantiene la actualización automática (D-04): tiene el mismo riesgo 
 | Tabla | Campos | Vida |
 |---|---|---|
 | `pairing_slot` | referencia de la ranura, mensajes del emparejamiento | Minutos; se borra al terminar. |
-| `mailbox` | referencia del buzón (fija), clave pública de escritura, hash de lectura, claves públicas de cierre, número del último sobre aceptado, sobre o marcador de cierre (con solo el día del cierre), día de última actividad (D-06), día de creación (para la duración agrupada; se borra al cerrar, D3a) | Hasta el cierre o la inactividad. |
+| `mailbox` | referencia del buzón (fija), clave pública de escritura, hash de lectura, claves públicas de cierre, número del último sobre aceptado, sobre publicado o marcador de cierre (con solo el día del cierre), como mucho un sobre pendiente con su día de publicación (§10.1), día de última actividad (D-06), día de creación (para la duración agrupada; se borra al cerrar, D3a) | Hasta el cierre o la inactividad. |
 | `dedup` | `event_ref` | Corta (CON-008 §4). |
 | `pilot_totals` | nombre del contador, total acumulado de todo el piloto (§10.4) | Hasta el informe final del piloto, con un máximo de 24 meses (EIPD). |
 
@@ -606,7 +620,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 | R-05 | Desbloqueo forzado o código del móvil conocido. | Ninguna técnica completa. | JUA-42 §5. |
 | R-06 | Passkey sincronizada en otro dispositivo. | §8. | Por evaluar. |
 | R-07 | Copia de él usada por otra persona. | Sin copia de seguridad (D3b, 10-12); antes ya no llevaba nada del vínculo (D-10). | Desaparece. |
-| R-08 | Aperturas de ella correlacionadas con la regla. | Sobre en cada apertura y tamaño fijo (JUA-42 §4.5). | Correlación débil; lo evalúa la EIPD. |
+| R-08 | Aperturas de ella correlacionadas con la regla. | Sobre de tamaño fijo en cada apertura (JUA-42 §4.5); desde el 17-12, como mucho uno al día, publicado a las 01:01 (§6.1). | El servidor intermediario ve qué días abre ella la app; él también, pero no la hora ni cuántas veces. Correlación débil; lo evalúa la EIPD. |
 | R-09 | El navegador borra los datos de ella. | Persistencia e instalación (D-03). Sin copia (D3b): vuelve a apuntar su última regla. | Disponibilidad, no privacidad. |
 | R-10 | `not_available` por error del servidor intermediario borra los datos de él. | Se acepta: ante la duda, se protegen los datos de ella (§6.2). | Hay que emparejar de nuevo. |
 | R-11 | Con pocas parejas, los totales señalan a una pareja concreta. | Solo totales de todo el piloto, sin referencias ni semanas, y nada sobre aperturas (§10.4, D3a). | Consentimiento del estudio, que lo dice (D3a; sustituye al umbral de 10 buzones). |

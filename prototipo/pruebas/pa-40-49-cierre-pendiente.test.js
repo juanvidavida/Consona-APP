@@ -150,6 +150,8 @@ test('Un vínculo a la vez: una respuesta tardía del vínculo anterior no afect
     }
     return redReal(op, campos)
   }
+  // Un sobre al día (D2, parte 1): el envío lento es el de mañana
+  m.reloj.avanzar(1)
   const aperturaLenta = m.ella.abrir(m.reloj.ahora)
   // Con límite: si el envío no llegara a salir, la prueba falla en lugar de quedarse esperando
   for (let i = 0; !retenido && i < 1000; i++) await new Promise((r) => setTimeout(r, 0))
@@ -183,8 +185,9 @@ test('Un vínculo nuevo empieza sin compartir nada: ella vuelve a elegir, con pa
   const vista = await movilNuevo.abrir(m.reloj.ahora)
   assert.deepEqual(Object.keys(vista.alcances ?? {}), [], 'la pareja nueva no recibe lo que se compartía con la anterior')
 
-  // Solo cuando ella lo elige de nuevo, con passkey, empieza a compartir
+  // Solo cuando ella lo elige de nuevo, con passkey, empieza a compartir; va en el sobre de mañana
   await m.ella.compartir({ compartidos: { fase: true } })
+  m.reloj.avanzar(1)
   await m.ella.abrir(m.reloj.ahora)
   assert.deepEqual(Object.keys((await movilNuevo.abrir(m.reloj.ahora)).alcances), ['fase'])
 })

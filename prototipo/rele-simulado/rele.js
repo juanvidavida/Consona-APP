@@ -6,8 +6,12 @@
  * - una sola entrada, `atender(texto)`, con el esquema cerrado de esquema.js;
  * - ranuras de emparejamiento que caducan a los 10 minutos y se borran al terminar;
  * - un buzón por pareja, con referencia fija (D-13), que guarda solo el último
- *   sobre, el número del último aceptado y los verificadores de las pruebas de
- *   posesión, fijados al crear el buzón (D-10);
+ *   sobre publicado, como mucho uno pendiente, el número del último aceptado y los
+ *   verificadores de las pruebas de posesión, fijados al crear el buzón (D-10);
+ * - publicación a las 01:01 peninsulares (D2, parte 1): un sobre nuevo queda pendiente
+ *   hasta entonces, con solo el día de publicación, y uno pendiente más nuevo lo sustituye.
+ *   Uno con una retirada (`inmediato`) se publica al momento y descarta el pendiente
+ *   (publicacion.js);
  * - marcador de cierre durante 30 días, con solo el día del cierre (como el de
  *   actividad, contado desde el inicio de ese día); borrado tras 90 días sin envíos de ella;
  * - del uso, solo el día de la última actividad de cada buzón, sobrescrito (D-06),
@@ -41,6 +45,7 @@ import { aBase64url, aleatorios, iguales } from '../protocolo/codificacion.js'
 import { LONGITUD_RANURA, decodificarPublicas } from '../protocolo/emparejamiento.js'
 import { verificarCierre, verificarCreacion, verificarEscritura, verificarLectura } from '../protocolo/pruebas-posesion.js'
 import { TAMANO_RESPUESTA, respuesta, validarPeticion } from './esquema.js'
+import { diaPublicacion, instantePublicacion } from './publicacion.js'
 
 export const PLAZOS = Object.freeze({
   ranuraMs: 10 * 60 * 1000,
@@ -83,12 +88,15 @@ const NO_DISPONIBLE = { estado: 'not_available' }
 
 export class Rele {
   /**
-   * @param {{ reloj: () => number, azar?: (n: number) => Uint8Array }} opciones el reloj, en milisegundos,
-   *   inyectado; el azar, solo para probar que no se reparte una ranura en uso
+   * @param {{ reloj: () => number, azar?: (n: number) => Uint8Array, publicarAlMomento?: boolean }} opciones
+   *   el reloj, en milisegundos, inyectado; el azar, solo para probar que no se reparte una ranura
+   *   en uso; `publicarAlMomento`, solo para las pruebas que no tratan de la hora de publicación
+   *   (el servidor intermediario real no la tiene: publica siempre a las 01:01)
    */
-  constructor({ reloj, azar = aleatorios }) {
+  constructor({ reloj, azar = aleatorios, publicarAlMomento = false }) {
     this.reloj = reloj
     this.azar = azar
+    this.publicarAlMomento = publicarAlMomento
     this.ranuras = new Map() // clave: ranura en base64url
     this.buzones = new Map() // clave: referencia en base64url
     this.aperturasPorOrigen = new Map() // clave: origen opaco → { desdeMs, cuenta }; solo en memoria
@@ -244,6 +252,7 @@ export class Rele {
       cierres: [cierreElla, cierreEl],
       ultimoNumero: 0,
       sobre: null,
+      pendiente: null,
       diaCierre: null,
       diaActividad: dia(this.reloj()),
       diaCreacion: dia(this.reloj()),
@@ -255,14 +264,30 @@ export class Rele {
 
   // --- Buzón ----------------------------------------------------------------
 
-  async op_put_envelope({ referencia, numero, sobre, pruebaEscritura }) {
+  /** Publica el sobre pendiente si ya han llegado sus 01:01. */
+  publicarSiToca(b) {
+    if (b.pendiente && this.reloj() >= instantePublicacion(b.pendiente.diaPublicacion)) {
+      b.sobre = b.pendiente.sobre
+      b.pendiente = null
+    }
+  }
+
+  async op_put_envelope({ referencia, numero, sobre, pruebaEscritura, inmediato }) {
     const b = this.buzones.get(aBase64url(referencia))
     if (!b) return NO_DISPONIBLE
     if (!(await verificarEscritura(b.publicaEscritura, pruebaEscritura, { referencia, numero, sobre }))) return ERROR
     // Solo quien tiene la clave de escritura de ella se entera del cierre (CON-030 §6.4)
     if (b.diaCierre !== null) return { estado: 'cerrado' }
     if (numero <= b.ultimoNumero) return ERROR
-    b.sobre = sobre
+    // Lo que ya tocaba publicar se publica antes de recibir el nuevo
+    this.publicarSiToca(b)
+    if (inmediato || this.publicarAlMomento) {
+      // Una retirada no espera: el sobre nuevo, que ya la incluye, sustituye al pendiente
+      b.sobre = sobre
+      b.pendiente = null
+    } else {
+      b.pendiente = { sobre, diaPublicacion: diaPublicacion(this.reloj()) }
+    }
     b.ultimoNumero = numero
     b.diaActividad = dia(this.reloj())
     return { estado: 'ok' }
@@ -273,6 +298,7 @@ export class Rele {
     // Sin buzón o con una prueba que no vale, la misma respuesta: no se revela si existe
     if (!b || !(await verificarLectura(b.hashLectura, lectura))) return NO_DISPONIBLE
     if (b.diaCierre !== null) return { estado: 'cerrado' }
+    this.publicarSiToca(b)
     // Leer no cuenta como actividad: solo los envíos de ella mantienen vivo el buzón (§6.5).
     // Si no, mientras él consultara, sus datos cifrados no se borrarían nunca
     return b.sobre ? { estado: 'sobre', sobre: b.sobre } : { estado: 'vacio' }
@@ -287,6 +313,7 @@ export class Rele {
       // Solo el día, no la hora: el servidor intermediario no guarda horas por buzón (G-18)
       b.diaCierre = dia(this.reloj())
       b.sobre = null
+      b.pendiente = null
       this.totales.cierres += 1
       // La duración se suma a su tramo, y el día de creación se borra
       this.totales.duracionTerminados[tramo(b.diaCreacion, b.diaCierre)] += 1

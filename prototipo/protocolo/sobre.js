@@ -171,7 +171,8 @@ export class EmisorSobres {
       const actual = await this.leerEstado()
       const numero = actual.numero + 1
       const clave = await avanzarClave(actual.clave)
-      const emision = new Date(ahora).toISOString()
+      // Solo el día, sin la hora: quien lea el sobre no sabe a qué hora lo envió ella (D2, parte 1)
+      const emision = `${new Date(ahora).toISOString().slice(0, 10)}T00:00:00.000Z`
       const sobre = await crearSobre({ claveSobre: clave, numero, referencia: this.referencia, privadaFirma: this.privadaFirma, emision, alcances })
       await this.guardarEstado({ numero, clave })
       return { numero, sobre, vigencia: calcularVigencia(emision) }

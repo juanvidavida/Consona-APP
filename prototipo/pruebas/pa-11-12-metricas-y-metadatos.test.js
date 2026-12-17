@@ -16,7 +16,8 @@ import assert from 'node:assert/strict'
 import { MS_DIA, emparejarPorRele, mundo, nuevaAppEl, nuevaAppElla, reglasSinteticas } from './ayudas-rele.js'
 
 test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y el día de actividad', async () => {
-  const m = await mundo()
+  // Con la publicación real a las 01:01: el último sobre de la semana queda pendiente
+  const m = await mundo({ publicarAlMomento: false })
   await emparejarPorRele(m)
   await m.ella.compartir({ reglas: reglasSinteticas(), compartidos: { fase: true } })
   for (let d = 0; d < 7; d++) {
@@ -26,7 +27,9 @@ test('PA-11: por buzón, solo verificadores, último número, sobre o cierre y e
   }
   const volcado = m.rele.volcar()
   const [buzon] = Object.values(volcado.buzones)
-  assert.deepEqual(Object.keys(buzon).sort(), ['cierres', 'diaActividad', 'diaCierre', 'diaCreacion', 'hashLectura', 'publicaEscritura', 'sobre', 'ultimoNumero'])
+  assert.deepEqual(Object.keys(buzon).sort(), ['cierres', 'diaActividad', 'diaCierre', 'diaCreacion', 'hashLectura', 'pendiente', 'publicaEscritura', 'sobre', 'ultimoNumero'])
+  assert.deepEqual(Object.keys(buzon.pendiente).sort(), ['diaPublicacion', 'sobre'], 'del pendiente, solo el sobre y el día en que se publica')
+  assert.match(buzon.pendiente.diaPublicacion, /^\d{4}-\d{2}-\d{2}$/, 'solo el día, sin la hora a la que llegó')
   assert.match(buzon.diaActividad, /^\d{4}-\d{2}-\d{2}$/, 'solo el día, sin hora')
   assert.match(buzon.diaCreacion, /^\d{4}-\d{2}-\d{2}$/, 'solo el día, sin hora')
   const texto = JSON.stringify(volcado)
