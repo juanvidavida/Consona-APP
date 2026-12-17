@@ -92,8 +92,8 @@ El diseño ya ha pasado cuatro revisiones de seguridad, ninguna independiente, y
 | 01-12-2026 | Revisión externa por un sistema de IA, sobre el commit `b82744d` | 25 hallazgos (X-01 a X-25), 10 altos. Prototipos sintéticos sí; piloto con datos reales, no. |
 | 01-12-2026 | Revisión interna asistida, por quien redactó el modelo de amenazas | 11 hallazgos (H-01 a H-11). Varias correcciones solo cubrían el caso sencillo. |
 | 04-12-2026 | Revisión del código del prototipo, asistida | 14 hallazgos (RC-01 a RC-14). Detalle más abajo. |
-| 17-12-2026 | Revisión de violencia de género y tecnológica, por una persona experta (identidad confidencial). No es de seguridad informática | Valida las medidas frente al control por la pareja y pide dos formas de dejar de compartir, registrar sin compartir, mensajes contra la coerción y un aviso al retirar algo. Aplicado en el prototipo (G-30, G-31). |
 | 08-12-2026 | Revisión humana de seguridad y privacidad, **no independiente**: la hizo una persona con relación personal con quien lleva el proyecto. Sobre el commit `f9db887` | 62 hallazgos y recomendaciones, 2 altos (MV-01 y US-01). Todavía no apto para datos reales. Qué se hizo con cada uno: [recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md). |
+| 17-12-2026 | Revisión de violencia de género y tecnológica, por una persona experta (identidad confidencial). No es de seguridad informática | Valida las medidas frente al control por la pareja y pide dos formas de dejar de compartir, registrar sin compartir, mensajes contra la coerción y un aviso al retirar algo. Aplicado en el prototipo (G-30, G-31). |
 
 **Decisiones de producto tomadas tras la revisión externa** (CON-030 §12):
 
