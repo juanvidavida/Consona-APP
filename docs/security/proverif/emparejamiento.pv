@@ -1,0 +1,170 @@
+set preciseActions = true.
+(* =========================================================================
+   Consona: pairing through an untrusted relay (CON-030 §5.2)
+   MODEL OF THE CURRENT PAIRING SESSION (fix merged on 2026-12-10, PR #36).
+
+   Written by an external reviewer (December 2026). Two adjustments by the
+   project, explained in README.md: `set preciseActions = true.` (first line)
+   and, in BFin, B reads A's code before sending its own.
+
+   Expected ProVerif result: all three queries are TRUE. Compared with the
+   model of the previous code (not published), the theory and the attacker
+   powers (including grinding) are the same; only the honest processes change:
+     - A fixes the commitment before sending its keys; any error after that
+       ends the session (counted as a failed attempt, H-07);
+     - B validates A's keys (computes the whole result) BEFORE revealing its
+       nonce; any error after that ends the session;
+     - a network retry resends the same bytes and never reads a new value;
+     - concurrent avanzar() calls share one execution.
+
+   Run:  proverif emparejamiento.pv
+
+   Abstractions
+   ------------
+   * The relay is the Dolev-Yao attacker: it owns the public channel c.
+   * The invitation code (the slot) and the human code comparison travel on
+     private channels (oobInv, oob): the people compare the 6-digit code by
+     phone or in person, outside the relay. The codes are also published on c
+     (the attacker can compute or see them anyway).
+   * 6-digit code ("SAS"). ProVerif cannot count 10^6 guesses, so we give the
+     attacker the power that grinding gives it in reality, but ONLY when it
+     already knows every other input of the record:
+       - forgeW: knowing the target code, the slot, B's nonce, A's X25519 key
+         and B's keys, it can find a value for A's free 32-byte field (the
+         write key) that yields the target code;
+       - forgeN: knowing the target code, the slot and both key bundles, it
+         can find a nonce for B that yields the target code.
+     The commitment is what is supposed to make these useless: B commits to
+     its nonce before seeing A's keys, and A's keys are fixed before B reveals.
+   * "Error then retry" = the attacker decides (bool on c) whether the honest
+     session takes the error path. In the previous code the session stayed in
+     the same step and the next avanzar() read a NEW value from the relay. That
+     is the only difference with the model of the previous code.
+   * Proof of possession (HMAC over the record with the confirmation key) is
+     modelled; it is not what stops the relay: the commitment and the code
+     comparison are (CON-030 §5.2, G-04).
+   ========================================================================= *)
+
+free c: channel.
+free oobInv: channel [private].
+free oob: channel [private].
+
+type G.
+type exponent.
+type slot.
+type nonce.
+type sas.
+type key.
+
+(* X25519 *)
+const g: G.
+fun exp(G, exponent): G.
+equation forall x: exponent, y: exponent; exp(exp(g, x), y) = exp(exp(g, y), x).
+
+(* B's commitment: SHA-256(label || slot || nonce || B's public keys) *)
+fun hcom(slot, nonce, G): bitstring.
+
+(* Record = slot || nonceB || A's keys (X25519 dhA, free field wA) || B's keys *)
+fun code(slot, nonce, G, bitstring, G): sas.
+fun kdf(G, slot, nonce, G, bitstring, G): key.            (* link keys, salted with hash(record) *)
+fun hmac(key, bitstring, slot, nonce, G, bitstring, G): bitstring.   (* proof of possession *)
+
+(* Grinding, only with every other input known (see header) *)
+fun forgeW(sas, slot, nonce, G, G): bitstring.
+equation forall t: sas, s: slot, n: nonce, d: G, db: G;
+  code(s, n, d, forgeW(t, s, n, d, db), db) = t.
+fun forgeN(sas, slot, G, bitstring, G): nonce.
+equation forall t: sas, s: slot, d: G, w: bitstring, db: G;
+  code(s, forgeN(t, s, d, w, db), d, w, db) = t.
+(* If your ProVerif version rejects these equations (termination check), drop
+   forgeN and check the B-side query alone, then drop forgeW and check the
+   A-side query alone: each attack only needs its own equation. *)
+
+(* Symmetric encryption, for the secrecy query *)
+fun senc(bitstring, key): bitstring.
+reduc forall m: bitstring, k: key; sdec(senc(m, k), k) = m.
+
+free datosElla: bitstring [private].                  (* what she shares after pairing *)
+const rolA: bitstring.
+const rolB: bitstring.
+
+event AEmpieza(slot, G, bitstring).                   (* A's real keys for this slot *)
+event BEmpieza(slot, G).                              (* B's real keys for this slot *)
+event ATermina(slot, G, bitstring, G).                (* A confirmed and verified: (A keys, B keys it holds) *)
+event BTermina(slot, G, bitstring, G).                (* B confirmed and verified: (A keys it holds, B keys) *)
+
+(* EXPECTED: true. If B ends a pairing holding A-keys (dA,wA), the honest A of
+   that slot really has those keys. *)
+query s: slot, dA: G, wA: bitstring, dB: G;
+  event(BTermina(s, dA, wA, dB)) ==> event(AEmpieza(s, dA, wA)).
+
+(* EXPECTED: true. If A ends a pairing holding B-key dB, the honest B of that
+   slot really has it. *)
+query s: slot, dA: G, wA: bitstring, dB: G;
+  event(ATermina(s, dA, wA, dB)) ==> event(BEmpieza(s, dB)).
+
+(* EXPECTED: true. What she sends under the link key stays secret. *)
+query attacker(datosElla).
+
+(* ---------------- A: the app that invites (here, hers) ---------------- *)
+let AFin(s: slot, xA: exponent, dA: G, wA: bitstring, cm: bitstring) =
+  in(c, (dB: G, nB: nonce));                           (* B's reveal *)
+  if hcom(s, nB, dB) = cm then                         (* commitment check *)
+  let k = kdf(exp(dB, xA), s, nB, dA, wA, dB) in
+  let cA = code(s, nB, dA, wA, dB) in
+  out(c, cA);
+  out(oob, (s, rolA, cA));                             (* people compare the codes *)
+  in(oob, (=s, =rolB, cB: sas));
+  if cA = cB then
+  out(c, hmac(k, rolA, s, nB, dA, wA, dB));            (* pair_confirm *)
+  in(c, pB: bitstring);
+  if pB = hmac(k, rolB, s, nB, dA, wA, dB) then
+  event ATermina(s, dA, wA, dB);
+  out(c, senc(datosElla, k)).
+
+let A =
+  new s: slot; new xA: exponent; new wA: bitstring;
+  let dA = exp(g, xA) in
+  event AEmpieza(s, dA, wA);
+  out(c, s);                                           (* pair_open: the relay knows the slot *)
+  out(oobInv, s);                                      (* invitation code, outside the relay *)
+  in(c, cm1: bitstring);                               (* commitment from pair_poll *)
+  out(c, (dA, wA));                                    (* pair_key: A's keys leave *)
+  (* FIXED: an error answer to pair_key ends the session (the process simply
+     stops); a lost response is retried with the same bytes and cm1 stays fixed *)
+  in(c, error: bool);
+  if error = false then
+    AFin(s, xA, dA, wA, cm1).
+
+(* ---------------- B: the invited app (here, his) ---------------- *)
+let BFin(s: slot, xB: exponent, dB: G, nB: nonce, dA: G, wA: bitstring) =
+  let k = kdf(exp(dA, xB), s, nB, dA, wA, dB) in
+  let cB = code(s, nB, dA, wA, dB) in
+  out(c, cB);
+  in(oob, (=s, =rolA, cA: sas));                       (* adjusted: read before sending, *)
+  out(oob, (s, rolB, cB));                             (* or the private channel blocks *)
+  if cA = cB then
+  out(c, hmac(k, rolB, s, nB, dA, wA, dB));
+  in(c, pA: bitstring);
+  if pA = hmac(k, rolA, s, nB, dA, wA, dB) then
+  event BTermina(s, dA, wA, dB);
+  in(c, sobre: bitstring);
+  let datos = sdec(sobre, k) in 0.
+
+let B =
+  in(oobInv, s: slot);
+  new xB: exponent; new nB: nonce;
+  let dB = exp(g, xB) in
+  event BEmpieza(s, dB);
+  out(c, hcom(s, nB, dB));                             (* pair_commit *)
+  in(c, (dA1: G, wA1: bitstring));                     (* A's keys from pair_poll: fixed now *)
+  (* FIXED: validation happens here, before the reveal (in the symbolic model
+     every received key is well formed, so validation is the identity); the
+     result is computed with dA1/wA1 and nothing read later can replace them *)
+  out(c, (dB, nB));                                    (* reveal, after fixing A's keys *)
+  in(c, error: bool);
+  if error = false then
+    BFin(s, xB, dB, nB, dA1, wA1).
+
+process
+  ! A | ! B

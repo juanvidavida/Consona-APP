@@ -1,0 +1,194 @@
+Linear part:
+exp(exp(g,x),y) = exp(exp(g,y),x)
+Completing equations...
+Completed equations:
+exp(exp(g,x),y) = exp(exp(g,y),x)
+Convergent part:
+code(s,n,d,forgeW(t,s,n,d,db),db) = t
+code(s,forgeN(t,s,d,w,db),d,w,db) = t
+Completing equations...
+Completed equations:
+code(s,forgeN(t,s,d,w,db),d,w,db) = t
+code(s,n,d,forgeW(t,s,n,d,db),db) = t
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}new s: slot;
+    {3}new xA: exponent;
+    {4}new wA: bitstring;
+    {5}let dA: G = exp(g,xA) in
+    {6}event AEmpieza(s,dA,wA);
+    {7}out(c, s);
+    {8}out(oobInv, s);
+    {9}in(c, cm1: bitstring);
+    {10}out(c, (dA,wA));
+    {11}in(c, error: bool);
+    {12}if (error = false) then
+    {13}let s_1: slot = s in
+    {14}let xA_1: exponent = xA in
+    {15}let wA_1: bitstring = wA in
+    {16}in(c, (dB: G,nB: nonce));
+    {17}if (hcom(s_1,nB,dB) = cm1) then
+    {18}let k: key = kdf(exp(dB,xA_1),s_1,nB,dA,wA_1,dB) in
+    {19}let cA: sas = code(s_1,nB,dA,wA_1,dB) in
+    {20}out(c, cA);
+    {21}out(oob, (s_1,rolA,cA));
+    {22}in(oob, (=s_1,=rolB,cB: sas));
+    {23}if (cA = cB) then
+    {24}out(c, hmac(k,rolA,s_1,nB,dA,wA_1,dB));
+    {25}in(c, pB: bitstring);
+    {26}if (pB = hmac(k,rolB,s_1,nB,dA,wA_1,dB)) then
+    {27}event ATermina(s_1,dA,wA_1,dB);
+    {28}out(c, senc(datosElla,k))
+) | (
+    {29}!
+    {30}in(oobInv, s_2: slot);
+    {31}new xB: exponent;
+    {32}new nB_1: nonce;
+    {33}let dB_1: G = exp(g,xB) in
+    {34}event BEmpieza(s_2,dB_1);
+    {35}out(c, hcom(s_2,nB_1,dB_1));
+    {36}in(c, (dA1: G,wA1: bitstring));
+    {37}out(c, (dB_1,nB_1));
+    {38}in(c, error_1: bool);
+    {39}if (error_1 = false) then
+    {40}let xB_1: exponent = xB in
+    {41}let nB_2: nonce = nB_1 in
+    {42}let k_1: key = kdf(exp(dA1,xB_1),s_2,nB_2,dA1,wA1,dB_1) in
+    {43}let cB_1: sas = code(s_2,nB_2,dA1,wA1,dB_1) in
+    {44}out(c, cB_1);
+    {45}in(oob, (=s_2,=rolA,cA_1: sas));
+    {46}out(oob, (s_2,rolB,cB_1));
+    {47}if (cA_1 = cB_1) then
+    {48}out(c, hmac(k_1,rolB,s_2,nB_2,dA1,wA1,dB_1));
+    {49}in(c, pA: bitstring);
+    {50}if (pA = hmac(k_1,rolA,s_2,nB_2,dA1,wA1,dB_1)) then
+    {51}event BTermina(s_2,dA1,wA1,dB_1);
+    {52}in(c, sobre: bitstring);
+    {53}let datos: bitstring = sdec(sobre,k_1) in
+    0
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+(
+    {1}!
+    {2}new s: slot;
+    {3}new xA: exponent;
+    {4}new wA: bitstring;
+    {5}let dA: G = exp(g,xA) in
+    {6}event AEmpieza(s,dA,wA);
+    {7}out(c, s);
+    {8}out(oobInv, s);
+    {9}in(c, cm1: bitstring);
+    {10}out(c, (dA,wA));
+    {11}in(c, error: bool);
+    {12}if (error = false) then
+    {16}in(c, (dB: G,nB: nonce));
+    {13}let s_1: slot = s in
+    {17}if (hcom(s_1,nB,dB) = cm1) then
+    {15}let wA_1: bitstring = wA in
+    {19}let cA: sas = code(s_1,nB,dA,wA_1,dB) in
+    {20}out(c, cA);
+    {21}out(oob, (s_1,rolA,cA));
+    {22}in(oob, (=s_1,=rolB,cB: sas));
+    {23}if (cA = cB) then
+    {14}let xA_1: exponent = xA in
+    {18}let k: key = kdf(exp(dB,xA_1),s_1,nB,dA,wA_1,dB) in
+    {24}out(c, hmac(k,rolA,s_1,nB,dA,wA_1,dB));
+    {25}in(c, pB: bitstring);
+    {26}if (pB = hmac(k,rolB,s_1,nB,dA,wA_1,dB)) then
+    {27}event ATermina(s_1,dA,wA_1,dB);
+    {28}out(c, senc(datosElla,k))
+) | (
+    {29}!
+    {30}in(oobInv, s_2: slot);
+    {31}new xB: exponent;
+    {32}new nB_1: nonce;
+    {33}let dB_1: G = exp(g,xB) in
+    {34}event BEmpieza(s_2,dB_1);
+    {35}out(c, hcom(s_2,nB_1,dB_1));
+    {36}in(c, (dA1: G,wA1: bitstring));
+    {37}out(c, (dB_1,nB_1));
+    {38}in(c, error_1: bool);
+    {39}if (error_1 = false) then
+    {41}let nB_2: nonce = nB_1 in
+    {43}let cB_1: sas = code(s_2,nB_2,dA1,wA1,dB_1) in
+    {44}out(c, cB_1);
+    {45}in(oob, (=s_2,=rolA,cA_1: sas));
+    {46}out(oob, (s_2,rolB,cB_1));
+    {47}if (cA_1 = cB_1) then
+    {40}let xB_1: exponent = xB in
+    {42}let k_1: key = kdf(exp(dA1,xB_1),s_2,nB_2,dA1,wA1,dB_1) in
+    {48}out(c, hmac(k_1,rolB,s_2,nB_2,dA1,wA1,dB_1));
+    {49}in(c, pA: bitstring);
+    {50}if (pA = hmac(k_1,rolA,s_2,nB_2,dA1,wA1,dB_1)) then
+    {51}event BTermina(s_2,dA1,wA1,dB_1);
+    {52}in(c, sobre: bitstring);
+    {53}let datos: bitstring = sdec(sobre,k_1) in
+    0
+)
+
+-- Query event(BTermina(s_3,dA_1,wA_2,dB_2)) ==> event(AEmpieza(s_3,dA_1,wA_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 170 rules (35 with conclusion selected). Queue: 45 rules.
+400 rules inserted. Base: 245 rules (35 with conclusion selected). Queue: 20 rules.
+Starting query event(BTermina(s_3,dA_1,wA_2,dB_2)) ==> event(AEmpieza(s_3,dA_1,wA_2))
+goal reachable: b-event(@p_act(@occ22_1,(s_3,rolB,code(s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2))))) && b-event(@p_act(@occ49_1,hmac(kdf(exp(exp(g,xB_2),xA_2),s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2)),rolA,s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2)))) && b-event(@p_act(@occ16_1,(exp(g,xB_2),nB_3))) && b-event(@p_act(@occ11_1,false)) && b-event(@p_act(@occ45_1,(s_3,rolA,code(s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2))))) && b-event(@p_act(@occ38_1,false)) && b-event(@p_act(@occ9_1,hcom(s_3,nB_3,exp(g,xB_2)))) && b-event(@p_act(@occ36_1,(exp(g,xA_2),wA_2))) && b-event(AEmpieza(s_3,exp(g,xA_2),wA_2)) && b-event(@p_act(@occ30_1,s_3)) -> event(BTermina(s_3,exp(g,xA_2),wA_2,exp(g,xB_2)))
+Abbreviations:
+s_3 = s[!1 = @sid]
+xA_2 = xA[!1 = @sid]
+wA_2 = wA[!1 = @sid]
+xB_2 = xB[s_2 = s_3,!1 = @sid_1]
+@occ22_1 = @occ22[!1 = @sid]
+nB_3 = nB_1[s_2 = s_3,!1 = @sid_1]
+@occ49_1 = @occ49[!1 = @sid_1]
+@occ16_1 = @occ16[!1 = @sid]
+@occ11_1 = @occ11[!1 = @sid]
+@occ45_1 = @occ45[!1 = @sid_1]
+@occ38_1 = @occ38[!1 = @sid_1]
+@occ9_1 = @occ9[!1 = @sid]
+@occ36_1 = @occ36[!1 = @sid_1]
+@occ30_1 = @occ30[!1 = @sid_1]
+RESULT event(BTermina(s_3,dA_1,wA_2,dB_2)) ==> event(AEmpieza(s_3,dA_1,wA_2)) is true.
+-- Query event(ATermina(s_3,dA_1,wA_2,dB_2)) ==> event(BEmpieza(s_3,dB_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 167 rules (35 with conclusion selected). Queue: 40 rules.
+400 rules inserted. Base: 237 rules (35 with conclusion selected). Queue: 28 rules.
+Starting query event(ATermina(s_3,dA_1,wA_2,dB_2)) ==> event(BEmpieza(s_3,dB_2))
+goal reachable: b-event(@p_act(@occ25_2,hmac(kdf(exp(exp(g,xA_2),xB_2),s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2)),rolB,s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2)))) && b-event(@p_act(@occ45_2,(s_3,rolA,code(s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2))))) && b-event(@p_act(@occ38_2,false)) && b-event(@p_act(@occ22_2,(s_3,rolB,code(s_3,nB_3,exp(g,xA_2),wA_2,exp(g,xB_2))))) && b-event(@p_act(@occ36_2,(exp(g,xA_2),wA_2))) && b-event(@p_act(@occ16_2,(exp(g,xB_2),nB_3))) && b-event(@p_act(@occ11_2,false)) && b-event(BEmpieza(s_3,exp(g,xB_2))) && b-event(@p_act(@occ30_2,s_3)) && b-event(@p_act(@occ9_2,hcom(s_3,nB_3,exp(g,xB_2)))) -> event(ATermina(s_3,exp(g,xA_2),wA_2,exp(g,xB_2)))
+Abbreviations:
+s_3 = s[!1 = @sid]
+xA_2 = xA[!1 = @sid]
+wA_2 = wA[!1 = @sid]
+xB_2 = xB[s_2 = s_3,!1 = @sid_1]
+@occ25_2 = @occ25_1[!1 = @sid]
+nB_3 = nB_1[s_2 = s_3,!1 = @sid_1]
+@occ45_2 = @occ45_1[!1 = @sid_1]
+@occ38_2 = @occ38_1[!1 = @sid_1]
+@occ22_2 = @occ22_1[!1 = @sid]
+@occ36_2 = @occ36_1[!1 = @sid_1]
+@occ16_2 = @occ16_1[!1 = @sid]
+@occ11_2 = @occ11_1[!1 = @sid]
+@occ30_2 = @occ30_1[!1 = @sid_1]
+@occ9_2 = @occ9_1[!1 = @sid]
+RESULT event(ATermina(s_3,dA_1,wA_2,dB_2)) ==> event(BEmpieza(s_3,dB_2)) is true.
+-- Query not attacker(datosElla[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 157 rules (35 with conclusion selected). Queue: 26 rules.
+Starting query not attacker(datosElla[])
+RESULT not attacker(datosElla[]) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(BTermina(s_3,dA_1,wA_2,dB_2)) ==> event(AEmpieza(s_3,dA_1,wA_2)) is true.
+
+Query event(ATermina(s_3,dA_1,wA_2,dB_2)) ==> event(BEmpieza(s_3,dB_2)) is true.
+
+Query not attacker(datosElla[]) is true.
+
+--------------------------------------------------------------
+

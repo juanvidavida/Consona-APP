@@ -280,6 +280,7 @@ sequenceDiagram
 * **Si él pierde el móvil, se lo roban o se le rompe.** El cierre no necesita ese móvil: lo envía la app de ella. Mientras ella no cierre, quien tenga el móvil y pueda desbloquear la app seguiría recibiendo lo que comparte. La app de él lo explica en su ayuda:
   > ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.
   > CA: Si perds el mòbil, demana-li que deixi de compartir o que us torneu a emparellar.
+* **Modelo formal.** Hay un modelo simbólico de este emparejamiento en ProVerif ([`proverif/`](./proverif/README.md)). Con un servidor intermediario que puede provocar errores y reintentos, las claves se autentican en los dos sentidos y lo que ella comparte sigue en secreto. Es un modelo escrito a mano, no el código: si el emparejamiento cambia, hay que revisarlo.
 
 ### 5.3. Sobre
 
