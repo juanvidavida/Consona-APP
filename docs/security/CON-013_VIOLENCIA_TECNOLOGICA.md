@@ -1,6 +1,6 @@
 # CON-013 — Evaluación de violencia tecnológica del modelo E
 
-**Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md): a él solo le llega el resultado de lo que ella comparte (D-12), vigencia de 30 días con la fecha visible para ella (D-11), dejar de compartir sin passkey (D-15) y sin recuperación del vínculo (D-10). V-01 se ajusta y V-07 desaparece; el resto de decisiones V se mantiene.
+**Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. V-10 (registrar sin compartir) se añadió el 17-12 como propuesta para valorar, también sin decidir. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md): a él solo le llega el resultado de lo que ella comparte (D-12), vigencia de 30 días con la fecha visible para ella (D-11), dejar de compartir sin passkey (D-15) y sin recuperación del vínculo (D-10). V-01 se ajusta y V-07 desaparece; el resto de decisiones V se mantiene.
 **Incidencia:** JUA-44. Núcleo de P6 de ADR-002 y parte de C8 de ADR-001.
 **Parte de:** el [modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) (CON-015), sobre todo su bloque D, y la [arquitectura](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030).
 **Alimenta:** la EIPD (`CON-013_EIPD.md`, pendiente) y el expediente de revisión jurídica (JUA-22).
@@ -37,7 +37,7 @@
 
 ## 3. Decisiones por función
 
-Cada función con datos tiene una decisión explícita, como exige JUA-44. Las opciones van de mantener a quitar. **Decididas por producto el 01-12-2026**, salvo V-08.
+Cada función con datos tiene una decisión explícita, como exige JUA-44. Las opciones van de mantener a quitar. **Decididas por producto el 01-12-2026**, salvo V-08 y V-10 (añadida el 17-12), que decide la revisión.
 
 ### V-01. Estado «sin confirmar» y su texto (E-02, E-03)
 
@@ -103,6 +103,13 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 * **La vigencia ya da una salida lenta.** Si ella deja de abrir su app, la de él pasa al estado neutro a los 30 días, sin explicar por qué. Ese estado es el mismo que tras una retirada (D-11). La experta decide si el texto de él debe distinguir una retirada de una caducidad, y si eso protege o expone a ella.
 * **Dejar de compartir no pide passkey** (D-15). La experta valida que eso ayuda a salir más de lo que facilita que otra persona corte la compartición desde su móvil.
 
+### V-09. Nombre e icono de la app de ella (E-14)
+
+**Decidido:** un nombre y un icono que no digan «ciclo», «regla» ni «Consona» de forma visible en la pantalla de inicio. El nombre concreto queda para JUA-41.
+
+**Hallazgo del banco de dispositivos (03-12-2026).** La passkey de la app de ella aparece en el gestor de contraseñas del sistema, con la dirección de la web y el nombre de usuario, y se sincroniza con los demás dispositivos de la cuenta: en la prueba, el Mac la mostraba como «Consona», con la dirección `pruebas-ella.consonaapp.com`. Para que V-09 sirva de algo, la app de ella necesita también una dirección (dominio o subdominio) y un nombre de usuario de passkey que no digan «Consona», «ciclo» ni «regla». Lo decide JUA-41, con la persona experta.
+
+
 ### V-10. Registrar sin compartir (E-03, E-05; propuesta del 17-12, para valorar)
 
 **Contexto.** La revisión de seguridad del 08-12 (D2) mostró que, si ella comparte la fase o la cuenta atrás, él puede deducir cuándo empieza cada regla que apunta, cuánto suelen durar sus ciclos y si pasa la fecha prevista sin que apunte una regla. Reducir lo que recibe él no lo evita, solo le quita precisión: se decidió mantenerlo y decírselo a ella junto a cada alcance (CON-030 §2.1). Hoy, si comparte la fase, ella no puede apuntar una regla sin que a él le llegue lo que se deduce de ella: solo puede no apuntarla, dejar de compartir o borrarla, y borrarla empeora su propia estimación.
@@ -121,12 +128,6 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 **A favor:** respeta que ella decida sobre cada dato y le permite usar la app para sí sin dejar de compartir. **En contra:** más opciones y más texto en el momento de apuntar, y una diferencia entre lo que ella ve y lo que ve él que hay que explicar bien.
 
 **Sin decidir.** No es una corrección de la revisión sino producto nuevo: se valora con V-08 y US-03 de la revisión del 08-12 («usar la app solo para ella»). Si se adopta, cambian la app de ella (marca por regla o estado de pausa), el cálculo del sobre, la vista previa y CON-030 §2.1 y §6.1.
-
-### V-09. Nombre e icono de la app de ella (E-14)
-
-**Decidido:** un nombre y un icono que no digan «ciclo», «regla» ni «Consona» de forma visible en la pantalla de inicio. El nombre concreto queda para JUA-41.
-
-**Hallazgo del banco de dispositivos (03-12-2026).** La passkey de la app de ella aparece en el gestor de contraseñas del sistema, con la dirección de la web y el nombre de usuario, y se sincroniza con los demás dispositivos de la cuenta: en la prueba, el Mac la mostraba como «Consona», con la dirección `pruebas-ella.consonaapp.com`. Para que V-09 sirva de algo, la app de ella necesita también una dirección (dominio o subdominio) y un nombre de usuario de passkey que no digan «Consona», «ciclo» ni «regla». Lo decide JUA-41, con la persona experta.
 
 ## 4. Qué ve ella cuando él consulta, y qué no
 
