@@ -30,7 +30,7 @@ Se autoriza una **segunda excepción** a ADR-001 §2: el servicio de Consona pue
 |---|---|---|
 | Sobre cifrado de extremo a extremo, de tamaño fijo | Llevar al dispositivo de él el estado completo de lo que ella comparte *(desde el 03-12: el resultado de cada alcance, calculado en el móvil de ella, con una vigencia de 30 días; CON-030, D-11 y D-12)* | El servicio no tiene claves, no puede descifrarlo ni intentarlo, y no lo indexa, analiza ni copia. |
 | Buzón con solo el último sobre de cada pareja | Que él reciba el estado al abrir su app, aunque ella no la tenga abierta en ese momento | Un sobre como máximo por pareja. Sin historial de sobres. |
-| Marcador de cierre | Que la otra app sepa que el vínculo se ha cerrado | No dice quién lo cerró. Caduca a los 30 días ([EIPD](../security/CON-013_EIPD.md), 01-12-2026). |
+| Marcador de cierre | Que la otra app sepa que el vínculo se ha cerrado | No dice quién lo cerró. Caduca a los 30 días (EIPD, 01-12-2026). |
 | Material temporal de emparejamiento | Intercambiar claves públicas y compromisos | Se borra al terminar el emparejamiento o a los pocos minutos. |
 | Verificadores de las pruebas de posesión | Que solo ella pueda escribir el sobre, solo la pareja pueda leerlo y cualquiera de los dos pueda cerrar | Nunca un secreto que permita descifrar. |
 | Día de la última actividad del buzón | Borrar los vínculos inactivos | Solo el día, sobrescrito, sin historial (CON-030, D-06). |
@@ -65,7 +65,7 @@ Son acumulativas, se añaden a las condiciones C1 a C10 de ADR-001 y las detalla
 | R4 | **Tamaño fijo y estado completo**, para que una confirmación, una corrección y un sobre sin cambios sean indistinguibles. | JUA-42 §4.4, puntos 4 y 5 |
 | R5 | **Un sobre en cada apertura de la app de ella**, para que el servidor vea aperturas, no confirmaciones. *Nota del 17-12 (revisión de seguridad del 08-12, D2 parte 1):* como mucho un sobre al día, en la primera apertura, publicado a las 01:01; lo que cambie después va en el del día siguiente, y una retirada sale al momento. El servidor sigue viendo aperturas, no confirmaciones, y él ya no ve a qué hora ni cuántas veces abre ella la app. | JUA-42 §4.5; CON-030 §6.1 |
 | R6 | **Solo el alcance consentido.** El sobre lleva solo lo que ella ha aceptado compartir, y la app de él rechaza lo demás. | JUA-42 §4.4, punto 6 |
-| R7 | **Conservación mínima:** solo el último sobre, que se borra al llegar otro, al deshacerse el vínculo (lo deshaga quien lo deshaga) o tras 90 días de inactividad ([EIPD](../security/CON-013_EIPD.md), 01-12-2026). | JUA-42 §4.3 y §4.3.1 |
+| R7 | **Conservación mínima:** solo el último sobre, que se borra al llegar otro, al deshacerse el vínculo (lo deshaga quien lo deshaga) o tras 90 días de inactividad (EIPD, 01-12-2026). | JUA-42 §4.3 y §4.3.1 |
 | R8 | **Sin IP ni logs**, y proveedor europeo que permita desactivar los logs de acceso. Si no lo permite, queda descartado. | CON-008 §7.2; CON-030 §10 |
 | R9 | **Integridad del código servido:** cuentas protegidas, dependencias revisadas, huellas publicadas y vigilancia externa. | CON-030 §9 |
 | R10 | **Desbloqueo del dispositivo** antes de confirmar, cambiar el consentimiento, borrar, cerrar el vínculo o crear una copia. *Nota del 03-12 (CON-030, D-15):* para dejar de compartir, a ella no se le pide passkey; basta con tener el móvil desbloqueado. Lo valida la persona experta de JUA-44. | JUA-42 §5; CON-030 §8 |
@@ -104,7 +104,7 @@ Como en ADR-001 §5, la aceptación no autoriza implementar con datos reales, de
 | ID | Condición | Evidencia |
 |---|---|---|
 | A1 | Revisión jurídica (JUA-22) | Dictamen sobre las preguntas de JUA-42 §4.6, sin objeciones que impidan el servidor intermediario o con las condiciones que imponga. |
-| A2 | EIPD y evaluación de violencia tecnológica (JUA-44) | Plazos fijados ({N} días de papelera, inactividad, marcador de cierre) y evaluación de la correlación entre aperturas y regla. **01-12-2026: plazos fijados en el primer borrador de la [EIPD](../security/CON-013_EIPD.md)** (papelera, 30 días; inactividad, 90; marcador de cierre, 30) y correlación valorada como riesgo residual bajo (RD-05). La condición se cumple cuando la EIPD esté revisada. **03-12-2026:** la EIPD revisada sube RD-05 a medio y deja RD-01, RD-02 y RD-04 en alto; la vigencia del sobre (30 días) sustituye a la caducidad sin conexión. |
+| A2 | EIPD y evaluación de violencia tecnológica (JUA-44) | Plazos fijados ({N} días de papelera, inactividad, marcador de cierre) y evaluación de la correlación entre aperturas y regla. **01-12-2026: plazos fijados en el primer borrador de la EIPD** (papelera, 30 días; inactividad, 90; marcador de cierre, 30) y correlación valorada como riesgo residual bajo (RD-05). La condición se cumple cuando la EIPD esté revisada. **03-12-2026:** la EIPD revisada sube RD-05 a medio y deja RD-01, RD-02 y RD-04 en alto; la vigencia del sobre (30 días) sustituye a la caducidad sin conexión. |
 | A3 | Modelo de amenazas (JUA-43) | Evaluación de los riesgos R-01 a R-10 de CON-030 §13, con R-02 resuelto. |
 | A4 | Arquitectura revisada (JUA-47) | CON-030 revisado por producto, seguridad e ingeniería, con D-05 decidido. |
 | A5 | Contrato verificable (CON-008) | Esquema cerrado ampliado con el sobre y las pruebas de posesión, con fixtures válidos e inválidos. |

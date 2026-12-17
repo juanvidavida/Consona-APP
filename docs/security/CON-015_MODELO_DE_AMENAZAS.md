@@ -222,7 +222,7 @@ Decididas el 01-12-2026, con la recomendación propuesta. Las decisiones que sig
 
 **Pasa a la EIPD** para valorar su residual: AM-02, AM-04, AM-08, AM-09 a AM-16, AM-19, AM-21 a AM-23, AM-25 a AM-27, AM-31, AM-32, AM-35, AM-40, AM-45, AM-48, AM-51 y AM-53.
 
-**Plazos decididos el 01-12:** ranura de emparejamiento, 10 minutos; comprobación del buzón también al volver a primer plano. **Fijados por la [EIPD](./CON-013_EIPD.md) el 01-12:** umbral de las métricas (AM-12), 10 buzones; desaparece el 10-12 con D3a (solo totales del piloto). **Decididos tras la revisión externa (01-12):** vigencia del sobre (D-11), 30 días, que sustituye a la caducidad sin conexión; la rotación del buzón desaparece (D-13).
+**Plazos decididos el 01-12:** ranura de emparejamiento, 10 minutos; comprobación del buzón también al volver a primer plano. **Fijados por la EIPD el 01-12:** umbral de las métricas (AM-12), 10 buzones; desaparece el 10-12 con D3a (solo totales del piloto). **Decididos tras la revisión externa (01-12):** vigencia del sobre (D-11), 30 días, que sustituye a la caducidad sin conexión; la rotación del buzón desaparece (D-13).
 
 ## 8. Pruebas
 

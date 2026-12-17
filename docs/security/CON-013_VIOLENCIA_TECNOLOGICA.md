@@ -3,7 +3,7 @@
 **Estado:** primer borrador, 01-12-2026, hecho sin la persona experta. Las decisiones del apartado 3 las tomó producto el mismo día, salvo V-08, que queda para la revisión. V-10 (registrar sin compartir) se añadió el 17-12 como propuesta para valorar, también sin decidir. Todas las revisa una persona con experiencia en violencia de género o violencia tecnológica (JUA-44). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa de seguridad](./CON-015_REVISION_EXTERNA_2026-12-01.md): a él solo le llega el resultado de lo que ella comparte (D-12), vigencia de 30 días con la fecha visible para ella (D-11), dejar de compartir sin passkey (D-15) y sin recuperación del vínculo (D-10). V-01 se ajusta y V-07 desaparece; el resto de decisiones V se mantiene.
 **Incidencia:** JUA-44. Núcleo de P6 de ADR-002 y parte de C8 de ADR-001.
 **Parte de:** el [modelo de amenazas](./CON-015_MODELO_DE_AMENAZAS.md) (CON-015), sobre todo su bloque D, y la [arquitectura](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030).
-**Alimenta:** la EIPD (`CON-013_EIPD.md`, pendiente) y el expediente de revisión jurídica (JUA-22).
+**Alimenta:** la EIPD y el expediente de revisión jurídica (JUA-22), que desde el 17-12 se guardan fuera del repositorio.
 **No habilita** implementación, datos reales ni piloto.
 
 > Consona pone datos de salud de ella en el móvil de su pareja. Esta evaluación parte de que **la relación puede ser de control**, aunque la mayoría no lo sea (CON-015, frontera FC-7). La pregunta no es si él es buena persona, sino qué puede hacer la app para no convertirse en una herramienta de vigilancia cuando no lo es.
@@ -101,6 +101,7 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 **Sin decidir:** lo decide la revisión. Desde el 01-12 hay dos datos nuevos para la persona experta:
 
 * **La vigencia ya da una salida lenta.** Si ella deja de abrir su app, la de él pasa al estado neutro a los 30 días, sin explicar por qué. Ese estado es el mismo que tras una retirada (D-11). La experta decide si el texto de él debe distinguir una retirada de una caducidad, y si eso protege o expone a ella.
+* **Retirar un alcance se nota (aceptado el 17-12, revisión del 08-12, US-04).** Con categorías separadas, si ella deja de compartir una, él ve que ha desaparecido, y desde el 17-12 lo ve al momento. Es inherente: ocultarlo exigiría enseñarle datos que ella ya no comparte. La experta valora si V-08 o V-10 lo suavizan.
 * **Dejar de compartir no pide passkey** (D-15). La experta valida que eso ayuda a salir más de lo que facilita que otra persona corte la compartición desde su móvil.
 
 ### V-09. Nombre e icono de la app de ella (E-14)
@@ -182,4 +183,4 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 * Validar con la persona experta lo decidido el 17-12 en D2 parte 2 (él puede deducir fechas y si pasa la fecha prevista; se mantiene y se le dice a ella junto a cada alcance, CON-030 §2.1) y valorar V-10 (registrar sin compartir).
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22.
 * ~~Llevar las decisiones al producto~~ Hecho el 01-12: especificación del panel v1.4.0, [`home-prevision-v0.1.2.md`](../education/home-prevision-v0.1.2.md) (el paquete A10 no cambia) y CON-030 §2.2. Ajustes del 03-12: panel v1.5.0 y [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md).
-* La EIPD (`CON-013_EIPD.md`), que usa este documento para la proporcionalidad de cada alcance.
+* La EIPD, que usa este documento para la proporcionalidad de cada alcance. Desde el 17-12 se guarda fuera del repositorio.
