@@ -1,7 +1,7 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.5.3
+# Consona — Especificación UX del panel principal «Hoy» v1.5.4
 
-**Versión:** 1.5.3
-**Fecha:** 17 de diciembre de 2026 (v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.5.4
+**Fecha:** 17 de diciembre de 2026 (v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
@@ -263,7 +263,7 @@ La limpieza del panel aplica al estado normal. Cuando el resultado no es apto pa
 | Datos insuficientes | «Falta información confirmada para mostrar el ciclo.» | Explicar qué fecha pasada puede añadirse, según el consentimiento vigente. |
 | Datos antiguos | «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora.» *(texto de `home-prevision-v0.1.1.md`, que sigue en la v0.1.3 del paquete v2 de revisión clínica; en A10 v0.1.0, del paquete v1: «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»; antes: «Actualiza el último inicio de sangrado confirmado para continuar»)* | Solo ella añade o confirma una fecha, desde su app (DA-11, JUA-41). También se llega aquí por el límite de CA-05d. |
 | Anticoncepción que impide estimar fase | «Con este método no mostramos fases.» | Abrir contenido educativo específico, sin forzar una fase. |
-| Consentimiento retirado o no vigente | «El seguimiento no está disponible.» | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. *(v1.5.0, CON-030 D-11)* En la app de él es también el estado cuando caduca la vigencia del último sobre: el mismo texto, sin motivo ni fecha del último dato. Si debe distinguirse de una retirada lo decide la persona experta (CON-013, V-08). |
+| Consentimiento retirado o no vigente | «No hay datos para mostrar.» *(v1.5.4; antes, «El seguimiento no está disponible.»)* | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. *(v1.5.0, CON-030 D-11)* En la app de él es también el estado cuando caduca la vigencia del último sobre: el mismo texto, sin motivo ni fecha del último dato. Si debe distinguirse de una retirada lo decide la persona experta (CON-013, V-08). |
 | Patrón local sin evidencia suficiente | No mostrar una conclusión ni una tarjeta de patrón. | Permitir revisar consentimiento y registros solo a quien corresponda, sin sugerir que hay o no síntomas. |
 | Resultado o algoritmo fuera de vigencia | «No podemos mostrar el ciclo con la información disponible.» | Explicar el motivo y no conservar una visualización engañosa como si fuera actual. |
 
@@ -312,6 +312,10 @@ El prototipo de JUA-5 (`src/App.jsx`, `src/App.css`) usa datos ficticios. Frente
 Estas diferencias se registran como tareas de implementación y se recogen en el mapa de pantallas (JUA-26).
 
 ## 9. Historial
+
+### [1.5.4] — 17 de diciembre de 2026
+
+- **Estado de retirada o fuera de vigencia (sección 5):** «No hay datos para mostrar.», sin más información (revisión de la persona experta de JUA-44, CON-013 V-08). CA: «No hi ha dades per mostrar.»
 
 ### [1.5.3] — 17 de diciembre de 2026
 
