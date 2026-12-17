@@ -158,6 +158,17 @@ function DataControlView({ showRevocationDetail, onToggleRevocationDetail }) {
         <span className="consent-status-pill">Sin autorización activa</span>
       </header>
 
+      <section className="consent-intro" aria-labelledby="no-control-title">
+        <div className="consent-intro-icon" aria-hidden="true">!</div>
+        <div>
+          <p className="eyebrow">Antes de nada</p>
+          <h2 id="no-control-title">Consona no es una app de control.</h2>
+          <p>
+            Ves lo que ella decide compartir, y puede dejar de hacerlo cuando quiera. Presionarla para que comparta, apunte o te explique algo no tiene cabida aquí.
+          </p>
+        </div>
+      </section>
+
       <section className="consent-intro" aria-labelledby="consent-intro-title">
         <div className="consent-intro-icon" aria-hidden="true">✓</div>
         <div>

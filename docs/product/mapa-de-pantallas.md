@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.2 · 10 dic 2026 |
+| Versión | v0.5.3 · 17 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -19,9 +19,11 @@
 |---|---|---|---|---|---|
 | E | Entrada | Landing provisional | JUA-24 | CONSTRUIDA (provisional) | `landing/index.html` no está en `main` a 20 oct. |
 | 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | ESPECIFICADA | Incluye selector ES/CA (sin inglés en el piloto; hipótesis JUA-67). |
-| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). |
+| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). |
+| A.0 | App de la persona afectada | Bienvenida de Consona Ella | CON-013 V-09 y V-11 | ESPECIFICADA | Nueva el 17-12-2026. Mensaje contra la coerción. Sin wireframe visual. |
 | A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). |
 | A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. |
+| A.3 | App de la persona afectada | Ayuda: recursos, avisar de un problema y salida rápida | CON-030 §2.2 · CON-013 §6 y V-11 | ESPECIFICADA | Nueva el 17-12-2026. Sin wireframe visual. |
 | 1.1 | 1 · Uso diario | Hoy: fase, día, ventana, actualización, rueda con cuenta atrás y 3 tarjetas | JUA-5 · JUA-25 · JUA-23 | CONSTRUIDA (datos ficticios) | Ver D-01, D-06, D-07. |
 | 1.2a–f | 1 · Uso diario | Estados excepcionales de Hoy | Panel §5 | ESPECIFICADA | Sin fases por anticoncepción = contenido propio, no error. Desde la v0.5.0, «Datos antiguos» también llega por el límite de las estimaciones sin confirmar (CA-05d). |
 | 1.3 | 1 · Uso diario | Calendario: reglas pasadas (6 ciclos, con consentimiento) y previstas en intervalo | Panel v1.2.0 §3.4 | ESPECIFICADA | Nueva el 12-11-2026 (D-23). Resuelve D-19. |
@@ -29,7 +31,7 @@
 | 2.2 | 2 · Comprender | Antes de la regla: síndrome premenstrual y trastorno disfórico premenstrual (subpantalla de 2.1) | JUA-19 · JUA-16 · `docs/education/spm-tdpm-v0.8.0.md` | ESPECIFICADA | Texto v0.7.0, pendiente de enviar a revisión clínica (JUA-16). |
 | 2.3 | 2 · Comprender | Contenido educativo | Definición §5 · JUA-31 | ESPECIFICADA | Pantallas de fase en `docs/education/` (JUA-36). |
 | 2.4 | 2 · Comprender | Fuentes | JUA-31 | PENDIENTE | Nueva el 11-11-2026 (D-21). |
-| C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. |
+| C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. Abre con el mensaje contra la coerción (V-11, 17-12). |
 | C.2 | Control | Estados de retirada | CON-007 §3.8, §6 | BLOQUEADA | **Nueva** respecto al inventario de JUA-26. |
 | C.3 | Control | Ayuda de la app de él: si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) | ESPECIFICADA | Nueva el 10-12-2026. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
 | X.1 | Condicionada | Datos semilla: fechas pasadas confirmadas | Definición §5–6 · ADR-001 | BLOQUEADA | Pregunta de anticoncepción primero. |
@@ -64,7 +66,12 @@ Representación visual en [`mapa-de-pantallas.html`](./mapa-de-pantallas.html). 
 Logo + selector ES/CA · imagen · titular · párrafo · bloque «no es anticonceptivo / no lee cómo se siente nadie / datos solo en tu dispositivo» · botón «Empezar». Sin formularios, cookies ni recursos de terceros.
 
 ### 0.1a · Qué es y qué no es — ESPECIFICADA
-Progreso 1/3 · titular · bloque «Hace» · bloque «No hace» (diagnóstico, anticoncepción, leer el estado de la pareja) · selector de idioma · «Siguiente».
+Progreso 1/3 · titular · bloque «Hace» · bloque «No hace» (diagnóstico, anticoncepción, leer el estado de la pareja) · **mensaje contra la coerción** (V-11, 17-12) · selector de idioma · «Siguiente».
+
+> ES: Consona no es una app de control. Ves lo que ella decide compartir, y puede dejar de hacerlo cuando quiera. Presionarla para que comparta, apunte o te explique algo no tiene cabida aquí.
+> CA: Consona no és una app de control. Veus el que ella decideix compartir, i pot deixar de fer-ho quan vulgui. Pressionar-la perquè comparteixi, apunti o t'expliqui res no hi té cabuda.
+
+Va en un bloque propio, visible sin desplegar, antes de «Siguiente». El catalán, en JUA-66.
 
 ### 0.1b · Cómo calcula — ESPECIFICADA
 Progreso 2/3 · cuatro puntos: fechas pasadas confirmadas; ventana, no día exacto; cambia al confirmar un nuevo inicio; algunos métodos no tienen fases · esquema de ventana (no datos reales) · «Atrás» / «Siguiente».
@@ -73,7 +80,13 @@ Progreso 2/3 · cuatro puntos: fechas pasadas confirmadas; ventana, no día exac
 Progreso 3/3 · casillas sin marcar: «Tengo 18 años o más», «He leído cómo calcula Consona» · aviso: esto no sustituye el consentimiento de la pareja, que decide desde su propio dispositivo (CON-007 §1) · «Ir a Hoy».
 
 ### 0.2 · Consentimiento directo — BLOQUEADA (ADR-001 · CON-007 · CON-008)
-Dispositivo de control de la persona afectada · qué se guardaría, dónde, para qué, qué no puede concluir, cómo retirarlo, límite sin conexión · alcances uno a uno (Sí/No, sin preselección) · «Rechazar» y «Aceptar» con igual peso · nunca en el dispositivo de quien consulta.
+Dispositivo de control de la persona afectada · **mensaje contra la coerción, antes de elegir** (V-11) · qué se guardaría, dónde, para qué, qué no puede concluir, cómo retirarlo, límite sin conexión · alcances uno a uno (Sí/No, sin preselección), cada uno con lo que él puede deducir (CON-030 §2.1) · «Rechazar» y «Aceptar» con igual peso · nunca en el dispositivo de quien consulta.
+
+> ES: Consona no es una app de control. Tú decides qué compartes y puedes dejar de hacerlo cuando quieras. No tienes que aceptar presiones ni nada que te haga sentir incómoda.
+> CA: Consona no és una app de control. Tu decideixes què comparteixes i pots deixar de fer-ho quan vulguis. No has d'acceptar pressions ni res que et faci sentir incòmoda.
+
+### A.0 · Bienvenida de Consona Ella — ESPECIFICADA (CON-013 V-09 y V-11)
+Nombre «Consona Ella» · qué es la app y quién la hace · **mensaje contra la coerción** (el mismo de 0.2) · «Empezar». Sin datos ni vínculo todavía. Nueva el 17-12-2026.
 
 ### 1.1 · Hoy — CONSTRUIDA (prototipo)
 Fecha · bloque principal: día de ciclo, «Actualizado», fase, rueda, próxima menstruación y «Cómo se calcula →» · tres tarjetas: Qué pasa en su cuerpo · Qué no asumir · Cómo acompañar · barra P-1. Sin nombre ni foto de la persona afectada.
@@ -116,7 +129,7 @@ Pestaña Comprender · acceso a Cómo funciona · temas: el cuerpo en cada fase,
 «← volver» · lista fija de las referencias de la pantalla de la que se viene, en el orden de su bloque «Fuentes» · autoría, título, año y revista o institución, como texto · enlace opcional con aviso antes de salir de la app · sin contadores ni registro de qué se abre.
 
 ### C.1 · Control de datos — CONSTRUIDA (parcial)
-Estado («Sin autorización activa») · alcances en este dispositivo, uno a uno · Qué no registra nunca · Qué hace una retirada · «Retirar una autorización» deshabilitado sin autorización · sin historial ni fechas visibles.
+Estado («Sin autorización activa») · **mensaje contra la coerción** (V-11; construido en `src/App.jsx` el 17-12, solo en castellano, como el resto del prototipo) · alcances en este dispositivo, uno a uno · Qué no registra nunca · Qué hace una retirada · «Retirar una autorización» deshabilitado sin autorización · sin historial ni fechas visibles.
 
 ### C.2 · Estados de retirada — BLOQUEADA (CON-007 §6)
 Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable · C · borrado local ejecutado. Prohibido: «Los datos se han eliminado de todos los dispositivos».
@@ -128,6 +141,16 @@ En la app de él, desde Control de datos. Solo texto: el cierre del vínculo lo 
 > CA: Si perds el mòbil, demana-li que deixi de compartir o que us torneu a emparellar.
 
 Sin avisos a ella desde la app: es algo que hablan entre los dos.
+
+### A.3 · Ayuda de la app de ella — ESPECIFICADA (CON-030 §2.2 · CON-013 §6 y V-11)
+Escrita en la propia app: abrirla no llama al servidor intermediario ni deja rastro (US-07). Por este orden:
+
+1. **Mensaje contra la coerción** (el mismo de 0.2).
+2. **Recursos:** 112; 016 (teléfono, WhatsApp 600 000 016 y correo 016-online@igualdad.gob.es); en Cataluña, 900 900 120. Con el aviso de que la llamada queda en el registro del móvil (CON-030 §2.2).
+3. **Avisar de un problema o comentar:** hola@consonaapp.com para copiar, sin botón que abra el correo, con el aviso del rastro (CON-013 §6).
+4. **Salida rápida** y **borrar todo**, siempre a mano (CON-030 §2.2).
+
+Nueva el 17-12-2026.
 
 ### X.1 · Datos semilla — BLOQUEADA (ADR-001 C9)
 Pregunta de método hormonal primero (No / Sí, cuál / Prefiero no decir) · último inicio de sangrado (solo fechas pasadas, sin texto libre) · *(P-2 validada)* duraciones habituales de ciclo y sangrado, opcionales, con «No lo sé» → sangrado días 1–5 (D-15 · JUA-28) · fechas anteriores (3–6 máx.) · no se muestran como historial navegable.
@@ -211,3 +234,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.0 | 12 nov 2026 | Cuenta atrás de la regla y calendario 1.3 (Panel v1.2.0; D-19 resuelta; D-23). App mínima de la persona afectada: pantallas 0.2, A.1 y A.2 (JUA-41; D-24). Estimaciones sin confirmar a partir del último inicio confirmado (CA-05). Textos en `home-prevision-v0.1.0.md` (A10 de JUA-16). |
 | v0.5.1 | 1 dic 2026 | Calendario 1.3 sin marcas de reglas «sin confirmar» y estado «sin fecha reciente» (Panel v1.4.0; CON-013, decisiones V-01 y V-03 de JUA-44). |
 | v0.5.2 | 10 dic 2026 | Nueva pantalla C.3 en la app de él: ayuda si pierde el móvil (CON-030 §5.2, un vínculo a la vez). |
+| v0.5.3 | 17 dic 2026 | Mensajes contra la coerción (CON-013 V-11): en 0.1a y C.1 para él (C.1, construido en `src/App.jsx`), y en 0.2 para ella. Pantallas nuevas de la app de ella: A.0, bienvenida de Consona Ella, y A.3, ayuda. |
