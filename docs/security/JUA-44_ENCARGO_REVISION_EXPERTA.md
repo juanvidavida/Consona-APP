@@ -38,7 +38,7 @@ Consona es una aplicación para el móvil, en castellano y catalán, que enseña
 
 Consona pone datos de salud de ella en el móvil de su pareja. El diseño parte de que **la relación puede ser de control**, aunque la mayoría no lo sea: la pregunta no es si él es buena persona, sino qué hace la app para no convertirse en una herramienta de vigilancia cuando no lo es.
 
-La evaluación de impacto en protección de datos (EIPD) deja hoy **tres riesgos en nivel alto**: control o vigilancia por su pareja, consentimiento que no es libre, y retirada que no se cumple del todo. Pueden bajar si una persona experta valida las medidas.
+La evaluación de impacto en protección de datos (EIPD) deja hoy **tres riesgos en nivel alto**: control o vigilancia por su pareja, consentimiento que no es libre, y retirada que no se cumple del todo. Pueden bajar si una persona experta valida las medidas: el resultado de esta revisión se incorpora a la EIPD, que se completa después.
 
 **Principios del diseño** ([CON-013](./CON-013_VIOLENCIA_TECNOLOGICA.md), apartado 1):
 
@@ -97,18 +97,17 @@ Ella elige qué compartir, por separado. Al emparejar las dos apps no se compart
 
 10. **Criterios de veto y seguimiento en el piloto** (CON-013, apartados 5 y 6). ¿Son adecuados? En especial: preguntar a ella por separado si se ha sentido presionada, un contacto para avisar de un uso indebido que no deje rastro en su móvil, y quitar una función para todo el piloto si aparece un solo caso.
 11. **Condiciones de uso.** Prohibirán de forma expresa usar Consona para vigilar, controlar o presionar. ¿Qué deberían decir y cómo?
-12. **Riesgos que quedan** (CON-013, apartado 7, y la EIPD, apartado 4). ¿Son aceptables para un piloto pequeño? ¿Falta algún escenario?
+12. **Riesgos que quedan** (CON-013, apartado 7). ¿Son aceptables para un piloto pequeño? ¿Falta algún escenario?
 
 ## Material, en orden de lectura
 
 | # | Documento | Qué leer |
 |---|---|---|
 | 1 | [CON-013: evaluación de violencia tecnológica](./CON-013_VIOLENCIA_TECNOLOGICA.md) | Todo. Los escenarios de control (E-01 a E-14), las decisiones por función (V-01 a V-10), qué ve ella, los criterios de veto, el seguimiento en el piloto y los riesgos que quedan. El apartado 8 resume lo que falta. |
-| 2 | EIPD (se entrega aparte, en PDF: es un documento de cumplimiento y no está en el repositorio) | Apartado 3 (si cada opción de compartir es necesaria y proporcionada) y apartado 4 (riesgos, en especial RD-01, control por la pareja; RD-02, consentimiento que no es libre; y RD-04, retirada que no se cumple). |
-| 3 | [CON-030: arquitectura](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | Solo §2.1 (lo que ve ella antes de compartir) y §2.2 (el indicador, el registro de cambios, la salida rápida, la ayuda y «borrar todo»). El resto es técnico. |
-| 4 | [Revisión de seguridad del 08-12: recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md) | Opcional. El bloque US (seguridad de ella y uso indebido): qué se encontró y qué se hizo. |
+| 2 | [CON-030: arquitectura](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) | Solo §2.1 (lo que ve ella antes de compartir) y §2.2 (el indicador, el registro de cambios, la salida rápida, la ayuda y «borrar todo»). El resto es técnico. |
+| 3 | [Revisión de seguridad del 08-12: recuento](./CON-015_REVISION_SEGURIDAD_2026-12-08.md) | Opcional. El bloque US (seguridad de ella y uso indebido): qué se encontró y qué se hizo. |
 
-Con los documentos 1 y 2 basta para empezar. **La app de ella todavía no tiene pantallas:** sus textos están en los documentos 1 y 3. Si ayuda, se puede preparar una maqueta de las pantallas que más le importen.
+Con los documentos 1 y 2 basta para empezar. **La app de ella todavía no tiene pantallas:** sus textos están en esos dos documentos. Si ayuda, se puede preparar una maqueta de las pantallas que más le importen.
 
 ## Entregable y condiciones
 
