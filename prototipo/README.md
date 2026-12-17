@@ -87,6 +87,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | §2.2, §6.1, §6.4 App de ella: envío, indicador, cierre pendiente (D-11, D-15, X-01) | [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-40, PA-43, PA-49 |
 | §6.1, §10.1 Un sobre al día, emisión sin hora y publicación a las 01:01; las retiradas, al momento (D2 parte 1, 17-12) | `abrir` y `compartir` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js); [`rele-simulado/publicacion.js`](./rele-simulado/publicacion.js) | PA-52 |
 | §2.2 Dos formas de dejar de compartir: «dejar que caduque» (pausa) y reanudar (CON-013 V-08, 17-12) | `dejarQueCaduque` y `reanudar` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-53 |
+| §2.2 Registrar sin compartir: regla «solo para mí» (CON-013 V-10, 17-12) | `calcularAlcances` en [`protocolo/resultado.js`](./protocolo/resultado.js); `registrarRegla` y `marcarSoloParaMi` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | PA-54, generativas (I7) |
 | §2.1 Vista previa: lo que le llega a él, antes de compartir (N-01) | `vistaPrevia` en [`apps-simuladas/app-ella.js`](./apps-simuladas/app-ella.js) | [`n-01-vista-previa.test.js`](./pruebas/n-01-vista-previa.test.js) |
 | §6.2, §6.4 App de él: lectura, estado neutro, borrado, cierre, sesión de visualización (D-C, X-15) | [`apps-simuladas/app-el.js`](./apps-simuladas/app-el.js) | PA-09, PA-29, PA-30, PA-31, PA-44, PA-49 |
 | §7 Sin copia de seguridad (D3b, 10-12): un móvil nuevo empareja de nuevo y ella vuelve a apuntar su última regla | — | PA-06, PA-32 |
@@ -96,7 +97,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | CON-007 §10 Escenarios propios de este diseño (modelo E) | Las dos apps y el servidor intermediario | [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js) |
 | CON-015 §8.1 Secuencias al azar con invariantes | [`pruebas/generativas.test.js`](./pruebas/generativas.test.js) | 25 semillas de 60 pasos, con recuento de cobertura |
 
-## Las 53 pruebas de CON-015
+## Las 54 pruebas de CON-015
 
 | PA | Cómo | Dónde | Estado |
 |---|---|---|---|
@@ -151,10 +152,11 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 | PA-51 | Automática | [`pa-43-51-respuesta-perdida-y-tras-cierre.test.js`](./pruebas/pa-43-51-respuesta-perdida-y-tras-cierre.test.js) | Pasa |
 | PA-52 | Automática | [`us-02-08-12-envio-diario.test.js`](./pruebas/us-02-08-12-envio-diario.test.js) | Pasa (17-12). Con el código anterior fallan 9 de sus 13 pruebas |
 | PA-53 | Automática | [`v-08-dejar-que-caduque.test.js`](./pruebas/v-08-dejar-que-caduque.test.js) | Pasa (17-12). V-08, «dejar que caduque» |
+| PA-54 | Automática | [`v-10-solo-para-mi.test.js`](./pruebas/v-10-solo-para-mi.test.js) | Pasa (17-12). V-10, regla «solo para mí» |
 
 **Publicación a las 01:01 en las pruebas.** Casi todas las pruebas de extremo a extremo tratan de otra cosa (cierre, vigencia, passkey…) y usan un servidor intermediario simulado que entrega cada sobre en cuanto llega (`publicarAlMomento` en [`pruebas/ayudas-rele.js`](./pruebas/ayudas-rele.js)). El servidor intermediario real no tiene esa opción. PA-52, PA-11, las pruebas generativas y el laboratorio usan la publicación real.
 
-Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban seis invariantes tras cada paso. Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas. Con el código del 17-12 (publicación a las 01:01 y la operación «pasa más de un mes», que hace que caduquen sobres), la vigencia desactivada hace saltar I1 en 3 de las 25 (1015, 1016 y 1022), y el marcador ignorado, I5 en 1 de las 25 (1024): las secuencias cambian cuando cambia el código, así que el número no es fijo, pero el fallo se sigue detectando.
+Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban siete invariantes tras cada paso (I7, desde el 17-12: una regla «solo para mí» no sale nunca). Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas. Con el código del 17-12 (publicación a las 01:01, «pasa más de un mes», la pausa de V-08 y las reglas «solo para mí» de V-10), la vigencia desactivada hace saltar I1 en 8 de las 25; el marcador ignorado, I5 en 2 de las 25 (1000 y 1013), y quitar el filtro de las reglas «solo para mí», I7 en 22 de las 25: las secuencias cambian cuando cambia el código, así que el número no es fijo, pero el fallo se sigue detectando.
 
 ## Lo que el código ha cambiado en el diseño
 

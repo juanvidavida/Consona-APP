@@ -30,6 +30,9 @@
  *   abandonado cuenta como fallo; tras dos seguidos, aviso; tras tres, no deja
  *   abrir otra sesión durante una hora.
  * - Sin copia de seguridad (D3b): si pierde el móvil, vuelve a apuntar su última regla.
+ * - Registrar sin compartir (CON-013 V-10, revisión de la persona experta del 17-12): una regla
+ *   puede ser «solo para mí». Cuenta para su estimación, pero no para lo que le llega a él,
+ *   que la ignora en calcularAlcances: para él es como si no la hubiera apuntado.
  * - Historial local de 6 ciclos (revisión del 08-12, PD-01): guarda solo los últimos
  *   REGLAS_GUARDADAS inicios, los que usan la estimación y el calendario. Lo más antiguo
  *   se borra al apuntar o cambiar sus reglas. Sin papelera: borrar es borrar.
@@ -290,10 +293,25 @@ export class AppElla {
     return null
   }
 
-  /** Confirma el inicio de una regla. Con passkey. */
-  async registrarRegla(regla) {
+  /** Confirma el inicio de una regla. Con passkey. `soloParaMi`: no cambia lo que ve él (V-10). */
+  async registrarRegla({ soloParaMi, ...regla }) {
     await this.desbloqueo.exigir()
-    this.datos.reglas = recortar([...this.datos.reglas.filter((r) => r.inicio !== regla.inicio), regla])
+    const nueva = soloParaMi ? { ...regla, soloParaMi: true } : regla
+    this.datos.reglas = recortar([...this.datos.reglas.filter((r) => r.inicio !== regla.inicio), nueva])
+  }
+
+  /**
+   * Marca o desmarca una regla ya apuntada como «solo para mí» (V-10). Con passkey. Como
+   * borrar una regla, le llega a él con el sobre del día siguiente (§6.1).
+   */
+  async marcarSoloParaMi(inicio, soloParaMi = true) {
+    await this.desbloqueo.exigir()
+    this.datos.reglas = this.datos.reglas.map((r) => {
+      if (r.inicio !== inicio) return r
+      const copia = { ...r }
+      delete copia.soloParaMi
+      return soloParaMi ? { ...copia, soloParaMi: true } : copia
+    })
   }
 
   /** Borra una regla. Con passkey. El sobre siguiente ya no la incluye (§6.3). */
@@ -306,7 +324,8 @@ export class AppElla {
    * Vista previa (CON-030 §2.1, N-01): exactamente los alcances que llevaría el sobre si
    * compartiera `compartidos` ahora, calculados en su móvil con la misma función que el envío.
    * Sin red, sin passkey (no cambia nada) y sin guardar nada; también antes de emparejar.
-   * Si todavía no ha apuntado ninguna regla, usa reglas de ejemplo y lo dice (`ejemplo`).
+   * Si todavía no ha apuntado ninguna regla, usa reglas de ejemplo y lo dice (`ejemplo`). Si
+   * todas las que ha apuntado son «solo para mí», no hay ejemplo: él no vería nada (V-10).
    */
   vistaPrevia({ compartidos = this.datos.compartidos, ahoraMs = this.reloj() } = {}) {
     const hoy = dia(ahoraMs)

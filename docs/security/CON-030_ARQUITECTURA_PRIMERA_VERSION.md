@@ -152,6 +152,11 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
   > CA: En pausa: la teva parella veu l'últim que vas compartir fins al 31 de desembre; després, res.
 
   Reanudar pide passkey, como volver a compartir, y envía al momento. Retirar algo durante la pausa sale enseguida y renueva la fecha, porque es lo único que se envía. Tras 90 días sin envíos, el vínculo queda cerrado (§6.5). **Límite:** el sobre del día, si ya salió al abrir la app, se publica a las 01:01 y alarga la fecha un día.
+* **Registrar sin compartir (V-10, 17-12, revisión de la persona experta de JUA-44).** Al apuntar una regla, o después, ella puede marcarla como «solo para mí». Cuenta para su estimación, pero no para lo que le llega a él: para él es como si no la hubiera apuntado, y pasada la fecha prevista ve «sin fecha reciente», como cuando no apunta nada. Pide passkey, como apuntar una regla. Marcar como «solo para mí» una regla ya compartida le llega a él con el sobre del día siguiente, como borrarla (§6.3). Textos de ejemplo; los revisan JUA-28 y la persona experta, y el catalán, JUA-66:
+  > ES: Solo para mí: tu estimación la tiene en cuenta; para tu pareja es como si no la hubieras apuntado.
+  > CA: Només per a mi: la teva estimació la té en compte; per a la teva parella és com si no l'haguessis apuntat.
+
+  La otra forma de V-10, la pausa, es «dejar que caduque» (V-08, arriba).
 * **Salida rápida (11-12, revisión del 08-12, US-07).** Un botón siempre visible en la app de ella. Al pulsarlo, por este orden:
   1. **La app quita de la pantalla, al momento, todo dato de ella y se bloquea.** Para volver a ver algo hace falta la passkey (D-C, §8). Es el paso que protege.
   2. **Abre la página de un buscador conocido delante de la app.** En una app instalada, la web de fuera se abre encima (en iPhone, una ventana de Safari; en Android, una pestaña de Chrome); en el navegador, sustituye a la página con `location.replace`, para que «Atrás» no vuelva a la app. Sirve para disimular.
@@ -185,7 +190,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 
 | Dato | Móvil de ella | Servidor intermediario | Móvil de él |
 |---|---|---|---|
-| Fechas de inicio y duraciones | Sí, las de los últimos 6 ciclos: 7 inicios (11-12, PD-01) | Solo dentro del sobre, y solo si ella comparte el calendario o el historial (D-12) | Solo si ella comparte el calendario o el historial, y solo las que muestra esa pantalla (§5.3) |
+| Fechas de inicio y duraciones | Sí, las de los últimos 6 ciclos: 7 inicios (11-12, PD-01) | Solo dentro del sobre, y solo si ella comparte el calendario o el historial (D-12) Nunca las marcadas «solo para mí» (V-10). | Solo si ella comparte el calendario o el historial, y solo las que muestra esa pantalla (§5.3) |
 | Resultado de cada alcance: fase de hoy y previsión de 35 días con sus rótulos, cuenta atrás en intervalo | Calculado al enviar, no guardado | Solo dentro del sobre | Sí, el del último sobre vigente |
 | Variables consentidas | Sí | Solo dentro del sobre | Sí, si el alcance lo permite |
 | Consentimiento por alcance | Sí | No | No. Solo recibe el resultado de los alcances que ella comparte (D-B) |

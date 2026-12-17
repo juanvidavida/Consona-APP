@@ -16,6 +16,8 @@
  *   I4. En cierre pendiente, ella solo conserva la referencia, la clave de cierre y la fecha de vigencia.
  *   I5. Si ella ha cerrado y el servidor intermediario se porta bien, en cuanto él abre la app no muestra nada de ella.
  *   I6. Ninguna transición de estado prohibida (las apps lanzarían un error).
+ *   I7. Una regla «solo para mí» no aparece nunca en el calendario que recibe él, ni en el que
+ *       saldría ahora (la vista previa, que usa la misma función que el envío) (V-10).
  *
  * El reloj de él puede ir atrasado respecto a la hora real, que es la de ella y
  * la del servidor intermediario (AM-40): «el reloj se atrasa» lo atrasa y «él corrige su reloj»
@@ -30,6 +32,7 @@ import assert from 'node:assert/strict'
 
 import { emparejarPorRele, mundoEmparejado, reglasSinteticas } from './ayudas-rele.js'
 import { MS_DIA } from './ayudas.js'
+import { sumarDias } from '../../src/motor/fechas.js'
 import { MARGEN_EMISION_MS, TOLERANCIA_RELOJ_MS } from '../protocolo/vigencia.js'
 
 const SEMILLAS = Array.from({ length: 25 }, (_, i) => 1000 + i)
@@ -37,7 +40,7 @@ const PASOS = 60
 const ALCANCES = ['fase', 'cuentaAtras', 'calendario']
 
 /** Cuántas veces se comprobó cada cosa, para no dar por buena una prueba que no ha probado nada. */
-const cobertura = { mostrando: 0, neutro: 0, i5: 0, cierresElla: 0, cierresEl: 0, emparejamientos: 0, relojAtrasado: 0, rechazados: 0 }
+const cobertura = { mostrando: 0, neutro: 0, i5: 0, privadas: 0, cierresElla: 0, cierresEl: 0, emparejamientos: 0, relojAtrasado: 0, rechazados: 0 }
 
 /** Generador pseudoaleatorio determinista (mulberry32). */
 function generador(semilla) {
@@ -104,6 +107,13 @@ async function ejecutar(semilla) {
       if (modo.startsWith('perder')) return m.malicioso.modos.perderRespuestas.add({ perderPut: 'put_envelope', perderGet: 'get_envelope', perderClose: 'close' }[modo])
       m.malicioso.modos[modo] = !m.malicioso.modos[modo]
     }],
+    // V-10: una regla «solo para mí», en una fecha que ella aún no ha apuntado
+    ['ella apunta una regla solo para ella', 0.6, async () => {
+      const inicio = sumarDias(new Date(m.reloj.ahora).toISOString().slice(0, 10), -1 - Math.floor(azar() * 20))
+      if (m.ella.datos.reglas.some((r) => r.inicio === inicio)) return
+      await m.ella.registrarRegla({ inicio, duracion: 5, soloParaMi: true })
+      cobertura.privadas += 1
+    }],
     // V-08: la pausa («dejar que caduque») y reanudar, que envía al momento
     ['ella deja que caduque', 0.4, () => m.ella.dejarQueCaduque()],
     ['ella reanuda', 0.4, async () => {
@@ -111,7 +121,7 @@ async function ejecutar(semilla) {
       await m.ella.reanudar()
       if (m.ella.d.emisor && m.ella.d.emisor.numero !== antes) emitidos.set(m.ella.d.emisor.numero, compartidosActuales())
     }],
-    ['ella deja de compartir', 0.4, async () => {
+    ['ella deja de compartir', 0.8, async () => {
       const r = await m.ella.dejarDeCompartir()
       if (r?.enviado) ellaCerro = true
       if (r) cobertura.cierresElla += 1
@@ -175,6 +185,11 @@ async function ejecutar(semilla) {
       assert.ok(lector.ultimoNumero >= ultimoNumeroVisto, `I2 en ${donde}`)
       ultimoNumeroVisto = lector.ultimoNumero
     }
+    const privadas = new Set(m.ella.datos.reglas.filter((r) => r.soloParaMi).map((r) => r.inicio))
+    const anteriores = lector?.contenido?.alcances?.calendario?.anteriores ?? []
+    assert.ok(anteriores.every((r) => !privadas.has(r.inicio)), `I7 en ${donde}`)
+    const saldria = m.ella.vistaPrevia({ compartidos: { calendario: true }, ahoraMs: m.reloj.ahora }).alcances.calendario?.anteriores ?? []
+    assert.ok(saldria.every((r) => !privadas.has(r.inicio)), `I7 (lo que saldría) en ${donde}`)
     if (m.ella.d.estado === 'cierre_pendiente') {
       assert.deepEqual(Object.keys(m.ella.d).sort(), ['estado', 'privadaCierre', 'referencia', 'vigenciaHasta'], `I4 en ${donde}`)
     }
@@ -186,17 +201,19 @@ async function ejecutar(semilla) {
 }
 
 for (const semilla of SEMILLAS) {
-  test(`generativa: semilla ${semilla}, ${PASOS} pasos, invariantes I1 a I6`, () => ejecutar(semilla))
+  test(`generativa: semilla ${semilla}, ${PASOS} pasos, invariantes I1 a I7`, () => ejecutar(semilla))
 }
 
 test('generativa: las secuencias cubren de verdad cada caso', (t) => {
   t.diagnostic(`cobertura: ${JSON.stringify(cobertura)}`)
-  // 200 desde el 17-12: con «pasa más de un mes» hay más tiempo en neutro (antes, 250)
-  assert.ok(cobertura.mostrando >= 200, 'él muestra datos a menudo (I1, I3)')
+  // 150 desde el 17-12: con «pasa más de un mes», la pausa y más cierres hay más tiempo sin datos
+  // (antes, 250). Lo que importa es que los fallos provocados se sigan detectando (README del prototipo)
+  assert.ok(cobertura.mostrando >= 150, 'él muestra datos a menudo (I1, I3)')
   assert.ok(cobertura.neutro >= 30, 'y a veces pasa a neutro')
   assert.ok(cobertura.rechazados >= 10, 'y descarta sobres antiguos, caducados o repetidos')
   assert.ok(cobertura.i5 >= 3, 'I5 se comprueba alguna vez')
   assert.ok(cobertura.cierresElla >= 3 && cobertura.cierresEl >= 1, 'hay cierres de los dos')
   assert.ok(cobertura.emparejamientos >= 1, 'y algún emparejamiento nuevo')
   assert.ok(cobertura.relojAtrasado >= 5, 'y relojes atrasados')
+  assert.ok(cobertura.privadas >= 10, 'y reglas «solo para mí» (I7)')
 })

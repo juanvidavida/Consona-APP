@@ -137,7 +137,7 @@ La app de él **no distingue una retirada de una caducidad** ni da más informac
 
 **A favor:** respeta que ella decida sobre cada dato y le permite usar la app para sí sin dejar de compartir. **En contra:** más opciones y más texto en el momento de apuntar, y una diferencia entre lo que ella ve y lo que ve él que hay que explicar bien.
 
-**Decidido el 17-12 (revisión de la persona experta del 17-12, identidad confidencial): sí.** Ella puede apuntarlo todo y compartir menos. Se hacen las dos formas: **A, la regla «solo para mí»**, y **B, la pausa**, que es la opción «Dejar que caduque» de V-08. Se aplican en el prototipo en PRs aparte; cambian la app de ella, el cálculo del sobre, la vista previa y CON-030 §2.1 y §6.1.
+**Decidido el 17-12 (revisión de la persona experta del 17-12, identidad confidencial): sí.** Ella puede apuntarlo todo y compartir menos. Se hacen las dos formas: **A, la regla «solo para mí»**, y **B, la pausa**, que es la opción «Dejar que caduque» de V-08. **Aplicadas en el prototipo el 17-12:** la pausa con V-08, y la regla «solo para mí» con `registrarRegla({ soloParaMi })` y `marcarSoloParaMi()`; el cálculo del sobre ignora esas reglas (CON-030 §2.2, G-31, PA-54).
 
 ### V-11. Mensajes contra la coerción (E-01, E-02, E-05; decidido el 17-12)
 
@@ -211,7 +211,7 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 ## 8. Qué falta
 
 * ~~Decidir V-08 con la persona experta, y validar con ella D-15, el texto del estado neutro de él y los textos del indicador.~~ Hecho el 17-12 (revisión de la persona experta, identidad confidencial).
-* Aplicar en el prototipo V-10 (regla «solo para mí») y V-12 (aviso al retirar algo), cada una en su PR. V-08, hecho el 17-12.
+* Aplicar en el prototipo V-12 (aviso al retirar algo). V-08 y V-10, hechos el 17-12.
 * Condiciones de uso claras y taxativas, conforme al ordenamiento jurídico español, con la revisión jurídica (JUA-22).
 * ~~Validar lo decidido en D2 parte 2 y valorar V-10.~~ Hecho el 17-12: valida D2 parte 2 («es inevitable que él pueda deducir») y decide V-10.
 * Revisión por la persona experta en violencia de género o tecnológica: buscar perfil y presupuesto, igual que en JUA-22. El [encargo](./JUA-44_ENCARGO_REVISION_EXPERTA.md) está preparado desde el 17-12.
