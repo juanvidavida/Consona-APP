@@ -141,7 +141,7 @@ La app de él **no distingue una retirada de una caducidad** ni da más informac
 
 ### V-11. Mensajes contra la coerción (E-01, E-02, E-05; decidido el 17-12)
 
-**Decidido (revisión de la persona experta del 17-12, identidad confidencial):** lo que él puede deducir es inevitable; la clave es que ella no tolere ninguna coerción. Las dos apps lo dicen con claridad, en la bienvenida y en el consentimiento; la de ella, también en la ayuda. Textos aprobados por producto el 17-12; el catalán lo revisa JUA-66:
+**Decidido (revisión de la persona experta del 17-12, identidad confidencial):** lo que él puede deducir es inevitable; la clave es que ella no tolere ninguna coerción. Las dos apps lo dicen con claridad, en la bienvenida y en el consentimiento; la de ella, también en la ayuda. **En las pantallas (17-12):** mapa de pantallas v0.5.3, en 0.1a y C.1 para él, y en 0.2, A.0 (bienvenida de Consona Ella) y A.3 (ayuda) para ella; construido en el prototipo de la app de él (`src/App.jsx`, Control de datos). La app de ella todavía no tiene pantallas construidas. Textos aprobados por producto el 17-12; el catalán lo revisa JUA-66:
 
 * **A él:**
   > ES: Consona no es una app de control. Ves lo que ella decide compartir, y puede dejar de hacerlo cuando quiera. Presionarla para que comparta, apunte o te explique algo no tiene cabida aquí.
