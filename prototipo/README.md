@@ -42,6 +42,12 @@ Se puede emparejar, compartir, dejar de compartir, cerrar, pasar días, atrasar 
 
 Usa datos sintéticos de 2001 y la passkey sintética de las pruebas, y no guarda nada al cerrar la página. Hace falta un navegador reciente con X25519 y Ed25519 en Web Crypto. La lógica está en [`laboratorio/escenario.js`](./laboratorio/escenario.js) y la prueba [`laboratorio.test.js`](./pruebas/laboratorio.test.js) ejecuta sus guiones, para que no se desvíe del protocolo.
 
+## La app de él, como la vería él: la demostración
+
+Con el mismo servidor, en http://localhost:4310/prototipo/demo-el/. La [demostración](./demo-el/) monta el laboratorio y dibuja solo la app de él: «Hoy» con la rueda, la cuenta atrás y las tarjetas de la fase, el calendario, Control de datos, la pantalla bloqueada, el estado neutro y el emparejamiento. Un panel plegable hace de ella: elegir qué comparte, apuntar una regla (también «solo para mí», V-10), dejar que caduque (V-08), dejar de compartir y pasar días. Empieza con un ejemplo en la fase lútea.
+
+Lo que se muestra sale de [`demo-el/presentacion.js`](./demo-el/presentacion.js), con los textos de las tarjetas de cada fase, de la previsión (home-prevision v0.1.3) y de V-11. Los textos que no tienen documento aprobado están marcados en el código como «texto de la demostración». Solo deduce la duración del ciclo para dibujar la rueda, a partir de las fases que recibe, como podría hacerlo él (CON-030 §2.1). La prueba es [`demo-el.test.js`](./pruebas/demo-el.test.js). Misma paleta que las maquetas v3 y tipografía del sistema; no sustituye a la app de `src/`.
+
 ## Ejecutar las pruebas
 
 ```

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consona · app de él (demostración)</title>
+    <meta name="claude:search" content="Presentación de Consona, educación sobre el ciclo menstrual para hombres que acompañan a su pareja, y demostración interactiva de su app con datos ficticios. Muestra la pantalla Hoy con la rueda del ciclo, la cuenta atrás, el calendario y el control de datos, y un panel plegable para simular lo que hace ella: compartir, apuntar una regla, dejar que caduque o pasar días. Colores tierra y tipografía del sistema." />
+    <link rel="stylesheet" href="./estilo.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="presentacion">
+      <div class="presentacion-cuerpo">
+        <h1>Qué es Consona</h1>
+        <p>
+          Consona es la primera app en castellano y catalán de educación sobre el ciclo menstrual para hombres que quieren acompañar a su pareja, con el consentimiento y la
+          participación de ella. Su objetivo es consonar: que él entienda mejor el ciclo de su pareja y actúe en consonancia, preguntando en lugar de suponer. Cada día ofrece
+          información general sobre la fase estimada, desmonta estereotipos como el de la mujer «premenstrual» y propone cómo acompañar haciendo su parte, sin atribuir al
+          ciclo cómo se siente ella. Muestra estimaciones, no diagnósticos, y no sirve como anticonceptivo.
+        </p>
+        <p>
+          Se apoya en tres valores: el consentimiento, la privacidad y la decisión de ella sobre sus datos. Son dos apps. Las fechas de su regla se guardan solo en el móvil
+          de ella, que elige qué comparte, puede apuntar algo solo para sí y puede dejar de compartir cuando quiera. Al móvil de él solo llega el resultado de lo que ella
+          comparte, cifrado de extremo a extremo, a través de un servidor que no puede leerlo. Consona no es una app de control. Es un proyecto piloto en desarrollo. Debajo, una demostración de la
+          app de él con datos ficticios; el panel inferior simula lo que hace ella.
+        </p>
+      </div>
+    </header>
+
+    <div class="app" id="app">
+      <header class="cabecera">
+        <div class="marca">
+          <svg class="logo" viewBox="8 8 104 104" aria-hidden="true" focusable="false">
+            <circle class="logo-o" cx="76" cy="60" r="28.5" />
+            <path class="logo-c" d="M66.71 81.21 A30 30 0 1 1 66.71 38.79" />
+            <path class="logo-o" d="M70.07 87.88 A28.5 28.5 0 0 1 55.5 79.8" />
+          </svg>
+          <span class="nombre">Consona</span>
+        </div>
+        <div id="acciones-cabecera"></div>
+      </header>
+      <p class="ficticio">Demostración con datos ficticios. Nada sale de esta página ni se guarda al cerrarla.</p>
+      <main id="pantalla" tabindex="-1"><p class="cargando">Preparando la demostración…</p></main>
+    </div>
+
+    <details class="demo" id="demo">
+      <summary>
+        <span class="demo-titulo">Simulación · lo que hace ella</span>
+        <span class="demo-reloj" id="reloj"></span>
+      </summary>
+      <div class="demo-cuerpo" id="demo-cuerpo"></div>
+    </details>
+  </body>
+</html>

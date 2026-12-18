@@ -130,13 +130,23 @@ export class Laboratorio {
 
   /** Empareja las dos apps a través del servidor intermediario; ella invita. */
   async emparejar() {
+    const p = await this.prepararEmparejamiento()
+    if (p) await this.confirmarEmparejamiento(p)
+  }
+
+  /**
+   * Primera mitad del emparejamiento: hasta que cada app muestra su código de 6 cifras.
+   * Devuelve las dos sesiones y los dos códigos, o null si hay un cierre que terminar antes.
+   * La demostración de la app de él (prototipo/demo-el/) enseña el código entre las dos mitades.
+   */
+  async prepararEmparejamiento() {
     let sElla
     if (this.ella.d.estado === 'compartiendo' || this.ella.d.estado === 'cierre_pendiente') {
       // Un vínculo a la vez: primero se cierra el actual
       const r = await this.ella.emparejarDeNuevo()
       if (!r.sesion) {
         this.anotar('nota', 'Estamos terminando de cerrar el vínculo anterior: no se empareja hasta que el cierre llegue al servidor intermediario.')
-        return
+        return null
       }
       this.anotar('nota', 'Ya había un vínculo: ella lo cierra antes de emparejar de nuevo.')
       sElla = r.sesion
@@ -148,12 +158,17 @@ export class Laboratorio {
     await sElla.avanzar()
     await sEl.avanzar()
     await sElla.avanzar()
+    return { sElla, sEl, codigoElla: sElla.codigo, codigoEl: sEl.codigo }
+  }
+
+  /** Segunda mitad: si los códigos coinciden, los dos confirman y queda el vínculo; si no, se cancela. */
+  async confirmarEmparejamiento({ sElla, sEl }) {
     const coinciden = sElla.codigo === sEl.codigo
     this.anotar('nota', `Código en la app de ella: ${sElla.codigo}; en la de él: ${sEl.codigo}. ${coinciden ? 'Coinciden: los dos confirman.' : 'No coinciden: se cancela.'}`)
     if (!coinciden) {
       this.ella.cancelarEmparejamiento()
       this.el.cancelarEmparejamiento()
-      return
+      return false
     }
     await this.ella.confirmarCodigo()
     await sEl.confirmar()
@@ -165,6 +180,7 @@ export class Laboratorio {
       await this.ella.compartir({ reglas: reglasSinteticas(dia(this.ahora)) })
     }
     this.anotar('nota', 'Emparejadas. Emparejar no es consentir: ella todavía no comparte nada.')
+    return true
   }
 
   /** Ella elige qué comparte (con passkey). */
