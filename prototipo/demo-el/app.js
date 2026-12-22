@@ -11,29 +11,13 @@
 
 import { Laboratorio, NOMBRES_ALCANCE } from '../laboratorio/escenario.js'
 import { diaPublicacion, instantePublicacion, HORA_PUBLICACION } from '../rele-simulado/publicacion.js'
-import { NOMBRE_CORTO, NOMBRE_FASE, ORDEN_FASES, TARJETAS, TEXTOS, diaLargo, fechaLarga, vistaCalendario, vistaHoy } from './presentacion.js'
+import { TEXTOS, diaLargo, fechaLarga, vistaCalendario, vistaHoy } from './presentacion.js'
+import { bloquesCalendario, bloquesHoy, h, poner } from './vistas.js'
 
-const SVG = 'http://www.w3.org/2000/svg'
 const HORAS_HASTA_LA_MANANA = 9 * 3_600_000
-
-/** Crea un elemento con atributos e hijos (texto o elementos). */
-function h(etiqueta, atributos = {}, ...hijos) {
-  const el = etiqueta.startsWith('svg:') ? document.createElementNS(SVG, etiqueta.slice(4)) : document.createElement(etiqueta)
-  for (const [k, v] of Object.entries(atributos)) {
-    if (k === 'alHacerClic') el.addEventListener('click', v)
-    else if (v === true) el.setAttribute(k, '')
-    else if (v !== false && v != null) el.setAttribute(k, v)
-  }
-  for (const hijo of hijos.flat()) if (hijo != null && hijo !== false) el.append(hijo instanceof Node ? hijo : document.createTextNode(String(hijo)))
-  return el
-}
 
 const $ = (id) => document.getElementById(id)
 
-/** append y replaceChildren convierten null en el texto «null»: se quitan antes. */
-const limpio = (hijos) => hijos.flat().filter((x) => x != null && x !== false)
-const anadir = (el, ...hijos) => el.append(...limpio(hijos))
-const poner = (el, ...hijos) => el.replaceChildren(...limpio(hijos))
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 
@@ -162,96 +146,15 @@ function titular(texto = 'Hoy') {
 }
 
 function pantallaHoy(v) {
-  const bloque = h('section', { class: 'bloque', 'aria-labelledby': 'titulo-fase' })
-
-  if (v.fase?.tipo === 'datos-antiguos') {
-    anadir(bloque, h('h2', { id: 'titulo-fase' }, 'Sin estimación'), h('p', {}, TEXTOS.prv07))
-  } else if (v.rueda) {
-    const { rueda } = v
-    anadir(bloque, 
-      h('p', { class: 'antetitulo' }, v.fase.tipo === 'normal' ? 'Estimación a partir de sus fechas' : 'Estimación sin fecha reciente'),
-      h('h2', { id: 'titulo-fase', class: 'sr' }, NOMBRE_FASE[rueda.fase]),
-      dibujarRueda(rueda, v.descripcion),
-      h('ul', { class: 'fases', 'aria-label': 'Fases de la rueda' }, ORDEN_FASES.map((f) => h('li', { class: `f-${f}${f === rueda.fase ? ' actual' : ''}` }, NOMBRE_CORTO[f], f === rueda.fase ? ' · hoy' : ''))),
-      rueda.ventana ? h('p', { class: 'pie centrado' }, 'El arco exterior es la ventana estimada de la próxima regla.') : null,
-      v.aviso ? h('p', { class: 'nota' }, h('strong', {}, v.aviso[0]), v.aviso[1]) : null,
-    )
-  } else {
-    // Texto de la demostración: ella no comparte la fase, o no hay datos; los dos casos se ven igual (D-B)
-    anadir(bloque, h('h2', { id: 'titulo-fase' }, 'Sin fase para hoy'), h('p', { class: 'pie' }, 'No hay una fase para mostrar.'))
-  }
-
-  if (v.cuenta) anadir(bloque, h('div', { class: 'cuenta-bloque' }, h('p', { class: 'cuenta' }, v.cuenta.texto), h('p', { class: 'pie' }, TEXTOS.prv03)))
-
-  anadir(bloque, 
-    h('div', { class: 'enlaces' },
-      v.calendario ? h('button', { type: 'button', class: 'enlace', alHacerClic: () => cambiarVista('calendario') }, 'Calendario →') : null),
-    h('details', { class: 'como' }, h('summary', {}, 'Cómo se calcula'),
-      // Texto de la demostración, a partir de 0.1b y CON-030 D-12
-      h('p', {}, 'Lo calcula el móvil de ella a partir de las fechas de inicio de la regla que ha confirmado. A este móvil solo llega el resultado de lo que ella decide compartir, cifrado.'),
-      h('p', {}, 'Es una ventana, no un día exacto, y cambia cuando ella confirma un nuevo inicio. No diagnostica, no confirma la ovulación y no sirve como anticonceptivo.')),
-  )
-
-  const piezas = [titular(), bloque]
-  if (v.tarjetas) {
-    piezas.push(h('section', { class: 'tarjetas', 'aria-label': 'Orientación para hoy' },
-      h('h2', {}, 'Para hoy'),
-      v.tarjetas.etiqueta ? h('p', { class: 'nota' }, h('strong', {}, v.tarjetas.etiqueta[0]), v.tarjetas.etiqueta[1]) : null,
-      TARJETAS[v.tarjetas.fase].map(([antetitulo, titulo, parrafos]) => h('article', { class: 'bloque tarjeta' },
-        h('p', { class: 'antetitulo' }, antetitulo),
-        h('h3', {}, titulo),
-        parrafos.map((t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)),
-      )),
-    ))
-  }
-  return piezas
-}
-
-/** La rueda: un tramo por fase, el día de hoy marcado y, por fuera, la ventana de la próxima regla. */
-function dibujarRueda(r, descripcion) {
-  const c = 110
-  const radio = 80
-  const circunferencia = 2 * Math.PI * radio
-  const u = circunferencia / r.ciclo
-  const svg = h('svg:svg', { viewBox: '0 0 220 220', class: 'rueda', role: 'img', 'aria-label': descripcion })
-  const arco = (clase, rad, desde, dias) => {
-    const longitud = 2 * Math.PI * rad / r.ciclo
-    return h('svg:circle', {
-      cx: c, cy: c, r: rad, class: clase,
-      'stroke-dasharray': `${Math.max(dias * longitud - 1.5, 0.5)} ${2 * Math.PI * rad}`,
-      'stroke-dashoffset': `${-(desde - 1) * longitud}`,
-      transform: `rotate(-90 ${c} ${c})`,
-    })
-  }
-  for (const t of r.tramos) svg.append(arco(`tramo t-${t.fase}${t.fase === r.fase ? ' actual' : ''}`, radio, t.desde, t.hasta - t.desde + 1))
-  if (r.ventana) {
-    // La ventana pasa del final del ciclo al principio del siguiente: dos arcos
-    const desde = r.ventana.desde
-    const hasta = r.ventana.hasta
-    const finCiclo = Math.min(hasta, r.ciclo)
-    if (finCiclo >= desde) svg.append(arco('ventana', 101, desde, finCiclo - desde + 1))
-    if (hasta > r.ciclo) svg.append(arco('ventana', 101, Math.max(1, desde - r.ciclo), hasta - Math.max(r.ciclo, desde - 1)))
-  }
-  if (r.dia) {
-    const angulo = ((Math.min(r.dia, r.ciclo) - 0.5) * u / radio) - Math.PI / 2
-    svg.append(h('svg:circle', { class: 'marcador', cx: c + radio * Math.cos(angulo), cy: c + radio * Math.sin(angulo), r: 9 }))
-  }
-  return h('figure', { class: 'rueda-figura' }, svg,
-    h('div', { class: 'rueda-centro', 'aria-hidden': 'true' },
-      h('span', {}, 'Fase de hoy'),
-      h('strong', {}, NOMBRE_FASE[r.fase]),
-      r.dia ? h('small', {}, `Día ${r.dia}`) : h('small', {}, 'sin fecha reciente')))
+  return [titular(), ...bloquesHoy(v, { alCalendario: () => cambiarVista('calendario') })]
 }
 
 function pantallaCalendario(cal) {
   return [
     h('div', {}, h('button', { type: 'button', class: 'enlace', alHacerClic: () => cambiarVista('hoy') }, '← Hoy')),
     titular('Calendario'),
-    cal.anteriores.length ? h('section', { class: 'bloque' }, h('h2', {}, 'Reglas anteriores'), h('ul', { class: 'lista' }, cal.anteriores.map((t) => h('li', {}, t)))) : null,
-    h('section', { class: 'bloque' }, h('h2', {}, 'Próximas reglas'),
-      cal.previstas.length ? h('ul', { class: 'lista' }, cal.previstas.map((t) => h('li', {}, t))) : null,
-      h('p', { class: 'pie' }, cal.aviso)),
-  ].filter(Boolean)
+    ...bloquesCalendario(cal),
+  ]
 }
 
 function pantallaBloqueada() {

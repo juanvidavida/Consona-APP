@@ -1,0 +1,51 @@
+/*
+ * Demostración de la app de ella. Se carga después de la hoja de la demostración de él
+ * (../demo-el/estilo.css), que pone la paleta, la tipografía del sistema y las piezas comunes.
+ * Aquí solo va lo propio de Consona Ella.
+ */
+
+.acciones-cabecera { display: flex; align-items: center; gap: 12px; }
+
+/* Salida rápida: siempre visible y fácil de pulsar, sin color de alarma */
+.salida { background: var(--chip-bg); color: var(--chip-fg); border-color: var(--chip-bg); font-weight: 600; }
+
+/* Indicador permanente */
+.indicador { background: var(--note-bg); border-left: 4px solid var(--accent-2); border-radius: 12px; padding: 14px 16px; }
+.indicador p { font-size: 15px; }
+.indicador .indicador-principal { font-weight: 600; font-size: 16px; }
+
+.sugerencia { border-color: var(--accent-2); }
+
+/* Sus reglas */
+.reglas li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.reglas .acciones { display: flex; gap: 16px; margin-left: auto; }
+.reglas .enlace { min-height: 36px; padding: 4px 0; font-size: 15px; }
+.etiqueta { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-fg); }
+
+/* Consentimiento */
+fieldset.alcance { margin: 0; }
+/* La leyenda, dentro de la caja y no sobre el borde */
+fieldset.alcance legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.15; }
+fieldset.alcance legend + * { clear: both; }
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.opcion { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; }
+.opcion input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.botones.iguales > button { flex: 1 1 0; font-weight: 600; }
+
+/* Vista de lo que ve él: un marco para que no se confunda con la app de ella */
+.marco { display: grid; gap: 12px; border: 2px dashed var(--line); border-radius: 22px; padding: 12px; }
+
+/* Apuntar una regla */
+.formulario { display: grid; gap: 8px; }
+.formulario label:not(.opcion) { font-weight: 600; margin-top: 6px; }
+.formulario input[type="date"], .formulario select { font: inherit; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
+.error { color: var(--accent); font-weight: 600; min-height: 0; margin: 0; }
+.error:empty { display: none; }
+
+/* Ayuda */
+.recursos li { display: grid; gap: 4px; }
+.recursos p { margin: 0; font-size: 15px; }
+.llamar { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.correo { font-family: var(--display); font-size: 20px; user-select: all; }
+
+.demo ul.demo-texto { margin: 0; padding-left: 18px; }
