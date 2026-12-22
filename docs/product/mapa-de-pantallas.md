@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.4 · 21 dic 2026 |
+| Versión | v0.5.5 · 22 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | E | Entrada | Landing provisional | JUA-24 | CONSTRUIDA (provisional) | `landing/index.html` no está en `main` a 20 oct. |
 | 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | ESPECIFICADA | Incluye selector ES/CA (sin inglés en el piloto; hipótesis JUA-67). |
-| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: no habilita datos reales. |
+| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: no habilita datos reales. Especificada en [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.0.md) (JUA-28, 22-12). |
 | A.0 | App de la persona afectada | Bienvenida de Consona Ella | CON-013 V-09 y V-11 | CONSTRUIDA (demostración) | Nueva el 17-12-2026. Mensaje contra la coerción. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios. |
 | A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: inicio y duración opcional, con «No lo sé» y «solo para mí» (V-10); sin duraciones habituales, que la app simulada aún no guarda. |
 | A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: sugerencias dentro de la app (SUG-01 a SUG-05, app-ella-sugerencias v0.1.1), sin avisos con la app cerrada. |
@@ -80,6 +80,8 @@ Progreso 2/3 · cuatro puntos: fechas pasadas confirmadas; ventana, no día exac
 Progreso 3/3 · casillas sin marcar: «Tengo 18 años o más», «He leído cómo calcula Consona» · aviso: esto no sustituye el consentimiento de la pareja, que decide desde su propio dispositivo (CON-007 §1) · «Ir a Hoy».
 
 ### 0.2 · Consentimiento directo — BLOQUEADA (ADR-001 · CON-007 · CON-008)
+**Especificación:** [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.0.md) (CON-033, JUA-28, 22-12): texto exacto en castellano y catalán, qué pasa con cada decisión y decisiones D-01 a D-05. Donde este resumen diga otra cosa, manda la especificación.
+
 Dispositivo de control de la persona afectada · **mensaje contra la coerción, antes de elegir** (V-11) · qué se guardaría, dónde, para qué, qué no puede concluir, cómo retirarlo, límite sin conexión · alcances uno a uno (Sí/No, sin preselección), cada uno con lo que él puede deducir (CON-030 §2.1) · «Rechazar» y «Aceptar» con igual peso · nunca en el dispositivo de quien consulta.
 
 > ES: Consona no es una app de control. Tú decides qué compartes y puedes dejar de hacerlo cuando quieras. No tienes que aceptar presiones ni nada que te haga sentir incómoda.
@@ -215,10 +217,10 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 
 | ID | Pantalla | Qué muestra P-2 | Con qué choca | Qué hay que decidir o corregir | Destino |
 |---|---|---|---|---|---|
-| D-17 | X.2 | La frecuencia del consentimiento como opciones abiertas: una vez por alcance, renovación periódica o en cada envío. | DA-08 (decidido el 19 oct 2026): consentimiento inicial sin renovación periódica; revisión, cambio o retirada cuando ella quiera. | Corregir el wireframe: una sola opción, la decidida. | JUA-28 |
-| D-18 | X.2 | El dispositivo de control calcula localmente y el de quien consulta recibe fase, día, ventana y actualización. | CON-008, requisito 9: el dispositivo de control no pide, no muestra ni guarda datos de ciclo ni derivados. ADR-001 §2: los derivados tampoco pueden pasar por un servidor. | Tratarlo como una opción más de la revisión arquitectónica de JUA-28, no como diseño validado. Si solo viajan derivados, el traspaso tendría que ser directo entre dispositivos o depender de la excepción de JUA-29. | JUA-28 |
+| D-17 | X.2 | La frecuencia del consentimiento como opciones abiertas: una vez por alcance, renovación periódica o en cada envío. | DA-08 (decidido el 19 oct 2026): consentimiento inicial sin renovación periódica; revisión, cambio o retirada cuando ella quiera. | Corregir el wireframe: una sola opción, la decidida. | JUA-28 **Resuelta (22-12-2026):** un consentimiento inicial, sin renovación ni recordatorios (DA-08; [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.0.md), CS-12). |
+| D-18 | X.2 | El dispositivo de control calcula localmente y el de quien consulta recibe fase, día, ventana y actualización. | CON-008, requisito 9: el dispositivo de control no pide, no muestra ni guarda datos de ciclo ni derivados. ADR-001 §2: los derivados tampoco pueden pasar por un servidor. | Tratarlo como una opción más de la revisión arquitectónica de JUA-28, no como diseño validado. Si solo viajan derivados, el traspaso tendría que ser directo entre dispositivos o depender de la excepción de JUA-29. | JUA-28 **Resuelta:** con el modelo E, los datos se quedan en el móvil de ella y a él solo le llega el resultado, cifrado (JUA-42, CON-030 D-12; [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.0.md), apartado 1). |
 | D-19 | 1.1 | «Próxima menstruación 30 oct – 5 nov» en el bloque principal, en lugar de la ventana de la fase actual; arco exterior con esa ventana. | Panel v1.1.0 §3 (bloque «Ventana y actualización») y RU-06: la ventana que se dibuja es la de la fase actual. IT-06 prohíbe cuentas atrás. Una fecha prevista de la próxima regla en la home de quien consulta es una predicción que la especificación no contempla. | Decidir si la home muestra la próxima menstruación prevista. Si se aprueba, añadirlo a la especificación con sus reglas; si no, volver a la ventana de la fase. | JUA-30 **Resuelta (12-11-2026):** la home muestra la cuenta atrás de la siguiente menstruación en intervalo (Panel v1.2.0 §3.3) y el calendario muestra las previstas (§3.4). |
-| D-20 | X.1 | Duraciones habituales con valores ya seleccionados: «Ciclo 28 días» y «Sangrado 5 días». | CON-007: ninguna opción preseleccionada. `13-cycle-variability.md`: no hay un ciclo «normal» de 28 días. | Campos vacíos por defecto; «No lo sé» como opción explícita. | JUA-28 |
+| D-20 | X.1 | Duraciones habituales con valores ya seleccionados: «Ciclo 28 días» y «Sangrado 5 días». | CON-007: ninguna opción preseleccionada. `13-cycle-variability.md`: no hay un ciclo «normal» de 28 días. | Campos vacíos por defecto; «No lo sé» como opción explícita. | JUA-28 **Resuelta (22-12-2026):** sin nada marcado y con «No lo sé»; las duraciones son datos de ella, sin alcance propio ([consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.0.md), apartado 6 y D-02). |
 
 ## Historial
 
@@ -236,3 +238,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.2 | 10 dic 2026 | Nueva pantalla C.3 en la app de él: ayuda si pierde el móvil (CON-030 §5.2, un vínculo a la vez). |
 | v0.5.3 | 17 dic 2026 | Mensajes contra la coerción (CON-013 V-11): en 0.1a y C.1 para él (C.1, construido en `src/App.jsx`), y en 0.2 para ella. Pantallas nuevas de la app de ella: A.0, bienvenida de Consona Ella, y A.3, ayuda. |
 | v0.5.4 | 21 dic 2026 | Demostración funcional de la app de ella sobre el protocolo del prototipo, con datos ficticios (`prototipo/demo-ella/`, JUA-41): A.0, 0.2, A.1, A.2 y A.3, más la invitación, el código, la vista «así lo verá tu pareja» y el aviso al retirar (V-12). A.0 y A.3 pasan a construidas en la demostración; 0.2, A.1 y A.2 siguen bloqueadas para datos reales. Textos sin documento aprobado, marcados en el código. |
+| v0.5.5 | 22 dic 2026 | 0.2 enlaza su especificación, [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.0.md) (JUA-28). D-17, D-18 y D-20 resueltas. |
