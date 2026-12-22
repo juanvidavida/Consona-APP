@@ -1,0 +1,173 @@
+/**
+ * Demostración de la app de ella: de lo que guarda y calcula su móvil a lo que muestra, sin interfaz.
+ *
+ * Recibe lo que entrega la app de ella simulada (AppElla: indicador, cambiosRecientes,
+ * vistaPrevia, antesDeRetirar) y devuelve textos en datos simples. No cambia nada del
+ * protocolo.
+ *
+ * Textos: mensaje contra la coerción (CON-013 V-11), lo que él puede deducir de cada alcance
+ * (CON-030 §2.1), indicador, cuándo le llegan los cambios, dos formas de dejar de compartir,
+ * «solo para mí» y aviso al retirar (CON-030 §2.2; CON-013 V-08, V-10 y V-12), avisar de un
+ * problema (CON-013 §6) y sugerencias (app-ella-sugerencias-v0.1.1, SUG-01 a SUG-05). Los que
+ * no vienen de un documento son «texto de la demostración».
+ *
+ * Funciona igual en el navegador y en Node (prototipo/pruebas/demo-ella.test.js).
+ * Solo datos sintéticos.
+ */
+
+import { sugerencia } from '../../src/motor/sugerencia.js'
+import { calcularAlcances } from '../protocolo/resultado.js'
+import { fechaLarga } from '../demo-el/presentacion.js'
+
+export const ALCANCES = ['fase', 'cuentaAtras', 'calendario']
+
+/** Nombre de cada alcance, con artículo, para escribirlo dentro de una frase. */
+export const CON_ARTICULO = { fase: 'la fase', cuentaAtras: 'la cuenta atrás', calendario: 'el calendario' }
+
+/** Título de cada alcance en el consentimiento. Texto de la demostración. */
+export const TITULO_ALCANCE = { fase: 'La fase de cada día', cuentaAtras: 'La cuenta atrás de la próxima regla', calendario: 'El calendario de tus reglas' }
+
+export const TEXTOS = {
+  // CON-013 V-11, a ella (bienvenida, consentimiento y ayuda)
+  coercion: 'Consona no es una app de control. Tú decides qué compartes y puedes dejar de hacerlo cuando quieras. No tienes que aceptar presiones ni nada que te haga sentir incómoda.',
+  // CON-030 §2.1: lo que él puede deducir, junto a cada alcance y, debajo, uno para todos
+  deduce: {
+    fase: 'Tu pareja verá tu fase de cada día y la de las próximas semanas. Con eso puede saber cuándo empieza cada regla que apuntes, cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla.',
+    cuentaAtras: 'Tu pareja verá cuántos días faltan, más o menos, para tu próxima regla. Con eso puede saber cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla.',
+    calendario: 'Tu pareja verá las fechas y la duración de tus seis últimas reglas, y las previstas. Si una prevista desaparece sin que apuntes una regla, puede notarlo.',
+  },
+  deduceTodos: 'Aunque no compartas el calendario, con la fase o la cuenta atrás tu pareja puede ir conociendo tus fechas con el tiempo.',
+  // CON-030 §2.1
+  invitacionVista: '¿Quieres ver la app completa, tal como la ve tu pareja?',
+  ejemplo: 'Ejemplo con datos inventados: todavía no has apuntado ninguna regla.',
+  // CON-030 §2.2
+  cuandoLlega: 'Tu pareja no ve los cambios al momento: le llegan en uno o dos días, si abres Consona. Lo que dejes de compartir le llega enseguida.',
+  dejarYa: 'Dejar de compartir ya: tu pareja deja de verlo en cuanto abra su app con conexión.',
+  dejarQueCaduque: (hasta) => `Dejar que caduque: no se envía nada más. Tu pareja ve lo último hasta el ${hasta} y después, nada. Puedes reanudar o dejar de compartir cuando quieras.`,
+  soloParaMi: 'Solo para mí: tu estimación la tiene en cuenta; para tu pareja es como si no la hubieras apuntado.',
+  retirar: (lista, plural) => `Así lo verá tu pareja a partir de ahora. Notará que ya no ${plural ? 'están' : 'está'} ${lista}.`,
+  // CON-013 §6
+  avisar: 'Avisar de un problema o comentar: escríbenos a hola@consonaapp.com. Si lo envías desde este móvil, el mensaje quedará en tu correo enviado. En una urgencia, llama al 112; para orientación, al 016.',
+  correo: 'hola@consonaapp.com',
+}
+
+/** Límites de la vista «así lo verá tu pareja» (CON-030 §2.1). Texto de la demostración, a partir de esa lista. */
+export const LIMITES_VISTA = [
+  'Muestra lo que tu pareja puede ver, no lo que está mirando. Consona no sabe si abre su app ni cuándo, y no se lo dice a nadie.',
+  'Es una simulación hecha en tu móvil con tus datos, no una confirmación de lo que conserva su app.',
+  'Lo que tu pareja tenga apuntado fuera de la app, como una captura o una nota, queda fuera.',
+]
+
+/** «la fase», «la fase y el calendario», «la fase, la cuenta atrás y el calendario». */
+export function listaConArticulo(alcances) {
+  const nombres = alcances.map((a) => CON_ARTICULO[a] ?? a)
+  if (nombres.length <= 1) return nombres.join('')
+  return `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}`
+}
+
+/** Fecha de vigencia («2001-04-02T…») en texto: «2 de abril». */
+const hastaTexto = (iso) => fechaLarga(iso.slice(0, 10))
+
+/**
+ * El indicador permanente (CON-030 §2.2, V-04 y D-11), en líneas de texto.
+ * `ind` es AppElla.indicador(). Devuelve { lineas, compartiendo }.
+ */
+export function lineasIndicador(ind) {
+  // Texto de la demostración
+  if (!ind) return { lineas: ['No compartes nada con nadie.'], compartiendo: false }
+  if (ind.cierrePendiente) {
+    return { lineas: [`Cerrando el vínculo: tu pareja lo ve como máximo hasta el ${ind.hasta ? hastaTexto(ind.hasta) : 'día en que caduque lo último que salió'}. Se enviará cuando tengas conexión.`], compartiendo: false }
+  }
+  if (ind.cerrado) return { lineas: [`Ya no compartes. Tu pareja pudo verlo como máximo hasta el ${hastaTexto(ind.hasta)}.`], compartiendo: false }
+
+  const lineas = []
+  if (ind.compartes.length === 0) {
+    // Texto de la demostración
+    lineas.push('Estáis emparejados, pero no compartes nada con tu pareja.')
+  } else {
+    // «Compartes con tu pareja: fase y cuenta atrás, desde el 3 de marzo.»; con fechas distintas, cada una con la suya
+    const fechas = new Set(ind.compartes.map((a) => ind.desde[a]))
+    const nombres = (lista) => listaConArticulo(lista).replace(/\b(la|el) /g, '')
+    lineas.push(fechas.size === 1
+      ? `Compartes con tu pareja: ${nombres(ind.compartes)}, desde el ${fechaLarga([...fechas][0])}.`
+      : `Compartes con tu pareja: ${ind.compartes.map((a) => `${nombres([a])}, desde el ${fechaLarga(ind.desde[a])}`).join('; ')}.`)
+    if (ind.pausado) {
+      lineas.push(ind.hasta ? `En pausa: tu pareja ve lo último que compartiste hasta el ${hastaTexto(ind.hasta)}; después, nada.` : 'En pausa: no se envía nada a tu pareja.')
+    } else if (ind.noActualizado && ind.hasta) {
+      lineas.push(`No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el ${hastaTexto(ind.hasta)}.`)
+    } else if (ind.hasta) {
+      lineas.push(`Tu pareja lo ve hasta el ${hastaTexto(ind.hasta)}. Se renueva una vez al día, cuando abres Consona con conexión.`)
+    } else {
+      // Texto de la demostración: todavía no ha salido ningún sobre
+      lineas.push('Todavía no le ha llegado nada a tu pareja: le llegará la próxima vez que abras Consona con conexión.')
+    }
+  }
+  if (ind.anterior) lineas.push(`Vínculo anterior: pudo verlo como máximo hasta el ${hastaTexto(ind.anterior.hasta)}.`)
+  return { lineas, compartiendo: true }
+}
+
+/** Qué dice cada tipo de cambio reciente. Textos de la demostración, a partir del ejemplo de CON-030 §2.2. */
+const CAMBIO = {
+  emparejamiento: () => 'os emparejasteis',
+  'empieza-a-compartir': (e) => `empezaste a compartir ${listaConArticulo(e.alcances)}`,
+  'deja-de-compartir-alcances': (e) => `dejaste de compartir ${listaConArticulo(e.alcances)}`,
+  'deja-de-compartir': () => 'dejaste de compartir',
+  pausa: () => 'dejaste que caduque',
+  reanuda: () => 'volviste a compartir',
+  'vinculo-cerrado': () => 'el vínculo se cerró desde la otra app',
+}
+
+/** «3 de marzo, 23:40: empezaste a compartir el calendario.» (CON-030 §2.2) */
+export function textoCambio(e) {
+  const que = CAMBIO[e.tipo]?.(e) ?? e.tipo
+  // «3 de marzo, 23:40», como en el ejemplo de CON-030 §2.2 (Intl escribiría «a las»)
+  return `${fechaLarga(e.cuando.slice(0, 10))}, ${e.cuando.slice(11, 16)}: ${que}.`
+}
+
+/**
+ * El estado de su propia estimación, en la forma que espera el motor de sugerencias
+ * (src/motor/sugerencia.js). Se calcula con todas sus reglas, también las «solo para mí»:
+ * es su estimación, no lo que le llega a él (V-10). Mientras no esté portado el motor
+ * auditado (JUA-48), sale del estimador provisional del prototipo.
+ */
+export function estadoPropio(reglas, hoy) {
+  const suyas = reglas.map(({ inicio, duracion }) => ({ inicio, ...(duracion ? { duracion } : {}) }))
+  const pasadas = suyas.filter((r) => r.inicio <= hoy).sort((a, b) => (a.inicio < b.inicio ? -1 : 1))
+  if (pasadas.length === 0) return { estado: 'insuficiente', ultimoInicio: null, ventana: null }
+  const ultimoInicio = pasadas.at(-1).inicio
+  const a = calcularAlcances({ hoy, reglas: suyas, compartidos: { fase: true, calendario: true } })
+  const deHoy = a.fase.dias[0]
+  if (deHoy.rotulo === 'datos-antiguos') return { estado: 'datos_antiguos', ultimoInicio, ventana: null }
+  if (deHoy.rotulo === 'sin-fecha-reciente') return { estado: deHoy.fase === 'menstruacion' ? 'menstruacion_estimada' : 'estimacion', ultimoInicio, ventana: null }
+  const proxima = a.calendario.previstas[0]
+  return { estado: 'normal', ultimoInicio, ventana: proxima ? { desde: proxima.desde, hasta: proxima.hasta } : null }
+}
+
+/** Texto de cada sugerencia (app-ella-sugerencias-v0.1.1, SUG-01 a SUG-04). */
+const SUGERENCIA = {
+  'SUG-01': () => 'Todavía no has registrado ninguna regla. Si quieres compartirla con tu pareja, añade el día en que empezó la última.',
+  'SUG-02': () => 'Si te ha venido la regla, puedes registrarla.',
+  'SUG-03': (f) => `Tu última regla registrada empezó el ${f}. Si has tenido otra desde entonces, puedes añadirla.`,
+  'SUG-04': (f) => `¿Quieres revisar tus fechas? Tu última regla registrada empezó el ${f}.`,
+}
+
+/**
+ * La sugerencia de hoy, con su texto y sus acciones (SUG-05), o null.
+ * Sin vínculo o sin compartir nada, no hay sugerencia: todas hablan de lo que comparte (S-06).
+ */
+export function sugerenciaDeHoy({ reglas, hoy, compartiendo, aplazamiento }) {
+  const sug = sugerencia({ estadoMotor: estadoPropio(reglas, hoy), hoy, compartiendoFechas: compartiendo, aplazamiento })
+  if (!sug) return null
+  return {
+    ...sug,
+    texto: SUGERENCIA[sug.bloque](sug.ultimoInicio ? fechaLarga(sug.ultimoInicio) : null),
+    // SUG-05: «Corregir última fecha» solo si hay alguna registrada
+    acciones: ['Registrar fecha', 'Ahora no', ...(reglas.length ? ['Corregir última fecha'] : [])],
+  }
+}
+
+/** El aviso de V-12 para los alcances que retira; null si no retira nada. */
+export function textoRetirar(retiras) {
+  if (!retiras?.length) return null
+  return TEXTOS.retirar(listaConArticulo(retiras), retiras.length > 1)
+}

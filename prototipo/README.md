@@ -48,6 +48,12 @@ Con el mismo servidor, en http://localhost:4310/prototipo/demo-el/. La [demostra
 
 Lo que se muestra sale de [`demo-el/presentacion.js`](./demo-el/presentacion.js), con los textos de las tarjetas de cada fase, de la previsión (home-prevision v0.1.3) y de V-11. Los textos que no tienen documento aprobado están marcados en el código como «texto de la demostración». Solo deduce la duración del ciclo para dibujar la rueda, a partir de las fases que recibe, como podría hacerlo él (CON-030 §2.1). La prueba es [`demo-el.test.js`](./pruebas/demo-el.test.js). Misma paleta que las maquetas v3 y tipografía del sistema; no sustituye a la app de `src/`.
 
+## La app de ella, como la vería ella: la demostración
+
+Con el mismo servidor, en http://localhost:4310/prototipo/demo-ella/. La [demostración](./demo-ella/) dibuja solo Consona Ella, la app de ella: bienvenida (A.0), invitación con el código de 8 caracteres y comprobación del código de 6 cifras, consentimiento por alcances sin nada marcado y con lo que él puede deducir de cada uno (0.2, CON-030 §2.1), la vista «así lo verá tu pareja», el aviso antes de retirar algo (V-12), sus reglas con «solo para mí» (V-10), las sugerencias dentro de la app (SUG-01 a SUG-05), el indicador permanente, los cambios recientes, las dos formas de dejar de compartir (V-08) y la ayuda (A.3) con la salida rápida y «borrar todo». Un panel plegable hace de él (escribir el código, confirmarlo, abrir su app, cerrar el vínculo) y maneja el tiempo y la conexión. Empieza de cero; el panel lleva también a un ejemplo ya emparejado.
+
+Lo que se muestra sale de [`demo-ella/presentacion.js`](./demo-ella/presentacion.js). La vista de lo que ve él usa las mismas piezas que la demostración de él ([`demo-el/vistas.js`](./demo-el/vistas.js)). Los textos aprobados se comprueban letra por letra contra CON-030, CON-013 y las sugerencias v0.1.1; los que no tienen documento están marcados como «texto de la demostración». La prueba es [`demo-ella.test.js`](./pruebas/demo-ella.test.js). Solo en castellano: el catalán espera a JUA-66.
+
 ## Ejecutar las pruebas
 
 ```

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consona Ella · app de ella (demostración)</title>
+    <meta name="claude:search" content="Demostración interactiva de Consona Ella, la app de ella en Consona, con datos ficticios: bienvenida, invitación y código de emparejamiento, consentimiento por partes con lo que él puede deducir de cada una, vista previa de lo que verá él, fechas de la regla con la opción «solo para mí», dos formas de dejar de compartir, cambios recientes, ayuda con recursos, salida rápida y borrar todo. Un panel plegable simula lo que hace él y el paso del tiempo." />
+    <link rel="stylesheet" href="../demo-el/estilo.css" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="presentacion">
+      <div class="presentacion-cuerpo">
+        <h1>Consona Ella</h1>
+        <p>
+          Consona son dos apps. La de él le ofrece educación sobre el ciclo menstrual para acompañar a su pareja preguntando en lugar de suponer. Esta es la de ella: con
+          ella apunta sus fechas y decide qué ve su pareja. Sus fechas se guardan solo en su móvil; a él solo le llega el resultado de lo que ella elige compartir, cifrado de
+          extremo a extremo, a través de un servidor que no puede leerlo. Puede ver antes cómo lo verá él, apuntar algo solo para sí, dejar de compartir cuando quiera y
+          encontrar ayuda sin que la app avise a nadie ni lo anote.
+        </p>
+        <p>
+          Debajo, una demostración con datos ficticios, que funciona con el mismo código del protocolo que sus pruebas. Es un proyecto piloto en desarrollo. El panel
+          inferior simula lo que hace él y el paso del tiempo.
+        </p>
+      </div>
+    </header>
+
+    <div class="app" id="app">
+      <header class="cabecera">
+        <div class="marca">
+          <svg class="logo" viewBox="8 8 104 104" aria-hidden="true" focusable="false">
+            <circle class="logo-o" cx="76" cy="60" r="28.5" />
+            <path class="logo-c" d="M66.71 81.21 A30 30 0 1 1 66.71 38.79" />
+            <path class="logo-o" d="M70.07 87.88 A28.5 28.5 0 0 1 55.5 79.8" />
+          </svg>
+          <span class="nombre">Consona Ella</span>
+        </div>
+        <div class="acciones-cabecera" id="acciones-cabecera"></div>
+      </header>
+      <p class="ficticio">Demostración con datos ficticios. Nada sale de esta página ni se guarda al cerrarla.</p>
+      <main id="pantalla" tabindex="-1"><p class="cargando">Preparando la demostración…</p></main>
+    </div>
+
+    <details class="demo" id="demo">
+      <summary>
+        <span class="demo-titulo">Simulación · lo que hace él y el tiempo</span>
+        <span class="demo-reloj" id="reloj"></span>
+      </summary>
+      <div class="demo-cuerpo" id="demo-cuerpo"></div>
+    </details>
+  </body>
+</html>

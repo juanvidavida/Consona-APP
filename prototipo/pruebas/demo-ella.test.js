@@ -1,0 +1,155 @@
+/**
+ * La demostración de la app de ella (prototipo/demo-ella/) muestra lo que guarda y decide su
+ * móvil. Estas pruebas comprueban, con el laboratorio, que lo que dibuja sale de la app de ella
+ * simulada, y que los textos aprobados son los de CON-030, CON-013 y las sugerencias v0.1.1.
+ */
+
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+import { aplazar } from '../../src/motor/sugerencia.js'
+import { Laboratorio, MS_DIA, reglasSinteticas } from '../laboratorio/escenario.js'
+import { calcularAlcances } from '../protocolo/resultado.js'
+import { TEXTOS, estadoPropio, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
+
+const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
+const leer = (ruta) => readFile(new URL(`../../${ruta}`, import.meta.url), 'utf8')
+
+test('demo de ella: los textos aprobados son, letra por letra, los de los documentos', async () => {
+  const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
+  const con013 = await leer('docs/security/CON-013_VIOLENCIA_TECNOLOGICA.md')
+  const sugerencias = await leer('docs/education/app-ella-sugerencias-v0.1.1.md')
+  for (const t of [TEXTOS.coercion, TEXTOS.avisar]) assert.ok(con013.includes(t), t)
+  for (const t of [...Object.values(TEXTOS.deduce), TEXTOS.deduceTodos, TEXTOS.invitacionVista, TEXTOS.ejemplo, TEXTOS.cuandoLlega, TEXTOS.dejarYa, TEXTOS.soloParaMi]) {
+    assert.ok(con030.includes(t), t)
+  }
+  assert.ok(con030.includes(TEXTOS.dejarQueCaduque('31 de diciembre')))
+  assert.ok(con030.includes(`${textoRetirar(['calendario'])} · Dejar de compartir del todo`))
+  for (const f of ['3 de marzo']) {
+    const sug = sugerenciaDeHoy({ reglas: [{ inicio: '2001-03-03' }], hoy: '2001-05-20', compartiendo: true })
+    assert.ok(sugerencias.includes(sug.texto.replace(f, '{fecha}')), sug.texto)
+  }
+})
+
+test('demo de ella: el indicador dice qué comparte, desde cuándo y hasta cuándo lo ve él (V-04, D-11)', async () => {
+  const lab = await Laboratorio.crear()
+  assert.deepEqual(lineasIndicador(lab.ella.indicador(lab.ahora)).lineas, ['No compartes nada con nadie.'])
+
+  await lab.emparejar()
+  assert.match(lineasIndicador(lab.ella.indicador(lab.ahora)).lineas[0], /^Estáis emparejados, pero no compartes nada/)
+
+  await lab.compartir({ fase: true, cuentaAtras: true })
+  let lineas = lineasIndicador(lab.ella.indicador(lab.ahora)).lineas
+  assert.equal(lineas[0], 'Compartes con tu pareja: fase y cuenta atrás, desde el 1 de marzo.')
+  assert.match(lineas[1], /^Todavía no le ha llegado nada/)
+
+  await lab.ellaAbre()
+  lineas = lineasIndicador(lab.ella.indicador(lab.ahora)).lineas
+  assert.equal(lineas[1], 'Tu pareja lo ve hasta el 31 de marzo. Se renueva una vez al día, cuando abres Consona con conexión.')
+
+  lab.ella.dejarQueCaduque()
+  assert.equal(lineasIndicador(lab.ella.indicador(lab.ahora)).lineas[1], 'En pausa: tu pareja ve lo último que compartiste hasta el 31 de marzo; después, nada.')
+
+  lab.modo('inaccesible', true)
+  await lab.ella.dejarDeCompartir()
+  assert.match(lineasIndicador(lab.ella.indicador(lab.ahora)).lineas[0], /^Cerrando el vínculo: tu pareja lo ve como máximo hasta el 31 de marzo/)
+  lab.modo('inaccesible', false)
+  await lab.ella.abrir(lab.ahora)
+  assert.deepEqual(lineasIndicador(lab.ella.indicador(lab.ahora)).lineas, ['Ya no compartes. Tu pareja pudo verlo como máximo hasta el 31 de marzo.'])
+})
+
+test('demo de ella: con fechas distintas, cada alcance lleva la suya', () => {
+  const ind = { compartes: ['fase', 'calendario'], desde: { fase: '2001-03-01', calendario: '2001-03-05' }, hasta: null }
+  assert.equal(lineasIndicador(ind).lineas[0], 'Compartes con tu pareja: fase, desde el 1 de marzo; calendario, desde el 5 de marzo.')
+})
+
+test('demo de ella: los cambios recientes se leen como frases con fecha y hora', async () => {
+  const lab = await Laboratorio.crear()
+  await lab.emparejar()
+  await lab.compartir({ calendario: true })
+  const textos = lab.ella.cambiosRecientes(lab.ahora).map(textoCambio)
+  assert.deepEqual(textos, ['1 de marzo, 10:00: empezaste a compartir el calendario.', '1 de marzo, 10:00: os emparejasteis.'])
+})
+
+test('demo de ella: su estimación cuenta las reglas «solo para mí», y lo que le llega a él no (V-10)', () => {
+  const hoy = '2001-05-01'
+  const reglas = [...reglasSinteticas('2001-04-20'), { inicio: '2001-04-30', soloParaMi: true }]
+  const propio = estadoPropio(reglas, hoy)
+  assert.equal(propio.estado, 'normal')
+  assert.equal(propio.ultimoInicio, '2001-04-30')
+  const paraEl = calcularAlcances({ hoy, reglas, compartidos: { fase: true } })
+  assert.equal(paraEl.fase.dias[0].dia, 22, 'para él, el ciclo sigue contando desde la regla anterior')
+})
+
+test('demo de ella: sugerencias SUG-01 a SUG-04, solo si comparte algo, y «Ahora no» las aplaza', () => {
+  assert.equal(sugerenciaDeHoy({ reglas: [], hoy: '2001-03-01', compartiendo: true }).bloque, 'SUG-01')
+  assert.equal(sugerenciaDeHoy({ reglas: [], hoy: '2001-03-01', compartiendo: false }), null)
+
+  const reglas = reglasSinteticas('2001-03-01')
+  assert.equal(sugerenciaDeHoy({ reglas, hoy: '2001-03-01', compartiendo: true }), null, 'a mitad de ciclo no hay nada que sugerir')
+  const dentro = sugerenciaDeHoy({ reglas, hoy: '2001-03-15', compartiendo: true })
+  assert.equal(dentro.bloque, 'SUG-02')
+  assert.deepEqual(dentro.acciones, ['Registrar fecha', 'Ahora no', 'Corregir última fecha'])
+
+  const pasado = sugerenciaDeHoy({ reglas, hoy: '2001-04-10', compartiendo: true })
+  assert.equal(pasado.bloque, 'SUG-03')
+  assert.equal(pasado.texto, 'Tu última regla registrada empezó el 19 de febrero. Si has tenido otra desde entonces, puedes añadirla.')
+  const aplazamiento = aplazar(pasado, '2001-04-10')
+  assert.equal(sugerenciaDeHoy({ reglas, hoy: '2001-04-12', compartiendo: true, aplazamiento }), null)
+  assert.equal(sugerenciaDeHoy({ reglas, hoy: '2001-04-17', compartiendo: true, aplazamiento }).bloque, 'SUG-03')
+})
+
+test('demo de ella: el aviso al retirar nombra lo que deja de ver él, en singular o plural (V-12)', () => {
+  assert.equal(textoRetirar(['calendario']), 'Así lo verá tu pareja a partir de ahora. Notará que ya no está el calendario.')
+  assert.equal(textoRetirar(['fase', 'calendario']), 'Así lo verá tu pareja a partir de ahora. Notará que ya no están la fase y el calendario.')
+  assert.equal(textoRetirar([]), null)
+  assert.equal(listaConArticulo(['fase', 'cuentaAtras', 'calendario']), 'la fase, la cuenta atrás y el calendario')
+})
+
+/** El emparejamiento como lo hace la demostración: invitar, que él escriba el código y que confirmen los dos. */
+async function emparejarEnOrden(primero) {
+  const lab = await Laboratorio.crear()
+  const sElla = lab.ella.nuevaSesion()
+  const codigo = await sElla.invitar()
+  const sEl = lab.el.nuevaSesion()
+  await sEl.unirse(codigo)
+  await sElla.avanzar()
+  await sEl.avanzar()
+  await sElla.avanzar()
+  assert.equal(sElla.codigo, sEl.codigo)
+  const confirmaElla = () => lab.ella.confirmarCodigo()
+  const confirmaEl = () => sEl.confirmar()
+  if (primero === 'ella') {
+    await confirmaElla()
+    await confirmaEl()
+  } else {
+    await confirmaEl()
+    await confirmaElla()
+  }
+  assert.equal(await sElla.verificarOtro(), true)
+  assert.equal(await sEl.verificarOtro(), true)
+  await lab.ella.completarVinculo()
+  await lab.el.completarVinculo()
+  return lab
+}
+
+for (const primero of ['ella', 'el']) {
+  test(`demo de ella: el emparejamiento termina confirme antes ${primero === 'ella' ? 'ella' : 'él'}, y no comparte nada hasta que ella elige`, async () => {
+    const lab = await emparejarEnOrden(primero)
+    assert.equal(lab.ella.d.estado, 'compartiendo')
+    assert.deepEqual(lab.ella.datos.reglas, [], 'la demostración no le inventa fechas: las apunta ella')
+    assert.deepEqual(lab.ella.indicador(lab.ahora).compartes, [])
+    const previa = lab.ella.vistaPrevia({ compartidos: { fase: true }, ahoraMs: lab.ahora })
+    assert.equal(previa.ejemplo, true, 'sin reglas, la vista previa usa un ejemplo y lo dice')
+
+    // Ella apunta y comparte; él lo ve tras la publicación de la 01:01
+    await lab.ella.registrarRegla({ inicio: dia(lab.ahora - 5 * MS_DIA), duracion: 5 })
+    await lab.compartir({ fase: true })
+    await lab.ellaAbre()
+    lab.llegaLaPublicacion()
+    const v = await lab.el.abrir(lab.relojEl())
+    assert.equal(v.vista, 'mostrando')
+    assert.equal(v.alcances.fase.dias.find((d) => d.fecha === dia(lab.relojEl())).dia, 7)
+  })
+}

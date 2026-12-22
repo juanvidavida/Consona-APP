@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.3 · 17 dic 2026 |
+| Versión | v0.5.4 · 21 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -19,11 +19,11 @@
 |---|---|---|---|---|---|
 | E | Entrada | Landing provisional | JUA-24 | CONSTRUIDA (provisional) | `landing/index.html` no está en `main` a 20 oct. |
 | 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | ESPECIFICADA | Incluye selector ES/CA (sin inglés en el piloto; hipótesis JUA-67). |
-| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). |
-| A.0 | App de la persona afectada | Bienvenida de Consona Ella | CON-013 V-09 y V-11 | ESPECIFICADA | Nueva el 17-12-2026. Mensaje contra la coerción. Sin wireframe visual. |
-| A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). |
-| A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. |
-| A.3 | App de la persona afectada | Ayuda: recursos, avisar de un problema y salida rápida | CON-030 §2.2 · CON-013 §6 y V-11 | ESPECIFICADA | Nueva el 17-12-2026. Sin wireframe visual. |
+| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: no habilita datos reales. |
+| A.0 | App de la persona afectada | Bienvenida de Consona Ella | CON-013 V-09 y V-11 | CONSTRUIDA (demostración) | Nueva el 17-12-2026. Mensaje contra la coerción. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios. |
+| A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: inicio y duración opcional, con «No lo sé» y «solo para mí» (V-10); sin duraciones habituales, que la app simulada aún no guarda. |
+| A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: sugerencias dentro de la app (SUG-01 a SUG-05, app-ella-sugerencias v0.1.1), sin avisos con la app cerrada. |
+| A.3 | App de la persona afectada | Ayuda: recursos, avisar de un problema y salida rápida | CON-030 §2.2 · CON-013 §6 y V-11 | CONSTRUIDA (demostración) | Nueva el 17-12-2026. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios. |
 | 1.1 | 1 · Uso diario | Hoy: fase, día, ventana, actualización, rueda con cuenta atrás y 3 tarjetas | JUA-5 · JUA-25 · JUA-23 | CONSTRUIDA (datos ficticios) | Ver D-01, D-06, D-07. |
 | 1.2a–f | 1 · Uso diario | Estados excepcionales de Hoy | Panel §5 | ESPECIFICADA | Sin fases por anticoncepción = contenido propio, no error. Desde la v0.5.0, «Datos antiguos» también llega por el límite de las estimaciones sin confirmar (CA-05d). |
 | 1.3 | 1 · Uso diario | Calendario: reglas pasadas (6 ciclos, con consentimiento) y previstas en intervalo | Panel v1.2.0 §3.4 | ESPECIFICADA | Nueva el 12-11-2026 (D-23). Resuelve D-19. |
@@ -85,7 +85,7 @@ Dispositivo de control de la persona afectada · **mensaje contra la coerción, 
 > ES: Consona no es una app de control. Tú decides qué compartes y puedes dejar de hacerlo cuando quieras. No tienes que aceptar presiones ni nada que te haga sentir incómoda.
 > CA: Consona no és una app de control. Tu decideixes què comparteixes i pots deixar de fer-ho quan vulguis. No has d'acceptar pressions ni res que et faci sentir incòmoda.
 
-### A.0 · Bienvenida de Consona Ella — ESPECIFICADA (CON-013 V-09 y V-11)
+### A.0 · Bienvenida de Consona Ella — CONSTRUIDA en la demostración (CON-013 V-09 y V-11)
 Nombre «Consona Ella» · qué es la app y quién la hace · **mensaje contra la coerción** (el mismo de 0.2) · «Empezar». Sin datos ni vínculo todavía. Nueva el 17-12-2026.
 
 ### 1.1 · Hoy — CONSTRUIDA (prototipo)
@@ -142,7 +142,7 @@ En la app de él, desde Control de datos. Solo texto: el cierre del vínculo lo 
 
 Sin avisos a ella desde la app: es algo que hablan entre los dos.
 
-### A.3 · Ayuda de la app de ella — ESPECIFICADA (CON-030 §2.2 · CON-013 §6 y V-11)
+### A.3 · Ayuda de la app de ella — CONSTRUIDA en la demostración (CON-030 §2.2 · CON-013 §6 y V-11)
 Escrita en la propia app: abrirla no llama al servidor intermediario ni deja rastro (US-07). Por este orden:
 
 1. **Mensaje contra la coerción** (el mismo de 0.2).
@@ -235,3 +235,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.1 | 1 dic 2026 | Calendario 1.3 sin marcas de reglas «sin confirmar» y estado «sin fecha reciente» (Panel v1.4.0; CON-013, decisiones V-01 y V-03 de JUA-44). |
 | v0.5.2 | 10 dic 2026 | Nueva pantalla C.3 en la app de él: ayuda si pierde el móvil (CON-030 §5.2, un vínculo a la vez). |
 | v0.5.3 | 17 dic 2026 | Mensajes contra la coerción (CON-013 V-11): en 0.1a y C.1 para él (C.1, construido en `src/App.jsx`), y en 0.2 para ella. Pantallas nuevas de la app de ella: A.0, bienvenida de Consona Ella, y A.3, ayuda. |
+| v0.5.4 | 21 dic 2026 | Demostración funcional de la app de ella sobre el protocolo del prototipo, con datos ficticios (`prototipo/demo-ella/`, JUA-41): A.0, 0.2, A.1, A.2 y A.3, más la invitación, el código, la vista «así lo verá tu pareja» y el aviso al retirar (V-12). A.0 y A.3 pasan a construidas en la demostración; 0.2, A.1 y A.2 siguen bloqueadas para datos reales. Textos sin documento aprobado, marcados en el código. |
