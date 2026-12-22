@@ -62,8 +62,9 @@ El cierre **no autoriza** umbrales de duración, diagnósticos, predicciones de 
 | ID | Pendiente | Bloquea |
 |---|---|---|
 | P-01 | Buscar un estudio español o catalán, revisado por pares, sobre cambios premenstruales en población general. | No. |
-| P-02 | ~~Auditar el metaanálisis de prevalencia del TDPM que cita SPM-06 (D-02 de JUA-19).~~ **Cerrado el 10-11-2026:** LS-21 [V-abs] y LU-A15. Queda pendiente el texto completo, que no bloquea. | No. |
+| P-02 | ~~Auditar el metaanálisis de prevalencia del TDPM que cita SPM-06 (D-02 de JUA-19).~~ **Cerrado el 10-11-2026:** LS-21 [V-abs] y LU-A15. Texto completo verificado el 22-12-2026: confirma las cifras y añade límites (LS-21, LU-A15, P-07). | No. |
 | P-03 | ~~Pasar las tarjetas de la fase lútea (JUA-19) a una versión con trazabilidad a esta investigación.~~ **Cerrado el 10-11-2026:** `home-cards-luteal-v0.4.0.md`. | No. |
 | P-04 | Revisión clínica de la pantalla de la fase lútea (JUA-16). | Sí, la publicación. |
 | P-05 | Validar con usuarios del piloto el tono del bloque sobre el estereotipo. | No. |
 | P-06 | Conseguir y auditar los estudios que LS-22 cita sobre las respuestas de la pareja y el malestar premenstrual (referencias 7, 40 y 41 de Ussher y Perz 2017). | No. |
+| P-07 | En la próxima versión de «Antes de la regla», tras la revisión clínica (la v0.8.1 está congelada en el paquete v2 de JUA-16), valorar si SPM-06 dice que el 1,6 % es la proporción en un momento dado, no a lo largo de la vida, y que se apoya en pocos estudios (LS-21, texto completo). El texto actual sigue siendo correcto. | No. |
