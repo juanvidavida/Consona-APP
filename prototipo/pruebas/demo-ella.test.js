@@ -19,12 +19,15 @@ const leer = (ruta) => readFile(new URL(`../../${ruta}`, import.meta.url), 'utf8
 test('demo de ella: los textos aprobados son, letra por letra, los de los documentos', async () => {
   const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
   const con013 = await leer('docs/security/CON-013_VIOLENCIA_TECNOLOGICA.md')
-  const sugerencias = await leer('docs/education/app-ella-sugerencias-v0.1.1.md')
+  const sugerencias = await leer('docs/education/app-ella-sugerencias-v0.1.2.md')
   for (const t of [TEXTOS.coercion, TEXTOS.avisar]) assert.ok(con013.includes(t), t)
   for (const t of [...Object.values(TEXTOS.deduce), TEXTOS.deduceTodos, TEXTOS.invitacionVista, TEXTOS.ejemplo, TEXTOS.cuandoLlega, TEXTOS.dejarYa, TEXTOS.soloParaMi]) {
     assert.ok(con030.includes(t), t)
   }
   assert.ok(con030.includes(TEXTOS.dejarQueCaduque('31 de diciembre')))
+  // SUG-06 y SUG-01, letra por letra contra las sugerencias v0.1.2
+  assert.ok(sugerencias.includes(`> ES: ${TEXTOS.vigenciaMas}`))
+  assert.ok(sugerencias.includes(`> ES: ${sugerenciaDeHoy({ reglas: [], hoy: '2001-03-01', compartiendo: true }).texto}`))
   assert.ok(con030.includes(`${textoRetirar(['calendario'])} · Dejar de compartir del todo`))
   for (const f of ['3 de marzo']) {
     const sug = sugerenciaDeHoy({ reglas: [{ inicio: '2001-03-03' }], hoy: '2001-05-20', compartiendo: true })
@@ -33,7 +36,7 @@ test('demo de ella: los textos aprobados son, letra por letra, los de los docume
 })
 
 test('demo de ella: la promesa y su «Más información» son los de la especificación (CON-033 §4.3) y sus orígenes', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.4.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.5.md')
   const jua42 = await leer('docs/security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md')
   const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
   // El primero, el de los metadatos, está adaptado de JUA-42 (CON-030 §6.5): solo se comprueba en la especificación
@@ -44,12 +47,12 @@ test('demo de ella: la promesa y su «Más información» son los de la especifi
 })
 
 test('demo de ella: la nota sobre los anticonceptivos hormonales es la de la especificación (CON-033 §4.5)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.4.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.5.md')
   assert.ok(con033.includes(`> ES: ${TEXTOS.anticonceptivos}`))
 })
 
 test('demo de ella: el aviso antes de borrar una regla es el de la especificación (CON-033 §6)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.4.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.5.md')
   assert.ok(con033.includes(`> ES: ${AVISO_BORRAR.pregunta}`))
   for (const t of [AVISO_BORRAR.conEnvio, `${AVISO_BORRAR.hasta('{fecha}', false)} · Dejar de compartir ya`, AVISO_BORRAR.hasta('{fecha}', true)]) {
     assert.ok(con033.includes(`| ${t} |`), t)
@@ -88,7 +91,7 @@ test('demo de ella: el aviso antes de borrar habla de él solo si él puede tene
 })
 
 test('demo de ella: los textos de las duraciones habituales son los de la especificación (CON-033 §6)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.4.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.5.md')
   const { ciclo, sangrado } = DURACIONES
   const textos = [
     DURACIONES.explicacion, ciclo.calculado('{n}', '{k}'), ciclo.distinto('{d}'), ciclo.declarado('{d}'), ciclo.referencia('{n}'),
@@ -138,7 +141,8 @@ test('demo de ella: el indicador dice qué comparte, desde cuándo y hasta cuán
 
   await lab.ellaAbre()
   lineas = lineasIndicador(lab.ella.indicador(lab.ahora)).lineas
-  assert.equal(lineas[1], 'Tu pareja lo ve hasta el 31 de marzo. Se renueva una vez al día, cuando abres Consona con conexión.')
+  assert.equal(lineas[1], 'Tu pareja puede verlo como máximo hasta el 31 de marzo. Se renueva una vez al día, cuando abres Consona con conexión.')
+  assert.equal(lineasIndicador(lab.ella.indicador(lab.ahora)).masInformacion, TEXTOS.vigenciaMas, 'con su «Más información» (SUG-06)')
 
   lab.ella.dejarQueCaduque()
   assert.equal(lineasIndicador(lab.ella.indicador(lab.ahora)).lineas[1], 'En pausa: tu pareja ve lo último que compartiste hasta el 31 de marzo; después, nada.')

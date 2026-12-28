@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-28 (CON-033). Relacionadas: JUA-41 (app de ella), JUA-22 (revisión jurídica), JUA-44 (violencia tecnológica y EIPD), JUA-66 (catalán) |
-| Versión | v0.1.4 · 28 dic 2026 |
+| Versión | v0.1.5 · 28 dic 2026 |
 | Estado | **Propuesta para revisar.** Producto decidió D-01 y D-02 el 22-12 (apartado 10). Después la revisan la persona jurista (JUA-22) y la persona experta en violencia (JUA-44); el catalán, una persona nativa (JUA-66). |
 | Construido en | Demostración de la app de ella con datos ficticios, `prototipo/demo-ella/` (PR #106). El apartado 11 dice en qué se diferencia de esta especificación. |
 | Fuentes | ADR-001 §3 y C3 · [CON-007](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) · [CON-030](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) §2.1, §2.2, §6 y §8 · [JUA-42](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) §1.1, §4.2 y §4.3.1 · [CON-013](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) V-08 a V-12 · [Panel](./panel-principal-v1.1.0.md) DA-01 a DA-11 · [Mapa de pantallas](./mapa-de-pantallas.md) 0.2 |
@@ -151,13 +151,13 @@ Debajo de los tres, dos avisos **de CON-030** (§2.1 y §2.2):
 > ES: Tu pareja no ve los cambios al momento: le llegan en uno o dos días, si abres Consona. Lo que dejes de compartir le llega enseguida.
 > CA: La teva parella no veu els canvis al moment: li arriben en un o dos dies, si obres Consona. El que deixis de compartir li arriba de seguida.
 
-### 4.6. Ver lo que verá tu pareja
+### 4.6. Ver lo que puede ver tu pareja
 
 Un enlace que abre la vista previa con lo que esté eligiendo; un alcance sin elegir cuenta como «No compartir».
 
 | | ES | CA | Estado |
 |---|---|---|---|
-| Enlace | Ver lo que verá tu pareja → | Veure el que veurà la teva parella → | Propuesta |
+| Enlace | Ver lo que puede ver tu pareja → | Veure el que pot veure la teva parella → | Propuesta *(v0.1.5: antes, «verá»; revisión clínica de JUA-16, SUG-07)* |
 | Sin reglas apuntadas | Ejemplo con datos inventados: todavía no has apuntado ninguna regla. | Exemple amb dades inventades: encara no has apuntat cap regla. | De CON-030 §2.1 |
 
 La vista usa las pantallas de la app de él con el mismo resultado que iría en el sobre, y debajo dice sus límites (CON-030 §2.1). Propuesta:
@@ -356,6 +356,7 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| v0.1.5 | 28 dic 2026 | Apartado 4.6: «Ver lo que puede ver tu pareja», sin afirmar que lo recibe (revisión clínica de JUA-16, SUG-07). |
 | v0.1.4 | 28 dic 2026 | Apartado 4.5: el calendario muestra solo la próxima regla prevista (revisión clínica de JUA-16; CON-030 §2.1, al día). |
 | v0.1.3 | 28 dic 2026 | Apartado 4.5: nota sobre los anticonceptivos hormonales junto al alcance `fase` (revisión clínica de JUA-16; sin preguntar por el método). |
 | v0.1.2 | 28 dic 2026 | Apartado 6: duraciones habituales (opciones, cómo se usan, textos) y, en la app de ella, de dónde sale cada duración de su estimación (DA-06); en la de él no. D-02 y apartado 11, al día. |

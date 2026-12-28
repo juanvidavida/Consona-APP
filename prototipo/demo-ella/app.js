@@ -292,7 +292,7 @@ function pantallaInicio() {
   const hoy = dia(lab.ahora)
   const ind = lab.ella.indicador(lab.ahora)
   const estado = lab.ella.d.estado
-  const { lineas } = lineasIndicador(ind)
+  const { lineas, masInformacion } = lineasIndicador(ind)
   const reglas = [...lab.ella.datos.reglas].sort((a, b) => (a.inicio < b.inicio ? 1 : -1))
   const compartes = ind?.compartes ?? []
   const sug = sugerenciaDeHoy({ reglas: lab.ella.datos.reglas, duraciones: lab.ella.datos, hoy, compartiendo: estado === 'compartiendo' && compartes.length > 0, aplazamiento: ui.aplazamiento })
@@ -302,16 +302,19 @@ function pantallaInicio() {
   // Indicador permanente (V-04, D-11), con acceso directo a dejar de compartir
   piezas.push(h('section', { class: 'indicador', 'aria-label': 'Qué compartes' },
     lineas.map((l, i) => h('p', { class: i === 0 ? 'indicador-principal' : null }, l)),
+    masInformacion ? h('details', { class: 'como' }, h('summary', {}, 'Más información'), h('p', {}, masInformacion)) : null,
     estado === 'compartiendo' && compartes.length
       ? h('button', { type: 'button', class: 'enlace', alHacerClic: () => $('salir')?.scrollIntoView({ block: 'start' }) }, 'Dejar de compartir')
       : null))
 
   // A.2 · Sugerencia dentro de la app (SUG-01 a SUG-05)
   if (sug) {
-    piezas.push(h('section', { class: 'bloque sugerencia' },
+    // SUG-02 es discreta: sin el realce de las demás (PR-27 de la revisión clínica de JUA-16)
+    const discreta = sug.bloque === 'SUG-02'
+    piezas.push(h('section', { class: discreta ? 'bloque' : 'bloque sugerencia' },
       h('p', {}, sug.texto),
       h('div', { class: 'botones' },
-        h('button', { type: 'button', class: 'primario', alHacerClic: () => { ui.apuntar = { corregir: null }; ir('apuntar') } }, sug.acciones[0]),
+        h('button', { type: 'button', class: discreta ? null : 'primario', alHacerClic: () => { ui.apuntar = { corregir: null }; ir('apuntar') } }, sug.acciones[0]),
         h('button', { type: 'button', alHacerClic: () => { ui.aplazamiento = aplazar(sug, hoy); dibujar() } }, sug.acciones[1]),
         sug.acciones[2] ? h('button', { type: 'button', alHacerClic: () => { ui.apuntar = { corregir: reglas[0].inicio }; ir('apuntar') } }, sug.acciones[2]) : null)))
   }
@@ -354,7 +357,7 @@ function pantallaInicio() {
         } }, 'Cambiar lo que compartes'))),
     h('section', { class: 'bloque' },
       h('p', {}, TEXTOS.invitacionVista),
-      h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => { ui.vistaDe = { compartidos: { ...lab.ella.datos.compartidos }, volverA: 'inicio' }; ir('vista') } }, 'Ver lo que ve tu pareja'))))
+      h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => { ui.vistaDe = { compartidos: { ...lab.ella.datos.compartidos }, volverA: 'inicio' }; ir('vista') } }, 'Ver lo que puede ver tu pareja'))))
 
     // Dos formas de dejar de compartir (V-08), las dos sin passkey (D-15)
     const hasta = ind?.hasta ? fechaLarga(ind.hasta.slice(0, 10)) : null
@@ -477,7 +480,7 @@ function pantallaConsentimiento() {
       h('div', { class: 'opciones' }, opcion(a, true, 'Compartir'), opcion(a, false, 'No compartir')))),
     h('p', { class: 'nota' }, TEXTOS.deduceTodos),
     h('p', { class: 'pie' }, TEXTOS.cuandoLlega),
-    h('div', { class: 'botones' }, h('button', { type: 'button', class: 'enlace', alHacerClic: () => { ui.vistaDe = { compartidos: elegidos(), volverA: 'consentimiento' }; ir('vista') } }, 'Ver lo que verá tu pareja →')),
+    h('div', { class: 'botones' }, h('button', { type: 'button', class: 'enlace', alHacerClic: () => { ui.vistaDe = { compartidos: elegidos(), volverA: 'consentimiento' }; ir('vista') } }, 'Ver lo que puede ver tu pareja →')),
     // «Rechazar» y «Aceptar» con el mismo peso (mapa de pantallas, 0.2)
     h('div', { class: 'botones iguales' },
       primero
@@ -495,7 +498,7 @@ function pantallaVista() {
   const lista = ALCANCES.filter((a) => compartidos[a])
   return [
     volver('← Volver', volverA),
-    h('h1', {}, 'Así lo ve tu pareja'),
+    h('h1', {}, 'Así puede verlo tu pareja'),
     h('p', {}, lista.length ? `Con ${listaConArticulo(lista)}, hoy:` : 'Sin compartir nada, hoy:'),
     previa.ejemplo && lista.length ? h('p', { class: 'nota' }, TEXTOS.ejemplo) : null,
     ...vistaDeEl(previa.alcances),

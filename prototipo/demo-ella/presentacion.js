@@ -10,7 +10,7 @@
  * «solo para mí» y aviso al retirar (CON-030 §2.2; CON-013 V-08, V-10 y V-12), aviso antes de
  * borrar una regla y duraciones habituales con de dónde sale cada una (CON-033 §6, propuesta),
  * avisar de un
- * problema (CON-013 §6) y sugerencias (app-ella-sugerencias-v0.1.1, SUG-01 a SUG-05). Los que
+ * problema (CON-013 §6) y sugerencias (app-ella-sugerencias-v0.1.2, SUG-01 a SUG-06). Los que
  * no vienen de un documento son «texto de la demostración».
  *
  * Funciona igual en el navegador y en Node (prototipo/pruebas/demo-ella.test.js).
@@ -42,8 +42,10 @@ export const TEXTOS = {
   anticonceptivos: 'Si usas un anticonceptivo hormonal que impide la ovulación, el sangrado no es una menstruación y las fases que verá tu pareja no corresponderán a lo que pasa en tu cuerpo.',
   deduceTodos: 'Aunque no compartas el calendario, con la fase o la cuenta atrás tu pareja puede ir conociendo tus fechas con el tiempo.',
   // CON-030 §2.1
-  invitacionVista: '¿Quieres ver la app completa, tal como la ve tu pareja?',
+  invitacionVista: '¿Quieres ver la app completa, tal como puede verla tu pareja?',
   ejemplo: 'Ejemplo con datos inventados: todavía no has apuntado ninguna regla.',
+  // app-ella-sugerencias v0.1.2, SUG-06: «Más información» bajo la fecha hasta la que puede verlo él
+  vigenciaMas: 'Es la fecha en que la app de tu pareja deja de mostrarlo, aunque no la abra. Si dejas de compartir antes, deja de verlo en cuanto abra su app con conexión. Lo que haya copiado fuera de la app, como una captura, queda fuera de Consona.',
   // CON-030 §2.2
   cuandoLlega: 'Tu pareja no ve los cambios al momento: le llegan en uno o dos días, si abres Consona. Lo que dejes de compartir le llega enseguida.',
   dejarYa: 'Dejar de compartir ya: tu pareja deja de verlo en cuanto abra su app con conexión.',
@@ -156,6 +158,7 @@ export function lineasIndicador(ind) {
   if (ind.cerrado) return { lineas: [`Ya no compartes. Tu pareja pudo verlo como máximo hasta el ${hastaTexto(ind.hasta)}.`], compartiendo: false }
 
   const lineas = []
+  let masInformacion = null
   if (ind.compartes.length === 0) {
     // Texto de la demostración
     lineas.push('Estáis emparejados, pero no compartes nada con tu pareja.')
@@ -170,15 +173,18 @@ export function lineasIndicador(ind) {
       lineas.push(ind.hasta ? `En pausa: tu pareja ve lo último que compartiste hasta el ${hastaTexto(ind.hasta)}; después, nada.` : 'En pausa: no se envía nada a tu pareja.')
     } else if (ind.noActualizado && ind.hasta) {
       lineas.push(`No se ha podido actualizar. Tu pareja puede verlo como máximo hasta el ${hastaTexto(ind.hasta)}.`)
+      masInformacion = TEXTOS.vigenciaMas
     } else if (ind.hasta) {
-      lineas.push(`Tu pareja lo ve hasta el ${hastaTexto(ind.hasta)}. Se renueva una vez al día, cuando abres Consona con conexión.`)
+      // SUG-06: «como máximo», sin afirmar que lo está viendo (S-05)
+      lineas.push(`Tu pareja puede verlo como máximo hasta el ${hastaTexto(ind.hasta)}. Se renueva una vez al día, cuando abres Consona con conexión.`)
+      masInformacion = TEXTOS.vigenciaMas
     } else {
       // Texto de la demostración: todavía no ha salido ningún sobre
       lineas.push('Todavía no le ha llegado nada a tu pareja: le llegará la próxima vez que abras Consona con conexión.')
     }
   }
   if (ind.anterior) lineas.push(`Vínculo anterior: pudo verlo como máximo hasta el ${hastaTexto(ind.anterior.hasta)}.`)
-  return { lineas, compartiendo: true }
+  return { lineas, compartiendo: true, masInformacion }
 }
 
 /** Qué dice cada tipo de cambio reciente. Textos de la demostración, a partir del ejemplo de CON-030 §2.2. */
@@ -217,9 +223,9 @@ export function estadoPropio(reglas, hoy, { cicloDeclarado, sangradoDeclarado } 
   return { estado: 'normal', ultimoInicio, ventana: proxima ? { desde: proxima.desde, hasta: proxima.hasta } : null }
 }
 
-/** Texto de cada sugerencia (app-ella-sugerencias-v0.1.1, SUG-01 a SUG-04). */
+/** Texto de cada sugerencia (app-ella-sugerencias-v0.1.2, SUG-01 a SUG-04). */
 const SUGERENCIA = {
-  'SUG-01': () => 'Todavía no has registrado ninguna regla. Si quieres compartirla con tu pareja, añade el día en que empezó la última.',
+  'SUG-01': () => 'Todavía no has registrado ninguna regla. Si quieres, añade el día en que empezó la última. Puedes guardarla solo para ti: registrar no obliga a compartir.',
   'SUG-02': () => 'Si te ha venido la regla, puedes registrarla.',
   'SUG-03': (f) => `Tu última regla registrada empezó el ${f}. Si has tenido otra desde entonces, puedes añadirla.`,
   'SUG-04': (f) => `¿Quieres revisar tus fechas? Tu última regla registrada empezó el ${f}.`,
