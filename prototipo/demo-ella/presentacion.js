@@ -7,7 +7,8 @@
  *
  * Textos: mensaje contra la coerción (CON-013 V-11), lo que él puede deducir de cada alcance
  * (CON-030 §2.1), indicador, cuándo le llegan los cambios, dos formas de dejar de compartir,
- * «solo para mí» y aviso al retirar (CON-030 §2.2; CON-013 V-08, V-10 y V-12), avisar de un
+ * «solo para mí» y aviso al retirar (CON-030 §2.2; CON-013 V-08, V-10 y V-12), aviso antes de
+ * borrar una regla (CON-033 §6, propuesta), avisar de un
  * problema (CON-013 §6) y sugerencias (app-ella-sugerencias-v0.1.1, SUG-01 a SUG-05). Los que
  * no vienen de un documento son «texto de la demostración».
  *
@@ -64,6 +65,30 @@ export const PROMESA = {
     'El cifrado te protege frente a nosotros y frente a quien vea la red, no frente a tu pareja: lo que compartes, él lo ve en su app.',
     'La app se actualiza sola, sin avisarte. Si alguien con acceso a nuestro servidor te sirviera una versión alterada, podrías no notarlo, y en la visita siguiente podría volver la normal sin dejar rastro.',
   ],
+}
+
+/** Aviso antes de borrar una regla (CON-033 §6). Propuesta, pendiente de revisión (D-05). */
+export const AVISO_BORRAR = {
+  pregunta: '¿Borrar esta regla? No se puede deshacer.',
+  conEnvio: 'Se borrará también del móvil de tu pareja con el próximo envío: en uno o dos días, si abres Consona.',
+  hasta: (fecha, comoMaximo) => `Tu pareja puede seguir viéndola ${comoMaximo ? 'como máximo ' : ''}hasta el ${fecha}, como todo lo que compartiste; después, nada.`,
+}
+
+/**
+ * Qué dice el aviso antes de borrar `regla`, según el indicador (`AppElla.indicador()`).
+ * Devuelve { caso, pregunta, pareja, dejarYa }. `caso`: 'ninguno', 'conEnvio', 'pausa' o 'cierre'. `pareja` es la frase sobre lo que tiene él, o null si
+ * él no la tiene (regla «solo para mí», sin vínculo, sin compartir nada o sin envío vigente);
+ * `dejarYa`, si se ofrece «Dejar de compartir ya» (solo en pausa: no sale ningún envío, V-08).
+ */
+export function avisoBorrar(regla, ind, ahoraMs) {
+  const aviso = { caso: 'ninguno', pregunta: AVISO_BORRAR.pregunta, pareja: null, dejarYa: false }
+  // Sin envío vigente, él no tiene nada de ella
+  if (regla.soloParaMi || !ind?.hasta || Date.parse(ind.hasta) <= ahoraMs) return aviso
+  const fecha = hastaTexto(ind.hasta)
+  if (ind.cierrePendiente || ind.cerrado) return { ...aviso, caso: 'cierre', pareja: AVISO_BORRAR.hasta(fecha, true) }
+  if (!ind.compartes?.length) return aviso
+  if (ind.pausado) return { ...aviso, caso: 'pausa', pareja: AVISO_BORRAR.hasta(fecha, false), dejarYa: true }
+  return { ...aviso, caso: 'conEnvio', pareja: AVISO_BORRAR.conEnvio }
 }
 
 /** Límites de la vista «así lo verá tu pareja» (CON-030 §2.1). Texto de la demostración, a partir de esa lista. */

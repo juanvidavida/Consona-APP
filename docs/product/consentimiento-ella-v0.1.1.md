@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-28 (CON-033). Relacionadas: JUA-41 (app de ella), JUA-22 (revisión jurídica), JUA-44 (violencia tecnológica y EIPD), JUA-66 (catalán) |
-| Versión | v0.1.0 · 22 dic 2026 |
+| Versión | v0.1.1 · 28 dic 2026 |
 | Estado | **Propuesta para revisar.** Producto decidió D-01 y D-02 el 22-12 (apartado 10). Después la revisan la persona jurista (JUA-22) y la persona experta en violencia (JUA-44); el catalán, una persona nativa (JUA-66). |
 | Construido en | Demostración de la app de ella con datos ficticios, `prototipo/demo-ella/` (PR #106). El apartado 11 dice en qué se diferencia de esta especificación. |
 | Fuentes | ADR-001 §3 y C3 · [CON-007](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) · [CON-030](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) §2.1, §2.2, §6 y §8 · [JUA-42](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) §1.1, §4.2 y §4.3.1 · [CON-013](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) V-08 a V-12 · [Panel](./panel-principal-v1.1.0.md) DA-01 a DA-11 · [Mapa de pantallas](./mapa-de-pantallas.md) 0.2 |
@@ -222,12 +222,28 @@ Sus datos se quedan en su móvil y no necesitan consentimiento para guardarse ah
 | Duración habitual del ciclo y de la regla | Opcionales, sin nada marcado y con «No lo sé». Ajustan su estimación; a él solo le llega el resultado (D-02, decidido el 22-12). | DA-01, DA-06, DA-07 |
 | Consentimiento por alcance, fechas «desde» y cambios recientes | Solo en su móvil. Ningún registro de consentimiento viaja (apartado 7). | CON-007 §10.2; CON-030 §2.2 |
 
-**Aviso antes de borrar una regla** (de JUA-42 §1.1, sin la papelera, que desapareció el 11-12):
+### Aviso antes de borrar una regla
 
-> ES: Si borras este dato, también se borrará en el móvil de tu pareja la próxima vez que abra Consona.
-> CA: Si esborres aquesta dada, també s'esborrarà al mòbil de la teva parella la propera vegada que obri Consona.
+Borrar una regla pide confirmarlo y, después, la passkey. El aviso parte de JUA-42 §1.1, sin la papelera, que desapareció el 11-12. JUA-42 decía «la próxima vez que abra Consona», pero desde el envío diario (CON-030 §6.1) un borrado le llega a él con el envío siguiente, en uno o dos días. Por eso se reescribe y depende de la situación (producto, 28-12). Todos los textos son **propuesta**.
 
-Solo cuando comparte algún alcance; sin vínculo, borrar no afecta a nadie más.
+Siempre:
+
+> ES: ¿Borrar esta regla? No se puede deshacer.
+> CA: Esborrar aquesta regla? No es pot desfer.
+
+Y debajo, según el caso:
+
+| Caso | ES | CA |
+|---|---|---|
+| Comparte algún alcance, su pareja tiene un envío vigente y la regla no es «solo para mí» | Se borrará también del móvil de tu pareja con el próximo envío: en uno o dos días, si abres Consona. | També s'esborrarà del mòbil de la teva parella amb el proper enviament: d'aquí a un o dos dies, si obres Consona. |
+| En pausa («Dejar que caduque», 5.2), con un envío vigente | Tu pareja puede seguir viéndola hasta el {fecha}, como todo lo que compartiste; después, nada. · Dejar de compartir ya | La teva parella la pot continuar veient fins al {fecha}, com tot el que vas compartir; després, res. · Deixar de compartir ara |
+| Cerrando el vínculo, o recién cerrado, mientras él aún puede ver el último envío | Tu pareja puede seguir viéndola como máximo hasta el {fecha}, como todo lo que compartiste; después, nada. | La teva parella la pot continuar veient com a màxim fins al {fecha}, com tot el que vas compartir; després, res. |
+| Regla «solo para mí», sin vínculo, emparejados sin compartir nada, o sin ningún envío vigente | Nada más: él no la tiene. | |
+
+* {fecha} es la vigencia del último envío, la misma que da el indicador (5.4).
+* En pausa no sale ningún envío para borrarla: rompería la pausa (V-08) y le diría a él que ella ha hecho algo. En su lugar, el aviso ofrece «Dejar de compartir ya», como el de V-12 ofrece dejar de compartir del todo (5.3).
+* «Puede seguir viéndola», y no «la sigue viendo», porque la app no sabe si la regla iba en el último envío: pudo apuntarla después.
+* **Límite conocido:** si ella marcó la regla como «solo para mí» hoy, él la tiene hasta el envío siguiente, pero el aviso no lo dice; ese envío la quita igualmente. Lo mismo con un vínculo anterior que aún pueda verse: el aviso no lo menciona.
 
 ## 7. Registro del consentimiento
 
@@ -282,10 +298,10 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Diferencia | Tarea |
 |---|---|
-| Sin «Más información» de 4.3 (promesa, metadatos, cifrado frente a quién, actualización sin aviso). | Añadirlo a la pantalla 0.2. |
+| ~~Sin «Más información» de 4.3.~~ | Hecho el 28-12 (PR #109). |
 | Sin comprobación de bloqueo de pantalla ni de instalación (apartado 8): en un navegador no se puede saber. | Queda para la app real; en la demostración, una nota. |
 | Sin duraciones habituales (D-02). | Añadirlas a `AppElla` y a A.1, con sus pruebas. |
-| Sin aviso antes de borrar una regla (apartado 6). | Añadirlo. |
+| ~~Sin aviso antes de borrar una regla (apartado 6).~~ | Hecho el 28-12, con los casos de la v0.1.1. |
 | Solo en castellano. | Catalán tras JUA-66. |
 
 ## 12. Criterios de aceptación de JUA-28
@@ -302,4 +318,5 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| v0.1.1 | 28 dic 2026 | Apartado 6: el aviso antes de borrar una regla se reescribe (le llega a él con el envío siguiente, no al abrir su app) y cambia según el caso: compartiendo, en pausa, cerrando el vínculo o sin nada que él tenga. Apartado 11: «Más información» y el aviso, hechos en la demostración. |
 | v0.1.0 | 22 dic 2026 | Primera versión, a partir del modelo E (CON-030, JUA-42), de las decisiones de CON-013 y de la demostración de la app de ella (PR #106). Producto decide D-01 («Rechazar» deja el vínculo abierto) y D-02 (duraciones sin alcance). |

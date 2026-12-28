@@ -20,6 +20,8 @@
 .reglas li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .reglas .acciones { display: flex; gap: 16px; margin-left: auto; }
 .reglas .enlace { min-height: 36px; padding: 4px 0; font-size: 15px; }
+.reglas .confirmar-borrar { flex-basis: 100%; margin-top: 4px; }
+.reglas .confirmar-borrar p { margin: 4px 0 0; }
 .etiqueta { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-fg); }
 
 /* Consentimiento */

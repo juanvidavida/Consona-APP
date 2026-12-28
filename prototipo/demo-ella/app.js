@@ -23,7 +23,7 @@ import { TEXTOS as TEXTOS_EL, diaLargo, fechaLarga, vistaCalendario, vistaHoy } 
 import { bloquesCalendario, bloquesHoy, h, poner } from '../demo-el/vistas.js'
 import {
   ALCANCES, LIMITES_VISTA, PROMESA, TEXTOS, TITULO_ALCANCE,
-  lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar,
+  avisoBorrar, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar,
 } from './presentacion.js'
 
 const HORAS_HASTA_LA_MANANA = 9 * 3_600_000
@@ -48,6 +48,8 @@ const ui = {
   apuntar: null,
   aplazamiento: null,
   confirmarBorrar: false,
+  // Regla que espera confirmación para borrarse (CON-033 §6): su inicio, o null
+  borrarRegla: null,
   diasIntermedios: true,
   sinConexion: false,
   loQueVeEl: null,
@@ -77,6 +79,7 @@ async function hacer(accion) {
 function ir(pantalla) {
   ui.pantalla = pantalla
   ui.confirmarBorrar = false
+  ui.borrarRegla = null
   dibujar()
   $('pantalla').focus()
   window.scrollTo({ top: 0 })
@@ -108,7 +111,7 @@ async function pasarDias(n) {
 }
 
 function reiniciarUi() {
-  Object.assign(ui, { pantalla: 'inicio', pareo: null, eleccion: {}, retirada: null, vistaDe: null, apuntar: null, aplazamiento: null, confirmarBorrar: false, loQueVeEl: null })
+  Object.assign(ui, { pantalla: 'inicio', pareo: null, eleccion: {}, retirada: null, vistaDe: null, apuntar: null, aplazamiento: null, confirmarBorrar: false, borrarRegla: null, loQueVeEl: null })
   if (ui.sinConexion) lab.modo('inaccesible', true)
 }
 
@@ -320,7 +323,8 @@ function pantallaInicio() {
         r.soloParaMi ? h('span', { class: 'etiqueta' }, 'Solo para mí') : null,
         h('span', { class: 'acciones' },
           h('button', { type: 'button', class: 'enlace', alHacerClic: () => hacer(() => lab.ella.marcarSoloParaMi(r.inicio, !r.soloParaMi)) }, r.soloParaMi ? 'Compartirla' : 'Solo para mí'),
-          h('button', { type: 'button', class: 'enlace', alHacerClic: () => hacer(() => lab.ella.borrarRegla(r.inicio)) }, 'Borrar')))))
+          h('button', { type: 'button', class: 'enlace', 'aria-expanded': String(ui.borrarRegla === r.inicio), alHacerClic: () => { ui.borrarRegla = ui.borrarRegla === r.inicio ? null : r.inicio; dibujar() } }, 'Borrar')),
+        ui.borrarRegla === r.inicio ? confirmarBorrarRegla(r, ind) : null)))
       : h('p', {}, 'Todavía no has apuntado ninguna regla.'),
     h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => { ui.apuntar = { corregir: null }; ir('apuntar') } }, 'Apuntar una regla')),
     // Texto de la demostración (D3b)
@@ -373,6 +377,29 @@ function pantallaInicio() {
 }
 
 /** Invitación: el código de 8 caracteres, para copiar (CON-030 §5.2). */
+/** Aviso antes de borrar una regla (CON-033 §6): confirmar, y después la passkey. */
+function confirmarBorrarRegla(regla, ind) {
+  const aviso = avisoBorrar(regla, ind, lab.ahora)
+  const borrar = () => hacer(async () => {
+    await lab.ella.borrarRegla(regla.inicio)
+    ui.borrarRegla = null
+    lab.anotar('nota', {
+      conEnvio: 'Ella borra una regla. Sale del móvil de él con el sobre del día siguiente, si ella abre su app.',
+      pausa: 'Ella borra una regla en pausa: no sale ningún sobre. Él puede verla hasta que caduque lo último y después, nada.',
+      cierre: 'Ella borra una regla mientras se cierra el vínculo. Él puede verla como máximo hasta que caduque lo último.',
+      ninguno: 'Ella borra una regla que él no tiene: no le afecta.',
+    }[aviso.caso])
+  })
+  return h('div', { class: 'nota confirmar-borrar' },
+    h('strong', {}, aviso.pregunta),
+    aviso.pareja ? h('p', {}, aviso.pareja) : null,
+    h('div', { class: 'botones' },
+      h('button', { type: 'button', class: 'peligro', alHacerClic: borrar }, 'Borrar (pide passkey)'),
+      h('button', { type: 'button', alHacerClic: () => { ui.borrarRegla = null; dibujar() } }, 'Cancelar'),
+      // En pausa no sale ningún envío para borrarla (V-08): se ofrece salir del todo, como en V-12
+      aviso.dejarYa ? h('button', { type: 'button', class: 'enlace', alHacerClic: () => hacer(dejarDeCompartirYa) }, 'Dejar de compartir ya') : null))
+}
+
 function pantallaInvitar() {
   const { codigo } = ui.pareo
   return [
@@ -583,6 +610,7 @@ function salidaRapida() {
   lab.ella.salidaRapida()
   ui.pantalla = 'salida'
   ui.confirmarBorrar = false
+  ui.borrarRegla = null
   dibujar()
   $('pantalla').focus()
 }
