@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises'
 import { aplazar } from '../../src/motor/sugerencia.js'
 import { Laboratorio, MS_DIA, reglasSinteticas } from '../laboratorio/escenario.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
-import { PROMESA, TEXTOS, estadoPropio, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
+import { AVISO_BORRAR, PROMESA, TEXTOS, avisoBorrar, estadoPropio, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 const leer = (ruta) => readFile(new URL(`../../${ruta}`, import.meta.url), 'utf8')
@@ -33,7 +33,7 @@ test('demo de ella: los textos aprobados son, letra por letra, los de los docume
 })
 
 test('demo de ella: la promesa y su «Más información» son los de la especificación (CON-033 §4.3) y sus orígenes', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.0.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.1.md')
   const jua42 = await leer('docs/security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md')
   const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
   // El primero, el de los metadatos, está adaptado de JUA-42 (CON-030 §6.5): solo se comprueba en la especificación
@@ -41,6 +41,45 @@ test('demo de ella: la promesa y su «Más información» son los de la especifi
   for (const t of [PROMESA.texto, ...PROMESA.masInformacion]) assert.ok(con033.includes(`> ES: ${t}`), t)
   for (const t of [PROMESA.texto, frenteAQuien]) assert.ok(jua42.includes(t), t)
   assert.ok(con030.includes(actualizacion), actualizacion)
+})
+
+test('demo de ella: el aviso antes de borrar una regla es el de la especificación (CON-033 §6)', async () => {
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.1.md')
+  assert.ok(con033.includes(`> ES: ${AVISO_BORRAR.pregunta}`))
+  for (const t of [AVISO_BORRAR.conEnvio, `${AVISO_BORRAR.hasta('{fecha}', false)} · Dejar de compartir ya`, AVISO_BORRAR.hasta('{fecha}', true)]) {
+    assert.ok(con033.includes(`| ${t} |`), t)
+  }
+})
+
+test('demo de ella: el aviso antes de borrar habla de él solo si él puede tenerla', async () => {
+  const lab = await Laboratorio.crear()
+  const regla = { inicio: '2001-02-20' }
+  const aviso = () => avisoBorrar(regla, lab.ella.indicador(lab.ahora), lab.ahora)
+  assert.equal(aviso().caso, 'ninguno', 'sin vínculo')
+
+  await lab.emparejar()
+  assert.equal(aviso().caso, 'ninguno', 'emparejados sin compartir')
+  await lab.compartir({ calendario: true })
+  assert.equal(aviso().caso, 'ninguno', 'todavía no ha salido ningún envío')
+
+  await lab.ellaAbre()
+  assert.deepEqual(aviso(), { caso: 'conEnvio', pregunta: '¿Borrar esta regla? No se puede deshacer.', pareja: 'Se borrará también del móvil de tu pareja con el próximo envío: en uno o dos días, si abres Consona.', dejarYa: false })
+  assert.equal(avisoBorrar({ ...regla, soloParaMi: true }, lab.ella.indicador(lab.ahora), lab.ahora).caso, 'ninguno', '«solo para mí»: él nunca la tuvo')
+
+  lab.ella.dejarQueCaduque()
+  const enPausa = aviso()
+  assert.equal(enPausa.caso, 'pausa')
+  assert.equal(enPausa.pareja, 'Tu pareja puede seguir viéndola hasta el 31 de marzo, como todo lo que compartiste; después, nada.')
+  assert.ok(enPausa.dejarYa, 'en pausa se ofrece dejar de compartir ya')
+  const ind = lab.ella.indicador(lab.ahora)
+  assert.equal(avisoBorrar(regla, ind, Date.parse(ind.hasta)).caso, 'ninguno', 'pasada la vigencia, él ya no la tiene')
+
+  lab.modo('inaccesible', true)
+  await lab.ella.dejarDeCompartir()
+  const cerrando = aviso()
+  assert.equal(cerrando.caso, 'cierre')
+  assert.equal(cerrando.pareja, 'Tu pareja puede seguir viéndola como máximo hasta el 31 de marzo, como todo lo que compartiste; después, nada.')
+  assert.equal(cerrando.dejarYa, false)
 })
 
 test('demo de ella: el indicador dice qué comparte, desde cuándo y hasta cuándo lo ve él (V-04, D-11)', async () => {
