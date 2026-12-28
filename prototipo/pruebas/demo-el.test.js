@@ -1,11 +1,12 @@
 /**
  * La demostración de la app de él (prototipo/demo-el/) muestra lo que le llega por el
  * protocolo. Estas pruebas comprueban, con el laboratorio, que lo que dibuja sale de lo
- * recibido y respeta las reglas de la previsión (home-prevision-v0.1.3).
+ * recibido y respeta las reglas de la previsión (home-prevision-v0.1.4).
  */
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 
 import { diasEntre } from '../../src/motor/fechas.js'
 import { Laboratorio, MS_DIA } from '../laboratorio/escenario.js'
@@ -49,13 +50,21 @@ test('demo de él: la cuenta atrás es siempre un intervalo y va con su aviso (P
   assert.ok(v.descripcion.includes('Próxima menstruación estimada entre el'))
 })
 
-test('demo de él: sin fecha reciente, la fase lleva su rótulo y no hay día de ciclo (PRV-04, PRV-05, P-09)', async () => {
-  const { p, hoy } = await preparar({ fase: true }, 40)
+test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.4', async () => {
+  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.4.md', import.meta.url), 'utf8')
+  for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, TEXTOS.prv07, TEXTOS.prv07General, ...TEXTOS.prv06]) {
+    assert.ok(prevision.includes(`> ${t}`), t)
+  }
+})
+
+test('demo de él: pasada la ventana sin una fecha nueva, ni fase ni rueda ni cuenta atrás (PRV-07, revisión clínica)', async () => {
+  const { p, hoy } = await preparar({ fase: true, cuentaAtras: true }, 40)
   const v = vistaHoy(p.alcances, hoy)
-  assert.equal(v.fase.tipo, 'sin-fecha-reciente')
-  assert.equal(v.rueda.dia, null)
-  assert.ok(v.aviso[0].includes('sin fecha reciente'))
-  assert.deepEqual(v.tarjetas.etiqueta, v.aviso, 'la etiqueta va también sobre las tarjetas (P-06)')
+  assert.deepEqual(v.fase, { tipo: 'datos-antiguos' })
+  assert.equal(v.rueda, null)
+  assert.equal(v.cuenta, null)
+  assert.equal(v.tarjetas, null, 'sin tarjetas «para hoy»: el contenido general no se asigna a ningún día')
+  assert.equal(v.descripcion, 'Sin una fecha reciente, Consona no puede estimar el ciclo ahora.')
 })
 
 test('demo de él: el calendario solo existe si ella lo comparte (D-B)', async () => {

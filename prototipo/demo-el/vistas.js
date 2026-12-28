@@ -37,11 +37,12 @@ export function bloquesHoy(v, { alCalendario } = {}) {
   const bloque = h('section', { class: 'bloque', 'aria-labelledby': 'titulo-fase' })
 
   if (v.fase?.tipo === 'datos-antiguos') {
+    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.4, PRV-07)
     anadir(bloque, h('h2', { id: 'titulo-fase' }, 'Sin estimación'), h('p', {}, TEXTOS.prv07))
   } else if (v.rueda) {
     const { rueda } = v
     anadir(bloque,
-      h('p', { class: 'antetitulo' }, v.fase.tipo === 'normal' ? 'Estimación a partir de sus fechas' : 'Estimación sin fecha reciente'),
+      h('p', { class: 'antetitulo' }, 'Estimación a partir de sus fechas'),
       h('h2', { id: 'titulo-fase', class: 'sr' }, NOMBRE_FASE[rueda.fase]),
       dibujarRueda(rueda, v.descripcion),
       h('ul', { class: 'fases', 'aria-label': 'Fases de la rueda' }, ORDEN_FASES.map((f) => h('li', { class: `f-${f}${f === rueda.fase ? ' actual' : ''}` }, NOMBRE_CORTO[f], f === rueda.fase ? ' · hoy' : ''))),
@@ -64,17 +65,22 @@ export function bloquesHoy(v, { alCalendario } = {}) {
       h('p', {}, 'Es una ventana, no un día exacto, y cambia cuando ella confirma un nuevo inicio. No diagnostica, no confirma la ovulación y no sirve como anticonceptivo.')),
   )
 
+  const tarjeta = ([antetitulo, titulo, parrafos]) => h('article', { class: 'bloque tarjeta' },
+    h('p', { class: 'antetitulo' }, antetitulo),
+    h('h3', {}, titulo),
+    parrafos.map((t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)))
+
   const piezas = [bloque]
   if (v.tarjetas) {
     piezas.push(h('section', { class: 'tarjetas', 'aria-label': 'Orientación para hoy' },
       h('h2', {}, 'Para hoy'),
-      v.tarjetas.etiqueta ? h('p', { class: 'nota' }, h('strong', {}, v.tarjetas.etiqueta[0]), v.tarjetas.etiqueta[1]) : null,
-      TARJETAS[v.tarjetas.fase].map(([antetitulo, titulo, parrafos]) => h('article', { class: 'bloque tarjeta' },
-        h('p', { class: 'antetitulo' }, antetitulo),
-        h('h3', {}, titulo),
-        parrafos.map((t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)),
-      )),
-    ))
+      TARJETAS[v.tarjetas.fase].map(tarjeta)))
+  } else if (v.fase?.tipo === 'datos-antiguos') {
+    // Contenido general, sin asignar ninguna fase a hoy (revisión clínica de JUA-16, PRV-04)
+    piezas.push(h('section', { class: 'tarjetas', 'aria-label': 'Las fases del ciclo' },
+      h('h2', {}, 'Las fases del ciclo'),
+      h('p', { class: 'pie' }, TEXTOS.prv07General),
+      ORDEN_FASES.map((f) => h('details', { class: 'como' }, h('summary', {}, NOMBRE_FASE[f]), TARJETAS[f].map(tarjeta)))))
   }
   return piezas
 }

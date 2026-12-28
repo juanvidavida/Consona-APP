@@ -134,6 +134,7 @@ Las decisiones del paquete v1 siguen vigentes ([README del v1](../jua-16/README.
 | Revisión de producto del 07-12-2026 | La rueda y sus duraciones de referencia entran en la revisión clínica. | A2 (a confirmar en la revisión). |
 | Revisión de producto del 07-12-2026 | «Cómo acompañar» se repetía entre fases. Cada fase añade una pista condicional sobre lo que varía de una mujer a otra (regla H-10), y la bienvenida propone una conversación para empezar que Consona no registra. | A1, A4 a A7 (a confirmar en la revisión). |
 | Revisión de producto del 07-12-2026 | Los artefactos se numeran en el orden en que se encuentran en la app, y las tarjetas, en el orden del ciclo. | Numeración A1 a A13. |
+| **Revisión clínica de este paquete** (resultado recibido el 28-12-2026) | **No acepta PRV-04 ni PRV-05 de A3.** «No mostrar menstruación como estado actual sin registro; ofrecer contenido general sin asignación temporal» y «suspender fases extrapoladas a ciclos no confirmados; la incertidumbre acumulada no permite inferir la fase». Producto lo aplica el 28-12 con la opción C de CON-013 V-01: pasada la ventana prevista sin una fecha nueva, Consona deja de estimar y muestra contenido general de las fases. | Fuera del paquete, que no cambia: [`home-prevision-v0.1.4.md`](../../education/home-prevision-v0.1.4.md) (A3), [`rueda-ciclo-v0.1.1.md`](../../education/rueda-ciclo-v0.1.1.md) (A2) y [`bienvenida-v0.1.1.md`](../../education/bienvenida-v0.1.1.md) (A1); panel v1.6.0. |
 
 ## 8. Tratamiento de los datos de la persona revisora
 

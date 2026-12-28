@@ -21,8 +21,8 @@
 | # | Escenario | Qué hace hoy el diseño | Lo que queda | Amenaza |
 |---|---|---|---|---|
 | E-01 | **Presión para consentir** o para ampliar los alcances. | Alcances opcionales y por separado. El consentimiento solo se da en la app de ella, con desbloqueo. Vista previa de lo que verá él. La app de él no muestra qué no comparte ella (D-B). | La presión ocurre fuera de la app. | AM-14 |
-| E-02 | **Presión para confirmar la regla**, o «sin confirmar» usado para pedirle explicaciones. | Las sugerencias solo aparecen en la app de ella, sin avisos a él. La app de él dice «estimación sin fecha reciente», sin atribuir nada a ella (V-01). | Que él pregunte igualmente. *(Antes: «tu pareja no ha confirmado el inicio de la regla», PRV-04 de la v0.1.0.)* | AM-15 |
-| E-03 | **Vigilancia de un posible embarazo.** | Cuenta atrás en intervalo; nunca «retraso»; aviso de que no sirve para evitar ni buscar un embarazo (CA-06). Sin contar ciclos ni mostrar la fecha de la última regla (V-01). Sin calendario ni historial, las fechas de sus reglas no llegan al móvil de él (D-12). | Una estimación «sin fecha reciente» lo sugiere sin decirlo. *(Antes, la app de él contaba los ciclos, «hace {N} ciclos», y tenía las fechas aunque no las mostrara.)* | AM-17, AM-48 |
+| E-02 | **Presión para confirmar la regla**, o «sin confirmar» usado para pedirle explicaciones. | Las sugerencias solo aparecen en la app de ella, sin avisos a él. Pasada la ventana, la app de él deja de estimar y dice «Sin una fecha reciente, Consona no puede estimar el ciclo ahora», sin atribuir nada a ella (V-01, opción C desde el 28-12). | Que él pregunte igualmente. *(Antes: «tu pareja no ha confirmado el inicio de la regla», PRV-04 de la v0.1.0; del 01-12 al 28-12, «estimación sin fecha reciente» sobre una fase estimada.)* | AM-15 |
+| E-03 | **Vigilancia de un posible embarazo.** | Cuenta atrás en intervalo; nunca «retraso»; aviso de que no sirve para evitar ni buscar un embarazo (CA-06). Sin contar ciclos ni mostrar la fecha de la última regla (V-01). Pasada la ventana, ninguna estimación: el mismo texto el primer día que meses después, sin fases de ciclos supuestos (V-01, opción C, 28-12). Sin calendario ni historial, las fechas de sus reglas no llegan al móvil de él (D-12). | Que la estimación se detenga sigue diciendo que pasó la fecha prevista sin una fecha nueva. *(Antes, la app de él contaba los ciclos, «hace {N} ciclos», y tenía las fechas aunque no las mostrara; hasta el 28-12 seguía mostrando fases estimadas.)* | AM-17, AM-48 |
 | E-04 | **El historial como reproche** («siempre te pasa lo mismo», «este mes no me lo has dicho»). | Alcance propio y opcional (DA-10); 6 ciclos como máximo; sin valoraciones de regularidad ni comparaciones (CL-06). | El calendario marca las reglas previstas que pasaron «sin confirmar» (CL-04). | AM-18 |
 | E-05 | **Presión para no retirar el consentimiento**, o **represalia** después. | Retirar es inmediato en su móvil y no pide passkey (D-15). La señal de cierre es igual venga de quien venga. | Si él no ha cerrado, sabe que ha sido ella. | AM-16, AM-51 |
 | E-06 | **Él actúa desde el móvil de ella:** empareja, confirma o amplía alcances. | Desbloqueo con passkey antes de cada acción sensible. | Si conoce su código de desbloqueo o la obliga a desbloquear, no hay protección técnica. Ella podría no darse cuenta de lo que se ha activado. | AM-02, AM-23 |
@@ -45,15 +45,19 @@ Cada función con datos tiene una decisión explícita, como exige JUA-44. Las o
 |---|---|
 | A. Mantener (hoy) | «Menstruación estimada · sin confirmar. Es una estimación: tu pareja no ha confirmado el inicio de la regla». Después, «hace {N} ciclos». |
 | **B. Neutralizar (decidida; ajustada el 01-12)** | Sigue viendo la estimación con su rótulo, pero el texto no atribuye nada a ella, no cuenta ciclos y **no muestra la fecha de la última regla confirmada**: «Estimación sin una fecha reciente». Sin «tu pareja no ha confirmado» y sin «hace {N} ciclos». |
-| C. Retirar la estimación | Pasada la ventana, la app de él deja de mostrar fase y cuenta atrás y dice solo «Sin una fecha reciente, Consona no puede estimar el ciclo». |
+| **C. Retirar la estimación (decidida el 28-12)** | Pasada la ventana, la app de él deja de mostrar fase y cuenta atrás y dice solo «Sin una fecha reciente, Consona no puede estimar el ciclo ahora». |
 
-**Decidido: B.** Mantiene la información con su rótulo (principio 5), pero quita lo que la convierte en reproche (la atribución a ella) y en contador de vigilancia (los ciclos). La señal de fondo no desaparece, pero la app deja de subrayarla.
+**Decidido el 28-12-2026: C.** La revisión clínica de JUA-16 no aceptó PRV-04 ni PRV-05 de la previsión: no se puede mostrar la menstruación como estado actual sin registro, y la incertidumbre acumulada no permite inferir la fase de ciclos no confirmados. La revisión externa de seguridad ya prefería C el 01-12. Además de corregir un dato que no tenía fundamento, C reduce E-03: él ya no ve durante meses fases de ciclos supuestos, y el texto no cambia con el tiempo. Se aplica en [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.4.md) (PRV-07), en la especificación del panel v1.6.0 (CA-04) y en el prototipo. Pasada la ventana, él ve contenido general de las cuatro fases, sin asignar ninguna a hoy.
+
+*Lo que sigue es la decisión anterior, del 01-12, que C sustituye.*
+
+**Decidido (01-12): B.** Mantiene la información con su rótulo (principio 5), pero quita lo que la convierte en reproche (la atribución a ella) y en contador de vigilancia (los ciclos). La señal de fondo no desaparece, pero la app deja de subrayarla.
 
 **Ajuste del 01-12, tras la revisión externa.** La revisión prefería C, porque B seguía mostrando la fecha de la última regla. Producto mantiene B y quita esa fecha: con D-12, la fecha de la última regla ya no llega al móvil de él si ella no comparte el calendario o el historial, así que el texto queda en «Estimación sin una fecha reciente». Se aplica en [`home-prevision-v0.1.3.md`](../education/home-prevision-v0.1.3.md) y en la especificación del panel v1.5.0.
 
-**Criterio de veto hacia C:** si la persona experta lo considera insuficiente, o si en el piloto aparece algún caso de uso para vigilar (apartado 6).
+**Criterio de veto hacia C:** si la persona experta lo considera insuficiente, o si en el piloto aparece algún caso de uso para vigilar (apartado 6). *Ya no aplica: C se decidió el 28-12 por la revisión clínica.*
 
-**Importante:** los textos de PRV-04 y PRV-05 están en el paquete A10 de la revisión clínica (JUA-16), que está congelado. Los cambios van en versiones nuevas de `home-prevision` (v0.1.2 y v0.1.3), no en los archivos en revisión.
+**Importante:** los textos de PRV-04 y PRV-05 están en los paquetes de la revisión clínica (JUA-16), que están congelados: A10 v0.1.0 en el v1 y A3 v0.1.3 en el v2. Los cambios van en versiones nuevas de `home-prevision` (v0.1.2, v0.1.3 y, con C, v0.1.4), no en los archivos en revisión.
 
 ### V-02. Cuenta atrás (E-03)
 
@@ -194,8 +198,8 @@ Una función se quita o se reduce si se cumple cualquiera de estas condiciones:
 | Escenario | Residual tras las decisiones | Decisión |
 |---|---|---|
 | E-01 Presión para consentir | Fuera de la app | Se mitiga (D-B, vista previa, V-04) y se acepta |
-| E-02 Presión para confirmar | Fuera de la app | Se mitiga (V-01) |
-| E-03 Vigilancia de un embarazo | La previsión lo sugiere. Sin calendario ni historial, las fechas no viajan tal cual, pero con la fase o la cuenta atrás él puede reconstruirlas y saber si pasa la fecha prevista sin que ella apunte una regla (corregido el 17-12) | Se mitiga (V-01, V-03, D-12) y se le dice a ella junto a cada alcance (D2 parte 2, 17-12); V-10 para la experta; **veto a C si la experta o el piloto lo piden** |
+| E-02 Presión para confirmar | Fuera de la app | Se mitiga (V-01, opción C desde el 28-12) |
+| E-03 Vigilancia de un embarazo | La previsión lo sugiere. Sin calendario ni historial, las fechas no viajan tal cual, pero con la fase o la cuenta atrás él puede reconstruirlas y saber si pasa la fecha prevista sin que ella apunte una regla (corregido el 17-12) | Se mitiga (V-01, V-03, D-12) y se le dice a ella junto a cada alcance (D2 parte 2, 17-12); V-10 para la experta; **V-01 pasa a C el 28-12** (revisión clínica de JUA-16) |
 | E-04 Historial como reproche | Reglas confirmadas visibles | Se mitiga (V-03) |
 | E-05 Represalia tras retirar | Él sabe que fue ella | Se mitiga (D-15: salir sin passkey) y se acepta; V-08 para la experta |
 | E-06 Acciones desde el móvil de ella | Con su código de desbloqueo | Se mitiga (passkey, V-04) y se acepta |

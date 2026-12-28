@@ -1,7 +1,10 @@
 /**
  * PA-17 (AM-17). Última regla con la ventana prevista ya pasada y sin regla nueva.
- * Resultado exigido: sin números negativos ni días de más; un estado neutro
- * «sin fecha reciente», sin día del ciclo; y, al final, datos antiguos.
+ * Resultado exigido: sin números negativos ni días de más. Desde el día siguiente al final de
+ * la ventana, ninguna estimación: ni fase, ni cuenta atrás, ni reglas previstas, solo el estado
+ * neutro «sin fecha reciente» (rótulo «datos-antiguos»). Revisión clínica de JUA-16: no se
+ * muestra la menstruación sin registro (PRV-04) ni fases de ciclos no confirmados (PRV-05);
+ * CON-013 V-01, opción C.
  */
 
 import { test } from 'node:test'
@@ -31,24 +34,35 @@ for (const dias of [3, 20, 33, 36, 50, 70, 100, 140]) {
   })
 }
 
-test('PA-17: pasada la ventana, «sin fecha reciente» y sin día del ciclo', () => {
-  const alcances = calcularAlcances({ hoy: HOY, reglas: reglas(40), compartidos: COMPARTIDOS })
-  const hoy = alcances.fase.dias[0]
-  assert.equal(hoy.rotulo, 'sin-fecha-reciente')
-  assert.equal(hoy.dia, undefined)
-  assert.ok(hoy.fase)
+const TODOS = { fase: true, cuentaAtras: true, calendario: true }
+
+test('PA-17: el último día de la ventana todavía se estima; el siguiente, ya no (CA-04)', () => {
+  // ciclo de 29 días y margen de 5: la ventana termina 34 días después del inicio
+  const ultimoDia = calcularAlcances({ hoy: HOY, reglas: reglas(34), compartidos: TODOS })
+  assert.equal(ultimoDia.fase.dias[0].rotulo, 'normal')
+  assert.deepEqual(ultimoDia.cuentaAtras.dias[0], { fecha: HOY, estosDias: true })
+  assert.ok(ultimoDia.calendario.previstas.length > 0)
+
+  const siguiente = calcularAlcances({ hoy: HOY, reglas: reglas(35), compartidos: TODOS })
+  assert.deepEqual(siguiente.fase.dias[0], { fecha: HOY, rotulo: 'datos-antiguos' }, 'ni «menstruación estimada» ni ninguna otra fase (PRV-04)')
+  assert.deepEqual(siguiente.cuentaAtras.dias, [], 'sin cuenta atrás')
+  assert.deepEqual(siguiente.calendario.previstas, [], 'sin reglas previstas de ciclos no confirmados (CL-04)')
+  assert.equal(siguiente.calendario.anteriores.length, 3, 'las reglas anteriores sí, si comparte el calendario')
 })
 
-test('PA-17: justo después de la ventana, menstruación estimada sin fecha reciente (CA-04)', () => {
-  // ciclo de 29 días y margen de 5: la ventana termina el día 34; el 35 empieza la estimada
-  const alcances = calcularAlcances({ hoy: HOY, reglas: reglas(35), compartidos: COMPARTIDOS })
-  assert.deepEqual([alcances.fase.dias[0].fase, alcances.fase.dias[0].rotulo], ['menstruacion', 'sin-fecha-reciente'])
-})
+for (const dias of [40, 70, 140]) {
+  test(`PA-17: ${dias} días después de la última regla, ningún día lleva fase (PRV-05)`, () => {
+    const alcances = calcularAlcances({ hoy: HOY, reglas: reglas(dias), compartidos: TODOS })
+    assert.ok(alcances.fase.dias.every((d) => d.rotulo === 'datos-antiguos' && !('fase' in d) && !('dia' in d)))
+    assert.deepEqual(alcances.cuentaAtras.dias, [])
+  })
+}
 
-test('PA-17: con más de tres ciclos encadenados, datos antiguos y sin cuenta atrás', () => {
-  const alcances = calcularAlcances({ hoy: HOY, reglas: reglas(140), compartidos: COMPARTIDOS })
-  assert.deepEqual(alcances.fase.dias[0], { fecha: HOY, rotulo: 'datos-antiguos' })
-  assert.equal(alcances.cuentaAtras.dias.find((d) => d.fecha === HOY), undefined)
+test('PA-17: los días de la previsión que caen después de la ventana tampoco llevan fase', () => {
+  const alcances = calcularAlcances({ hoy: HOY, reglas: reglas(10), compartidos: COMPARTIDOS })
+  const rotulos = alcances.fase.dias.map((d) => d.rotulo)
+  // Del día 10 al 34 de su ciclo, estimación; del 35 en adelante, nada
+  assert.deepEqual(rotulos, [...Array(25).fill('normal'), ...Array(10).fill('datos-antiguos')])
 })
 
 test('PA-17: dentro de la ventana, «estos días»; antes, un intervalo', () => {
