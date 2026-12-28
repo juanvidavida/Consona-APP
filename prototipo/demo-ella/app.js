@@ -22,7 +22,7 @@ import { diaPublicacion, instantePublicacion } from '../rele-simulado/publicacio
 import { TEXTOS as TEXTOS_EL, diaLargo, fechaLarga, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
 import { bloquesCalendario, bloquesHoy, h, poner } from '../demo-el/vistas.js'
 import {
-  ALCANCES, LIMITES_VISTA, TEXTOS, TITULO_ALCANCE,
+  ALCANCES, LIMITES_VISTA, PROMESA, TEXTOS, TITULO_ALCANCE,
   lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar,
 } from './presentacion.js'
 
@@ -419,6 +419,10 @@ function pantallaConsentimiento() {
   return [
     h('h1', {}, primero ? 'Qué quieres compartir' : 'Cambiar lo que compartes'),
     coercion(),
+    // La promesa, con «Más información» plegado (CON-033 §4.3), también al cambiarlo
+    h('section', { class: 'bloque' },
+      h('p', {}, PROMESA.texto),
+      h('details', { class: 'como' }, h('summary', {}, 'Más información'), PROMESA.masInformacion.map((t) => h('p', {}, t)))),
     primero ? h('section', { class: 'bloque' },
       h('h2', {}, 'Antes de elegir'),
       // Textos de la demostración para 0.2, a partir de CON-030 §2, §2.2 y §6.4
