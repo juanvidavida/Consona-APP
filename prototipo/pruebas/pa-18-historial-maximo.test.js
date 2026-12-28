@@ -2,7 +2,7 @@
  * PA-18 (AM-18). Siete ciclos sintéticos; historial compartido y, en otra
  * prueba, no compartido.
  * Resultado exigido: con historial, el sobre lleva solo los 6 últimos; sin
- * historial, ninguna fecha anterior. Las previstas cuya ventana pasó no
+ * historial, ninguna fecha anterior. Como mucho la próxima regla prevista (PRV-08); la que pasó no
  * aparecen (V-03).
  */
 
@@ -43,5 +43,5 @@ test('PA-18: con la ventana pasada, la regla prevista que no llegó no aparece (
   const tarde = siete.map((r) => ({ inicio: sumarDias(r.inicio, -15) }))
   const { calendario } = calcularAlcances({ hoy: HOY, reglas: tarde, compartidos: { calendario: true } })
   for (const p of calendario.previstas) assert.ok(p.hasta >= HOY, JSON.stringify(p))
-  assert.ok(calendario.previstas.length <= 3)
+  assert.ok(calendario.previstas.length <= 1, 'como mucho la próxima regla (PRV-08, revisión clínica de JUA-16)')
 })

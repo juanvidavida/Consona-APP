@@ -1,7 +1,7 @@
 /**
  * La demostración de la app de él (prototipo/demo-el/) muestra lo que le llega por el
  * protocolo. Estas pruebas comprueban, con el laboratorio, que lo que dibuja sale de lo
- * recibido y respeta las reglas de la previsión (home-prevision-v0.1.5).
+ * recibido y respeta las reglas de la previsión (home-prevision-v0.1.6).
  */
 
 import { test } from 'node:test'
@@ -50,9 +50,9 @@ test('demo de él: la cuenta atrás es siempre un intervalo y va con su aviso (P
   assert.ok(v.descripcion.includes('Próxima menstruación estimada entre el'))
 })
 
-test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.5', async () => {
-  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.5.md', import.meta.url), 'utf8')
-  for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, TEXTOS.prv07, TEXTOS.prv07General, ...TEXTOS.prv06]) {
+test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.6', async () => {
+  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.6.md', import.meta.url), 'utf8')
+  for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, TEXTOS.prv07, TEXTOS.prv07General, `**${TEXTOS.registradas}**`, `**${TEXTOS.proxima}**`, `Empezó el {fecha} · {N} días ${TEXTOS.duracionEstimada}`]) {
     assert.ok(prevision.includes(`> ${t}`), t)
   }
 })
@@ -79,7 +79,7 @@ test('demo de él: el calendario solo existe si ella lo comparte (D-B)', async (
   const cal = vistaCalendario(con.p.alcances, con.hoy)
   assert.equal(cal.anteriores.length, 4)
   assert.match(cal.anteriores[0], /^Empezó el \d+ de \p{L}+ · 5 días$/u)
-  assert.ok(cal.previstas.length > 0)
+  assert.equal(cal.previstas.length, 1, 'solo la próxima regla (PRV-08)')
   assert.equal(cal.aviso, TEXTOS.prv03)
   // Solo el calendario: no hay fase ni cuenta atrás que mostrar
   const v = vistaHoy(con.p.alcances, con.hoy)

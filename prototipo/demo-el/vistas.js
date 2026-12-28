@@ -37,7 +37,7 @@ export function bloquesHoy(v, { alCalendario } = {}) {
   const bloque = h('section', { class: 'bloque', 'aria-labelledby': 'titulo-fase' })
 
   if (v.fase?.tipo === 'datos-antiguos') {
-    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.5, PRV-07)
+    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.6, PRV-07)
     anadir(bloque, h('h2', { id: 'titulo-fase' }, 'Sin estimación'), h('p', {}, TEXTOS.prv07))
   } else if (v.rueda) {
     const { rueda } = v
@@ -48,7 +48,6 @@ export function bloquesHoy(v, { alCalendario } = {}) {
       dibujarRueda(rueda, v.descripcion),
       h('ul', { class: 'fases', 'aria-label': 'Fases de la rueda' }, ORDEN_FASES.map((f) => h('li', { class: `f-${f}${f === rueda.fase ? ' actual' : ''}` }, NOMBRE_CORTO[f], f === rueda.fase ? ' · hoy' : ''))),
       rueda.ventana ? h('p', { class: 'pie centrado' }, 'El arco exterior es la ventana estimada de la próxima regla.') : null,
-      v.aviso ? h('p', { class: 'nota' }, h('strong', {}, v.aviso[0]), v.aviso[1]) : null,
     )
   } else {
     // Texto de la demostración: ella no comparte la fase, o no hay datos; los dos casos se ven igual (D-B)
@@ -89,8 +88,8 @@ export function bloquesHoy(v, { alCalendario } = {}) {
 /** El calendario, a partir de vistaCalendario() (presentacion.js). */
 export function bloquesCalendario(cal) {
   return [
-    cal.anteriores.length ? h('section', { class: 'bloque' }, h('h2', {}, 'Reglas anteriores'), h('ul', { class: 'lista' }, cal.anteriores.map((t) => h('li', {}, t)))) : null,
-    h('section', { class: 'bloque' }, h('h2', {}, 'Próximas reglas'),
+    cal.anteriores.length ? h('section', { class: 'bloque' }, h('h2', {}, TEXTOS.registradas), h('ul', { class: 'lista' }, cal.anteriores.map((t) => h('li', {}, t)))) : null,
+    h('section', { class: 'bloque' }, h('h2', {}, TEXTOS.proxima),
       cal.previstas.length ? h('ul', { class: 'lista' }, cal.previstas.map((t) => h('li', {}, t))) : null,
       h('p', { class: 'pie' }, cal.aviso)),
   ].filter(Boolean)

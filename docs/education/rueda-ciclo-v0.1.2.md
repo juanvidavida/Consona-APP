@@ -1,7 +1,7 @@
 # Consona — Cómo dibuja Consona el ciclo: la rueda y «Cómo funciona» v0.1.2
 
 **Issue:** JUA-16 (paquete v2, decisión de producto del 07-12-2026). Resume, para la revisión clínica, la rueda de JUA-25 y las duraciones de referencia de JUA-27.
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la de la rueda (sección 1 y RUE-01 a RUE-09, decisiones de producto del 28-12) y la de la previsión (PRV-04 y PRV-05 no aceptados; [`home-prevision-v0.1.5.md`](./home-prevision-v0.1.5.md)). La v0.1.0 es el artefacto A2 y se conserva sin cambios.
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la de la rueda (sección 1 y RUE-01 a RUE-09, decisiones de producto del 28-12) y la de la previsión (PRV-04 y PRV-05 no aceptados; [`home-prevision-v0.1.6.md`](./home-prevision-v0.1.6.md)). La v0.1.0 es el artefacto A2 y se conserva sin cambios.
 **Público y tono:** la persona que acompaña, en segunda persona. Explicación breve, sin tecnicismos.
 **Reglas:** especificación del panel §3.1 (RU-01 a RU-11), §4.2 y §5 ([`panel-principal-v1.1.0.md`](../product/panel-principal-v1.1.0.md)); duraciones de referencia de [JUA-27](../research/JUA-27-duraciones-referencia.md).
 **No habilita:** cambios del motor de estimación (CON-032) ni datos nuevos.
