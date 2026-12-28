@@ -7,7 +7,7 @@
  * ella (CON-030 §5.3, D-12). Solo deduce la duración del ciclo para dibujar la rueda, a
  * partir de la secuencia de fases que recibe, igual que podría hacerlo él (CON-030 §2.1).
  *
- * Textos: tarjetas de cada fase (home-cards-*-v0.6.0 y luteal-v0.5.0), previsión
+ * Textos: tarjetas de cada fase (home-cards-*-v0.7.0 y luteal-v0.6.0), previsión
  * (home-prevision-v0.1.6, PRV-01 a PRV-03, PRV-07 y PRV-08), estados del panel (mapa de pantallas, 1.2) y
  * mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los que no vienen de un
  * documento aprobado están marcados con «texto de la demostración».
@@ -52,6 +52,10 @@ export const TEXTOS = {
   prv07General: 'Información general. No indica en qué fase está tu pareja.',
   // rueda-ciclo v0.1.2: rótulo del conjunto (RUE-01) y descripción accesible (RUE-03)
   rue01: 'Fase estimada',
+  // Índice de tarjetas, H-11 y H-12: título y nota de la sección, y el enlace de la versión compacta
+  tarjetasTitulo: 'Sobre la fase estimada',
+  tarjetasNota: 'Información general. No te dice cómo está tu pareja.',
+  leerMas: 'Leer más',
   // home-prevision v0.1.6, PRV-08: bloques del calendario y duración no apuntada
   registradas: 'Reglas registradas',
   proxima: 'Próxima regla estimada',
@@ -61,6 +65,16 @@ export const TEXTOS = {
   // Texto de la demostración: no hay todavía un texto aprobado para «emparejados, sin datos»
   sinDatos: 'Estáis emparejados. Emparejar no es compartir: ella decide qué comparte y cuándo. Si comparte algo, lo verás aquí.',
   perderMovil: 'Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.',
+}
+
+/**
+ * Versión compacta de una tarjeta (H-12 del índice de tarjetas): la primera frase y el resto. Una
+ * cita («¿…?») se queda entera, porque cortarla dejaría la pregunta a medias.
+ */
+export function compactar(parrafos) {
+  const [primero, ...demas] = parrafos
+  const corte = primero.startsWith('«') ? null : primero.match(/^(.+?[.!?])\s+(.+)$/s)
+  return corte ? { primera: corte[1], resto: [corte[2], ...demas] } : { primera: primero, resto: demas }
 }
 
 /** Tarjetas de orientación por fase: «Qué pasa en su cuerpo», «Qué no asumir», «Cómo acompañar». */
@@ -82,7 +96,7 @@ export const TARJETAS = {
   ],
   folicular: [
     ['Conocimiento general', 'Qué pasa en su cuerpo', [
-      'En general, la fase folicular empieza con la menstruación y llega hasta la ovulación. En ella maduran folículos en los ovarios hasta que normalmente uno libera un óvulo. Esos folículos producen hormonas, entre ellas los estrógenos, que vuelven a engrosar el revestimiento del útero. Contando los días de la regla, suele durar entre 15 y 20 días, pero es la parte del ciclo que más cambia: puede ser bastante más corta o más larga, incluso en la misma mujer.',
+      'En general, la fase folicular empieza con la menstruación y llega hasta la ovulación. En ella maduran folículos en los ovarios hasta que normalmente uno libera un óvulo. Esos folículos producen hormonas, entre ellas los estrógenos, que vuelven a engrosar el revestimiento del útero. Es la parte del ciclo que más cambia: puede ser bastante más corta o más larga, incluso en la misma mujer.',
       'Una fecha calculada no te dice en qué punto está su ciclo ni cómo se encuentra tu pareja.',
     ]],
     ['Antiestereotipo', 'Qué no asumir', [
@@ -92,7 +106,7 @@ export const TARJETAS = {
       '«¿Cómo te va esta semana? ¿Hay algo que te apetezca que hagamos o que prefieras dejar para otro momento?»',
       'Preguntar por sus planes, y no por su ciclo, abre una conversación sin etiquetas.',
       'Si te ha contado que en algunos momentos del ciclo le van mejor ciertos planes, podéis tenerlo en cuenta al organizaros. Si no, la fecha no te dice nada de sus ganas.',
-      'Cuenta tus planes y da tú el primer paso en lo que os toque organizar. Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un plan.',
+      'Cuenta tus planes y da tú el primer paso en lo que os toque organizar. Si ella te lo propone, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un plan.',
     ]],
   ],
   ovulatoria: [
@@ -107,16 +121,16 @@ export const TARJETAS = {
       '«¿Cómo te encuentras hoy? ¿Hay algo en lo que te pueda echar una mano?»',
       'Lo que te cuente dice mucho más que cualquier fecha del calendario.',
       'Si te ha contado que a mitad de ciclo a veces se encuentra peor, pregúntale si quiere cambiar algo de lo que teníais previsto. Si no, la ventana no te dice cómo está.',
-      'Mantén tus compromisos y tu parte de las tareas. Si tenéis un plan o una decisión pendiente, sácalo tú en la conversación en lugar de esperar.',
+      'Mantén tus compromisos y tu parte de las tareas, como cualquier otra semana.',
     ]],
   ],
   lutea: [
     ['Conocimiento general', 'Qué pasa en su cuerpo', [
-      'En general, la fase lútea va desde la ovulación hasta la siguiente menstruación. El folículo que liberó el óvulo se transforma en el cuerpo lúteo, que produce sobre todo progesterona: prepara el revestimiento del útero por si hubiera un embarazo. Si no lo hay, bajan las hormonas y empieza la menstruación. Suele durar unos 12 días, y es la parte del ciclo cuya duración menos cambia, aunque también varía.',
+      'En general, la fase lútea va desde la ovulación hasta la siguiente menstruación. El folículo que liberó el óvulo se transforma en el cuerpo lúteo, que produce sobre todo progesterona: prepara el revestimiento del útero por si hubiera un embarazo. Si no lo hay, bajan las hormonas y empieza la menstruación. Es la parte del ciclo cuya duración menos cambia, aunque también varía.',
       'Hacia el final de esta fase, algunas mujeres notan cambios físicos o de ánimo, y otras no. Una fecha calculada no confirma que haya habido ovulación ni te dice cómo se encuentra tu pareja.',
     ]],
     ['Antiestereotipo', 'Qué no asumir', [
-      'La imagen de la mujer «premenstrual» irritable o fuera de control es un estereotipo, y hace daño. Que se acerque la menstruación no explica cómo se siente tu pareja, qué necesita ni cómo quiere que actúes. Atribuir una tensión al ciclo puede restar valor a lo que te está diciendo: preguntar funciona mejor que suponer.',
+      'Que se acerque la regla no explica cómo se siente tu pareja, qué necesita ni cómo quiere que actúes. Atribuir un enfado o una tensión al ciclo resta valor a lo que te dice: preguntar funciona mejor que suponer.',
     ]],
     ['Comunicación y tu parte', 'Cómo acompañar', [
       '«¿Cómo estás hoy? ¿Hay algo que prefieras que tenga en cuenta?»',

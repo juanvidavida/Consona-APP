@@ -1,7 +1,7 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.6.3
+# Consona — Especificación UX del panel principal «Hoy» v1.6.4
 
-**Versión:** 1.6.3
-**Fecha:** 28 de diciembre de 2026 (v1.6.2, v1.6.1 y v1.6.0, el mismo día; v1.5.6, v1.5.5, v1.5.4 y v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.6.4
+**Fecha:** 28 de diciembre de 2026 (v1.6.3, v1.6.2, v1.6.1 y v1.6.0, el mismo día; v1.5.6, v1.5.5, v1.5.4 y v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
@@ -37,7 +37,7 @@ El diseño usa **transparencia progresiva**. La información imprescindible para
 | Cómo acompañar *(v1.1.2; orden y antetítulo en v1.1.3)* | Tarjeta con una pregunta literal, abierta y adecuada para hoy, y una acción concreta propia relacionada con tareas, logística, planes o escucha. Antetítulo «Comunicación y tu parte». Es la última tarjeta. | Invita a preguntar en vez de suponer; no aconseja confirmar una hipótesis sobre un estado emocional. La acción no se presenta como una corrección o una gestión de la otra persona, y no depende del estado de ella. Fusiona las antiguas «Qué puedes preguntarle» y «Qué te toca a ti». |
 | Acceso a detalle | Enlace o botón visible `Cómo funciona` y etiqueta accesible para lector de pantalla. | Debe abrir sin recopilar datos nuevos ni dirigir a recursos externos. |
 
-Las tres tarjetas anteriores son **contenido de orientación**, no variables que la aplicación mida ni conclusiones sobre la persona afectada. Su texto exacto por fase se fija en documentos versionados (JUA-23). El panel no muestra registros de síntomas, autoinformes, observaciones de la pareja ni inferencias personales, aunque el motor local siga aprendiendo de fechas confirmadas para mejorar el rango individual de fase. La información de aprendizaje de ADR-002, si llega a habilitarse después de sus condiciones, no cambia estas tres tarjetas, la rueda ni la indicación temporal, y no puede transformarlas en predicciones sobre el presente.
+Las tres tarjetas anteriores son **contenido de orientación**, no variables que la aplicación mida ni conclusiones sobre la persona afectada. Su texto exacto por fase se fija en documentos versionados (JUA-23). *(v1.6.4, revisión clínica de JUA-16)* Van bajo el título «Sobre la fase estimada», con la nota siempre visible «Información general. No te dice cómo está tu pareja.», y en versión compacta: la primera frase y el resto al tocar «Leer más» (H-11 y H-12 de [`home-cards-index.md`](../education/home-cards-index.md)). El panel no muestra registros de síntomas, autoinformes, observaciones de la pareja ni inferencias personales, aunque el motor local siga aprendiendo de fechas confirmadas para mejorar el rango individual de fase. La información de aprendizaje de ADR-002, si llega a habilitarse después de sus condiciones, no cambia estas tres tarjetas, la rueda ni la indicación temporal, y no puede transformarlas en predicciones sobre el presente.
 
 ### 3.1. Rueda del ciclo
 
@@ -286,6 +286,10 @@ El prototipo de JUA-5 (`src/App.jsx`, `src/App.css`) usa datos ficticios. Frente
 Estas diferencias se registran como tareas de implementación y se recogen en el mapa de pantallas (JUA-26).
 
 ## 9. Historial
+
+### [1.6.4] — 28 de diciembre de 2026
+
+- Sección 3: las tarjetas van bajo «Sobre la fase estimada», con su nota, y en versión compacta (revisión clínica de JUA-16, bloque de las tarjetas; H-11 y H-12 del índice de tarjetas).
 
 ### [1.6.3] — 28 de diciembre de 2026
 

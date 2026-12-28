@@ -8,7 +8,7 @@
  * El texto se escribe siempre con textContent, nunca como HTML.
  */
 
-import { NOMBRE_CORTO, NOMBRE_FASE, ORDEN_FASES, TARJETAS, TEXTOS } from './presentacion.js'
+import { NOMBRE_CORTO, NOMBRE_FASE, ORDEN_FASES, TARJETAS, TEXTOS, compactar } from './presentacion.js'
 
 const SVG = 'http://www.w3.org/2000/svg'
 
@@ -65,16 +65,28 @@ export function bloquesHoy(v, { alCalendario } = {}) {
       h('p', {}, 'Es una ventana, no un día exacto, y cambia cuando ella confirma un nuevo inicio. No diagnostica, no confirma la ovulación y no sirve como anticonceptivo.')),
   )
 
+  const parrafo = (t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)
   const tarjeta = ([antetitulo, titulo, parrafos]) => h('article', { class: 'bloque tarjeta' },
     h('p', { class: 'antetitulo' }, antetitulo),
     h('h3', {}, titulo),
-    parrafos.map((t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)))
+    parrafos.map(parrafo))
+  // Versión compacta (H-12): la primera frase y el resto al tocar «Leer más»
+  const tarjetaCompacta = ([antetitulo, titulo, parrafos]) => {
+    const { primera, resto } = compactar(parrafos)
+    return h('article', { class: 'bloque tarjeta' },
+      h('p', { class: 'antetitulo' }, antetitulo),
+      h('h3', {}, titulo),
+      parrafo(primera),
+      resto.length ? h('details', { class: 'como' }, h('summary', {}, TEXTOS.leerMas), resto.map(parrafo)) : null)
+  }
 
   const piezas = [bloque]
   if (v.tarjetas) {
-    piezas.push(h('section', { class: 'tarjetas', 'aria-label': 'Orientación para hoy' },
-      h('h2', {}, 'Para hoy'),
-      TARJETAS[v.tarjetas.fase].map(tarjeta)))
+    // Título y nota siempre visibles (H-11): las tarjetas no dicen cómo está ella hoy
+    piezas.push(h('section', { class: 'tarjetas', 'aria-label': TEXTOS.tarjetasTitulo },
+      h('h2', {}, TEXTOS.tarjetasTitulo),
+      h('p', { class: 'pie' }, TEXTOS.tarjetasNota),
+      TARJETAS[v.tarjetas.fase].map(tarjetaCompacta)))
   } else if (v.fase?.tipo === 'datos-antiguos') {
     // Contenido general, sin asignar ninguna fase a hoy (revisión clínica de JUA-16, PRV-04)
     piezas.push(h('section', { class: 'tarjetas', 'aria-label': 'Las fases del ciclo' },
