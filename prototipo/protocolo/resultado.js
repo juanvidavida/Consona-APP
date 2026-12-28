@@ -3,7 +3,7 @@
  *
  * A la app de él solo le llega esto: la fase de cada día y la cuenta atrás de
  * los próximos 35 días, con sus rótulos, y, solo si ella comparte el
- * calendario, sus reglas anteriores (6 como máximo) y las previstas. Una regla «solo para
+ * calendario, sus reglas anteriores (6 como máximo) y la próxima prevista. Una regla «solo para
  * mí» no cuenta: para él es como si ella no la hubiera apuntado (CON-013 V-10). La franja de
  * edad no viaja: él no la necesita para acompañar (revisión del 08-12, D4). Un
  * alcance que ella no comparte, o que no tiene datos, no aparece (D-B): la app
@@ -15,7 +15,7 @@
  * última regla, la habitual que declare ella o 5 días; ciclo con el valor central de sus
  * ciclos (dos como mínimo), el habitual que declare o 29 días (DA-06); fase lútea, los 12
  * últimos días; ventana ovulatoria, los 3 anteriores; ventana de la próxima regla de ±5 días,
- * y de ±7 y ±9 para las dos siguientes en el calendario. Pasada la ventana sin una fecha nueva,
+ * la única regla prevista del calendario (revisión clínica de JUA-16, PRV-08). Pasada la ventana sin una fecha nueva,
  * no hay estimación: ni fase ni cuenta atrás ni reglas previstas (rótulo «datos-antiguos»;
  * revisión clínica de JUA-16, PRV-04 y PRV-05; CON-013 V-01, opción C). La seguridad del
  * protocolo no depende de este cálculo, solo de qué viaja.
@@ -31,12 +31,12 @@ export const DIAS_PREVISION = 35
 export const HISTORIAL_MAX = 6
 const DURACION_SANGRADO = 5
 const CICLO_REFERENCIA = 29
-const PREVISTAS_MAX = 3
 
-/** Margen de la ventana de la k-ésima regla prevista: ±5, ±7 y ±9 días, porque la variación entre ciclos se acumula (panel CA-05b). */
-function margen(k) {
-  return Math.max(2, Math.round(5.1 * Math.sqrt(k)))
-}
+/**
+ * Margen de la ventana de la próxima regla: ±5 días, orientativo (panel CA-03 y CA-05b). No es un
+ * intervalo de confianza validado; lo fijará el motor auditado (CON-032).
+ */
+const MARGEN = 5
 
 /**
  * Qué duraciones usa la estimación y de dónde salen (panel DA-06, RU-05b), con las reglas
@@ -82,14 +82,13 @@ function cuentaAtras(dias, centro, m) {
 
 /** Estimación de un día concreto. */
 function estimarDia(dias, ciclo, sangrado) {
-  const m1 = margen(1)
-  if (dias <= ciclo + m1) {
+  if (dias <= ciclo + MARGEN) {
     // Ciclo en curso, desde la última regla confirmada
     return {
       fase: faseDe(Math.min(dias, ciclo - 1), ciclo, sangrado),
       rotulo: 'normal',
       dia: dias + 1,
-      cuenta: cuentaAtras(dias, ciclo, m1),
+      cuenta: cuentaAtras(dias, ciclo, MARGEN),
     }
   }
   // Pasada la ventana sin una fecha nueva, no se estima nada: la incertidumbre acumulada no
@@ -133,14 +132,10 @@ export function calcularAlcances({ hoy, reglas = [], compartidos = {}, cicloDecl
       alcances.cuentaAtras = { dias: dias.filter((d) => d.cuenta).map(({ fecha, cuenta }) => ({ fecha, ...cuenta })) }
     }
     if (compartidos.calendario) {
-      // Pasada la ventana de la próxima regla sin una fecha nueva, no hay reglas previstas: ni la
-      // que pasó (V-03) ni las siguientes, que saldrían de ciclos no confirmados (CL-04)
-      const ventanaPasada = diasEntre(ultima.inicio, hoy) > ciclo + margen(1)
-      const previstas = []
-      for (let j = 1; !ventanaPasada && j <= PREVISTAS_MAX; j++) {
-        const m = margen(j)
-        previstas.push({ desde: sumarDias(ultima.inicio, j * ciclo - m), hasta: sumarDias(ultima.inicio, j * ciclo + m) })
-      }
+      // Solo la próxima regla (CL-03, revisión clínica de JUA-16, PRV-08). Pasada su ventana sin
+      // una fecha nueva, ninguna: ni la que pasó (V-03) ni otra de un ciclo no confirmado (CL-04)
+      const ventanaPasada = diasEntre(ultima.inicio, hoy) > ciclo + MARGEN
+      const previstas = ventanaPasada ? [] : [{ desde: sumarDias(ultima.inicio, ciclo - MARGEN), hasta: sumarDias(ultima.inicio, ciclo + MARGEN) }]
       alcances.calendario = {
         anteriores: pasadas
           .slice(-HISTORIAL_MAX)

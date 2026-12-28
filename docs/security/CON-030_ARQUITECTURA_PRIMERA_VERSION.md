@@ -93,7 +93,7 @@ flowchart LR
 |---|---|---|
 | Fase | Tu pareja verá tu fase de cada día y la de las próximas semanas. Con eso puede saber cuándo empieza cada regla que apuntes, cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla. | La teva parella veurà la teva fase de cada dia i la de les properes setmanes. Amb això pot saber quan comença cada regla que apuntis, quant solen durar els teus cicles i si passa la data prevista sense que apuntis cap regla. |
 | Cuenta atrás | Tu pareja verá cuántos días faltan, más o menos, para tu próxima regla. Con eso puede saber cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla. | La teva parella veurà quants dies falten, més o menys, per a la teva propera regla. Amb això pot saber quant solen durar els teus cicles i si passa la data prevista sense que apuntis cap regla. |
-| Calendario | Tu pareja verá las fechas y la duración de tus seis últimas reglas, y las previstas. Si una prevista desaparece sin que apuntes una regla, puede notarlo. | La teva parella veurà les dates i la durada de les teves sis últimes regles, i les previstes. Si una de prevista desapareix sense que apuntis cap regla, ho pot notar. |
+| Calendario | Tu pareja verá las fechas y la duración de tus seis últimas reglas, y la próxima prevista. Si la prevista desaparece sin que apuntes una regla, puede notarlo. | La teva parella veurà les dates i la durada de les teves sis últimes regles, i la propera prevista. Si la prevista desapareix sense que apuntis cap regla, ho pot notar. |
 | Todos, debajo | Aunque no compartas el calendario, con la fase o la cuenta atrás tu pareja puede ir conociendo tus fechas con el tiempo. | Encara que no comparteixis el calendari, amb la fase o el compte enrere la teva parella pot anar coneixent les teves dates amb el temps. |
 
 **Por qué no por web.** Para que una web le muestre lo que ve él con sus datos, habría que enviarlos a otro sitio, y eso rompe el modelo. Por web solo se puede enseñar una demostración con datos ficticios, que es útil para conocer Consona, pero no dice qué ve él de ella. Puede añadirse como enlace aparte.
@@ -329,7 +329,7 @@ sequenceDiagram
   |---|---|
   | Fase | La fase de cada día, desde hoy hasta 35 días después, con su rótulo («estimada» o, pasada la ventana prevista sin una fecha nueva, «sin estimación», sin fase; antes del 28-12 había también «sin fecha reciente» con una fase supuesta), el día del ciclo cuando se muestra y la ventana de la fase. Lo justo para pintar «Hoy» y la rueda (panel §3 y §3.1). |
   | Cuenta atrás | El intervalo de cada día de esos 35 (por ejemplo, «dentro de 3 a 7 días»). |
-  | Calendario o historial | Solo si ella los comparte: las fechas de inicio y duración de las reglas anteriores, 6 como máximo, y las previstas en intervalo (panel §3.4). |
+  | Calendario o historial | Solo si ella los comparte: las fechas de inicio y duración de las reglas anteriores, 6 como máximo, y la próxima prevista en intervalo (panel §3.4; desde el 28-12, una sola, por la revisión clínica de JUA-16). |
   | ~~Franja de edad~~ | **Fuera (decidido el 09-12, aplicado el 17-12; revisión del 08-12, D4):** él no la necesita para acompañar. La app de ella ya no la pide, y la de él descarta un sobre que la traiga. |
   | Variables | **Fuera del piloto** (09-12, D4): aún no existen. Cuando se activen, lo que diga su consentimiento (CON-009). |
 

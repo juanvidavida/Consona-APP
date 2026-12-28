@@ -36,7 +36,7 @@ export const TEXTOS = {
   deduce: {
     fase: 'Tu pareja verá tu fase de cada día y la de las próximas semanas. Con eso puede saber cuándo empieza cada regla que apuntes, cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla.',
     cuentaAtras: 'Tu pareja verá cuántos días faltan, más o menos, para tu próxima regla. Con eso puede saber cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla.',
-    calendario: 'Tu pareja verá las fechas y la duración de tus seis últimas reglas, y las previstas. Si una prevista desaparece sin que apuntes una regla, puede notarlo.',
+    calendario: 'Tu pareja verá las fechas y la duración de tus seis últimas reglas, y la próxima prevista. Si la prevista desaparece sin que apuntes una regla, puede notarlo.',
   },
   // CON-033 §4.5 (v0.1.3), propuesta: junto al alcance «fase». Consona no pregunta por el método
   anticonceptivos: 'Si usas un anticonceptivo hormonal que impide la ovulación, el sangrado no es una menstruación y las fases que verá tu pareja no corresponderán a lo que pasa en tu cuerpo.',

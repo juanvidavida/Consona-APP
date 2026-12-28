@@ -8,7 +8,7 @@
  * partir de la secuencia de fases que recibe, igual que podría hacerlo él (CON-030 §2.1).
  *
  * Textos: tarjetas de cada fase (home-cards-*-v0.6.0 y luteal-v0.5.0), previsión
- * (home-prevision-v0.1.5, PRV-01 a PRV-03 y PRV-06 a PRV-08), estados del panel (mapa de pantallas, 1.2) y
+ * (home-prevision-v0.1.6, PRV-01 a PRV-03, PRV-07 y PRV-08), estados del panel (mapa de pantallas, 1.2) y
  * mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los que no vienen de un
  * documento aprobado están marcados con «texto de la demostración».
  *
@@ -24,8 +24,6 @@ const DIAS_LUTEA = 12
 const DIAS_OVULATORIA = 3
 const SANGRADO_REFERENCIA = 5
 const CICLO_REFERENCIA = 29
-/** PRV-06: los 7 días previos al inicio previsto. */
-const DIAS_PREVIOS = 7
 
 export const ORDEN_FASES = ['menstruacion', 'folicular', 'ovulatoria', 'lutea']
 
@@ -49,12 +47,15 @@ export const TEXTOS = {
   prv01: (x, y) => `La regla podría empezar dentro de ${x} a ${y} días.`,
   prv02: 'La regla podría empezar estos días.',
   prv03: 'Es una estimación a partir de sus fechas. No sirve para evitar ni para buscar un embarazo.',
-  prv06: ['Días previos a la menstruación · estimación', 'Calculado a partir de la duración de ciclos anteriores confirmados. La siguiente menstruación puede llegar antes o después.'],
   // home-prevision v0.1.4: pasada la ventana sin una fecha nueva, sin estimación y con contenido general
   prv07: 'No se puede estimar la fase actual ni la próxima regla.',
   prv07General: 'Información general. No indica en qué fase está tu pareja.',
   // rueda-ciclo v0.1.2: rótulo del conjunto (RUE-01) y descripción accesible (RUE-03)
   rue01: 'Fase estimada',
+  // home-prevision v0.1.6, PRV-08: bloques del calendario y duración no apuntada
+  registradas: 'Reglas registradas',
+  proxima: 'Próxima regla estimada',
+  duracionEstimada: '(duración estimada)',
   rue03: (fase, dia) => `Rueda del ciclo. Fase estimada: ${fase}, día ${dia}. La fase y el tamaño de cada fase son estimaciones.`,
   neutro: 'No hay datos para mostrar.',
   // Texto de la demostración: no hay todavía un texto aprobado para «emparejados, sin datos»
@@ -181,14 +182,13 @@ export function tramosRueda(ciclo, sangrado = SANGRADO_REFERENCIA) {
  *   fase: null | { tipo: 'normal'|'datos-antiguos', fase?: string, dia?: number },
  *   rueda: null | { ciclo: number, referencia: boolean, tramos: object[], dia: number|null, fase: string, ventana: null|{desde: number, hasta: number} },
  *   cuenta: null | { texto: string, desde?: string, hasta?: string },
- *   aviso: null | string[],
  *   tarjetas: null | { fase: string },
  *   calendario: boolean,
  *   descripcion: string,
  * }}
  */
 export function vistaHoy(alcances, hoy) {
-  const r = { fase: null, rueda: null, cuenta: null, aviso: null, tarjetas: null, calendario: Boolean(alcances?.calendario), descripcion: '' }
+  const r = { fase: null, rueda: null, cuenta: null, tarjetas: null, calendario: Boolean(alcances?.calendario), descripcion: '' }
   if (!alcances) return r
 
   // Cada sobre trae los días desde el día en que ella lo envió: se empieza por el de hoy
@@ -219,10 +219,6 @@ export function vistaHoy(alcances, hoy) {
     const ventana = { desde: ciclo + 1 - MARGEN_PRIMER_CICLO, hasta: ciclo + 1 + MARGEN_PRIMER_CICLO }
     r.rueda = { ciclo, referencia: deducido === null, tramos: tramosRueda(ciclo, deducirSangrado(dias)), dia: deHoy.dia, fase: deHoy.fase, ventana }
 
-    if (deHoy.fase === 'lutea' && deducido !== null) {
-      const faltan = ciclo + 1 - deHoy.dia
-      if (faltan >= 1 && faltan <= DIAS_PREVIOS) r.aviso = TEXTOS.prv06
-    }
     r.tarjetas = { fase: deHoy.fase }
 
     // Descripción accesible de la rueda (RUE-03 de rueda-ciclo v0.1.2), con la previsión detrás (mapa de pantallas, 1.1, D-11)
@@ -239,7 +235,7 @@ export function vistaCalendario(alcances, hoy) {
   const c = alcances?.calendario
   if (!c) return null
   return {
-    anteriores: c.anteriores.map((a) => `Empezó el ${fechaLarga(a.inicio)} · ${a.duracion} ${a.duracion === 1 ? 'día' : 'días'}${a.referencia ? ' (referencia)' : ''}`),
+    anteriores: c.anteriores.map((a) => `Empezó el ${fechaLarga(a.inicio)} · ${a.duracion} ${a.duracion === 1 ? 'día' : 'días'}${a.referencia ? ` ${TEXTOS.duracionEstimada}` : ''}`),
     previstas: c.previstas.filter((p) => diasEntre(hoy, p.hasta) >= 0).map((p) => `Entre el ${fechaLarga(p.desde)} y el ${fechaLarga(p.hasta)}`),
     aviso: TEXTOS.prv03,
   }
