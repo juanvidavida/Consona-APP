@@ -33,7 +33,7 @@
 | 2.4 | 2 · Comprender | Fuentes | JUA-31 | PENDIENTE | Nueva el 11-11-2026 (D-21). |
 | C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. Abre con el mensaje contra la coerción (V-11, 17-12). |
 | C.2 | Control | Estados de retirada | CON-007 §3.8, §6 | BLOQUEADA | **Nueva** respecto al inventario de JUA-26. |
-| C.3 | Control | Ayuda de la app de él: ayuda urgente y si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) · DER-02 de «Antes de la regla» v0.8.2 | CONSTRUIDA (demostración) | Nueva el 10-12-2026. *(28-12)* Siempre en la cabecera, con la ayuda urgente primero (revisión clínica de JUA-16, PR-17 y PR-24); en la demostración de él. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
+| C.3 | Control | Ayuda de la app de él: ayuda urgente y si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) · DER-02 de «Antes de la regla» v0.8.3 | CONSTRUIDA (demostración) | Nueva el 10-12-2026. *(28-12)* Siempre en la cabecera, con la ayuda urgente primero (revisión clínica de JUA-16, PR-17 y PR-24); en la demostración de él. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
 | X.1 | Condicionada | Datos semilla: fechas pasadas confirmadas | Definición §5–6 · ADR-001 | BLOQUEADA | Pregunta de anticoncepción primero. |
 | X.2 | Condicionada | Dispositivo receptor y coordinación | JUA-21 (CON-008) · JUA-5 | BLOQUEADA | Solo estructura; no fija la vinculación. |
 | X.3 | Condicionada | Aprendizaje local y patrones (fuera de Hoy) | ADR-002 · JUA-14 | BLOQUEADA | Sin wireframe: requiere decisión propia. |
@@ -139,7 +139,7 @@ Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable �
 ### C.3 · Ayuda de la app de él — CONSTRUIDA en la demostración (CON-030 §5.2 · DER-02 de «Antes de la regla»)
 *(28-12-2026, revisión clínica de JUA-16, PR-17 y PR-24)* Siempre accesible desde la cabecera, también antes de emparejar. Escrita en la propia app, sin red. Por este orden:
 
-1. **Si hace falta ayuda ahora:** el texto de DER-02 de [`spm-tdpm-v0.8.2.md`](../education/spm-tdpm-v0.8.2.md), con el 112, el 024 y el 016.
+1. **Si hace falta ayuda ahora:** el texto de DER-02 de [`spm-tdpm-v0.8.3.md`](../education/spm-tdpm-v0.8.3.md), con el 112, el 024 y el 016.
 2. **Si pierdes el móvil** (solo con un vínculo). Solo texto: el cierre del vínculo lo envía la app de ella y no necesita el móvil perdido, así que esta parte no ofrece ninguna acción.
 
 > ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.

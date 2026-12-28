@@ -1,6 +1,6 @@
-# Consona — Pantalla educativa «Antes de la regla» (síndrome premenstrual y trastorno disfórico premenstrual) v0.8.2
+# Consona — Pantalla educativa «Antes de la regla» (síndrome premenstrual y trastorno disfórico premenstrual) v0.8.3
 
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): de momento, la ayuda urgente y profesional (DER-01 y DER-02, decisión de producto del 28-12-2026). La v0.8.1 es el artefacto A12 y se conserva sin cambios; la v0.8.0, en el paquete v1.
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda urgente y profesional (DER-01 y DER-02) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.8.1 es el artefacto A12 y se conserva sin cambios; la v0.8.0, en el paquete v1.
 **Incidencia:** JUA-19 (CON-027). Su versión aprobada será el artefacto que revise JUA-16 (ADR-002 P7).
 **Base de investigación:** auditorías de JUA-10 y, desde la v0.5.0, la investigación de la fase lútea de JUA-36 ([`docs/research/fases/lutea/`](../research/fases/lutea/)).
 **Idioma:** español (España). Cualquier traducción posterior (CON-025) debe conservar los límites clínicos y de privacidad de este documento.
@@ -83,32 +83,32 @@ Conocer esta variabilidad ayuda a acompañar sin dar nada por supuesto.
 Cambios que algunas mujeres notan antes de la menstruación: por ejemplo, dolor, hinchazón o cansancio; irritabilidad, tristeza o tensión; o cambios en el sueño o el apetito. Pueden ser leves, ir y venir, o no aparecer. Por sí solos no indican una condición clínica.
 
 **SPM (síndrome premenstrual)**
-Es un término clínico. Se usa cuando los cambios se repiten ciclo tras ciclo antes de la menstruación, mejoran cuando esta empieza o poco después, y afectan de forma importante a la vida diaria. Solo un profesional sanitario puede valorarlo.
+Es un término clínico. Se usa cuando los cambios se repiten ciclo tras ciclo antes de la menstruación, mejoran cuando esta empieza o poco después, desaparecen o casi en los días siguientes y afectan de forma importante a la vida diaria. Solo un profesional sanitario puede valorarlo, y también comprueba que no sea otro problema de salud que empeora antes de la regla.
 
 **TDPM (trastorno disfórico premenstrual)**
-Es un término clínico para una forma menos frecuente y más intensa, en la que predominan los cambios emocionales y que afecta de forma importante al trabajo, los estudios o las relaciones. Para valorarlo, los profesionales suelen pedir un registro diario durante al menos dos ciclos.
+Es un término clínico para un trastorno con criterios propios, no solo un síndrome premenstrual más intenso: predominan los cambios emocionales, siguen el mismo patrón y afectan de forma importante al trabajo, los estudios o las relaciones. Es menos frecuente. Para confirmarlo, los profesionales piden un registro diario durante al menos dos ciclos.
 
 En inglés se usan las siglas PMS y PMDD. Consona no asigna estos términos a nadie, no muestra criterios clínicos y no convierte ningún dato en una clasificación.
 
 ### SPM-04 · Lo que el día del ciclo puede y no puede decirte
 
-En la pantalla de inicio ves el día del ciclo y la fase, estimados a partir de fechas confirmadas, junto con información general sobre lo que puede ocurrir en el cuerpo durante esa fase.
+En la pantalla de inicio ves el día del ciclo, contado desde la última regla registrada, y la fase, que es una estimación, junto con información general sobre lo que puede ocurrir en el cuerpo durante esa fase.
 
 Esa información sirve para entender mejor el ciclo y tener contexto para conversar. Describe lo que se sabe en general, no lo que le está pasando a tu pareja: no te dice qué siente, qué le pasa ni qué necesita, y no confirma síntomas, su causa ni un diagnóstico.
 
-Que se acerque la menstruación tampoco significa síndrome premenstrual. En promedio, el ánimo varía poco a lo largo del ciclo, y muchas mujeres no notan ningún cambio ligado a él. La evidencia científica no permite predecir el ánimo, la concentración o el comportamiento de una mujer a partir de la fase del ciclo menstrual en la que está.
+Que se acerque la menstruación tampoco significa síndrome premenstrual. En promedio, el ánimo varía poco a lo largo del ciclo, y muchas mujeres no notan ningún cambio ligado a él. Eso no quita importancia a los cambios que una mujer sí nota. La evidencia científica no permite predecir el ánimo, la concentración o el comportamiento de una mujer a partir de la fase del ciclo menstrual en la que está.
 
 ### SPM-05 · Antes de atribuirlo al ciclo
 
-La imagen de la mujer «premenstrual» irritable, irracional o fuera de control es un estereotipo. Se repite en bromas, anuncios y conversaciones, también entre hombres, y por eso parece cierto. Pero cuando se ha estudiado el ánimo día a día sin que las participantes supieran que el estudio trataba del ciclo, ese patrón apenas aparece. Y hace daño: lleva a quitar valor a lo que una mujer dice o siente, y también a no tomarse en serio un malestar real.
+La imagen de la mujer «premenstrual» irritable o fuera de control es un estereotipo. Se repite en bromas, anuncios y conversaciones, también entre hombres, y por eso parece cierto. Pero cuando se ha estudiado el ánimo día a día sin que las participantes supieran que el estudio trataba del ciclo, ese patrón apenas aparece. Y hace daño: frases como «son las hormonas» quitan valor a lo que una mujer dice o siente, y también llevan a no tomarse en serio un malestar real.
 
-Los cambios de ánimo, sueño, energía o concentración pueden tener muchas causas, también ajenas al ciclo: el trabajo, el cansancio, la salud, la propia relación. En el día a día, la salud, el estrés y el apoyo pesan mucho más que la fase.
+Los cambios de ánimo, sueño, energía o concentración pueden tener muchas causas, también ajenas al ciclo: el trabajo, el cansancio, la salud, la propia relación. En los estudios, el ánimo se relacionaba más con la salud, el estrés y el apoyo que con la fase, aunque cada mujer es distinta.
 
-Explicar un enfado o una tristeza por el ciclo, con frases como «son las hormonas», puede restar valor a lo que tu pareja siente o te está diciendo. Lo que le pasa tiene sus razones, y ella es quien mejor puede contarlas. Tú puedes ayudar escuchando, preguntando y, si ella quiere, pensando juntos qué le vendría bien.
+Lo que le pasa a tu pareja tiene sus razones, y ella es quien mejor puede contarlas. Tú puedes ayudar escuchando, preguntando y, si ella quiere, pensando juntos qué le vendría bien.
 
 ### SPM-06 · Sobre las cifras
 
-Las cifras publicadas sobre el síndrome premenstrual y el trastorno disfórico premenstrual cambian mucho según el grupo estudiado y el método. Un metaanálisis de 2024 encontró que, en población general y con el diagnóstico confirmado por un registro diario de dos ciclos, el trastorno disfórico premenstrual aparecía en torno al 1,6 % de las mujeres. Los estudios con diagnóstico provisional dan cifras bastante más altas.
+Las cifras publicadas sobre el síndrome premenstrual y el trastorno disfórico premenstrual cambian mucho según el grupo estudiado y el método. Un metaanálisis de 2024 encontró que, en población general y con el diagnóstico confirmado por un registro diario de dos ciclos, el trastorno disfórico premenstrual aparecía en torno al 1,6 % de las mujeres (entre el 1 % y el 2,5 %). Los estudios con diagnóstico provisional dan cifras bastante más altas, y ninguna de estas cifras se puede aplicar a otros grupos.
 
 Una media de grupo no dice nada sobre tu pareja.
 
@@ -160,13 +160,13 @@ Los mensajes son estáticos y se muestran siempre, a todas las personas, en la p
 | SPM-01 | Nota de límite educativo. | [5] [7] | `audit-07` §4 (nota fija); se elimina «y un registro personal opcional» porque la pantalla no ofrece registro. |
 | SPM-02 | Variabilidad entre personas y entre ciclos. | [1] [3] [5] | `audit-07` §4.2; `12-health-emotional-cognitive` EC-02. |
 | SPM-03 · variabilidad | Ejemplos de cambios físicos y emocionales no diagnósticos. | [3] [5] | `audit-07` §3; ejemplos limitados a categorías de la taxonomía y de ADR-002 §3, sin interés sexual ni libido. |
-| SPM-03 · SPM | Patrón cíclico, mejora con la menstruación e impacto en la vida diaria. | [1] [2] [5] | `audit-07` §3; ADR-002 §1. |
-| SPM-03 · TDPM | Forma menos frecuente e intensa, predominio emocional, registro diario de al menos dos ciclos. | [3] [4] [6] | ADR-002 §1; `12-health-emotional-cognitive` EC-06. **JUA-36:** LS-21 (el diagnóstico confirmado exige un registro diario prospectivo de dos ciclos). |
+| SPM-03 · SPM | Patrón cíclico, mejora con la menstruación, intervalo casi sin síntomas después e impacto en la vida diaria; el profesional descarta otros problemas que empeoran antes de la regla (revisión clínica de JUA-16, PR-22). | [1] [2] [5] | `audit-07` §3; ADR-002 §1. |
+| SPM-03 · TDPM | Trastorno con criterios propios, no solo un SPM más intenso; predominio emocional, mismo patrón, menos frecuente; registro diario de al menos dos ciclos para confirmarlo (revisión clínica de JUA-16, PR-22). | [3] [4] [6] | ADR-002 §1; `12-health-emotional-cognitive` EC-06. **JUA-36:** LS-21 (el diagnóstico confirmado exige un registro diario prospectivo de dos ciclos). |
 | SPM-03 · cierre | Consona no asigna términos clínicos. | — | `audit-07` §4.5. |
 | SPM-04 | La información de la home por día y fase es general; no informa del estado de la pareja ni predice ánimo, cognición o conducta; la cercanía de la menstruación no equivale a SPM; el ánimo varía poco en promedio y muchas personas no notan cambios ligados al ciclo. | [8] [9] [16] [17] [18] | `12-health-emotional-cognitive` EC-01, EC-02, EC-05; `audit-07` §4.1; `CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §2–3. **JUA-36:** LU-A10 (LS-12 a LS-15) y LU-A11 (LS-16). |
 | SPM-05 · estereotipo | El estereotipo de la mujer «premenstrual», su difusión (también entre hombres), el estudio con objetivo oculto y su daño. | [16] [19] [20] [21] | **JUA-36:** LU-A12 (LS-13, LS-18); ME-A17 (S-20, S-21, S-13); SGL-01. Misma redacción que LUT-06 de `lutea-v0.4.0.md`. |
 | SPM-05 · causas | Solapamiento con otras causas; peso de la salud, el estrés y el apoyo; sesgo de atribución al ciclo; la pareja puede ayudar escuchando y preguntando, sin interpretar. | [2] [5] [9] [16] [22] | `12-health-emotional-cognitive` EC-02, EC-07 y regla editorial central; «sesgo de atribución» como tema educativo en `CONSONA_DEFINICION_DE_APP.md`. **JUA-36:** LU-A10, LU-A13 (LS-13, LS-19); LU-A16 (LS-22 [V]) para el papel de la pareja. |
-| SPM-06 | Prevalencia de TDPM en población general con diagnóstico confirmado (1,6 %); cifras más altas con diagnóstico provisional. | [6] | **JUA-36:** LU-A15 (LS-21 [V-abs], resumen de PubMed). Ver D-02. |
+| SPM-06 | Prevalencia de TDPM en población general con diagnóstico confirmado: 1,6 % (IC 95 %: 1,0–2,5; I² = 26 %), dicho en llano «entre el 1 % y el 2,5 %»; cifras más altas con diagnóstico provisional; no extrapolable (revisión clínica de JUA-16, PR-21). | [6] | **JUA-36:** LU-A15 (LS-21 [V], texto completo verificado el 22-12-2026). Ver D-02. |
 | SPM-07 | Conversación directa, autonomía y responsabilidad propia; preguntar si prefiere compañía, espacio o ayuda, sin forzar la conversación. | [22] | Requisito de producto de JUA-19; ADR-002 §5 («¿Quieres preguntarle cómo está?»); tarjeta «Cómo acompañar» del panel. **JUA-36:** LU-A16 (LS-22 [V]): la comprensión y el apoyo de la pareja importan en cómo se vive la relación. No se usa para recomendar terapia. |
 | DER-01 | Consulta ante preocupación, repetición, intensidad o afectación diaria; la decisión es de la pareja. Lo grave y repentino, a urgencias o al 112 (revisión clínica de JUA-16). | [5] [7] | `12-health-emotional-cognitive` EC-07, EC-08; `audit-07` §4.4. |
 | DER-02 | Ayuda urgente ante ideación suicida, autolesión, violencia o peligro, para la pareja, para terceros y para quien lee, desde la primera frase. 112 ante peligro inmediato; el 024 y el 016 no lo sustituyen (revisión clínica de JUA-16, PR-23 y PR-24). | [7] [10] [11] [12] [13] [14] [15] | `12-health-emotional-cognitive` EC-08 y mensaje de urgencia. 112, 024 y 016 verificados en fuentes oficiales el 07-10-2026 y de nuevo el 10-11-2026 (D-03, D-04). |
@@ -205,7 +205,13 @@ Lista para comprobar en cada versión. La v0.8.1 no contiene:
 | D-10 | Una consulta de producto del 11-11-2026 a un servicio de asesoramiento médico propone preguntar si prefiere compañía, espacio o ayuda, y evitar «son las hormonas». Cita un ensayo sobre la pareja (Ussher y Perz 2017). | **Resuelta (11-11-2026):** SPM-05 añade «son las hormonas» como ejemplo de frase que resta valor; SPM-07 integra «compañía, espacio o ayuda, sin forzar la conversación»; el ensayo se audita en JUA-36 (LS-22) y solo respalda que el apoyo de la pareja importa. No se adoptan el registro de síntomas por la pareja, la planificación según la fase ni las recomendaciones de terapia de esa respuesta. |
 | D-11 | SPM-07 daba por hecho que la pareja vive junta («el ambiente que compartís», «las tareas y el descanso»). | **Resuelta (11-11-2026):** «lo que compartís, sean tareas, planes o tiempo» y «el ambiente cuando estáis juntos». Mismo criterio en MEN-07, LUT-07 y la tarjeta «Cómo acompañar» de la menstruación. |
 
+| D-12 | Revisión clínica de JUA-16, resto de la pantalla (SPM-03 a SPM-06; PR-02, PR-21, PR-22, PR-25, PR-26). | **Decidida (28-12-2026):** SPM-03 añade el intervalo casi sin síntomas tras la regla y que el profesional descarta otros problemas, y deja de presentar el TDPM como un SPM más intenso (sin convertirlo en una lista de criterios para evaluar a la pareja); SPM-04 distingue el día contado de la fase estimada y no quita importancia a los cambios que una mujer nota; SPM-05 mantiene aquí la explicación completa del estereotipo, ahora la única, con una etiqueta menos y sin la idea repetida, y sin «pesan mucho más»; SPM-06 mantiene el 1,6 % con su intervalo dicho en llano (comprobado con el texto completo de Reilly 2024: IC 95 % 1,0–2,5; I² = 26 %) y que no se extrapola. PR-25 y PR-26 confirman el planteamiento actual: sin cambios. Las fuentes completas (SPM-08) se revisan en un bloque aparte. |
+
 ## 9. Historial
+
+### [0.8.3] — Revisión clínica, resto de la pantalla (28-12-2026)
+
+- SPM-03 a SPM-06, según D-12. SPM-00 a SPM-02 y SPM-07, aceptados sin cambios.
 
 ### [0.8.2] — Ayuda urgente (28-12-2026, revisión clínica de JUA-16)
 

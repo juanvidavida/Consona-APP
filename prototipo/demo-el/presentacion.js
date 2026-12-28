@@ -65,7 +65,7 @@ export const TEXTOS = {
   // Texto de la demostración: no hay todavía un texto aprobado para «emparejados, sin datos»
   sinDatos: 'Estáis emparejados. Emparejar no es compartir: ella decide qué comparte y cuándo. Si comparte algo, lo verás aquí.',
   perderMovil: 'Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.',
-  // Ayuda de la app de él (C.3 del mapa de pantallas): DER-02 de «Antes de la regla» v0.8.2
+  // Ayuda de la app de él (C.3 del mapa de pantallas): DER-02 de «Antes de la regla» v0.8.3
   ayudaTitulo: 'Si hace falta ayuda ahora',
   ayudaIntro: 'Si alguien, sea tu pareja, tú u otra persona, tiene pensamientos de hacerse daño o de suicidio, o no está a salvo, busca ayuda ya. No esperes a otro momento del ciclo.',
   ayudaRecursos: [
