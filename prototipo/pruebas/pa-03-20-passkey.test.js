@@ -33,7 +33,7 @@ test('PA-03: sin una aserción válida, ella no puede confirmar el código del e
 
 test('PA-03: la app de él no tiene ninguna acción para confirmar el código por ella ni para consentir', () => {
   const acciones = Object.getOwnPropertyNames(AppEl.prototype)
-  for (const prohibida of ['confirmarCodigo', 'compartir', 'registrarRegla', 'borrarRegla', 'dejarDeCompartir']) {
+  for (const prohibida of ['confirmarCodigo', 'compartir', 'registrarRegla', 'borrarRegla', 'declararDuraciones', 'dejarDeCompartir']) {
     assert.equal(acciones.includes(prohibida), false, prohibida)
   }
 })

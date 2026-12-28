@@ -11,8 +11,9 @@
  *
  * ESTIMADOR PROVISIONAL (plan del prototipo, P-5). No es el motor auditado
  * (CON-032, JUA-48), que aún no está portado. Sigue de forma simplificada las
- * reglas del panel (§3.1, §3.3, §3.4): menstruación con la duración declarada o
- * 5 días; fase lútea, los 12 últimos días; ventana ovulatoria, los 3 anteriores;
+ * reglas del panel (§3.1, §3.3, §3.4): menstruación con la duración apuntada en la
+ * última regla, la habitual que declare ella o 5 días; ciclo con el valor central de sus
+ * ciclos (dos como mínimo), el habitual que declare o 29 días (DA-06); fase lútea, los 12 últimos días; ventana ovulatoria, los 3 anteriores;
  * márgenes de ±5, ±7 y ±9 días tras uno, dos y tres ciclos encadenados; datos
  * antiguos a partir del cuarto. La seguridad del protocolo no depende de este
  * cálculo, solo de qué viaja.
@@ -36,16 +37,32 @@ function margen(k) {
   return Math.max(2, Math.round(5.1 * Math.sqrt(k)))
 }
 
-/** Valor central de las duraciones de ciclo confirmadas (hasta 6), o la declarada, o la de referencia. */
-export function duracionCiclo(reglas, declarada) {
+/**
+ * Qué duraciones usa la estimación y de dónde salen (panel DA-06, RU-05b), con las reglas
+ * pasadas en orden:
+ * - ciclo: el valor central de sus ciclos (hasta 6) si hay dos o más, `origen: 'calculado'` y
+ *   `ciclos`; si no, el habitual que declaró ('declarado') o el de referencia ('referencia').
+ *   Con los dos, `declarado` lleva también el que declaró, para que ella vea si difieren.
+ * - sangrado: lo que apuntó en la última regla ('apuntado'), el habitual ('declarado') o 5 días
+ *   ('referencia').
+ */
+export function duracionesUsadas(reglas, cicloDeclarado, sangradoDeclarado) {
   const intervalos = []
   for (let i = 1; i < reglas.length; i++) intervalos.push(diasEntre(reglas[i - 1].inicio, reglas[i].inicio))
   const ultimos = intervalos.slice(-HISTORIAL_MAX).sort((a, b) => a - b)
+  let ciclo
   if (ultimos.length >= 2) {
     const medio = Math.floor(ultimos.length / 2)
-    return ultimos.length % 2 ? ultimos[medio] : Math.round((ultimos[medio - 1] + ultimos[medio]) / 2)
+    const dias = ultimos.length % 2 ? ultimos[medio] : Math.round((ultimos[medio - 1] + ultimos[medio]) / 2)
+    ciclo = { dias, origen: 'calculado', ciclos: ultimos.length, ...(cicloDeclarado != null ? { declarado: cicloDeclarado } : {}) }
+  } else {
+    ciclo = cicloDeclarado != null ? { dias: cicloDeclarado, origen: 'declarado' } : { dias: CICLO_REFERENCIA, origen: 'referencia' }
   }
-  return declarada ?? CICLO_REFERENCIA
+  const apuntado = reglas.at(-1)?.duracion
+  const sangrado = apuntado != null ? { dias: apuntado, origen: 'apuntado' }
+    : sangradoDeclarado != null ? { dias: sangradoDeclarado, origen: 'declarado' }
+      : { dias: DURACION_SANGRADO, origen: 'referencia' }
+  return { ciclo, sangrado }
 }
 
 function faseDe(desplazamiento, ciclo, sangrado) {
@@ -103,8 +120,9 @@ export function calcularAlcances({ hoy, reglas = [], compartidos = {}, cicloDecl
 
   if (pasadas.length > 0 && (compartidos.fase || compartidos.cuentaAtras || compartidos.calendario)) {
     const ultima = pasadas.at(-1)
-    const ciclo = duracionCiclo(pasadas, cicloDeclarado)
-    const sangrado = ultima.duracion ?? sangradoDeclarado ?? DURACION_SANGRADO
+    const usadas = duracionesUsadas(pasadas, cicloDeclarado, sangradoDeclarado)
+    const ciclo = usadas.ciclo.dias
+    const sangrado = usadas.sangrado.dias
 
     const dias = []
     for (let i = 0; i < DIAS_PREVISION; i++) {
@@ -137,7 +155,8 @@ export function calcularAlcances({ hoy, reglas = [], compartidos = {}, cicloDecl
         anteriores: pasadas
           .slice(-HISTORIAL_MAX)
           .reverse()
-          .map((r) => ({ inicio: r.inicio, duracion: r.duracion ?? DURACION_SANGRADO, referencia: r.duracion == null })),
+          // Sin duración apuntada, la habitual que declaró o 5 días, marcada como referencia: no es la de esa regla
+          .map((r) => ({ inicio: r.inicio, duracion: r.duracion ?? sangradoDeclarado ?? DURACION_SANGRADO, referencia: r.duracion == null })),
         previstas,
       }
     }
