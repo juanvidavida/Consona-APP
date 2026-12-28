@@ -38,6 +38,8 @@ export const TEXTOS = {
     cuentaAtras: 'Tu pareja verá cuántos días faltan, más o menos, para tu próxima regla. Con eso puede saber cuánto suelen durar tus ciclos y si pasa la fecha prevista sin que apuntes una regla.',
     calendario: 'Tu pareja verá las fechas y la duración de tus seis últimas reglas, y las previstas. Si una prevista desaparece sin que apuntes una regla, puede notarlo.',
   },
+  // CON-033 §4.5 (v0.1.3), propuesta: junto al alcance «fase». Consona no pregunta por el método
+  anticonceptivos: 'Si usas un anticonceptivo hormonal que impide la ovulación, el sangrado no es una menstruación y las fases que verá tu pareja no corresponderán a lo que pasa en tu cuerpo.',
   deduceTodos: 'Aunque no compartas el calendario, con la fase o la cuenta atrás tu pareja puede ir conociendo tus fechas con el tiempo.',
   // CON-030 §2.1
   invitacionVista: '¿Quieres ver la app completa, tal como la ve tu pareja?',
