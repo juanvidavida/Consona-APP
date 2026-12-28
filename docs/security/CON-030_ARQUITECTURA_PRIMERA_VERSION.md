@@ -71,8 +71,10 @@ flowchart LR
 
 **Decisión.** Hay dos apps, y la de ella es mínima (D-01). Pero ella puede ver lo mismo que ve él cuando quiera, con una invitación del tipo:
 
-> ES: ¿Quieres ver la app completa, tal como la ve tu pareja?
-> CA: Vols veure l'app completa, tal com la veu la teva parella?
+> ES: ¿Quieres ver la app completa, tal como puede verla tu pareja?
+> CA: Vols veure l'app completa, tal com la pot veure la teva parella?
+
+*(28-12, revisión clínica de JUA-16, SUG-07: «puede verla» en lugar de «la ve», para no afirmar que la recibe.)*
 
 **Cómo se hace: simulación local con sus propios datos.**
 
@@ -120,8 +122,10 @@ Decisiones V-04 y V-09 de la [evaluación de violencia tecnológica](./CON-013_V
 
   **Pendiente de JUA-44:** la revisión propone además que ampliar lo compartido surta efecto con un retraso y un aviso en la siguiente apertura. Desde el 17-12 el retraso ya existe: lo que ella amplía va en el sobre del día siguiente y él lo ve a las 01:01 (§6.1). Falta decidir el aviso.
 * **Hasta cuándo lo ve él (D-11, decidido el 01-12; peor caso desde el 09-12).** Debajo, la fecha de vigencia del último sobre que ha salido de su app (§5.3), no la de la última apertura. Se guarda antes de enviarlo: si el servidor intermediario guarda el sobre y la respuesta se pierde, él puede verlo hasta esa fecha, así que el indicador nunca dice menos de lo que él puede ver:
-  > ES: Tu pareja lo ve hasta el 31 de diciembre. Se renueva una vez al día, cuando abres Consona con conexión.
-  > CA: La teva parella ho veu fins al 31 de desembre. Es renova un cop al dia, quan obres Consona amb connexió.
+  > ES: Tu pareja puede verlo como máximo hasta el 31 de diciembre. Se renueva una vez al día, cuando abres Consona con conexión.
+  > CA: La teva parella ho pot veure com a màxim fins al 31 de desembre. Es renova un cop al dia, quan obres Consona amb connexió.
+
+  *(28-12, revisión clínica de JUA-16, SUG-06: «puede verlo como máximo», como el caso de error. Debajo, un «Más información» con la renovación, la retirada y las copias externas: [`app-ella-sugerencias-v0.1.2.md`](../education/app-ella-sugerencias-v0.1.2.md), SUG-06.)*
 
   **Cuándo le llegan los cambios (17-12, §6.1).** Lo que ella cambie no le llega a él al momento, salvo dejar de compartir. Texto de ejemplo; lo revisan JUA-28 y JUA-44, y el catalán, JUA-66:
   > ES: Tu pareja no ve los cambios al momento: le llegan en uno o dos días, si abres Consona. Lo que dejes de compartir le llega enseguida.
