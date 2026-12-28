@@ -8,7 +8,7 @@
  * partir de la secuencia de fases que recibe, igual que podría hacerlo él (CON-030 §2.1).
  *
  * Textos: tarjetas de cada fase (home-cards-*-v0.6.0 y luteal-v0.5.0), previsión
- * (home-prevision-v0.1.4, PRV-01 a PRV-03 y PRV-06 a PRV-08), estados del panel (mapa de pantallas, 1.2) y
+ * (home-prevision-v0.1.5, PRV-01 a PRV-03 y PRV-06 a PRV-08), estados del panel (mapa de pantallas, 1.2) y
  * mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los que no vienen de un
  * documento aprobado están marcados con «texto de la demostración».
  *
@@ -51,8 +51,11 @@ export const TEXTOS = {
   prv03: 'Es una estimación a partir de sus fechas. No sirve para evitar ni para buscar un embarazo.',
   prv06: ['Días previos a la menstruación · estimación', 'Calculado a partir de la duración de ciclos anteriores confirmados. La siguiente menstruación puede llegar antes o después.'],
   // home-prevision v0.1.4: pasada la ventana sin una fecha nueva, sin estimación y con contenido general
-  prv07: 'Sin una fecha reciente, Consona no puede estimar el ciclo ahora.',
+  prv07: 'No se puede estimar la fase actual ni la próxima regla.',
   prv07General: 'Información general. No indica en qué fase está tu pareja.',
+  // rueda-ciclo v0.1.2: rótulo del conjunto (RUE-01) y descripción accesible (RUE-03)
+  rue01: 'Fase estimada',
+  rue03: (fase, dia) => `Rueda del ciclo. Fase estimada: ${fase}, día ${dia}. La fase y el tamaño de cada fase son estimaciones.`,
   neutro: 'No hay datos para mostrar.',
   // Texto de la demostración: no hay todavía un texto aprobado para «emparejados, sin datos»
   sinDatos: 'Estáis emparejados. Emparejar no es compartir: ella decide qué comparte y cuándo. Si comparte algo, lo verás aquí.',
@@ -222,11 +225,8 @@ export function vistaHoy(alcances, hoy) {
     }
     r.tarjetas = { fase: deHoy.fase }
 
-    // Descripción accesible de la rueda (mapa de pantallas, 1.1, D-11)
-    const partes = []
-    // Pasado el final previsto del ciclo, sin «de N»: el ciclo sigue hasta que empiece la regla
-    partes.push(deducido === null || deHoy.dia > ciclo ? `Día ${deHoy.dia}.` : `Día ${deHoy.dia} de ${ciclo}.`)
-    partes.push(`${NOMBRE_FASE[deHoy.fase]}.`)
+    // Descripción accesible de la rueda (RUE-03 de rueda-ciclo v0.1.2), con la previsión detrás (mapa de pantallas, 1.1, D-11)
+    const partes = [TEXTOS.rue03(NOMBRE_FASE[deHoy.fase], deHoy.dia)]
     if (r.cuenta?.desde) partes.push(`Próxima menstruación estimada entre el ${fechaLarga(r.cuenta.desde)} y el ${fechaLarga(r.cuenta.hasta)}.`)
     else if (r.cuenta) partes.push('Próxima menstruación estimada estos días.')
     r.descripcion = partes.join(' ')
