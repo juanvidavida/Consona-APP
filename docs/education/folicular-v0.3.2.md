@@ -1,6 +1,6 @@
-# Consona — Pantalla educativa «La fase folicular» v0.3.1
+# Consona — Pantalla educativa «La fase folicular» v0.3.2
 
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): de momento, la ayuda profesional (DER-01, decisión de producto del 28-12-2026). La v0.3.0 es el artefacto A9 y se conserva sin cambios; la v0.2.0, en el paquete v1.
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda profesional (DER-01) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.3.0 es el artefacto A9 y se conserva sin cambios; la v0.2.0, en el paquete v1.
 **Issue:** JUA-36. Versión 0.3.0: JUA-49. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
 **Base de investigación:** [`docs/research/fases/folicular/`](../research/fases/folicular/). Toda afirmación sale de la redacción segura de su cierre (`04-cierre.md`).
 **Idioma:** español (España).
@@ -38,7 +38,7 @@ Las tarjetas de la fase folicular (`home-cards-follicular-v0.5.0.md`, JUA-23) re
 
 La fase folicular empieza con la menstruación y llega hasta la ovulación. Durante los primeros días, por tanto, coincide con el sangrado.
 
-En ella maduran varios folículos en los ovarios: pequeñas estructuras que contienen un óvulo inmaduro. Normalmente uno se impone a los demás. Ese folículo produce hormonas, entre ellas los estrógenos, que van aumentando y vuelven a engrosar el revestimiento del útero que se desprendió con la regla. Cuando los estrógenos alcanzan un nivel alto, ponen en marcha la ovulación.
+En ella maduran varios folículos en los ovarios: pequeñas estructuras que contienen un óvulo inmaduro. Normalmente uno se impone a los demás. Ese folículo produce hormonas, entre ellas los estrógenos, que van aumentando y vuelven a engrosar el revestimiento del útero que se desprendió con la regla. Cuando los estrógenos se mantienen altos, provocan la subida de otra hormona, la LH, que desencadena la ovulación.
 
 ### FOL-03 · Cuánto dura
 
@@ -56,13 +56,13 @@ Los días en que la rueda pasa de una fase a otra los calcula Consona a partir d
 
 Circula mucho la idea de que en esta fase hay más energía, mejor ánimo o más ganas de hacer cosas, y de que conviene organizar el ejercicio, la dieta o la agenda según la fase, como si la fase marcara cuánta energía hay. La evidencia científica no lo respalda.
 
-Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten. Uno de esos estudios se hizo en Madrid con deportistas de resistencia entrenadas. Las revisiones recientes consideran prematuro planificar el entrenamiento según la fase. Tampoco cambian la capacidad de concentrarse ni de razonar.
+Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten. Uno de esos estudios se hizo en Madrid con deportistas de resistencia entrenadas. Las revisiones recientes consideran prematuro planificar el entrenamiento según la fase. Tampoco se han demostrado cambios consistentes en la concentración o el razonamiento que permitan predecir cómo rendirá una mujer concreta.
 
 Eso es lo que muestra la investigación en general. Si tu pareja nota cambios en su caso, lo que ella cuente es lo que vale.
 
 ### FOL-05 · Lo que la fase no dice
 
-No hay evidencia de que en esta fase el ánimo mejore de forma predecible. En estudios con mujeres que registraron cada día cómo se sentían, el ánimo dependía mucho más de su salud, del estrés y del apoyo que tenían que de la fase del ciclo. Y no hay un patrón que valga para todas: algunas mujeres notan cambios en un momento del ciclo, otras en otro y muchas en ninguno.
+No hay evidencia de que en esta fase el ánimo mejore de forma predecible. En estudios con mujeres que registraron cada día cómo se sentían, el ánimo se relacionaba más con su salud, el estrés y el apoyo que tenían que con la fase, aunque cada mujer es distinta. Y no hay un patrón que valga para todas: algunas mujeres notan cambios en un momento del ciclo, otras en otro y muchas en ninguno.
 
 Un estereotipo que suena positivo funciona igual que uno negativo: da por hecho cómo está alguien y qué puede hacer. Durante mucho tiempo, además, se dejó a las mujeres fuera de muchos estudios con el argumento de que el ciclo complicaba los resultados, y esos huecos se han llenado con mitos.
 
@@ -74,7 +74,7 @@ Algunas preguntas que dejan espacio:
 - «¿Cómo te va esta semana?»
 - «¿Hay algo que te apetezca hacer o que prefieras dejar para otro momento?»
 
-Y hay una parte que es tuya: contar tus planes, preguntar por los suyos y dar tú el primer paso en lo que os toque organizar juntos. Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un viaje o una excursión. Lo decide ella.
+Y hay una parte que es tuya: contar tus planes, preguntar por los suyos y dar tú el primer paso en lo que os toque organizar juntos. Si ella te lo propone, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un viaje o una excursión.
 
 ### DER-01 · Cuándo puede ayudar un profesional (ver sección 3)
 
@@ -104,7 +104,7 @@ Fuente: orientación pública de ACOG sobre sangrado uterino anormal (`jua-10/13
 | FOL-03b | La menstruación forma parte de la fase folicular, pero la rueda las dibuja por separado; la fase folicular se alarga o se acorta con el ciclo; límites entre fases calculados por el motor | FO-A01, FO-A06; especificación del panel v1.1.2: RU-05, ME-05; motor de estimación CON-032 (ADR-001 C9) |
 | FOL-04 | Rendimiento, esfuerzo percibido, planificación y cognición | FO-A08 a FO-A11 (FS-09 a FS-12, FS-14, FS-16) |
 | FOL-05 | Ánimo; peso de la salud, el estrés y el apoyo; diferencias individuales; estereotipo positivo; exclusión de la investigación | FO-A12 a FO-A14 (FS-18 a FS-20); SGF-01, SGF-05 |
-| FOL-06 | Papel de la pareja; consulta conjunta y opcional del intervalo previsto de la próxima regla | SGF-02 reformulada (16-11-2026) y H-09 de las tarjetas; regla T-02; revisión de producto del 13-11-2026 (JUA-49) |
+| FOL-06 | Papel de la pareja; consulta conjunta del intervalo previsto de la próxima regla, solo a propuesta de ella | SGF-02 reformulada (16-11-2026) y H-09 de las tarjetas; regla T-02; revisión de producto del 13-11-2026 (JUA-49) |
 | DER-01 | Criterios de consulta; lo grave y repentino, a urgencias o al 112 | `jua-10/13` (ACOG); revisión clínica de JUA-16 |
 
 ## 5. Decisiones
@@ -117,7 +117,13 @@ Fuente: orientación pública de ACOG sobre sangrado uterino anormal (`jua-10/13
 | D-04 | DER-01 da criterios en términos generales y no las cifras de ACOG. | **Resuelta (06-11-2026):** los criterios se mantienen en términos generales. |
 | D-05 | La revisión de producto del 13-11-2026 vio que «No hace falta organizar nada en función de su ciclo» desautoriza un uso que Consona considera valioso: organizar planes juntos teniendo en cuenta la menstruación, si ella lo desea. A la vez, SGF-02 prohíbe recomendar planificar actividades o agenda según la fase, y FOL-04 lo desmiente. | **Resuelta (16-11-2026, JUA-49):** FOL-06 sustituye la frase y añade «Si a ella le sirve, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un viaje o una excursión. Lo decide ella». FOL-04 se precisa para que no parezca que desmiente lo mismo: «como si la fase marcara cuánta energía hay» y «planificar el entrenamiento». SGF-02 se reformula con el criterio de soberanía del mismo día (H-09 de las tarjetas): se puede proponer organizarse teniendo en cuenta la fase o el ciclo cuando nace de lo que hablan los dos y de cómo lo expresa ella. FOL-04 sigue desmintiendo el mito general y termina dejando claro que la experiencia de ella es lo que vale. |
 
+| D-06 | Revisión clínica de JUA-16, resto de la pantalla (FOL-02 a FOL-06). | **Decidida (28-12-2026):** FOL-02 nombra la LH, como OVU-02; FOL-04 y FOL-05 sin absolutos sobre la cognición ni comparaciones causales; FOL-06 solo «si ella te lo propone», como la tarjeta. FOL-03b ya dice que la fase dibujada es una estimación, y la rueda lleva el rótulo «Fase estimada»: sin cambios. Las fuentes completas (FOL-07) se revisan en un bloque aparte. |
+
 ## 6. Historial
+
+### [0.3.2] — Revisión clínica, resto de la pantalla (28-12-2026)
+
+- FOL-02, FOL-04, FOL-05 y FOL-06, según D-06. FOL-00, FOL-01 y FOL-03b, sin cambios.
 
 ### [0.3.1] — Ayuda profesional (28-12-2026, revisión clínica de JUA-16)
 

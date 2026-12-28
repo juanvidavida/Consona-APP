@@ -1,6 +1,6 @@
-# Consona — Pantalla educativa «La fase lútea» v0.4.1
+# Consona — Pantalla educativa «La fase lútea» v0.4.2
 
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): de momento, la ayuda urgente y profesional (DER-01 y DER-02, decisión de producto del 28-12-2026). La v0.4.0 es el artefacto A11 y se conserva sin cambios.
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda urgente y profesional (DER-01 y DER-02) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.4.0 es el artefacto A11 y se conserva sin cambios.
 **Issue:** JUA-36. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
 **Base de investigación:** [`docs/research/fases/lutea/`](../research/fases/lutea/). Toda afirmación sale de la redacción segura de su cierre (`04-cierre.md`).
 **Idioma:** español (España).
@@ -45,7 +45,7 @@ Si no lo hay, el cuerpo lúteo deja de funcionar al cabo de unos días, bajan la
 
 ### LUT-03 · Cuánto dura
 
-Suele durar unos 12 días, aunque cambia de una mujer a otra. Varía menos que la fase folicular: cuando un ciclo es más largo o más corto, suele ser porque la fase folicular ha durado más o menos. Aun así, también cambia de un ciclo a otro.
+En los estudios suele durar unos 12 días, pero no es una norma: cambia de una mujer a otra y de un ciclo a otro. Varía menos que la fase folicular: cuando un ciclo es más largo o más corto, suele ser porque la fase folicular ha durado más o menos.
 
 La idea de que dura siempre 14 días es una simplificación que los estudios actuales no confirman.
 
@@ -53,33 +53,33 @@ La idea de que dura siempre 14 días es una simplificación que los estudios act
 
 En la rueda del ciclo, Consona dibuja la fase lútea con 12 días, contados hacia atrás desde la fecha prevista de la siguiente regla. Es una estimación: con las fechas de la regla no se puede saber cuándo hubo ovulación, así que tampoco cuándo empezó de verdad esta fase.
 
-Además, en algunos ciclos no hay ovulación, y entonces tampoco hay fase lútea, aunque la rueda la siga dibujando. Un ciclo sin ovulación de vez en cuando es frecuente.
+Además, en algunos ciclos no hay ovulación, y entonces tampoco hay fase lútea, aunque la rueda la siga dibujando como estimación. Un ciclo sin ovulación de vez en cuando es frecuente.
 
 Los días en que la rueda pasa de una fase a otra los calcula Consona a partir de las fechas. Son una estimación, no el momento en que cambia el cuerpo.
 
 ### LUT-05 · Antes de la regla
 
-Hacia el final de esta fase, algunas mujeres notan cambios en el cuerpo o en el ánimo: por ejemplo, dolor, hinchazón o cansancio; irritabilidad, tristeza o tensión; o cambios en el sueño o el apetito. Otras no notan ninguno, y en una misma mujer puede cambiar de un ciclo a otro.
+Hacia el final de esta fase, algunas mujeres notan cambios en el cuerpo o en el ánimo: por ejemplo, dolor, hinchazón o cansancio; irritabilidad, tristeza o tensión; o cambios en el sueño o el apetito. Otras no notan ninguno, y en una misma mujer puede cambiar de un ciclo a otro. No son una lista para observar a tu pareja: si no te cuenta nada, no busques señales.
 
-Cuando los cambios se repiten ciclo tras ciclo y afectan de forma importante al día a día, se habla de síndrome premenstrual o, en su forma más intensa y menos frecuente, de trastorno disfórico premenstrual. Son términos clínicos que solo puede valorar un profesional. Los explicamos en [«Antes de la regla»](./spm-tdpm-v0.8.0.md).
+Cuando los cambios se repiten ciclo tras ciclo y afectan de forma importante al día a día, se habla de síndrome premenstrual o, en su forma más intensa y menos frecuente, de trastorno disfórico premenstrual. Son términos clínicos que solo puede valorar un profesional. Los explicamos en [«Antes de la regla»](./spm-tdpm-v0.8.2.md).
 
 ### LUT-06 · Lo que la fase lútea no dice
 
-La evidencia científica no muestra que en esta fase cambie la capacidad de concentrarse, razonar o rendir.
+No se han demostrado cambios consistentes en la concentración o el razonamiento en esta fase que permitan predecir cómo rendirá una mujer concreta.
 
-En promedio, el ánimo varía poco a lo largo del ciclo, muchas mujeres no notan ningún cambio ligado a él, y en el día a día pesan mucho más la salud, el estrés y el apoyo.
+En promedio, el ánimo varía poco a lo largo del ciclo y muchas mujeres no notan ningún cambio ligado a él. En los estudios, el ánimo se relacionaba más con la salud, el estrés y el apoyo que con la fase, aunque cada mujer es distinta.
 
-La imagen de la mujer «premenstrual» irritable, irracional o fuera de control es un estereotipo. Se repite en bromas, anuncios y conversaciones, y por eso parece cierto. Pero cuando se ha estudiado el ánimo día a día sin que las participantes supieran que el estudio trataba del ciclo, ese patrón apenas aparece. Y hace daño: lleva a quitar valor a lo que una mujer dice o siente, y también a no tomarse en serio un malestar real.
+Atribuir un enfado o una tensión a que se acerca la regla es un estereotipo, y hace daño: lleva a quitar valor a lo que una mujer dice o siente, y también a no tomarse en serio un malestar real. Explicamos de dónde viene en «Antes de la regla».
 
 ### LUT-07 · Acompañar en consonancia
 
-Que en la rueda aparezca la fase lútea no te dice cómo está tu pareja. Si notas tensión o la notas distinta, pregúntale en lugar de atribuirlo al ciclo: lo que siente tiene sus razones, y tu pareja es quien mejor puede contarlas. Tú puedes ayudar escuchando, preguntando y, si ella quiere, pensando juntos qué le vendría bien. Puedes preguntarle si en ese momento prefiere compañía, espacio o ayuda con algo concreto, sin forzar la conversación: también puede preferir no hablar.
+Que en la rueda aparezca la fase lútea no te dice cómo está tu pareja. Como cualquier otro día, si quieres saber cómo está, pregúntale en lugar de suponer, sin atribuirlo al ciclo: lo que siente tiene sus razones, y tu pareja es quien mejor puede contarlas. Tú puedes ayudar escuchando, preguntando y, si ella quiere, pensando juntos qué le vendría bien. Puedes preguntarle si en ese momento prefiere compañía, espacio o ayuda con algo concreto, sin forzar la conversación: también puede preferir no hablar.
 
 Algunas preguntas que dejan espacio:
 - «¿Cómo estás hoy?»
 - «¿Te apetece compañía, prefieres estar a tu aire o te echo una mano con algo?»
 
-Y hay una parte que es tuya: cómo respondes, cómo os repartís lo que compartís, sean tareas, planes o tiempo, y no hacer comentarios ni bromas sobre «estar premenstrual».
+Y hay una parte que es tuya: cómo respondes, cómo os repartís lo que compartís, sean tareas, planes o tiempo, y no hacer comentarios ni bromas sobre el ciclo.
 
 ### DER-01 · Cuándo puede ayudar un profesional (ver sección 3)
 
@@ -124,7 +124,7 @@ Fuente: DER-02 de `spm-tdpm-v0.8.0.md`, verificado en fuentes oficiales el 07-10
 | LUT-03 | Duración típica, menor variación que la folicular, variación entre ciclos, mito de los 14 días | LU-A04, LU-A05 (LS-04 a LS-09) |
 | LUT-04 | Fase estimada por calendario; ciclos sin ovulación; límites entre fases calculados por el motor | LU-A06, LU-A07 (JUA-27; LS-10); motor de estimación CON-032 (ADR-001 C9) |
 | LUT-05 | Cambios premenstruales variables; SPM y TDPM como términos clínicos | LU-A09 (LS-11); SPM-03 |
-| LUT-06 | Sin cambios cognitivos; ánimo con poca variación media; estereotipo y su daño | LU-A10 a LU-A12 (LS-12 a LS-18); SGL-01, SGL-04 |
+| LUT-06 | Sin cambios consistentes que permitan predecir el rendimiento; ánimo con poca variación media, asociado en los estudios más a la salud, el estrés y el apoyo; estereotipo sin su imagen y su daño, con remisión a «Antes de la regla» (D-06) | LU-A10 a LU-A12 (LS-12 a LS-18); SGL-01, SGL-04 |
 | LUT-07 | Papel de la pareja; no atribuir al ciclo; preguntar si prefiere compañía, espacio o ayuda | LU-A13 (LS-19); LU-A16 (LS-22): el apoyo de la pareja importa, sin recomendar terapia; SGL-02; T-02; igual que SPM-07 |
 | DER-01, DER-02 | Derivación y ayuda urgente | LU-A14; `spm-tdpm-v0.8.0.md` |
 
@@ -147,12 +147,18 @@ La v0.1.0 no contiene:
 | ID | Decisión | Propuesta |
 |---|---|---|
 | D-01 | DER-02 (ayuda urgente) se repite aquí, además de en la pantalla SPM/TDPM. | **Resuelta (06-11-2026):** se mantiene DER-02. |
-| D-02 | LUT-05 da ejemplos de cambios premenstruales. Pueden leerse como una lista para vigilar a la pareja. | **Resuelta (06-11-2026):** se mantienen los ejemplos de SPM-03. Se pide valoración en la revisión clínica. |
+| D-02 | LUT-05 da ejemplos de cambios premenstruales. Pueden leerse como una lista para vigilar a la pareja. | **Confirmada en la revisión clínica (28-12-2026), con un cambio (PR-20):** los ejemplos se mantienen y LUT-05 dice que no son una lista para observar a su pareja (D-06). |
 | D-03 | LUT-04 dice que en algunos ciclos no hay fase lútea aunque la rueda la dibuje. Puede restar confianza en la rueda. | **Resuelta (06-11-2026):** se mantiene, como dato probable y no exacto. |
 | D-04 | LUT-05 nombra la pantalla SPM/TDPM sin enlace. La regla U-01 de esa pantalla limita su acceso a «Cómo funciona». | **Resuelta (06-11-2026):** LUT-05 enlaza la pantalla SPM/TDPM con un enlace estático, igual para todas las personas (U-02). La regla U-01 de la pantalla SPM/TDPM se amplía en JUA-19 (PR #9). |
-| D-05 | LUT-06 nombra el estereotipo de la mujer «premenstrual». | **Resuelta (06-11-2026):** se mantiene y se explica por qué parece cierto: se repite en bromas, anuncios y conversaciones, y en el estudio diario con el objetivo oculto el patrón apenas aparece (LU-A10, LU-A12; LS-13). |
+| D-05 | LUT-06 nombra el estereotipo de la mujer «premenstrual». | **Cambiada (28-12-2026, D-06):** sin la imagen; la explicación completa queda en SPM-05 de «Antes de la regla». *Antes* (06-11-2026): se mantiene y se explica por qué parece cierto: se repite en bromas, anuncios y conversaciones, y en el estudio diario con el objetivo oculto el patrón apenas aparece (LU-A10, LU-A12; LS-13). |
+
+| D-06 | Revisión clínica de JUA-16, resto de la pantalla (LUT-03 a LUT-07; PR-02, PR-20). | **Decidida (28-12-2026):** LUT-03, 12 días como referencia de los estudios, no norma; LUT-04, «como estimación»; LUT-05, los ejemplos no son una lista para observar a su pareja; LUT-06 sin absolutos sobre la cognición ni comparaciones causales, y el estereotipo sin su imagen (la explicación completa, con por qué parece cierto y el estudio con objetivo oculto, queda solo en SPM-05 de «Antes de la regla»); LUT-07 sin «si la notas distinta» como disparador y sin la etiqueta «estar premenstrual». Las fuentes completas (LUT-08) se revisan en un bloque aparte. |
 
 ## 7. Historial
+
+### [0.4.2] — Revisión clínica, resto de la pantalla (28-12-2026)
+
+- LUT-03 a LUT-07, según D-06. LUT-00 a LUT-02, aceptados sin cambios.
 
 ### [0.4.1] — Ayuda urgente (28-12-2026, revisión clínica de JUA-16)
 

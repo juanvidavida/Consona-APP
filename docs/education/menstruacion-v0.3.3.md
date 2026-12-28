@@ -1,6 +1,6 @@
-# Consona — Pantalla educativa «La menstruación» v0.3.2
+# Consona — Pantalla educativa «La menstruación» v0.3.3
 
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): de momento, la ayuda urgente y profesional (DER-01 y DER-02, decisión de producto del 28-12-2026). La v0.3.1 es el artefacto A8 y se conserva sin cambios; la v0.3.0, en el paquete v1.
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda urgente y profesional (DER-01 y DER-02) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.3.1 es el artefacto A8 y se conserva sin cambios; la v0.3.0, en el paquete v1.
 **Issue:** JUA-36. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
 **Base de investigación:** [`docs/research/fases/menstruacion/`](../research/fases/menstruacion/). Toda afirmación sale de la redacción segura de su cierre (`04-cierre.md`).
 **Idioma:** español (España).
@@ -64,7 +64,7 @@ Los identificadores no se muestran en la interfaz.
 
 ### MEN-02 · Qué es
 
-El útero tiene un revestimiento interno que, en cada ciclo, se prepara por si hubiera un embarazo. Si no lo hay, bajan las hormonas que lo mantenían y se desprende su capa más superficial: eso es la menstruación. La capa más profunda se queda y regenera el revestimiento en pocos días, sin dejar cicatriz.
+El útero tiene un revestimiento interno que, en cada ciclo, se prepara por si hubiera un embarazo. Si no lo hay, bajan las hormonas que lo mantenían y se desprende su capa más superficial: eso es la menstruación. La capa más profunda se queda y regenera el revestimiento en pocos días, sin dejar cicatriz. Esto describe un ciclo típico, con ovulación. También hay sangrado en ciclos sin ovulación.
 
 Es un proceso que el cuerpo repite ciclo tras ciclo. Su primer día marca el inicio de un nuevo ciclo, y por eso Consona cuenta los días a partir de él.
 
@@ -74,25 +74,25 @@ Suele durar unos 5 días, aunque cambia de una mujer a otra y de un ciclo a otro
 
 ### MEN-03b · Lo que ves en Consona
 
-En la rueda del ciclo, la menstruación empieza el día en que tu pareja confirma que le ha venido la regla; una fecha prevista no basta. Dura lo que ella haya indicado o, si no lo ha indicado, 5 días como referencia general. Ese día empieza también un ciclo nuevo y la rueda vuelve al principio.
+En la rueda del ciclo, la menstruación empieza el día en que tu pareja registra que le ha venido la regla; una fecha prevista no basta. Dura lo que ella haya indicado o, si no lo ha indicado, 5 días como referencia general. Es la duración con la que se dibuja, no la de su sangrado en este ciclo. Ese día empieza también un ciclo nuevo y la rueda vuelve al principio.
 
 Los días en que la rueda pasa de una fase a otra los calcula Consona a partir de las fechas. Son una estimación, no el momento en que cambia el cuerpo.
 
 ### MEN-04 · El dolor
 
-El dolor menstrual es muy frecuente: en España, más de siete de cada diez mujeres de 15 a 49 años dicen tener dolor con la regla, y casi la mitad necesita medicación para aliviarlo. Se debe sobre todo a unas sustancias, las prostaglandinas, que hacen que el útero se contraiga con fuerza, y suele ser mayor los primeros días. Algunas mujeres notan además cansancio u otras molestias; otras no notan nada.
+El dolor menstrual es muy frecuente: en España, según la Encuesta de Anticoncepción de 2024 de la Sociedad Española de Contracepción, más de siete de cada diez mujeres de 15 a 49 años dicen tener dolor con la regla, y casi la mitad necesita medicación para aliviarlo. Se debe sobre todo a unas sustancias, las prostaglandinas, que hacen que el útero se contraiga con fuerza, y suele ser mayor los primeros días. Algunas mujeres notan además cansancio u otras molestias; otras no notan nada.
 
-Que sea frecuente no significa que haya que aguantarlo. Un dolor que impide hacer vida normal, que cambia o que va a más merece consultarse, porque puede tener causas que se pueden tratar. Durante mucho tiempo este dolor se ha tratado como algo normal, también en las consultas, y eso ha retrasado diagnósticos durante años.
+Que sea frecuente no significa que haya que aguantarlo. Un dolor que impide hacer vida normal, que cambia o que va a más merece consultarse, porque puede tener causas que se pueden tratar, como la endometriosis. Durante mucho tiempo este dolor se ha tratado como algo normal, también en las consultas, y eso ha retrasado diagnósticos durante años.
 
 ### MEN-05 · Lo que la menstruación no dice
 
-La evidencia científica no muestra que la menstruación cambie la capacidad de concentrarse, razonar o rendir.
+No se han demostrado cambios consistentes en la concentración o el razonamiento durante la menstruación que permitan predecir cómo rendirá una mujer concreta.
 
-El ánimo puede variar a lo largo del ciclo, pero en promedio varía poco, y en el día a día depende mucho más de la salud, del estrés y del apoyo que de la fase. Una media no dice cómo está tu pareja hoy. El estereotipo de que con la regla una mujer está irritable o fuera de control no se sostiene, y hace daño: lleva a no tomarse en serio lo que esa mujer dice o siente.
+El ánimo puede variar a lo largo del ciclo, pero en promedio varía poco. En los estudios, el ánimo se relacionaba más con la salud, el estrés y el apoyo que con la fase, aunque cada mujer es distinta. Una media no dice cómo está tu pareja hoy. Atribuir un enfado o un mal día a la regla es un estereotipo, y resta valor a lo que ella dice o siente. Lo explicamos en «Antes de la regla».
 
 ### MEN-06 · Lo que no se suele contar
 
-Muchas mujeres siguen con su día a día con dolor sin decir por qué. En España, una de cada cuatro mujeres ha sentido alguna vez que necesitaba faltar al trabajo, a clase o a otra actividad por el dolor o el sangrado de la regla, pero solo una de cada siete lo ha hecho. La mitad cree que faltar por ese motivo puede traerle consecuencias en el trabajo.
+Muchas mujeres siguen con su día a día con dolor sin decir por qué. Según la misma encuesta, en España una de cada cuatro mujeres de 15 a 49 años ha sentido alguna vez que necesitaba faltar al trabajo, a clase o a otra actividad por el dolor o el sangrado de la regla, pero solo una de cada siete lo ha hecho. La mitad cree que faltar por ese motivo puede traerle consecuencias en el trabajo.
 
 En España, la ley reconoce desde 2023 la salud menstrual como parte de la salud sexual y reproductiva y prevé una baja cuando la menstruación es incapacitante por una enfermedad diagnosticada.
 
@@ -145,7 +145,7 @@ Fuente: criterio público de ACOG (`jua-10/13`, consenso clínico), formulado pa
 | MEN-03 | Duración típica y flujo de los primeros días | ME-A05, ME-A06 |
 | MEN-03b | Inicio confirmado, duración declarada o de 5 días, inicio de un ciclo nuevo; límites entre fases calculados por el motor | Especificación del panel v1.1.2: ME-01, ME-04, DA-06, RU-05; motor de estimación CON-032 (ADR-001 C9); M-02 de JUA-23 |
 | MEN-04 | Prevalencia y necesidad de medicación en España, mecanismo, momento del dolor, otras molestias, cuándo consultar y normalización, también en las consultas españolas | ME-A09, ME-A10 (S-26), ME-A12, ME-A16, ME-A19 (S-27) |
-| MEN-05 | Sin cambios cognitivos; variación pequeña del ánimo; estereotipo y su efecto | ME-A13, ME-A15, ME-A17 (S-13, S-21) |
+| MEN-05 | Sin cambios consistentes que permitan predecir el rendimiento; variación pequeña del ánimo, asociada en los estudios más a la salud, el estrés y el apoyo; estereotipo sin su imagen, con remisión a «Antes de la regla» (D-07) | ME-A13, ME-A15, ME-A17 (S-13, S-21) |
 | MEN-06 | Seguir con dolor sin decirlo; necesidad de faltar frente a faltar de hecho y temor a consecuencias laborales en España; marco legal español | ME-A11 (S-11, S-26); ME-A20 |
 | MEN-07 | Papel de la pareja | ME-A18, ME-A19; SG-06 |
 | DER-01 | Criterios de consulta; lo grave y repentino, a urgencias o al 112 | Cierre de JUA-10 (auditoría 06); `jua-10/13`; revisión clínica de JUA-16 |
@@ -155,15 +155,21 @@ Fuente: criterio público de ACOG (`jua-10/13`, consenso clínico), formulado pa
 
 | ID | Decisión | Propuesta |
 |---|---|---|
-| D-01 | MEN-04 da una cifra de prevalencia («más de siete de cada diez»), ahora de población general española (S-26) y no solo de mujeres jóvenes. Puede leerse como «lo normal es que le duela». | **Resuelta (06-11-2026):** se mantiene la cifra. Se pide igualmente valoración en la revisión clínica. |
+| D-01 | MEN-04 da una cifra de prevalencia («más de siete de cada diez»), ahora de población general española (S-26) y no solo de mujeres jóvenes. Puede leerse como «lo normal es que le duela». | **Confirmada en la revisión clínica (28-12-2026), con la fuente en el texto** (PR-16; D-07). **Resuelta (06-11-2026):** se mantiene la cifra. Se pide igualmente valoración en la revisión clínica. |
 | D-02 | MEN-06 citaba un estudio de los Países Bajos porque no había un dato español equivalente. | **Resuelta (06-11-2026):** confirmada la sustitución por los datos españoles de la encuesta de la SEC de 2024 (S-26). |
-| D-03 | MEN-04 alude a los diagnósticos retrasados sin nombrar la endometriosis. | **Resuelta (06-11-2026):** no se nombra la endometriosis. La revisión clínica puede valorar si nombrarla ayuda a reconocer el problema. |
+| D-03 | MEN-04 alude a los diagnósticos retrasados sin nombrar la endometriosis. | **Cambiada (28-12-2026, revisión clínica, PR-16):** se nombra como ejemplo de causa tratable, sin diagnosticar (D-07). *Antes (06-11-2026):* no se nombra la endometriosis. La revisión clínica puede valorar si nombrarla ayuda a reconocer el problema. |
 | D-04 | MEN-07 pide «no hacer bromas sobre la regla». Es una instrucción directa, y T-01 evita el tono de sermón. | **Resuelta (06-11-2026):** se plantea en positivo: «Hablar de la regla con la misma naturalidad que de cualquier otra cosa, sin bromas ni comentarios, también es hacer tu parte». Validar el tono con usuarios del piloto (P-05 del cierre). |
 | D-05 | *Cambiada en la v0.3.2 (D-06).* DER-02 habla de «compresas o tampones». Hay otros productos (copa, ropa interior absorbente) con los que el criterio de ACOG no se puede aplicar igual. | **Resuelta (06-11-2026):** DER-02 incluye la copa y la ropa interior absorbente. La equivalencia es una adaptación editorial del criterio de ACOG, que solo habla de compresas y tampones; se apoya en que el NHS incluye la copa en su definición de sangrado abundante (revisado el 19-09-2024). La revisión clínica debe validarla. |
 
 | D-06 | La revisión clínica pide no exigir las dos horas si hay desmayo, falta de aire, dolor en el pecho o un deterioro importante; que el sangrado muy abundante y persistente se valore con urgencia aunque no haya esos síntomas; y no equiparar la copa y las prendas sin validación. | **Decidida (28-12-2026):** DER-02 separa las dos situaciones (112 sin esperar ante los síntomas graves; urgencias ante el sangrado muy abundante y persistente) y queda solo con compresas y tampones, como el criterio de ACOG. DER-01 añade que lo grave y repentino no espera a la consulta, sea cual sea el momento del ciclo. |
 
+| D-07 | Revisión clínica de JUA-16, resto de la pantalla (MEN-02, MEN-03b, MEN-04, MEN-05, MEN-06). | **Decidida (28-12-2026):** MEN-02 aclara que describe un ciclo típico con ovulación y que también hay sangrado sin ovulación; MEN-03b dice «registra» y que la duración dibujada no es la del sangrado real; MEN-04 nombra la fuente y la endometriosis como ejemplo; MEN-05 sin absolutos sobre la cognición ni comparaciones causales, y el estereotipo sin su imagen (la explicación completa queda en SPM-05 de «Antes de la regla»); MEN-06, con la fuente (denominadores comprobados con S-26: 25,4 %, 14,1 % y 51,2 %). Lo legal no es materia clínica y se mantiene. Las fuentes completas (MEN-08) se revisan en un bloque aparte. |
+
 ## 8. Historial
+
+### [0.3.3] — Revisión clínica, resto de la pantalla (28-12-2026)
+
+- MEN-02, MEN-03b, MEN-04, MEN-05 y MEN-06, según D-07. MEN-00, MEN-01 y MEN-07, aceptados sin cambios.
 
 ### [0.3.2] — Ayuda urgente (28-12-2026, revisión clínica de JUA-16)
 

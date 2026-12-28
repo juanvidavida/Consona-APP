@@ -1,6 +1,6 @@
-# Consona — Pantalla educativa «La ventana ovulatoria» v0.2.2
+# Consona — Pantalla educativa «La ventana ovulatoria» v0.2.3
 
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): de momento, la ayuda profesional (DER-01, decisión de producto del 28-12-2026). La v0.2.1 es el artefacto A10 y se conserva sin cambios; la v0.2.0, en el paquete v1. Nombre visible decidido el 06-11-2026 (D-01).
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda profesional (DER-01) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.2.1 es el artefacto A10 y se conserva sin cambios; la v0.2.0, en el paquete v1. Nombre visible decidido el 06-11-2026 (D-01).
 **Issue:** JUA-36. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
 **Base de investigación:** [`docs/research/fases/ovulatoria/`](../research/fases/ovulatoria/). Toda afirmación sale de la redacción segura de su cierre (`04-cierre.md`).
 **Idioma:** español (España).
@@ -40,7 +40,7 @@ Algunas mujeres notan una molestia leve en un lado del bajo vientre hacia la mit
 
 ### OVU-03 · Lo que ves en Consona
 
-Consona no sabe cuándo ovula nadie. Lo que ves en la rueda del ciclo es una ventana calculada hacia atrás desde la fecha prevista de la siguiente regla, y por eso tiene los bordes difusos.
+Consona no sabe cuándo ovula nadie. Lo que ves en la rueda del ciclo es una ventana calculada hacia atrás desde la fecha prevista de la siguiente regla, y por eso tiene los bordes difusos. No es una fase ni la ventana fértil, y no marca días seguros.
 
 Es un momento aproximado. El día de la ovulación cambia mucho de una mujer a otra y de un ciclo a otro, y en bastantes ciclos ocurre antes o después de la ventana. La idea de que la ovulación ocurre el día 14 es un mito: muy pocas mujeres tienen ciclos exactos de 28 días.
 
@@ -48,11 +48,11 @@ Los días en que la rueda pasa de una fase a otra los calcula Consona a partir d
 
 ### OVU-04 · No todos los ciclos tienen ovulación
 
-Que la regla llegue con regularidad no confirma que haya habido ovulación. En un estudio con población general, al menos uno de cada cuatro ciclos de duración normal no mostraba signos de ovulación. Un ciclo sin ovulación de vez en cuando es frecuente, y la app no puede saber si ha ocurrido.
+Que la regla llegue con regularidad no confirma que haya habido ovulación. Los ciclos sin ovulación son frecuentes, y cuántos hay cambia con la edad y según cómo se midan. La app no puede saber si ha ocurrido.
 
 ### OVU-05 · Ovulación y embarazo
 
-Un embarazo solo es posible en unos pocos días de cada ciclo: los cinco anteriores a la ovulación y el propio día de la ovulación. Es lo que a veces se llama «ventana fértil». Dura eso porque los espermatozoides pueden seguir siendo capaces de fecundar durante varios días; después de la ovulación, en cambio, la posibilidad de embarazo baja muy deprisa.
+Un embarazo solo es posible en unos pocos días de cada ciclo: los cinco anteriores a la ovulación y el propio día de la ovulación. Es lo que a veces se llama «ventana fértil». Dura eso porque los espermatozoides pueden seguir siendo capaces de fecundar durante varios días: por eso puede haber un embarazo aunque la ovulación llegue días después. Tras la ovulación, en cambio, la posibilidad de embarazo baja muy deprisa.
 
 Pero como el momento de la ovulación no se puede saber por calendario, esos días tampoco. Por eso la ventana que ves en Consona no es una ventana fértil ni sirve para calcularla.
 
@@ -103,7 +103,7 @@ Fuente: `jua-10/01-cycle-phases.md`, límite 3 («nunca sustituye […] método 
 | OVU-01 | Límites de la app | O-02, O-03; SGO-02 |
 | OVU-02 | Definición y mecanismo; dolor de ovulación sin cifras, sin valor para detectar la ovulación y con cuándo consultar | OV-A01, OV-A02; OV-A17 (OS-20, OS-21, OS-24, OS-25) |
 | OVU-03 | Ventana calculada, aproximada; variabilidad; mito del día 14; límites entre fases calculados por el motor | OV-A03 a OV-A05; SGO-03; motor de estimación CON-032 (ADR-001 C9) |
-| OVU-04 | Ciclos sin ovulación | OV-A06 (OS-07); SGO-04 |
+| OVU-04 | Ciclos sin ovulación, frecuentes y variables según la edad y la medición, sin cifra (D-07) | OV-A06 (OS-07); SGO-04 |
 | OVU-05 | Ventana fértil de seis días; supervivencia de los espermatozoides y caída tras la ovulación; imposibilidad de calcularla por calendario | OV-A12, OV-A13 (OS-14, OS-15); OV-A04 |
 | OVU-05b | Límite anticonceptivo; pocos días sin posibilidad de embarazo; uso real de las apps | OV-A07, OV-A08, OV-A14 (OS-06, OS-08, OS-09); SGO-02 |
 | OVU-06 | Ánimo, capacidades y estado de la pareja | OV-A11; O-04, SGO-01 |
@@ -115,13 +115,19 @@ Fuente: `jua-10/01-cycle-phases.md`, límite 3 («nunca sustituye […] método 
 | ID | Decisión | Propuesta |
 |---|---|---|
 | D-01 | Nombre visible de la fase. «Ovulación» a secas es impreciso (es un hecho puntual, no se detecta y sugiere certeza). Se valoró «Ventana ovulatoria y fértil estimada». | **Resuelta (06-11-2026):** la rueda mantiene «Ventana ovulatoria estimada», sin «fértil»; el título de la pantalla es «La ventana ovulatoria»; la relación entre ovulación y embarazo se explica en el texto (OVU-05). |
-| D-02 | OVU-04 daba una proporción («entre una cuarta parte y un tercio»). Procede de un estudio con edad media de 42 años y una sola medición. | **Resuelta (06-11-2026):** «al menos uno de cada cuatro ciclos», el límite inferior del estudio. Se pide igualmente valoración en la revisión clínica. |
+| D-02 | OVU-04 daba una proporción («entre una cuarta parte y un tercio»). Procede de un estudio con edad media de 42 años y una sola medición. | **Cambiada (28-12-2026, revisión clínica, PR-19):** sin cifra (D-07). *Antes* (06-11-2026): «al menos uno de cada cuatro ciclos», el límite inferior del estudio. Se pide igualmente valoración en la revisión clínica. |
 | D-03 | OVU-05b menciona que hay quien usa las apps para decidir cuándo tomar precauciones. | **Resuelta (06-11-2026):** se mantiene; es el motivo del aviso y está documentado en España (OS-09). |
 | D-04 | OVU-07 menciona la conversación sobre anticoncepción. Podía parecer que rozaba el ámbito sexual (H-05). | **Resuelta (06-11-2026):** la salud reproductiva es contenido válido de Consona y debe estar presente. H-05 excluye el deseo, la actividad sexual, el consentimiento sexual, los límites y la disponibilidad, no la anticoncepción ni la búsqueda de embarazo. Presencia garantizada en OVU-05, OVU-07 y DER-01 (R-09). |
 | D-05 | La pantalla no mencionaba el dolor de ovulación, que algunas personas notan. | **Resuelta (06-11-2026):** se menciona en OVU-02, sin cifras y sin decir si es probable o no: «Algunas personas notan una molestia leve en un lado del bajo vientre hacia la mitad del ciclo. No sirve para saber si ha habido ovulación, y si el dolor es fuerte o no se pasa, merece consultarse.» Base: OV-A17 (los estudios clásicos con ecografía describen un dolor leve, corto y previo a la ovulación; el NHS, cuándo consultar; la cohorte de endometriosis, por qué el dolor fuerte merece consulta). |
 | D-06 | OVU-05 explica la ventana fértil y la supervivencia de los gametos sin cifras de horas ni de probabilidad. | **Resuelta (06-11-2026):** se mantiene sin cifras de horas ni de probabilidad. Se pide igualmente valoración en la revisión clínica. |
 
+| D-07 | Revisión clínica de JUA-16, resto de la pantalla (OVU-03 a OVU-05; PR-19). | **Decidida (28-12-2026):** OVU-03 dice que la ventana no es una fase ni la ventana fértil y no marca días seguros; OVU-04 sin cifra, porque sale de un solo estudio noruego (OS-07) con una medición, edad media de 41,7 años y un 52 % de participación; OVU-05 aclara que puede haber embarazo aunque la ovulación llegue días después, sin horas ni probabilidades (D-06 confirmada). Las fuentes completas (OVU-08) se revisan en un bloque aparte. |
+
 ## 6. Historial
+
+### [0.2.3] — Revisión clínica, resto de la pantalla (28-12-2026)
+
+- OVU-03, OVU-04 y OVU-05, según D-07. OVU-00 a OVU-02, OVU-05b, OVU-06 y OVU-07, aceptados sin cambios.
 
 ### [0.2.2] — Ayuda profesional (28-12-2026, revisión clínica de JUA-16)
 
