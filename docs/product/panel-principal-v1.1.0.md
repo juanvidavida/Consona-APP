@@ -1,7 +1,7 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.6.1
+# Consona — Especificación UX del panel principal «Hoy» v1.6.2
 
-**Versión:** 1.6.1
-**Fecha:** 28 de diciembre de 2026 (v1.6.0, el mismo día; v1.5.6, v1.5.5, v1.5.4 y v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.6.2
+**Fecha:** 28 de diciembre de 2026 (v1.6.1 y v1.6.0, el mismo día; v1.5.6, v1.5.5, v1.5.4 y v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
@@ -50,9 +50,9 @@ La rueda se incorporó en el prototipo de JUA-5 (`src/App.jsx`). Esta sección l
 | RU-01 | La rueda presenta, en orden temporal y en el sentido de lectura, los cuatro rótulos educativos: **Menstruación → Fase folicular → Ventana ovulatoria estimada → Fase lútea**, y una marca de **siguiente ciclo** que cierra el círculo. |
 | RU-02 | Los cuatro rótulos son una simplificación editorial, no cuatro fases clínicas consecutivas. La menstruación se solapa con el inicio de la fase folicular y la ovulación es un evento, no una fase ([01-cycle-phases.md](../research/jua-10/01-cycle-phases.md)). «Cómo funciona» explica esta simplificación. |
 | RU-03 | El rótulo de la ovulación es siempre «Ventana ovulatoria estimada». Nunca «ovulación», «día de ovulación», «días fértiles» ni equivalentes. |
-| RU-04 | En el centro de la rueda aparecen la fase estimada para hoy y el día de ciclo, con el mismo texto que el bloque «Estado del ciclo». *(v1.6.0)* Pasada la ventana prevista sin una fecha nueva, no hay rueda (CA-04). *Antes: el centro decía «estimación» y la marca de hoy era discontinua.* |
+| RU-04 | En el centro de la rueda aparecen la fase estimada para hoy y el día de ciclo, con el mismo texto que el bloque «Estado del ciclo». *(v1.6.2, revisión clínica de JUA-16)* Encima de la rueda, el rótulo «Fase estimada» para el conjunto; el centro sigue siendo breve, sin repetirlo (RUE-01 y D-05 de [`rueda-ciclo-v0.1.2.md`](../education/rueda-ciclo-v0.1.2.md)). *(v1.6.0)* Pasada la ventana prevista sin una fecha nueva, no hay rueda (CA-04). *Antes: el centro decía «estimación» y la marca de hoy era discontinua.* |
 | RU-05 | El tamaño de cada segmento es **proporcional a la duración estimada de cada fase**, tal como la calcula el motor auditado (CON-032) para el ciclo en curso. El motor parte de la duración del ciclo: la que declare la persona afectada (4.3) o, cuando haya ciclos confirmados suficientes, el valor central de esos ciclos (la media móvil de 3 a 6 ciclos de la [definición de app](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_DEFINICION_DE_APP.md) §6, o la mediana si CON-032 la adopta, porque es más robusta ante un ciclo atípico). A partir de ese valor deriva los límites de fase: menstruación según ME-01, ventana ovulatoria y fase lútea contadas hacia atrás desde el siguiente inicio previsto, y fase folicular entre ambas. La fase lútea ocupa los 12 últimos días del ciclo y la ventana ovulatoria, los 3 anteriores (de 14 a 12 días antes del siguiente inicio), con bordes difusos. El rango de 10 a 16 días antes del siguiente inicio es una banda de incertidumbre que «Cómo funciona» explica; no se pinta como fase ([JUA-27](../research/JUA-27-duraciones-referencia.md) §3). |
-| RU-05b | Si la persona afectada no ha declarado duraciones y todavía no hay ciclos confirmados suficientes, pero el estado no es excepcional (sección 5), los segmentos de la fase folicular, la ventana ovulatoria y la fase lútea usan la duración mediana de referencia de cada fase, con fuente auditada, y la menstruación ocupa los días 1 a 5. Para un ciclo de 29 días: menstruación 5, fase folicular 9, ventana ovulatoria estimada 3 y fase lútea 12 ([JUA-27](../research/JUA-27-duraciones-referencia.md) §4). La descripción accesible y «Cómo funciona» indican que se trata de una referencia general, no de la duración en esta persona. |
+| RU-05b | Si la persona afectada no ha declarado duraciones y todavía no hay ciclos confirmados suficientes, pero el estado no es excepcional (sección 5), los segmentos de la fase folicular, la ventana ovulatoria y la fase lútea usan la duración mediana de referencia de cada fase, con fuente auditada, y la menstruación ocupa los días 1 a 5. Para un ciclo de 29 días: menstruación 5, fase folicular 9, ventana ovulatoria estimada 3 y fase lútea 12 ([JUA-27](../research/JUA-27-duraciones-referencia.md) §4). La descripción accesible y «Cómo funciona» indican que se trata de una referencia general, no de la duración en esta persona. *(v1.6.2)* No se distingue a la vista de la calculada con sus fechas: la app de él no sabe de dónde sale la duración (D-06 de la rueda). |
 | RU-05c | Las proporciones se recalculan solo cuando cambia la estimación del motor, por ejemplo al confirmarse un nuevo inicio de sangrado. No cambian de un día a otro dentro del mismo ciclo. |
 | RU-06 | La ventana estimada de la fase actual se dibuja como un arco sobre la rueda, no como un punto. Si la ventana cruza el límite entre dos segmentos, el arco abarca ambos. La rueda nunca sugiere más precisión que la ventana textual. |
 | RU-07 | Si se aprueba la indicación de los días previos a la menstruación (3.2), la rueda puede marcarla como un tramo dentro de la fase lútea con el mismo estilo de estimación que RU-06. No es un quinto segmento. |
@@ -157,7 +157,7 @@ La rueda **no** es la «gráfica local limitada» de CON-036, que sigue bloquead
 | CA-08 | Sin iconos de aviso, colores de alarma, sonidos, notificaciones ni recordatorios en el dispositivo de quien consulta. La cuenta atrás no cambia el color ni el tono del panel (RU-09). |
 | CA-09 | No se muestra en ningún estado excepcional de la sección 5 ni con anticoncepción que impida estimar fase (igual que IT-03). |
 | CA-10 | La descripción accesible de la rueda (RU-12) incluye la cuenta atrás, por ejemplo: «La regla podría empezar dentro de 3 a 7 días». |
-| CA-11 | El texto exacto de la cuenta atrás, del estado sin fecha reciente, del calendario y de sus avisos está en [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.4.md) *(v1.6.0, tras la revisión clínica del paquete v2 de JUA-16, que revisó la [v0.1.3](../education/home-prevision-v0.1.3.md); el paquete v1 tenía la [v0.1.0](../education/home-prevision-v0.1.0.md), que no llegó a revisarse)*. |
+| CA-11 | El texto exacto de la cuenta atrás, del estado sin fecha reciente, del calendario y de sus avisos está en [`home-prevision-v0.1.5.md`](../education/home-prevision-v0.1.5.md) *(v1.6.2; v1.6.0, tras la revisión clínica del paquete v2 de JUA-16, que revisó la [v0.1.3](../education/home-prevision-v0.1.3.md); el paquete v1 tenía la [v0.1.0](../education/home-prevision-v0.1.0.md), que no llegó a revisarse)*. |
 
 ### 3.4. Calendario de reglas pasadas y previstas *(v1.2.0)*
 
@@ -261,7 +261,7 @@ La limpieza del panel aplica al estado normal. Cuando el resultado no es apto pa
 | Estado | Presentación requerida | Acción disponible |
 |---|---|---|
 | Datos insuficientes | «Falta información confirmada para mostrar el ciclo.» | Explicar qué fecha pasada puede añadirse, según el consentimiento vigente. |
-| Sin fecha reciente *(v1.6.0; antes, «Datos antiguos»)* | «Sin una fecha reciente, Consona no puede estimar el ciclo ahora.» Debajo, contenido general de las cuatro fases, plegado por fase y sin asignar ninguna a hoy, con la nota «Información general. No indica en qué fase está tu pareja.» *(PRV-07 de [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.4.md); antes: «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora», y en A10 v0.1.0, «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»)* | Solo ella añade una fecha, desde su app (DA-11, JUA-41). Se llega aquí desde el día siguiente al final de la ventana prevista sin una fecha nueva (CA-04). |
+| Sin fecha reciente *(v1.6.0; antes, «Datos antiguos»)* | «No se puede estimar la fase actual ni la próxima regla.» *(v1.6.2, revisión clínica de JUA-16, RUE-09; en la v1.6.0, «Sin una fecha reciente, Consona no puede estimar el ciclo ahora»)* Debajo, contenido general de las cuatro fases, plegado por fase y sin asignar ninguna a hoy, con la nota «Información general. No indica en qué fase está tu pareja.» *(PRV-07 de [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.5.md); antes: «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora», y en A10 v0.1.0, «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»)* | Solo ella añade una fecha, desde su app (DA-11, JUA-41). Se llega aquí desde el día siguiente al final de la ventana prevista sin una fecha nueva (CA-04). |
 | Anticoncepción que impide estimar fase | «Con este método no mostramos fases.» | Abrir contenido educativo específico, sin forzar una fase. *(v1.6.1)* **No se usa en el piloto:** Consona no pregunta por el método anticonceptivo ni por ninguna medicación, así que no puede llegar a este estado. La bienvenida (BIE-03, D-05 de [`bienvenida-v0.1.2.md`](../education/bienvenida-v0.1.2.md)) y el consentimiento de ella (CON-033 §4.5) explican que con anticonceptivos hormonales que impiden la ovulación las fases no corresponden a lo que pasa en su cuerpo. |
 | Consentimiento retirado o no vigente | «No hay datos para mostrar.» *(v1.5.4; antes, «El seguimiento no está disponible.»)* | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. *(v1.5.0, CON-030 D-11)* En la app de él es también el estado cuando caduca la vigencia del último sobre: el mismo texto, sin motivo ni fecha del último dato. Si debe distinguirse de una retirada lo decide la persona experta (CON-013, V-08). |
 | Patrón local sin evidencia suficiente | No mostrar una conclusión ni una tarjeta de patrón. | Permitir revisar consentimiento y registros solo a quien corresponda, sin sugerir que hay o no síntomas. |
@@ -288,7 +288,7 @@ La home no usa resultados de patrones para modificar el color de la fase o de la
 | Separación entre motor y home | La prueba confirma que el motor puede ajustar el rango individual con fechas confirmadas, pero que la home no muestra síntomas, observaciones ni inferencias personales. |
 | Tarjetas de orientación | Las tres tarjetas aparecen en cada fase y se prueban para comprobar que orientan a preguntar, escuchar y actuar en primera persona sin atribuir estados a la pareja. |
 | Prevención de vigilancia | No aparecen nombres, historiales más allá de los 6 ciclos del calendario consentido (3.4), notificaciones, semáforos emocionales, rachas, cuentas atrás distintas de la de 3.3 ni llamadas a la acción que incentiven vigilar a la pareja. |
-| Previsión comprendida como estimación *(v1.2.0)* | La prueba confirma que las personas leen la cuenta atrás y el calendario como intervalos estimados a partir de fechas, que entienden «Sin una fecha reciente, Consona no puede estimar el ciclo ahora» *(v1.6.0; antes, «sin confirmar»)* y que no los usan para evitar o buscar un embarazo (CA-01 a CA-11, CL-01 a CL-09). |
+| Previsión comprendida como estimación *(v1.2.0)* | La prueba confirma que las personas leen la cuenta atrás y el calendario como intervalos estimados a partir de fechas, que entienden «No se puede estimar la fase actual ni la próxima regla» *(v1.6.2; antes, «sin confirmar»)* y que no los usan para evitar o buscar un embarazo (CA-01 a CA-11, CL-01 a CL-09). |
 
 ## 8. Implicación para desarrollo
 
@@ -313,6 +313,14 @@ Estas diferencias se registran como tareas de implementación y se recogen en el
 
 ## 9. Historial
 
+### [1.6.2] — 28 de diciembre de 2026
+
+Revisión clínica de JUA-16, bloque de la rueda ([`rueda-ciclo-v0.1.2.md`](../education/rueda-ciclo-v0.1.2.md)).
+
+- RU-04: rótulo «Fase estimada» encima de la rueda; el centro no lo repite (la propuesta de RUE-02 se desestima).
+- RU-05b: la propuesta de distinguir a la vista la rueda de referencia se desestima, porque la app de él no sabe de dónde sale la duración.
+- Sección 5 y CA-11: el estado sin estimación dice «No se puede estimar la fase actual ni la próxima regla» ([`home-prevision-v0.1.5.md`](../education/home-prevision-v0.1.5.md), PRV-07).
+
 ### [1.6.1] — 28 de diciembre de 2026
 
 - Sección 5: el estado «Anticoncepción que impide estimar fase» no se usa en el piloto, porque Consona no pregunta por el método (decisión de producto del 28-12, tras la revisión clínica de JUA-16, BIE-03). Se explica en la bienvenida y en el consentimiento de ella.
@@ -324,7 +332,7 @@ Revisión clínica del paquete v2 de JUA-16: no acepta PRV-04 («no mostrar mens
 - CA-04: pasada la ventana prevista sin una fecha nueva, Consona deja de estimar y pasa al estado «Sin fecha reciente», con contenido general. CA-05 y CA-05d, retiradas; CA-05b explica los intervalos del calendario.
 - ME-04, RU-04, CL-04, «Estado del ciclo» y «Ventana y última regla confirmada», al día.
 - Sección 5: «Datos antiguos» pasa a «Sin fecha reciente», con el texto nuevo.
-- CA-11 apunta a [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.4.md).
+- CA-11 apunta a [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.5.md).
 
 ### [1.5.6] — 17 de diciembre de 2026
 

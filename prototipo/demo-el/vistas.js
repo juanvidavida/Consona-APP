@@ -37,12 +37,13 @@ export function bloquesHoy(v, { alCalendario } = {}) {
   const bloque = h('section', { class: 'bloque', 'aria-labelledby': 'titulo-fase' })
 
   if (v.fase?.tipo === 'datos-antiguos') {
-    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.4, PRV-07)
+    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.5, PRV-07)
     anadir(bloque, h('h2', { id: 'titulo-fase' }, 'Sin estimación'), h('p', {}, TEXTOS.prv07))
   } else if (v.rueda) {
     const { rueda } = v
     anadir(bloque,
-      h('p', { class: 'antetitulo' }, 'Estimación a partir de sus fechas'),
+      // Rótulo del conjunto (RUE-01)
+      h('p', { class: 'antetitulo' }, TEXTOS.rue01),
       h('h2', { id: 'titulo-fase', class: 'sr' }, NOMBRE_FASE[rueda.fase]),
       dibujarRueda(rueda, v.descripcion),
       h('ul', { class: 'fases', 'aria-label': 'Fases de la rueda' }, ORDEN_FASES.map((f) => h('li', { class: `f-${f}${f === rueda.fase ? ' actual' : ''}` }, NOMBRE_CORTO[f], f === rueda.fase ? ' · hoy' : ''))),
@@ -126,7 +127,7 @@ export function dibujarRueda(r, descripcion) {
   }
   return h('figure', { class: 'rueda-figura' }, svg,
     h('div', { class: 'rueda-centro', 'aria-hidden': 'true' },
-      h('span', {}, 'Fase de hoy'),
+      // RUE-02: «{Fase} · día {N}», sin repetir «estimada», que va encima (RUE-01; D-05 de la rueda)
       h('strong', {}, NOMBRE_FASE[r.fase]),
-      r.dia ? h('small', {}, `Día ${r.dia}`) : h('small', {}, 'sin fecha reciente')))
+      h('small', {}, `Día ${r.dia}`)))
 }

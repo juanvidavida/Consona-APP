@@ -1,7 +1,7 @@
 /**
  * La demostración de la app de él (prototipo/demo-el/) muestra lo que le llega por el
  * protocolo. Estas pruebas comprueban, con el laboratorio, que lo que dibuja sale de lo
- * recibido y respeta las reglas de la previsión (home-prevision-v0.1.4).
+ * recibido y respeta las reglas de la previsión (home-prevision-v0.1.5).
  */
 
 import { test } from 'node:test'
@@ -40,7 +40,7 @@ test('demo de él: la rueda sale de la secuencia recibida (ciclo de 29 días, d�
   assert.equal(v.rueda.referencia, false)
   assert.equal(v.cuenta, null, 'sin la cuenta atrás compartida, no hay cuenta atrás')
   assert.equal(v.calendario, false)
-  assert.match(v.descripcion, /^Día 12 de 29\. Fase folicular\.$/)
+  assert.equal(v.descripcion, 'Rueda del ciclo. Fase estimada: Fase folicular, día 12. La fase y el tamaño de cada fase son estimaciones.')
 })
 
 test('demo de él: la cuenta atrás es siempre un intervalo y va con su aviso (P-01, P-04)', async () => {
@@ -50,11 +50,16 @@ test('demo de él: la cuenta atrás es siempre un intervalo y va con su aviso (P
   assert.ok(v.descripcion.includes('Próxima menstruación estimada entre el'))
 })
 
-test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.4', async () => {
-  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.4.md', import.meta.url), 'utf8')
+test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.5', async () => {
+  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.5.md', import.meta.url), 'utf8')
   for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, TEXTOS.prv07, TEXTOS.prv07General, ...TEXTOS.prv06]) {
     assert.ok(prevision.includes(`> ${t}`), t)
   }
+})
+
+test('demo de él: los textos de la rueda son, letra por letra, los de rueda-ciclo v0.1.2', async () => {
+  const rueda = await readFile(new URL('../../docs/education/rueda-ciclo-v0.1.2.md', import.meta.url), 'utf8')
+  for (const t of [TEXTOS.rue01, TEXTOS.rue03('{Fase}', '{N}')]) assert.ok(rueda.includes(`> ${t}`), t)
 })
 
 test('demo de él: pasada la ventana sin una fecha nueva, ni fase ni rueda ni cuenta atrás (PRV-07, revisión clínica)', async () => {
@@ -64,7 +69,7 @@ test('demo de él: pasada la ventana sin una fecha nueva, ni fase ni rueda ni cu
   assert.equal(v.rueda, null)
   assert.equal(v.cuenta, null)
   assert.equal(v.tarjetas, null, 'sin tarjetas «para hoy»: el contenido general no se asigna a ningún día')
-  assert.equal(v.descripcion, 'Sin una fecha reciente, Consona no puede estimar el ciclo ahora.')
+  assert.equal(v.descripcion, 'No se puede estimar la fase actual ni la próxima regla.')
 })
 
 test('demo de él: el calendario solo existe si ella lo comparte (D-B)', async () => {
