@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.6 · 28 dic 2026 |
+| Versión | v0.5.7 · 28 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -25,7 +25,7 @@
 | A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: sugerencias dentro de la app (SUG-01 a SUG-05, app-ella-sugerencias v0.1.1), sin avisos con la app cerrada. |
 | A.3 | App de la persona afectada | Ayuda: recursos, avisar de un problema y salida rápida | CON-030 §2.2 · CON-013 §6 y V-11 | CONSTRUIDA (demostración) | Nueva el 17-12-2026. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios. |
 | 1.1 | 1 · Uso diario | Hoy: fase, día, ventana, actualización, rueda con cuenta atrás y 3 tarjetas | JUA-5 · JUA-25 · JUA-23 | CONSTRUIDA (datos ficticios) | Ver D-01, D-06, D-07. |
-| 1.2a–f | 1 · Uso diario | Estados excepcionales de Hoy | Panel §5 | ESPECIFICADA | Sin fases por anticoncepción = contenido propio, no error. Desde la v0.5.0, «Datos antiguos» también llega por el límite de las estimaciones sin confirmar (CA-05d). |
+| 1.2a–f | 1 · Uso diario | Estados excepcionales de Hoy | Panel §5 | ESPECIFICADA | Sin fases por anticoncepción = contenido propio, no error. Desde la v0.5.7, «Sin fecha reciente» (antes, «Datos antiguos») empieza el día siguiente al final de la ventana prevista sin una fecha nueva, con contenido general de las fases (panel CA-04 v1.6.0; revisión clínica de JUA-16). |
 | 1.3 | 1 · Uso diario | Calendario: reglas pasadas (6 ciclos, con consentimiento) y previstas en intervalo | Panel v1.2.0 §3.4 | ESPECIFICADA | Nueva el 12-11-2026 (D-23). Resuelve D-19. |
 | 2.1 | 2 · Comprender | Cómo funciona | JUA-7 · Panel §4.2 | ESPECIFICADA | Hoy es una sección ancla dentro de Hoy (D-02). |
 | 2.2 | 2 · Comprender | Antes de la regla: síndrome premenstrual y trastorno disfórico premenstrual (subpantalla de 2.1) | JUA-19 · JUA-16 · `docs/education/spm-tdpm-v0.8.0.md` | ESPECIFICADA | Texto v0.7.0, pendiente de enviar a revisión clínica (JUA-16). |
@@ -179,7 +179,7 @@ Todas las pantallas cumplen: sin nombres · sin historial (salvo el calendario 1
 | 2.3 | Progreso de lectura o insignias. |
 | 2.4 | Salir de la app sin aviso o registrar qué fuente se abre. |
 | C.1 | Fechas guardadas como historial fuera del alcance «historial de reglas». |
-| 1.3 | Leer «sin fecha reciente» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
+| 1.3 | Leer «Sin una fecha reciente, Consona no puede estimar el ciclo ahora» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
 | A.2 | Que el aviso revele a terceros que se espera la regla; que lo reciba otra persona. |
 | C.2 | Prometer un borrado remoto inmediato. |
 | C.3 | Que suene a culpa o alarma; que la app ofrezca avisarla a ella en lugar de dejar que lo hablen. |
@@ -240,3 +240,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.4 | 21 dic 2026 | Demostración funcional de la app de ella sobre el protocolo del prototipo, con datos ficticios (`prototipo/demo-ella/`, JUA-41): A.0, 0.2, A.1, A.2 y A.3, más la invitación, el código, la vista «así lo verá tu pareja» y el aviso al retirar (V-12). A.0 y A.3 pasan a construidas en la demostración; 0.2, A.1 y A.2 siguen bloqueadas para datos reales. Textos sin documento aprobado, marcados en el código. |
 | v0.5.5 | 22 dic 2026 | 0.2 enlaza su especificación, [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.2.md) (JUA-28). D-17, D-18 y D-20 resueltas. |
 | v0.5.6 | 28 dic 2026 | A.1: la demostración de la app de ella ya tiene el aviso antes de borrar y las duraciones habituales. Enlaces a [consentimiento-ella-v0.1.2](./consentimiento-ella-v0.1.2.md). |
+| v0.5.7 | 28 dic 2026 | Revisión clínica de JUA-16: sin «menstruación estimada» ni ciclos estimados sin fecha reciente. Pasada la ventana prevista, estado «Sin fecha reciente» (1.2) con contenido general de las fases; el calendario (1.3), sin reglas previstas (panel v1.6.0, [home-prevision-v0.1.4](../education/home-prevision-v0.1.4.md)). |

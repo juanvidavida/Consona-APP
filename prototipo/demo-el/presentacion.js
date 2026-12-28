@@ -8,7 +8,7 @@
  * partir de la secuencia de fases que recibe, igual que podría hacerlo él (CON-030 §2.1).
  *
  * Textos: tarjetas de cada fase (home-cards-*-v0.6.0 y luteal-v0.5.0), previsión
- * (home-prevision-v0.1.3, PRV-01 a PRV-08), estados del panel (mapa de pantallas, 1.2) y
+ * (home-prevision-v0.1.4, PRV-01 a PRV-03 y PRV-06 a PRV-08), estados del panel (mapa de pantallas, 1.2) y
  * mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los que no vienen de un
  * documento aprobado están marcados con «texto de la demostración».
  *
@@ -49,10 +49,10 @@ export const TEXTOS = {
   prv01: (x, y) => `La regla podría empezar dentro de ${x} a ${y} días.`,
   prv02: 'La regla podría empezar estos días.',
   prv03: 'Es una estimación a partir de sus fechas. No sirve para evitar ni para buscar un embarazo.',
-  prv04: ['Menstruación estimada · sin fecha reciente', 'Estimación sin una fecha reciente.'],
-  prv05: (fase) => [`${fase} · estimación sin fecha reciente`, 'Estimación sin una fecha reciente. Cuanto más tiempo pasa, menos fiable es.'],
   prv06: ['Días previos a la menstruación · estimación', 'Calculado a partir de la duración de ciclos anteriores confirmados. La siguiente menstruación puede llegar antes o después.'],
-  prv07: 'No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora.',
+  // home-prevision v0.1.4: pasada la ventana sin una fecha nueva, sin estimación y con contenido general
+  prv07: 'Sin una fecha reciente, Consona no puede estimar el ciclo ahora.',
+  prv07General: 'Información general. No indica en qué fase está tu pareja.',
   neutro: 'No hay datos para mostrar.',
   // Texto de la demostración: no hay todavía un texto aprobado para «emparejados, sin datos»
   sinDatos: 'Estáis emparejados. Emparejar no es compartir: ella decide qué comparte y cuándo. Si comparte algo, lo verás aquí.',
@@ -175,11 +175,11 @@ export function tramosRueda(ciclo, sangrado = SANGRADO_REFERENCIA) {
  * Lo que muestra «Hoy» a partir de los alcances recibidos.
  *
  * @returns {{
- *   fase: null | { tipo: 'normal'|'sin-fecha-reciente'|'datos-antiguos', fase?: string, dia?: number },
+ *   fase: null | { tipo: 'normal'|'datos-antiguos', fase?: string, dia?: number },
  *   rueda: null | { ciclo: number, referencia: boolean, tramos: object[], dia: number|null, fase: string, ventana: null|{desde: number, hasta: number} },
  *   cuenta: null | { texto: string, desde?: string, hasta?: string },
  *   aviso: null | string[],
- *   tarjetas: null | { fase: string, etiqueta: null|string[] },
+ *   tarjetas: null | { fase: string },
  *   calendario: boolean,
  *   descripcion: string,
  * }}
@@ -212,23 +212,21 @@ export function vistaHoy(alcances, hoy) {
     r.fase = { tipo: deHoy.rotulo, fase: deHoy.fase, dia: deHoy.dia ?? null }
     const deducido = deducirCiclo(dias)
     const ciclo = deducido ?? CICLO_REFERENCIA
-    const normal = deHoy.rotulo === 'normal'
-    const ventana = normal ? { desde: ciclo + 1 - MARGEN_PRIMER_CICLO, hasta: ciclo + 1 + MARGEN_PRIMER_CICLO } : null
-    r.rueda = { ciclo, referencia: deducido === null, tramos: tramosRueda(ciclo, deducirSangrado(dias)), dia: normal ? deHoy.dia : null, fase: deHoy.fase, ventana }
+    // Con fase, el rótulo es siempre «normal»: pasada la ventana no llega ninguna (PRV-04, PRV-05)
+    const ventana = { desde: ciclo + 1 - MARGEN_PRIMER_CICLO, hasta: ciclo + 1 + MARGEN_PRIMER_CICLO }
+    r.rueda = { ciclo, referencia: deducido === null, tramos: tramosRueda(ciclo, deducirSangrado(dias)), dia: deHoy.dia, fase: deHoy.fase, ventana }
 
-    if (deHoy.rotulo === 'sin-fecha-reciente') {
-      r.aviso = deHoy.fase === 'menstruacion' ? TEXTOS.prv04 : TEXTOS.prv05(NOMBRE_FASE[deHoy.fase])
-    } else if (deHoy.fase === 'lutea' && deducido !== null) {
+    if (deHoy.fase === 'lutea' && deducido !== null) {
       const faltan = ciclo + 1 - deHoy.dia
       if (faltan >= 1 && faltan <= DIAS_PREVIOS) r.aviso = TEXTOS.prv06
     }
-    r.tarjetas = { fase: deHoy.fase, etiqueta: deHoy.rotulo === 'sin-fecha-reciente' ? r.aviso : null }
+    r.tarjetas = { fase: deHoy.fase }
 
     // Descripción accesible de la rueda (mapa de pantallas, 1.1, D-11)
     const partes = []
     // Pasado el final previsto del ciclo, sin «de N»: el ciclo sigue hasta que empiece la regla
-    if (normal) partes.push(deducido === null || deHoy.dia > ciclo ? `Día ${deHoy.dia}.` : `Día ${deHoy.dia} de ${ciclo}.`)
-    partes.push(`${NOMBRE_FASE[deHoy.fase]}${normal ? '' : ', estimación sin fecha reciente'}.`)
+    partes.push(deducido === null || deHoy.dia > ciclo ? `Día ${deHoy.dia}.` : `Día ${deHoy.dia} de ${ciclo}.`)
+    partes.push(`${NOMBRE_FASE[deHoy.fase]}.`)
     if (r.cuenta?.desde) partes.push(`Próxima menstruación estimada entre el ${fechaLarga(r.cuenta.desde)} y el ${fechaLarga(r.cuenta.hasta)}.`)
     else if (r.cuenta) partes.push('Próxima menstruación estimada estos días.')
     r.descripcion = partes.join(' ')

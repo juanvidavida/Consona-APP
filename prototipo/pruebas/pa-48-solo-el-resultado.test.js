@@ -38,5 +38,5 @@ test('PA-48: la previsión cubre 35 días y cada día lleva su rótulo', () => {
   assert.equal(fase.dias.length, 35)
   assert.equal(fase.dias[0].fecha, HOY)
   assert.equal(fase.dias[34].fecha, sumarDias(HOY, 34))
-  for (const d of fase.dias) assert.ok(['normal', 'sin-fecha-reciente', 'datos-antiguos'].includes(d.rotulo))
+  for (const d of fase.dias) assert.ok(['normal', 'datos-antiguos'].includes(d.rotulo))
 })

@@ -115,7 +115,7 @@ test('demo de ella: dice de dónde sale cada duración de su estimación (DA-06)
 
 test('demo de ella: su estimación usa las duraciones que indicó', () => {
   const reglas = [{ inicio: '2001-04-01' }]
-  assert.equal(estadoPropio(reglas, '2001-05-15').estado, 'estimacion', 'con 29 días, la ventana ya pasó')
+  assert.equal(estadoPropio(reglas, '2001-05-15').estado, 'datos_antiguos', 'con 29 días, la ventana ya pasó: sin estimación')
   assert.equal(estadoPropio(reglas, '2001-05-15', { cicloDeclarado: 40 }).estado, 'normal', 'con 40, todavía no')
 })
 

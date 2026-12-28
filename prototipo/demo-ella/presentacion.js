@@ -211,7 +211,6 @@ export function estadoPropio(reglas, hoy, { cicloDeclarado, sangradoDeclarado } 
   const a = calcularAlcances({ hoy, reglas: suyas, compartidos: { fase: true, calendario: true }, cicloDeclarado, sangradoDeclarado })
   const deHoy = a.fase.dias[0]
   if (deHoy.rotulo === 'datos-antiguos') return { estado: 'datos_antiguos', ultimoInicio, ventana: null }
-  if (deHoy.rotulo === 'sin-fecha-reciente') return { estado: deHoy.fase === 'menstruacion' ? 'menstruacion_estimada' : 'estimacion', ultimoInicio, ventana: null }
   const proxima = a.calendario.previstas[0]
   return { estado: 'normal', ultimoInicio, ventana: proxima ? { desde: proxima.desde, hasta: proxima.hasta } : null }
 }

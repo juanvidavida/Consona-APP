@@ -13,10 +13,12 @@
  * (CON-032, JUA-48), que aún no está portado. Sigue de forma simplificada las
  * reglas del panel (§3.1, §3.3, §3.4): menstruación con la duración apuntada en la
  * última regla, la habitual que declare ella o 5 días; ciclo con el valor central de sus
- * ciclos (dos como mínimo), el habitual que declare o 29 días (DA-06); fase lútea, los 12 últimos días; ventana ovulatoria, los 3 anteriores;
- * márgenes de ±5, ±7 y ±9 días tras uno, dos y tres ciclos encadenados; datos
- * antiguos a partir del cuarto. La seguridad del protocolo no depende de este
- * cálculo, solo de qué viaja.
+ * ciclos (dos como mínimo), el habitual que declare o 29 días (DA-06); fase lútea, los 12
+ * últimos días; ventana ovulatoria, los 3 anteriores; ventana de la próxima regla de ±5 días,
+ * y de ±7 y ±9 para las dos siguientes en el calendario. Pasada la ventana sin una fecha nueva,
+ * no hay estimación: ni fase ni cuenta atrás ni reglas previstas (rótulo «datos-antiguos»;
+ * revisión clínica de JUA-16, PRV-04 y PRV-05; CON-013 V-01, opción C). La seguridad del
+ * protocolo no depende de este cálculo, solo de qué viaja.
  *
  * Pruebas: PA-15, PA-17, PA-18 y PA-48.
  *
@@ -29,10 +31,9 @@ export const DIAS_PREVISION = 35
 export const HISTORIAL_MAX = 6
 const DURACION_SANGRADO = 5
 const CICLO_REFERENCIA = 29
-const MAX_CICLOS_ENCADENADOS = 3
 const PREVISTAS_MAX = 3
 
-/** Margen de la ventana tras k ciclos encadenados: ±5, ±7 y ±9 días (panel CA-05b). */
+/** Margen de la ventana de la k-ésima regla prevista: ±5, ±7 y ±9 días, porque la variación entre ciclos se acumula (panel CA-05b). */
 function margen(k) {
   return Math.max(2, Math.round(5.1 * Math.sqrt(k)))
 }
@@ -91,16 +92,9 @@ function estimarDia(dias, ciclo, sangrado) {
       cuenta: cuentaAtras(dias, ciclo, m1),
     }
   }
-  // Pasada la ventana sin una fecha nueva: ciclos encadenados desde el día siguiente al final de la ventana (CA-04, CA-05)
-  const inicioEncadenado = ciclo + m1 + 1
-  const relativo = dias - inicioEncadenado
-  const k = 1 + Math.floor(relativo / ciclo)
-  if (k > MAX_CICLOS_ENCADENADOS) return { rotulo: 'datos-antiguos' }
-  return {
-    fase: faseDe(relativo % ciclo, ciclo, sangrado),
-    rotulo: 'sin-fecha-reciente',
-    cuenta: cuentaAtras(dias, inicioEncadenado + k * ciclo, margen(k + 1)),
-  }
+  // Pasada la ventana sin una fecha nueva, no se estima nada: la incertidumbre acumulada no
+  // permite deducir la fase (revisión clínica de JUA-16, PRV-04 y PRV-05; panel CA-04)
+  return { rotulo: 'datos-antiguos' }
 }
 
 /**
@@ -139,17 +133,13 @@ export function calcularAlcances({ hoy, reglas = [], compartidos = {}, cicloDecl
       alcances.cuentaAtras = { dias: dias.filter((d) => d.cuenta).map(({ fecha, cuenta }) => ({ fecha, ...cuenta })) }
     }
     if (compartidos.calendario) {
-      const m1 = margen(1)
-      const ventanaPasada = diasEntre(ultima.inicio, hoy) > ciclo + m1
+      // Pasada la ventana de la próxima regla sin una fecha nueva, no hay reglas previstas: ni la
+      // que pasó (V-03) ni las siguientes, que saldrían de ciclos no confirmados (CL-04)
+      const ventanaPasada = diasEntre(ultima.inicio, hoy) > ciclo + margen(1)
       const previstas = []
-      for (let j = 1; previstas.length < PREVISTAS_MAX && j <= MAX_CICLOS_ENCADENADOS + 1; j++) {
-        // Una regla prevista cuya ventana ya pasó sin confirmación no se muestra (V-03)
-        if (j === 1 && ventanaPasada) continue
-        const centro = ventanaPasada ? ciclo + m1 + 1 + (j - 1) * ciclo : j * ciclo
+      for (let j = 1; !ventanaPasada && j <= PREVISTAS_MAX; j++) {
         const m = margen(j)
-        const hasta = sumarDias(ultima.inicio, centro + m)
-        if (diasEntre(hoy, hasta) < 0) continue
-        previstas.push({ desde: sumarDias(ultima.inicio, centro - m), hasta })
+        previstas.push({ desde: sumarDias(ultima.inicio, j * ciclo - m), hasta: sumarDias(ultima.inicio, j * ciclo + m) })
       }
       alcances.calendario = {
         anteriores: pasadas

@@ -349,7 +349,7 @@ export function resumirAlcances(alcances) {
   if (!alcances) return []
   const lineas = []
   const hoy = alcances.fase?.dias?.[0]
-  if (hoy) lineas.push(hoy.fase ? `Fase de hoy: ${FASES[hoy.fase] ?? hoy.fase}${hoy.rotulo === 'sin-fecha-reciente' ? ' (estimación sin fecha reciente)' : ''}` : 'Fase: datos antiguos')
+  if (hoy) lineas.push(hoy.fase ? `Fase de hoy: ${FASES[hoy.fase] ?? hoy.fase}` : 'Fase: sin estimación (sin una fecha reciente)')
   const cuenta = alcances.cuentaAtras?.dias?.[0]
   if (cuenta) lineas.push(cuenta.estosDias ? 'Próxima regla: estos días' : `Próxima regla: en ${cuenta.desde}–${cuenta.hasta} días`)
   if (alcances.calendario) {

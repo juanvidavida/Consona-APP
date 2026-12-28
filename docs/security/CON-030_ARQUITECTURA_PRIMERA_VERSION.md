@@ -327,7 +327,7 @@ sequenceDiagram
 
   | Alcance | Qué va en el sobre |
   |---|---|
-  | Fase | La fase de cada día, desde hoy hasta 35 días después, con su rótulo («estimada», «sin fecha reciente»), el día del ciclo cuando se muestra y la ventana de la fase. Lo justo para pintar «Hoy» y la rueda (panel §3 y §3.1). |
+  | Fase | La fase de cada día, desde hoy hasta 35 días después, con su rótulo («estimada» o, pasada la ventana prevista sin una fecha nueva, «sin estimación», sin fase; antes del 28-12 había también «sin fecha reciente» con una fase supuesta), el día del ciclo cuando se muestra y la ventana de la fase. Lo justo para pintar «Hoy» y la rueda (panel §3 y §3.1). |
   | Cuenta atrás | El intervalo de cada día de esos 35 (por ejemplo, «dentro de 3 a 7 días»). |
   | Calendario o historial | Solo si ella los comparte: las fechas de inicio y duración de las reglas anteriores, 6 como máximo, y las previstas en intervalo (panel §3.4). |
   | ~~Franja de edad~~ | **Fuera (decidido el 09-12, aplicado el 17-12; revisión del 08-12, D4):** él no la necesita para acompañar. La app de ella ya no la pide, y la de él descarta un sobre que la traiga. |
