@@ -1,7 +1,7 @@
 /**
  * La demostración de la app de ella (prototipo/demo-ella/) muestra lo que guarda y decide su
  * móvil. Estas pruebas comprueban, con el laboratorio, que lo que dibuja sale de la app de ella
- * simulada, y que los textos aprobados son los de CON-030, CON-013 y las sugerencias v0.1.1.
+ * simulada, y que los textos aprobados son los de CON-030, CON-013, CON-033 y las sugerencias v0.1.1.
  */
 
 import { test } from 'node:test'
@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises'
 import { aplazar } from '../../src/motor/sugerencia.js'
 import { Laboratorio, MS_DIA, reglasSinteticas } from '../laboratorio/escenario.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
-import { TEXTOS, estadoPropio, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
+import { PROMESA, TEXTOS, estadoPropio, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 const leer = (ruta) => readFile(new URL(`../../${ruta}`, import.meta.url), 'utf8')
@@ -30,6 +30,17 @@ test('demo de ella: los textos aprobados son, letra por letra, los de los docume
     const sug = sugerenciaDeHoy({ reglas: [{ inicio: '2001-03-03' }], hoy: '2001-05-20', compartiendo: true })
     assert.ok(sugerencias.includes(sug.texto.replace(f, '{fecha}')), sug.texto)
   }
+})
+
+test('demo de ella: la promesa y su «Más información» son los de la especificación (CON-033 §4.3) y sus orígenes', async () => {
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.0.md')
+  const jua42 = await leer('docs/security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md')
+  const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
+  // El primero, el de los metadatos, está adaptado de JUA-42 (CON-030 §6.5): solo se comprueba en la especificación
+  const [, frenteAQuien, actualizacion] = PROMESA.masInformacion
+  for (const t of [PROMESA.texto, ...PROMESA.masInformacion]) assert.ok(con033.includes(`> ES: ${t}`), t)
+  for (const t of [PROMESA.texto, frenteAQuien]) assert.ok(jua42.includes(t), t)
+  assert.ok(con030.includes(actualizacion), actualizacion)
 })
 
 test('demo de ella: el indicador dice qué comparte, desde cuándo y hasta cuándo lo ve él (V-04, D-11)', async () => {

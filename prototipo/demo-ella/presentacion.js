@@ -51,6 +51,21 @@ export const TEXTOS = {
   correo: 'hola@consonaapp.com',
 }
 
+/**
+ * La promesa de la pantalla 0.2 y su «Más información» (CON-033 §4.3). La promesa y el cifrado
+ * frente a quién son de JUA-42 §4.2; los metadatos, de JUA-42 §4.2 adaptado (solo cuentan los
+ * envíos de ella, CON-030 §6.5); la actualización sin aviso, de CON-030 §9.2 (CE-05). La promesa
+ * está pendiente de la revisión jurídica (JUA-22, pregunta 4 de JUA-42 §4.6).
+ */
+export const PROMESA = {
+  texto: 'Tú decides qué compartes. Tus datos viajan cifrados de extremo a extremo: nosotros no podemos leerlos.',
+  masInformacion: [
+    'Solo vemos que llega un mensaje cifrado y cuándo, no lo que contiene. Guardamos solo el último, hasta que llega uno nuevo. Si en 90 días no nos llega nada de tu app, porque no la abres o porque has dejado que caduque, borramos el mensaje y el vínculo, y para volver a compartir hará falta emparejar de nuevo.',
+    'El cifrado te protege frente a nosotros y frente a quien vea la red, no frente a tu pareja: lo que compartes, él lo ve en su app.',
+    'La app se actualiza sola, sin avisarte. Si alguien con acceso a nuestro servidor te sirviera una versión alterada, podrías no notarlo, y en la visita siguiente podría volver la normal sin dejar rastro.',
+  ],
+}
+
 /** Límites de la vista «así lo verá tu pareja» (CON-030 §2.1). Texto de la demostración, a partir de esa lista. */
 export const LIMITES_VISTA = [
   'Muestra lo que tu pareja puede ver, no lo que está mirando. Consona no sabe si abre su app ni cuándo, y no se lo dice a nadie.',
