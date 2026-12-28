@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-28 (CON-033). Relacionadas: JUA-41 (app de ella), JUA-22 (revisión jurídica), JUA-44 (violencia tecnológica y EIPD), JUA-66 (catalán) |
-| Versión | v0.1.2 · 28 dic 2026 |
+| Versión | v0.1.3 · 28 dic 2026 |
 | Estado | **Propuesta para revisar.** Producto decidió D-01 y D-02 el 22-12 (apartado 10). Después la revisan la persona jurista (JUA-22) y la persona experta en violencia (JUA-44); el catalán, una persona nativa (JUA-66). |
 | Construido en | Demostración de la app de ella con datos ficticios, `prototipo/demo-ella/` (PR #106). El apartado 11 dice en qué se diferencia de esta especificación. |
 | Fuentes | ADR-001 §3 y C3 · [CON-007](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) · [CON-030](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) §2.1, §2.2, §6 y §8 · [JUA-42](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) §1.1, §4.2 y §4.3.1 · [CON-013](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) V-08 a V-12 · [Panel](./panel-principal-v1.1.0.md) DA-01 a DA-11 · [Mapa de pantallas](./mapa-de-pantallas.md) 0.2 |
@@ -137,6 +137,11 @@ Cada alcance en su propio bloque: título, lo que él puede deducir y dos opcion
 |---|---|---|---|
 | Sí | Compartir | Compartir | Propuesta |
 | No | No compartir | No compartir | Propuesta |
+
+Junto al alcance `fase`, debajo de lo que él puede deducir, una nota **propuesta** (revisión clínica de JUA-16, BIE-03; bienvenida v0.1.2, D-05). Consona no pregunta por el método anticonceptivo ni por ninguna medicación (decisión de producto del 28-12-2026), así que se lo dice a ella:
+
+> ES: Si usas un anticonceptivo hormonal que impide la ovulación, el sangrado no es una menstruación y las fases que verá tu pareja no corresponderán a lo que pasa en tu cuerpo.
+> CA: Si fas servir un anticonceptiu hormonal que impedeix l'ovulació, el sagnat no és una menstruació i les fases que veurà la teva parella no correspondran al que passa al teu cos.
 
 Debajo de los tres, dos avisos **de CON-030** (§2.1 y §2.2):
 
@@ -351,6 +356,7 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| v0.1.3 | 28 dic 2026 | Apartado 4.5: nota sobre los anticonceptivos hormonales junto al alcance `fase` (revisión clínica de JUA-16; sin preguntar por el método). |
 | v0.1.2 | 28 dic 2026 | Apartado 6: duraciones habituales (opciones, cómo se usan, textos) y, en la app de ella, de dónde sale cada duración de su estimación (DA-06); en la de él no. D-02 y apartado 11, al día. |
 | v0.1.1 | 28 dic 2026 | Apartado 6: el aviso antes de borrar una regla se reescribe (le llega a él con el envío siguiente, no al abrir su app) y cambia según el caso: compartiendo, en pausa, cerrando el vínculo o sin nada que él tenga. Apartado 11: «Más información» y el aviso, hechos en la demostración. |
 | v0.1.0 | 22 dic 2026 | Primera versión, a partir del modelo E (CON-030, JUA-42), de las decisiones de CON-013 y de la demostración de la app de ella (PR #106). Producto decide D-01 («Rechazar» deja el vínculo abierto) y D-02 (duraciones sin alcance). |

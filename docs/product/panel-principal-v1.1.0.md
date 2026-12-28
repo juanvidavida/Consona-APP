@@ -1,7 +1,7 @@
-# Consona — Especificación UX del panel principal «Hoy» v1.6.0
+# Consona — Especificación UX del panel principal «Hoy» v1.6.1
 
-**Versión:** 1.6.0
-**Fecha:** 28 de diciembre de 2026 (v1.5.6, v1.5.5, v1.5.4 y v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
+**Versión:** 1.6.1
+**Fecha:** 28 de diciembre de 2026 (v1.6.0, el mismo día; v1.5.6, v1.5.5, v1.5.4 y v1.5.3: el mismo día; v1.5.2: 10 de diciembre; v1.5.1: 9 de diciembre; v1.5.0: 3 de diciembre; v1.4.0: 1 de diciembre; v1.3.1: 25 de noviembre; v1.3.0: 13 de noviembre; v1.2.0: 12 de noviembre; v1.1.3 y v1.1.2: 11 de noviembre; v1.1.1: 28 de octubre; v1.1.0: 19 de octubre de 2026)
 **Estado:** Propuesta de producto (JUA-25). Pasa a ser la decisión de experiencia vigente al integrarse en `main`. No habilita el seguimiento ni relaja las condiciones de ADR-001 y ADR-002.
 **Sustituye a:** la v1.0 del 17 de septiembre de 2026, entregada en [`info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md`](../../info/Consona_entrega_completa/archivos_compartidos/CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md). Esa versión se conserva sin cambios como parte del paquete de entrega.
 
@@ -262,7 +262,7 @@ La limpieza del panel aplica al estado normal. Cuando el resultado no es apto pa
 |---|---|---|
 | Datos insuficientes | «Falta información confirmada para mostrar el ciclo.» | Explicar qué fecha pasada puede añadirse, según el consentimiento vigente. |
 | Sin fecha reciente *(v1.6.0; antes, «Datos antiguos»)* | «Sin una fecha reciente, Consona no puede estimar el ciclo ahora.» Debajo, contenido general de las cuatro fases, plegado por fase y sin asignar ninguna a hoy, con la nota «Información general. No indica en qué fase está tu pareja.» *(PRV-07 de [`home-prevision-v0.1.4.md`](../education/home-prevision-v0.1.4.md); antes: «No hay una regla confirmada reciente, así que Consona no puede estimar el ciclo ahora», y en A10 v0.1.0, «Hace demasiado tiempo que tu pareja no confirma el inicio de una regla»)* | Solo ella añade una fecha, desde su app (DA-11, JUA-41). Se llega aquí desde el día siguiente al final de la ventana prevista sin una fecha nueva (CA-04). |
-| Anticoncepción que impide estimar fase | «Con este método no mostramos fases.» | Abrir contenido educativo específico, sin forzar una fase. |
+| Anticoncepción que impide estimar fase | «Con este método no mostramos fases.» | Abrir contenido educativo específico, sin forzar una fase. *(v1.6.1)* **No se usa en el piloto:** Consona no pregunta por el método anticonceptivo ni por ninguna medicación, así que no puede llegar a este estado. La bienvenida (BIE-03, D-05 de [`bienvenida-v0.1.2.md`](../education/bienvenida-v0.1.2.md)) y el consentimiento de ella (CON-033 §4.5) explican que con anticonceptivos hormonales que impiden la ovulación las fases no corresponden a lo que pasa en su cuerpo. |
 | Consentimiento retirado o no vigente | «No hay datos para mostrar.» *(v1.5.4; antes, «El seguimiento no está disponible.»)* | No mostrar datos anteriores; ofrecer solo los pasos autorizados para revisar o reactivar el consentimiento. *(v1.5.0, CON-030 D-11)* En la app de él es también el estado cuando caduca la vigencia del último sobre: el mismo texto, sin motivo ni fecha del último dato. Si debe distinguirse de una retirada lo decide la persona experta (CON-013, V-08). |
 | Patrón local sin evidencia suficiente | No mostrar una conclusión ni una tarjeta de patrón. | Permitir revisar consentimiento y registros solo a quien corresponda, sin sugerir que hay o no síntomas. |
 | Resultado o algoritmo fuera de vigencia | «No podemos mostrar el ciclo con la información disponible.» | Explicar el motivo y no conservar una visualización engañosa como si fuera actual. |
@@ -312,6 +312,10 @@ El prototipo de JUA-5 (`src/App.jsx`, `src/App.css`) usa datos ficticios. Frente
 Estas diferencias se registran como tareas de implementación y se recogen en el mapa de pantallas (JUA-26).
 
 ## 9. Historial
+
+### [1.6.1] — 28 de diciembre de 2026
+
+- Sección 5: el estado «Anticoncepción que impide estimar fase» no se usa en el piloto, porque Consona no pregunta por el método (decisión de producto del 28-12, tras la revisión clínica de JUA-16, BIE-03). Se explica en la bienvenida y en el consentimiento de ella.
 
 ### [1.6.0] — 28 de diciembre de 2026
 

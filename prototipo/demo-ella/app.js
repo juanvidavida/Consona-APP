@@ -473,6 +473,7 @@ function pantallaConsentimiento() {
     ALCANCES.map((a) => h('fieldset', { class: 'bloque alcance' },
       h('legend', {}, TITULO_ALCANCE[a]),
       h('p', {}, TEXTOS.deduce[a]),
+      a === 'fase' ? h('p', { class: 'pie' }, TEXTOS.anticonceptivos) : null,
       h('div', { class: 'opciones' }, opcion(a, true, 'Compartir'), opcion(a, false, 'No compartir')))),
     h('p', { class: 'nota' }, TEXTOS.deduceTodos),
     h('p', { class: 'pie' }, TEXTOS.cuandoLlega),
