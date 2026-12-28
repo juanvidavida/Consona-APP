@@ -1,4 +1,4 @@
-# Consona — Pantalla educativa «La fase folicular» v0.3.2
+# Consona — Pantalla educativa «La fase folicular» v0.3.3
 
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda profesional (DER-01) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.3.0 es el artefacto A9 y se conserva sin cambios; la v0.2.0, en el paquete v1.
 **Issue:** JUA-36. Versión 0.3.0: JUA-49. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
@@ -119,7 +119,13 @@ Fuente: orientación pública de ACOG sobre sangrado uterino anormal (`jua-10/13
 
 | D-06 | Revisión clínica de JUA-16, resto de la pantalla (FOL-02 a FOL-06). | **Decidida (28-12-2026):** FOL-02 nombra la LH, como OVU-02; FOL-04 y FOL-05 sin absolutos sobre la cognición ni comparaciones causales; FOL-06 solo «si ella te lo propone», como la tarjeta. FOL-03b ya dice que la fase dibujada es una estimación, y la rueda lleva el rótulo «Fase estimada»: sin cambios. Las fuentes completas (FOL-07) se revisan en un bloque aparte. |
 
+| D-07 | Verificación de cifras y fuentes (revisión clínica de JUA-16, FOL-07). | **Decidida (28-12-2026):** la pantalla ya no da cifras (salvo «del día 1 al 14» como mito); cada fuente que nombra FOL-07 está en la lista. Referencias completas, con enlace, en la sección final «Referencias (pantalla 2.4, «Fuentes»)», generadas desde la trazabilidad (revisión clínica de JUA-16, bloque de fuentes). |
+
 ## 6. Historial
+
+### [0.3.3] — Fuentes (28-12-2026, revisión clínica de JUA-16)
+
+- Nueva sección «Referencias (pantalla 2.4)». Sin cambios en el texto.
 
 ### [0.3.2] — Revisión clínica, resto de la pantalla (28-12-2026)
 
@@ -151,3 +157,27 @@ Fuente: orientación pública de ACOG sobre sangrado uterino anormal (`jua-10/13
 - Bloques FOL-00 a FOL-07 y DER-01.
 - Cuatro decisiones abiertas.
 - 05-11-2026: FOL-05 incorpora estudios de registro diario en población general (Romans 2013; Kiesner 2016 y 2022).
+
+## Referencias (pantalla 2.4, «Fuentes»)
+
+Generadas el 28-12-2026 a partir de la trazabilidad de esta pantalla: cada bloque, sus afirmaciones auditadas en la investigación de la fase ([`docs/research/fases/`](../research/fases/)) y sus fuentes, con la referencia completa de la ficha. Se añaden a mano las guías de JUA-10 y los recursos de ayuda que citan el bloque «Fuentes» y los mensajes de derivación. La pantalla 2.4 las muestra como texto, con el enlace opcional y un aviso antes de salir de la app (mapa de pantallas). Revisión clínica de JUA-16: «referencias completas y enlaces; comprobar la correspondencia de cada cifra».
+
+1. Reed BG, Carr BR. The normal menstrual cycle and the control of ovulation. En: Feingold KR, et al., eds. *Endotext*. MDText.com; actualizado el 05-08-2018. *(FS-01)*
+2. Critchley HOD, Maybin JA, Armstrong GM, Williams ARW. Physiology of the endometrium and regulation of menstruation. *Physiol Rev* 2020;100(3):1149–79. DOI 10.1152/physrev.00031.2019 · PMID 32031903. <https://doi.org/10.1152/physrev.00031.2019> *(FS-02)*
+3. Jain V, Chodankar RR, Maybin JA, Critchley HOD. Uterine bleeding: how understanding endometrial physiology underpins menstrual health. *Nat Rev Endocrinol* 2022;18(5):290–308. DOI 10.1038/s41574-021-00629-4 · PMC9098793. <https://doi.org/10.1038/s41574-021-00629-4> *(FS-03)*
+4. Orisaka M, Miyazaki Y, Shirafuji A, et al. The role of pituitary gonadotropins and intraovarian regulators in follicle development: a mini-review. *Reprod Med Biol* 2021;20(2):169–75. DOI 10.1002/rmb2.12371 · PMC8022101. <https://doi.org/10.1002/rmb2.12371> *(FS-04)*
+5. Najmabadi S, Schliep KC, Simonsen SE, et al. Menstrual bleeding, cycle length, and follicular and luteal phase lengths in women without known subfertility: a pooled analysis of three cohorts. *Paediatr Perinat Epidemiol* 2020;34(3):318–27. DOI 10.1111/ppe.12644 · PMC8495765. <https://doi.org/10.1111/ppe.12644> *(FS-05)*
+6. Bull JR, Rowland SP, Scherwitzl EB, et al. Real-world menstrual cycle characteristics of more than 600,000 menstrual cycles. *npj Digit Med* 2019;2:83. DOI 10.1038/s41746-019-0152-7. <https://doi.org/10.1038/s41746-019-0152-7> *(FS-06)*
+7. Colenso-Semple LM, D'Souza AC, Elliott-Sale KJ, Phillips SM. Current evidence shows no influence of women's menstrual cycle phase on acute strength performance or adaptations to resistance exercise training. *Front Sports Act Living* 2023;5:1054542 · PMC10076834. <https://pmc.ncbi.nlm.nih.gov/articles/PMC10076834/> *(FS-09)*
+8. D'Souza AC, Wageh M, Williams JS, Colenso-Semple LM, et al. Menstrual cycle hormones and oral contraceptives: a multimethod systems physiology-based review of their impact on key aspects of female physiology. *J Appl Physiol* 2023;135(6):1284–99. DOI 10.1152/japplphysiol.00346.2023 · PMC10979803. <https://doi.org/10.1152/japplphysiol.00346.2023> *(FS-10)*
+9. McNulty KL, Elliott-Sale KJ, Dolan E, et al. The effects of menstrual cycle phase on exercise performance in eumenorrheic women: a systematic review and meta-analysis. *Sports Med* 2020;50(10):1813–27 · PMC7497427. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/> *(FS-11)*
+10. Rael B, Alfaro-Magallanes VM, Romero-Parra N, Castro EA, Cupeiro R, Janse de Jonge XAK, Wehrwein EA, Peinado AB. Menstrual cycle phases influence on cardiorespiratory response to exercise in endurance-trained females. *Int J Environ Res Public Health* 2021;18(3):860 · PMC7908534. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7908534/> *(FS-12)*
+11. Taylor MY, Osborne JO, Topranin VM, et al. Menstrual cycle phase has no influence on performance-determining variables in endurance-trained athletes: the FENDURA project. *Med Sci Sports Exerc* 2024;56(9):1595–605. DOI 10.1249/MSS.0000000000003447. <https://doi.org/10.1249/MSS.0000000000003447> *(FS-14)*
+12. Elliott-Sale KJ, Minahan CL, de Jonge XAKJ, et al. Methodological considerations for studies in sport and exercise science with women as participants: a working guide for standards of practice for research on women. *Sports Med* 2021;51(5):843–61 · PMC8053180. <https://pmc.ncbi.nlm.nih.gov/articles/PMC8053180/> *(FS-15)*
+13. Jang D, Zhang J, Elfenbein HA. Menstrual cycle effects on cognitive performance: a meta-analysis. *PLoS One* 2025;20(3):e0318576 · PMC11913300. <https://pmc.ncbi.nlm.nih.gov/articles/PMC11913300/> *(FS-16)*
+14. Pierson E, Althoff T, Thomas D, Hillard P, Leskovec J. Daily, weekly, seasonal and menstrual cycles in women's mood, behaviour and vital signs. *Nat Hum Behav* 2021;5:716–25. DOI 10.1038/s41562-020-01046-9. <https://doi.org/10.1038/s41562-020-01046-9> *(FS-17)*
+15. Romans SE, Kreindler D, Asllani E, Einstein G, et al. Mood and the menstrual cycle. *Psychother Psychosom* 2013;82(1):53–60. DOI 10.1159/000339370. <https://doi.org/10.1159/000339370> *(FS-18)*
+16. Kiesner J, Mendle J, Eisenlohr-Moul TA, Pastore M. Cyclical symptom change across the menstrual cycle. *Clin Psychol Sci* 2016;4(5):882–94. DOI 10.1177/2167702616635031. <https://doi.org/10.1177/2167702616635031> *(FS-19)*
+17. Kiesner J, Eisenlohr-Moul T, Vidotto G. Affective risk associated with menstrual cycle symptom change. *Front Glob Womens Health* 2022;3:896924 · PMC9353132. <https://pmc.ncbi.nlm.nih.gov/articles/PMC9353132/> *(FS-20)*
+18. Doornweerd AM, Gerritsen L. 28 days later: a prospective daily study on psychological well-being across the menstrual cycle and the effects of hormones and oral contraceptives. *Psychol Med* 2025;55:e107 · PMC12017372. <https://pmc.ncbi.nlm.nih.gov/articles/PMC12017372/> *(FS-21)*
+19. American College of Obstetricians and Gynecologists. *Abnormal Uterine Bleeding* (FAQ para pacientes). <https://www.acog.org/womens-health/faqs/abnormal-uterine-bleeding> *(JUA-10)*

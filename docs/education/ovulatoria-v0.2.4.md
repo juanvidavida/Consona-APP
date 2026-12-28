@@ -1,4 +1,4 @@
-# Consona — Pantalla educativa «La ventana ovulatoria» v0.2.3
+# Consona — Pantalla educativa «La ventana ovulatoria» v0.2.4
 
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda profesional (DER-01) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.2.1 es el artefacto A10 y se conserva sin cambios; la v0.2.0, en el paquete v1. Nombre visible decidido el 06-11-2026 (D-01).
 **Issue:** JUA-36. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
@@ -42,7 +42,7 @@ Algunas mujeres notan una molestia leve en un lado del bajo vientre hacia la mit
 
 Consona no sabe cuándo ovula nadie. Lo que ves en la rueda del ciclo es una ventana calculada hacia atrás desde la fecha prevista de la siguiente regla, y por eso tiene los bordes difusos. No es una fase ni la ventana fértil, y no marca días seguros.
 
-Es un momento aproximado. El día de la ovulación cambia mucho de una mujer a otra y de un ciclo a otro, y en bastantes ciclos ocurre antes o después de la ventana. La idea de que la ovulación ocurre el día 14 es un mito: muy pocas mujeres tienen ciclos exactos de 28 días.
+Es un momento aproximado. El día de la ovulación cambia mucho de una mujer a otra y de un ciclo a otro, y en bastantes ciclos ocurre antes o después de la ventana. La idea de que la ovulación ocurre el día 14 es un mito: solo una minoría, en torno a una de cada siete, tiene ciclos exactos de 28 días.
 
 Los días en que la rueda pasa de una fase a otra los calcula Consona a partir de las fechas. Son una estimación, no el momento en que cambia el cuerpo.
 
@@ -123,7 +123,14 @@ Fuente: `jua-10/01-cycle-phases.md`, límite 3 («nunca sustituye […] método 
 
 | D-07 | Revisión clínica de JUA-16, resto de la pantalla (OVU-03 a OVU-05; PR-19). | **Decidida (28-12-2026):** OVU-03 dice que la ventana no es una fase ni la ventana fértil y no marca días seguros; OVU-04 sin cifra, porque sale de un solo estudio noruego (OS-07) con una medición, edad media de 41,7 años y un 52 % de participación; OVU-05 aclara que puede haber embarazo aunque la ovulación llegue días después, sin horas ni probabilidades (D-06 confirmada). Las fuentes completas (OVU-08) se revisan en un bloque aparte. |
 
+| D-08 | Verificación de cifras y fuentes (revisión clínica de JUA-16, OVU-08). | **Decidida (28-12-2026):** OVU-03 decía «muy pocas mujeres» tienen ciclos de 28 días; las fuentes dan entre el 12 % y el 15 % (Johnson 2018, texto completo: «only 15 % did»). Pasa a «solo una minoría, en torno a una de cada siete». El resto de cifras se comprobaron contra sus fuentes (ASRM 2022, texto completo: ventana fértil de seis días). Referencias completas, con enlace, en la sección final «Referencias (pantalla 2.4, «Fuentes»)», generadas desde la trazabilidad (revisión clínica de JUA-16, bloque de fuentes). |
+
 ## 6. Historial
+
+### [0.2.4] — Cifras y fuentes (28-12-2026, revisión clínica de JUA-16)
+
+- OVU-03: «solo una minoría, en torno a una de cada siete», en lugar de «muy pocas» (D-08).
+- Nueva sección «Referencias (pantalla 2.4)».
 
 ### [0.2.3] — Revisión clínica, resto de la pantalla (28-12-2026)
 
@@ -155,3 +162,30 @@ Fuente: `jua-10/01-cycle-phases.md`, límite 3 («nunca sustituye […] método 
 - 06-11-2026: OVU-05b añade que hay muy pocos días sin posibilidad de embarazo (Wilcox 2000, verificado en texto completo).
 - 06-11-2026: D-01 a D-04 resueltas. Nuevo bloque OVU-05 «Ovulación y embarazo»; el aviso anticonceptivo pasa a OVU-05b. Nueva decisión D-06.
 - 08-11-2026: OVU-05 deja de afirmar que el óvulo solo puede fecundarse durante poco tiempo. Wilcox 1995, verificado en texto completo, lo plantea como una de dos hipótesis; la pantalla dice solo lo observado: la posibilidad de embarazo baja muy deprisa tras la ovulación.
+
+## Referencias (pantalla 2.4, «Fuentes»)
+
+Generadas el 28-12-2026 a partir de la trazabilidad de esta pantalla: cada bloque, sus afirmaciones auditadas en la investigación de la fase ([`docs/research/fases/`](../research/fases/)) y sus fuentes, con la referencia completa de la ficha. Se añaden a mano las guías de JUA-10 y los recursos de ayuda que citan el bloque «Fuentes» y los mensajes de derivación. La pantalla 2.4 las muestra como texto, con el enlace opcional y un aviso antes de salir de la app (mapa de pantallas). Revisión clínica de JUA-16: «referencias completas y enlaces; comprobar la correspondencia de cada cifra».
+
+1. Reed BG, Carr BR. The normal menstrual cycle and the control of ovulation. En: Feingold KR, et al., eds. *Endotext*. MDText.com; actualizado el 05-08-2018. *(OS-01)*
+2. Johnson S, Marriott L, Zinaman M. Can apps and calendar methods predict ovulation with accuracy? *Curr Med Res Opin* 2018;34(9):1587–94. DOI 10.1080/03007995.2018.1475348 · PMID 29749274. <https://doi.org/10.1080/03007995.2018.1475348> *(OS-04)*
+3. Soumpasis I, Grace B, Johnson S. Real-life insights on menstrual cycles and ovulation using big data. *Hum Reprod Open* 2020;2020(2):hoaa011 · PMC7164578. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7164578/> *(OS-05)*
+4. Wilcox AJ, Dunson D, Baird DD. The timing of the «fertile window» in the menstrual cycle: day specific estimates from a prospective study. *BMJ* 2000;321(7271):1259–62 · PMC27529. <https://pmc.ncbi.nlm.nih.gov/articles/PMC27529/> *(OS-06)*
+5. Prior JC, Naess M, Langhammer A, Forsmo S. Ovulation prevalence in women with spontaneous normal-length menstrual cycles: a population-based cohort from HUNT3, Norway. *PLoS One* 2015;10(8):e0134473 · PMC4546331. <https://pmc.ncbi.nlm.nih.gov/articles/PMC4546331/> *(OS-07)*
+6. Peragallo Urrutia R, Polis CB, Jensen ET, Greene ME, Kennedy E, Stanford JB. Effectiveness of fertility awareness-based methods for pregnancy prevention: a systematic review. *Obstet Gynecol* 2018;132(3):591–604. DOI 10.1097/AOG.0000000000002784 · PMID 30095777. <https://doi.org/10.1097/AOG.0000000000002784> *(OS-08)*
+7. Levy J, Romo-Avilés N. «A good little tool to get to know yourself a bit better»: a qualitative study on users' experiences of app-supported menstrual tracking in Europe. *BMC Public Health* 2019;19(1):1213 · PMC6724299. <https://pmc.ncbi.nlm.nih.gov/articles/PMC6724299/> *(OS-09)*
+8. Kiesner J, Eisenlohr-Moul T, Vidotto G. Affective risk associated with menstrual cycle symptom change. *Front Glob Womens Health* 2022;3:896924 · PMC9353132. <https://pmc.ncbi.nlm.nih.gov/articles/PMC9353132/> *(OS-12)*
+9. Jang D, Zhang J, Elfenbein HA. Menstrual cycle effects on cognitive performance: a meta-analysis. *PLoS One* 2025;20(3):e0318576 · PMC11913300. <https://pmc.ncbi.nlm.nih.gov/articles/PMC11913300/> *(OS-13)*
+10. Practice Committee of the American Society for Reproductive Medicine; Practice Committee of the Society for Reproductive Endocrinology and Infertility. Optimizing natural fertility: a committee opinion. *Fertil Steril* 2022;117(1):53–63. <https://doi.org/10.1016/j.fertnstert.2021.10.007> *(OS-14)*
+11. Wilcox AJ, Weinberg CR, Baird DD. Timing of sexual intercourse in relation to ovulation: effects on the probability of conception, survival of the pregnancy, and sex of the baby. *N Engl J Med* 1995;333(23):1517–21. DOI 10.1056/NEJM199512073332301 · PMID 7477165. <https://doi.org/10.1056/NEJM199512073332301> *(OS-15)*
+12. Sociedad Española de Contracepción (SEC) y Fundación Española de Contracepción. *Encuesta de Anticoncepción en España 2024. Hábitos de la población femenina en relación al uso de métodos anticonceptivos.* Observatorio de Salud Sexual y Reproductiva de la SEC; 2024. Trabajo de campo: Sigmados (= S-26 de la menstruación). <https://hosting.sec.es/encuesta/Encuesta_Anticoncepcion_2024.pdf> *(OS-16)*
+13. Brott NR, Le JK. Mittelschmerz. En: *StatPearls*. StatPearls Publishing; actualizado el 01-05-2023 · PMID 31747229. <https://pubmed.ncbi.nlm.nih.gov/31747229/> *(OS-17)*
+14. Bata MS. Age at menarche, menstrual patterns, and menstrual characteristics in Jordanian adolescent girls. *Int J Gynaecol Obstet* 2012;119(3):281–3. DOI 10.1016/j.ijgo.2012.07.009 · PMID 22981340. <https://doi.org/10.1016/j.ijgo.2012.07.009> *(OS-18)*
+15. Zannoni L, et al. Dysmenorrhea, absenteeism from school, and symptoms suspicious for endometriosis in adolescents. *J Pediatr Adolesc Gynecol* 2014;27(5):258–65. DOI 10.1016/j.jpag.2013.11.008 · PMID 24746919. <https://doi.org/10.1016/j.jpag.2013.11.008> *(OS-19)*
+16. Rojas HE, Prior JC, Noga H, et al. Mid-cycle pain in endometriosis: clinical correlations and potential etiological factors. *J Womens Health* 2026;35(8):790–9. DOI 10.1177/15409996261443813 · PMID 42026880. <https://doi.org/10.1177/15409996261443813> *(OS-20)*
+17. NHS. *Ovulation pain*. Revisado el 17-07-2026. <https://www.nhs.uk/conditions/ovulation-pain/> *(OS-21)*
+18. Volpi L, König LM. Symptoms and distress across the menstrual cycle in a representative sample of Austrian and German people who menstruate: a cross-sectional study. *Womens Health (Lond)* 2026 · PMC13376483. <https://pmc.ncbi.nlm.nih.gov/articles/PMC13376483/> *(OS-22)*
+19. Li K, et al. Characterizing physiological and symptomatic variation in menstrual cycles using self-tracked mobile-health data. *npj Digit Med* 2020 · PMC7250828. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7250828/> *(OS-23)*
+20. O'Herlihy C, Robinson HP, de Crespigny LJ. Mittelschmerz is a preovulatory symptom. *Br Med J* 1980;280(6219):986. DOI 10.1136/bmj.280.6219.986 · PMC1601114. <https://doi.org/10.1136/bmj.280.6219.986> *(OS-24)*
+21. Marinho AO, Sallam HN, Goessens L, Collins WP, Campbell S. Ovulation side and occurrence of mittelschmerz in spontaneous and induced ovarian cycles. *Br Med J (Clin Res Ed)* 1982;284(6316):632. DOI 10.1136/bmj.284.6316.632 · PMC1496249. <https://doi.org/10.1136/bmj.284.6316.632> *(OS-25)*
+22. Redmond JJ, Jensen ET, Stanford JB, Greene ME, Kennedy E, Peragallo Urrutia R. Effectiveness of fertility awareness-based methods for pregnancy prevention during the postpartum period. *Contraception* 2022;114:32–40. DOI 10.1016/j.contraception.2022.06.007. <https://doi.org/10.1016/j.contraception.2022.06.007> *(OS-26)*
