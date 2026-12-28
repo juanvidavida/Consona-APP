@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.11 · 28 dic 2026 |
+| Versión | v0.5.12 · 28 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -33,7 +33,7 @@
 | 2.4 | 2 · Comprender | Fuentes | JUA-31 | PENDIENTE | Nueva el 11-11-2026 (D-21). |
 | C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. Abre con el mensaje contra la coerción (V-11, 17-12). |
 | C.2 | Control | Estados de retirada | CON-007 §3.8, §6 | BLOQUEADA | **Nueva** respecto al inventario de JUA-26. |
-| C.3 | Control | Ayuda de la app de él: si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) | ESPECIFICADA | Nueva el 10-12-2026. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
+| C.3 | Control | Ayuda de la app de él: ayuda urgente y si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) · DER-02 de «Antes de la regla» v0.8.2 | CONSTRUIDA (demostración) | Nueva el 10-12-2026. *(28-12)* Siempre en la cabecera, con la ayuda urgente primero (revisión clínica de JUA-16, PR-17 y PR-24); en la demostración de él. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
 | X.1 | Condicionada | Datos semilla: fechas pasadas confirmadas | Definición §5–6 · ADR-001 | BLOQUEADA | Pregunta de anticoncepción primero. |
 | X.2 | Condicionada | Dispositivo receptor y coordinación | JUA-21 (CON-008) · JUA-5 | BLOQUEADA | Solo estructura; no fija la vinculación. |
 | X.3 | Condicionada | Aprendizaje local y patrones (fuera de Hoy) | ADR-002 · JUA-14 | BLOQUEADA | Sin wireframe: requiere decisión propia. |
@@ -136,8 +136,11 @@ Estado («Sin autorización activa») · **mensaje contra la coerción** (V-11; 
 ### C.2 · Estados de retirada — BLOQUEADA (CON-007 §6)
 Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable · C · borrado local ejecutado. Prohibido: «Los datos se han eliminado de todos los dispositivos».
 
-### C.3 · Ayuda: si pierdes el móvil — ESPECIFICADA (CON-030 §5.2)
-En la app de él, desde Control de datos. Solo texto: el cierre del vínculo lo envía la app de ella y no necesita el móvil perdido, así que esta pantalla no ofrece ninguna acción.
+### C.3 · Ayuda de la app de él — CONSTRUIDA en la demostración (CON-030 §5.2 · DER-02 de «Antes de la regla»)
+*(28-12-2026, revisión clínica de JUA-16, PR-17 y PR-24)* Siempre accesible desde la cabecera, también antes de emparejar. Escrita en la propia app, sin red. Por este orden:
+
+1. **Si hace falta ayuda ahora:** el texto de DER-02 de [`spm-tdpm-v0.8.2.md`](../education/spm-tdpm-v0.8.2.md), con el 112, el 024 y el 016.
+2. **Si pierdes el móvil** (solo con un vínculo). Solo texto: el cierre del vínculo lo envía la app de ella y no necesita el móvil perdido, así que esta parte no ofrece ninguna acción.
 
 > ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.
 > CA: Si perds el mòbil, demana-li que deixi de compartir o que us torneu a emparellar.
@@ -148,7 +151,7 @@ Sin avisos a ella desde la app: es algo que hablan entre los dos.
 Escrita en la propia app: abrirla no llama al servidor intermediario ni deja rastro (US-07). Por este orden:
 
 1. **Mensaje contra la coerción** (el mismo de 0.2).
-2. **Recursos:** 112; 016 (teléfono, WhatsApp 600 000 016 y correo 016-online@igualdad.gob.es); en Cataluña, 900 900 120. Con el aviso de que la llamada queda en el registro del móvil (CON-030 §2.2).
+2. **Recursos:** 112; 024 *(desde el 28-12, revisión clínica de JUA-16, PR-24)*; 016 (teléfono, WhatsApp 600 000 016 y correo 016-online@igualdad.gob.es); en Cataluña, 900 900 120. Con el aviso de que la llamada queda en el registro del móvil (CON-030 §2.2).
 3. **Avisar de un problema o comentar:** hola@consonaapp.com para copiar, sin botón que abra el correo, con el aviso del rastro (CON-013 §6).
 4. **Salida rápida** y **borrar todo**, siempre a mano (CON-030 §2.2).
 
@@ -245,3 +248,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.9 | 28 dic 2026 | Revisión clínica de JUA-16, rueda: rótulo «Fase estimada» sobre la rueda de 1.1 y estado sin estimación con «No se puede estimar la fase actual ni la próxima regla» (panel v1.6.2; [rueda-ciclo-v0.1.2](../education/rueda-ciclo-v0.1.2.md), [home-prevision-v0.1.5](../education/home-prevision-v0.1.6.md)). |
 | v0.5.10 | 28 dic 2026 | Revisión clínica de JUA-16, previsión: fuera los «Días previos a la menstruación» de 1.1 (D-13); el calendario 1.3 muestra «Reglas registradas» y una sola «Próxima regla estimada» (panel v1.6.3, [home-prevision-v0.1.6](../education/home-prevision-v0.1.6.md)). Enlaces a [consentimiento-ella-v0.1.4](./consentimiento-ella-v0.1.4.md). |
 | v0.5.11 | 28 dic 2026 | Revisión clínica de JUA-16, tarjetas: en 1.1 van bajo «Sobre la fase estimada», con su nota, y en versión compacta (panel v1.6.4; índice de tarjetas H-11 y H-12). |
+| v0.5.12 | 28 dic 2026 | Revisión clínica de JUA-16, ayuda urgente: C.3 pasa a ser la ayuda de la app de él, siempre en la cabecera, con el 112, el 024 y el 016 primero; A.3 añade el 024. |

@@ -67,7 +67,7 @@ test('US-07: la ayuda está en la app; abrirla no llama a la red, no cambia nada
   const guardado = structuredClone({ d: m.ella.d, datos: m.ella.datos, registro: m.ella.registro })
 
   const recursos = m.ella.ayuda()
-  assert.deepEqual(recursos.map((r) => r.tel), ['112', '016', '900900120'])
+  assert.deepEqual(recursos.map((r) => r.tel), ['112', '024', '016', '900900120'])
   assert.deepEqual(llamadas, [])
   assert.deepEqual({ d: m.ella.d, datos: m.ella.datos, registro: m.ella.registro }, guardado)
   assert.equal(/https?:|www\./.test(JSON.stringify(recursos)), false, 'ningún enlace a una web')

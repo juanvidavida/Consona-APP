@@ -110,11 +110,14 @@ function dibujarEl() {
   const pantalla = $('pantalla')
   const enlazado = Boolean(lab.el.d.lector)
   poner($('acciones-cabecera'),
-    enlazado && !ui.emparejamiento
+    enlazado && !ui.emparejamiento && ui.vista !== 'ayuda'
       ? h('button', { type: 'button', class: 'enlace', alHacerClic: () => cambiarVista(ui.vista === 'control' ? 'hoy' : 'control') }, ui.vista === 'control' ? 'Volver a Hoy' : 'Control de datos')
       : null,
+    // Ayuda siempre a mano, también antes de emparejar (C.3; revisión clínica de JUA-16, PR-17 y PR-24)
+    h('button', { type: 'button', class: 'enlace', alHacerClic: () => cambiarVista(ui.vista === 'ayuda' ? 'hoy' : 'ayuda') }, ui.vista === 'ayuda' ? 'Volver' : 'Ayuda'),
   )
 
+  if (ui.vista === 'ayuda') return poner(pantalla, pantallaAyuda(enlazado))
   if (ui.emparejamiento) return poner(pantalla, pantallaCodigo())
   if (!enlazado) return poner(pantalla, pantallaBienvenida())
   if (ui.vista === 'control') return poner(pantalla, pantallaControl())
@@ -233,7 +236,18 @@ function pantallaControl() {
         h('li', {}, 'Consentimiento sexual, deseo sexual, límites o disponibilidad.'),
         h('li', {}, 'Mensajes, notas libres, contactos, nombres, ubicación o vigilancia de conducta.'),
         h('li', {}, 'Datos de ciclo que se puedan leer fuera de los dos móviles, analítica de uso, telemetría o copias de seguridad.'))),
-    h('section', { class: 'bloque' }, h('h2', {}, 'Si pierdes el móvil'), h('p', {}, TEXTOS.perderMovil)),
+  ]
+}
+
+/** C.3 · Ayuda de la app de él: escrita en la app, sin red. Primero la ayuda urgente (DER-02). */
+function pantallaAyuda(enlazado) {
+  return [
+    h('h1', {}, 'Ayuda'),
+    h('section', { class: 'bloque' },
+      h('h2', {}, TEXTOS.ayudaTitulo),
+      h('p', {}, TEXTOS.ayudaIntro),
+      h('ul', { class: 'lista' }, TEXTOS.ayudaRecursos.map(([tel, texto]) => h('li', {}, h('a', { href: `tel:${tel}` }, h('strong', {}, tel)), ` · ${texto}`)))),
+    enlazado ? h('section', { class: 'bloque' }, h('h2', {}, 'Si pierdes el móvil'), h('p', {}, TEXTOS.perderMovil)) : null,
   ]
 }
 
