@@ -1,4 +1,4 @@
-# Consona — Pantalla educativa «La fase lútea» v0.4.2
+# Consona — Pantalla educativa «La fase lútea» v0.4.3
 
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda urgente y profesional (DER-01 y DER-02) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.4.0 es el artefacto A11 y se conserva sin cambios.
 **Issue:** JUA-36. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
@@ -61,7 +61,7 @@ Los días en que la rueda pasa de una fase a otra los calcula Consona a partir d
 
 Hacia el final de esta fase, algunas mujeres notan cambios en el cuerpo o en el ánimo: por ejemplo, dolor, hinchazón o cansancio; irritabilidad, tristeza o tensión; o cambios en el sueño o el apetito. Otras no notan ninguno, y en una misma mujer puede cambiar de un ciclo a otro. No son una lista para observar a tu pareja: si no te cuenta nada, no busques señales.
 
-Cuando los cambios se repiten ciclo tras ciclo y afectan de forma importante al día a día, se habla de síndrome premenstrual o, en su forma más intensa y menos frecuente, de trastorno disfórico premenstrual. Son términos clínicos que solo puede valorar un profesional. Los explicamos en [«Antes de la regla»](./spm-tdpm-v0.8.2.md).
+Cuando los cambios se repiten ciclo tras ciclo y afectan de forma importante al día a día, se habla de síndrome premenstrual o, cuando predominan los cambios emocionales y se cumplen criterios propios, de trastorno disfórico premenstrual. Son términos clínicos que solo puede valorar un profesional. Los explicamos en [«Antes de la regla»](./spm-tdpm-v0.8.3.md).
 
 ### LUT-06 · Lo que la fase lútea no dice
 
@@ -155,6 +155,10 @@ La v0.1.0 no contiene:
 | D-06 | Revisión clínica de JUA-16, resto de la pantalla (LUT-03 a LUT-07; PR-02, PR-20). | **Decidida (28-12-2026):** LUT-03, 12 días como referencia de los estudios, no norma; LUT-04, «como estimación»; LUT-05, los ejemplos no son una lista para observar a su pareja; LUT-06 sin absolutos sobre la cognición ni comparaciones causales, y el estereotipo sin su imagen (la explicación completa, con por qué parece cierto y el estudio con objetivo oculto, queda solo en SPM-05 de «Antes de la regla»); LUT-07 sin «si la notas distinta» como disparador y sin la etiqueta «estar premenstrual». Las fuentes completas (LUT-08) se revisan en un bloque aparte. |
 
 ## 7. Historial
+
+### [0.4.3] — Coherencia con «Antes de la regla» (28-12-2026)
+
+- LUT-05: el trastorno disfórico premenstrual ya no se presenta como la forma más intensa del síndrome premenstrual, igual que SPM-03 de «Antes de la regla» v0.8.3 (revisión clínica de JUA-16, PR-22).
 
 ### [0.4.2] — Revisión clínica, resto de la pantalla (28-12-2026)
 

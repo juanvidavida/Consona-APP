@@ -76,8 +76,8 @@ test('demo de él: la versión compacta deja la primera frase y no corta una cit
   assert.deepEqual(compactar(['Solo una.']), { primera: 'Solo una.', resto: [] })
 })
 
-test('demo de él: la ayuda urgente es, letra por letra, DER-02 de «Antes de la regla» v0.8.2', async () => {
-  const spm = await readFile(new URL('../../docs/education/spm-tdpm-v0.8.2.md', import.meta.url), 'utf8')
+test('demo de él: la ayuda urgente es, letra por letra, DER-02 de «Antes de la regla» v0.8.3', async () => {
+  const spm = await readFile(new URL('../../docs/education/spm-tdpm-v0.8.3.md', import.meta.url), 'utf8')
   assert.ok(spm.includes(`> **${TEXTOS.ayudaTitulo}**`))
   assert.ok(spm.includes(`> ${TEXTOS.ayudaIntro}`))
   for (const [tel, texto] of TEXTOS.ayudaRecursos) assert.ok(spm.includes(`> - **${tel}** · ${texto}`), tel)
