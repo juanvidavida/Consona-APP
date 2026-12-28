@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.10 · 28 dic 2026 |
+| Versión | v0.5.11 · 28 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -244,3 +244,4 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.8 | 28 dic 2026 | Revisión clínica de JUA-16, bienvenida: el piloto no pregunta por el método anticonceptivo, así que el estado 1.2 de anticoncepción no se usa (panel v1.6.1). Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.4.md). |
 | v0.5.9 | 28 dic 2026 | Revisión clínica de JUA-16, rueda: rótulo «Fase estimada» sobre la rueda de 1.1 y estado sin estimación con «No se puede estimar la fase actual ni la próxima regla» (panel v1.6.2; [rueda-ciclo-v0.1.2](../education/rueda-ciclo-v0.1.2.md), [home-prevision-v0.1.5](../education/home-prevision-v0.1.6.md)). |
 | v0.5.10 | 28 dic 2026 | Revisión clínica de JUA-16, previsión: fuera los «Días previos a la menstruación» de 1.1 (D-13); el calendario 1.3 muestra «Reglas registradas» y una sola «Próxima regla estimada» (panel v1.6.3, [home-prevision-v0.1.6](../education/home-prevision-v0.1.6.md)). Enlaces a [consentimiento-ella-v0.1.4](./consentimiento-ella-v0.1.4.md). |
+| v0.5.11 | 28 dic 2026 | Revisión clínica de JUA-16, tarjetas: en 1.1 van bajo «Sobre la fase estimada», con su nota, y en versión compacta (panel v1.6.4; índice de tarjetas H-11 y H-12). |

@@ -11,10 +11,10 @@
 
 | Fase | Documento | Estado |
 |---|---|---|
-| Menstruación | [`home-cards-menstruation-v0.6.0.md`](./home-cards-menstruation-v0.6.0.md) | Borrador. A4 del paquete v2 de JUA-16 |
-| Fase folicular | [`home-cards-follicular-v0.6.0.md`](./home-cards-follicular-v0.6.0.md) | Borrador. A5 del paquete v2 de JUA-16 |
-| Ventana ovulatoria estimada | [`home-cards-ovulatory-v0.6.0.md`](./home-cards-ovulatory-v0.6.0.md) | Borrador. A6 del paquete v2 de JUA-16 |
-| Fase lútea | [`home-cards-luteal-v0.5.0.md`](./home-cards-luteal-v0.5.0.md) | Borrador. A7 del paquete v2 de JUA-16 |
+| Menstruación | [`home-cards-menstruation-v0.7.0.md`](./home-cards-menstruation-v0.7.0.md) | Borrador, tras la revisión clínica de JUA-16. La v0.6.0 es A4 del paquete v2 |
+| Fase folicular | [`home-cards-follicular-v0.7.0.md`](./home-cards-follicular-v0.7.0.md) | Borrador, tras la revisión clínica de JUA-16. La v0.6.0 es A5 del paquete v2 |
+| Ventana ovulatoria estimada | [`home-cards-ovulatory-v0.7.0.md`](./home-cards-ovulatory-v0.7.0.md) | Borrador, tras la revisión clínica de JUA-16. La v0.6.0 es A6 del paquete v2 |
+| Fase lútea | [`home-cards-luteal-v0.6.0.md`](./home-cards-luteal-v0.6.0.md) | Borrador, tras la revisión clínica de JUA-16. La v0.5.0 es A7 del paquete v2 |
 
 El documento de la fase lútea **no se modificó** en JUA-23. Desde su v0.2.0 (JUA-19, 10-11-2026) aplica también las reglas comunes; desde su v0.5.0, H-01 a H-10.
 
@@ -40,16 +40,18 @@ Generalizan las reglas H-01 a H-05 de la fase lútea a todas las fases. No cambi
 
 | ID | Regla |
 |---|---|
-| H-01 | Las tres tarjetas son las mismas durante toda la fase. No cambian según el día del ciclo, la cercanía de la menstruación ni ningún dato local. Única excepción: la duración de la menstruación en su «Qué pasa en su cuerpo» (M-02). |
+| H-01 | Las tres tarjetas son las mismas durante toda la fase. No cambian según el día del ciclo, la cercanía de la menstruación ni ningún dato local. *(28-12-2026)* Sin excepciones: la duración de la menstruación ya no depende de lo que declare ella (M-02 de la menstruación v0.7.0). |
 | H-02 | Las tarjetas no nombran diagnósticos (SPM, TDPM, dismenorrea, endometriosis, anemia u otros) y no presentan cambios físicos o emocionales como algo que tu pareja vaya a tener o esté teniendo (C-01). |
 | H-03 | Cualquier mención de variabilidad usa «algunas mujeres», «puede» e información general (C-02). |
 | H-04 | Las tarjetas no enlazan directamente a la pantalla SPM/TDPM ni cambian de color o de tono según la fase (C-03, U-03). |
 | H-05 | Ninguna tarjeta menciona ni sugiere deseo sexual, actividad sexual, consentimiento, límites ni disponibilidad. |
-| H-06 | Sin fertilidad, «días seguros», probabilidad de embarazo, ovulación confirmada ni cifras en días. Excepciones: la duración de la menstruación, declarada por la persona afectada o de 5 días por defecto (M-02); el intervalo de la fase folicular, «entre 15 y 20 días» contando los días de la regla (F-02); y la duración aproximada de la fase lútea, «unos 12 días» (L-02). Siempre con «suele» y con que la duración cambia. |
+| H-06 | Sin fertilidad, «días seguros», probabilidad de embarazo, ovulación confirmada ni cifras en días. *(28-12-2026, revisión clínica de JUA-16)* Única excepción: la duración general de la menstruación, «unos 5 días, aunque cambia de una mujer a otra» (M-02). Las de la fase folicular («entre 15 y 20 días») y la lútea («unos 12 días») se retiran. |
 | H-07 | «Qué no asumir» y «Cómo acompañar» hablan de lo que haces tú, no de lo que debe hacer tu pareja. Sin consejos para gestionar, calmar o evitar a tu pareja, ni recomendaciones de salud (medicamentos, calor, ejercicio). |
 | H-08 | Ninguna tarjeta atribuye a la fase energía, ánimo, rendimiento, capacidad ni conducta (`01-cycle-phases`, `08-health-energy`, `12-health-emotional-cognitive` EC-01, EC-02). |
 | H-09 | **Soberanía de ella sobre su experiencia** (16-11-2026, JUA-49). Lo que ella cuenta de cómo vive su ciclo prevalece sobre cualquier dato general, en un sentido o en otro. Se puede proponer organizar actividades o planes teniendo en cuenta la fase o el ciclo cuando nace de una conversación entre los dos y de cómo lo expresa ella: «si ella te ha contado que…», «si lo habéis hablado y ella quiere…». Sigue prohibido recomendarlo a partir de la fase sola, sin que ella lo haya expresado («aprovecha», «como está en la fase…»), y presentar la fase como causa de su estado (H-08; SGL-02). La app no guarda lo que ella cuenta (ADR-002): el texto lo plantea en condicional y quien lo recuerda es él. |
 | H-10 | **Pistas condicionales en «Cómo acompañar»** (07-12-2026, JUA-16, paquete v2). Además de la pregunta y del gesto propio, «Cómo acompañar» puede dar una pista sobre lo que varía de una mujer a otra en esa fase, con base en la investigación de JUA-36. Siempre parte de lo que ella haya contado («si te ha contado que…», H-09) y termina con una salida para cuando no ha contado nada. Nunca presenta un cambio como algo que ella tendrá (H-02), no es una lista de síntomas, no recomienda medidas de salud (H-07) y no nombra diagnósticos. Cada fase usa una pista distinta, para que «Cómo acompañar» no se repita entre fases. |
+| H-11 | *(28-12-2026, revisión clínica de JUA-16, PR-01 y PR-13)* En la pantalla de inicio, las tres tarjetas van bajo el título «Sobre la fase estimada» (antes, «Para hoy»), con una nota siempre visible: «Información general. No te dice cómo está tu pareja.» El título no sugiere que hablen de cómo está ella hoy. |
+| H-12 | *(28-12-2026, revisión clínica de JUA-16, PR-12 y PR-13)* Las tarjetas se muestran en versión compacta: el antetítulo, el título y la primera frase, y el resto al tocar «Leer más». La nota de H-11 garantiza el aviso aunque estén plegadas. La longitud se comprobará con usuarios en el piloto antes de recortar texto. |
 
 ## 4. Criterios de aceptación de JUA-23
 
@@ -63,6 +65,12 @@ Generalizan las reglas H-01 a H-05 de la fase lútea a todas las fases. No cambi
 8. El documento de la fase lútea sin cambios.
 
 ## 5. Historial
+
+### 28-12-2026 (revisión clínica de JUA-16)
+
+- Documentos por fase: menstruación, folicular y ventana ovulatoria v0.7.0, y lútea v0.6.0. Las versiones del paquete v2 se conservan sin cambios.
+- H-01 y H-06: sin la duración declarada por ella ni las cifras de las fases folicular y lútea.
+- Nuevas H-11 («Sobre la fase estimada» y su nota) y H-12 (versión compacta).
 
 ### 07-12-2026 (paquete v2 de JUA-16)
 

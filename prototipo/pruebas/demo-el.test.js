@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises'
 
 import { diasEntre } from '../../src/motor/fechas.js'
 import { Laboratorio, MS_DIA } from '../laboratorio/escenario.js'
-import { TEXTOS, deducirCiclo, tramosRueda, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
+import { NOMBRE_FASE, TARJETAS, TEXTOS, compactar, deducirCiclo, tramosRueda, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 
@@ -55,6 +55,25 @@ test('demo de él: los textos de la previsión son, letra por letra, los de home
   for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, TEXTOS.prv07, TEXTOS.prv07General, `**${TEXTOS.registradas}**`, `**${TEXTOS.proxima}**`, `Empezó el {fecha} · {N} días ${TEXTOS.duracionEstimada}`]) {
     assert.ok(prevision.includes(`> ${t}`), t)
   }
+})
+
+test('demo de él: las tarjetas son, letra por letra, las de cada fase tras la revisión clínica', async () => {
+  const doc = { menstruacion: 'menstruation-v0.7.0', folicular: 'follicular-v0.7.0', ovulatoria: 'ovulatory-v0.7.0', lutea: 'luteal-v0.6.0' }
+  for (const [fase, nombre] of Object.entries(doc)) {
+    const texto = await readFile(new URL(`../../docs/education/home-cards-${nombre}.md`, import.meta.url), 'utf8')
+    for (const [, titulo, parrafos] of TARJETAS[fase]) {
+      assert.ok(texto.includes(`### ${titulo}`), `${NOMBRE_FASE[fase]}: ${titulo}`)
+      for (const t of parrafos) assert.ok(texto.includes(`> ${t}`), `${NOMBRE_FASE[fase]}: ${t.slice(0, 60)}`)
+    }
+  }
+  const indice = await readFile(new URL('../../docs/education/home-cards-index.md', import.meta.url), 'utf8')
+  for (const t of [TEXTOS.tarjetasTitulo, TEXTOS.tarjetasNota, TEXTOS.leerMas]) assert.ok(indice.includes(`«${t}»`), t)
+})
+
+test('demo de él: la versión compacta deja la primera frase y no corta una cita (H-12)', () => {
+  assert.deepEqual(compactar(['Una frase. Otra frase.', 'Segundo párrafo.']), { primera: 'Una frase.', resto: ['Otra frase.', 'Segundo párrafo.'] })
+  assert.deepEqual(compactar(['«¿Cómo te va? ¿Algo más?»', 'Después.']), { primera: '«¿Cómo te va? ¿Algo más?»', resto: ['Después.'] })
+  assert.deepEqual(compactar(['Solo una.']), { primera: 'Solo una.', resto: [] })
 })
 
 test('demo de él: los textos de la rueda son, letra por letra, los de rueda-ciclo v0.1.2', async () => {
