@@ -17,13 +17,14 @@
 
 import { sumarDias } from '../../src/motor/fechas.js'
 import { aplazar } from '../../src/motor/sugerencia.js'
+import { DURACIONES_HABITUALES } from '../apps-simuladas/app-ella.js'
 import { Laboratorio, resumirAlcances } from '../laboratorio/escenario.js'
 import { diaPublicacion, instantePublicacion } from '../rele-simulado/publicacion.js'
 import { TEXTOS as TEXTOS_EL, diaLargo, fechaLarga, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
 import { bloquesCalendario, bloquesHoy, h, poner } from '../demo-el/vistas.js'
 import {
   ALCANCES, LIMITES_VISTA, PROMESA, TEXTOS, TITULO_ALCANCE,
-  avisoBorrar, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar,
+  DURACIONES, avisoBorrar, lineasDuraciones, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar,
 } from './presentacion.js'
 
 const HORAS_HASTA_LA_MANANA = 9 * 3_600_000
@@ -247,6 +248,7 @@ function dibujarElla() {
   if (ui.pantalla === 'vista' && ui.vistaDe) return poner(pantalla, pantallaVista())
   if (ui.pantalla === 'retirar' && ui.retirada) return poner(pantalla, pantallaRetirar())
   if (ui.pantalla === 'apuntar' && ui.apuntar) return poner(pantalla, pantallaApuntar())
+  if (ui.pantalla === 'duraciones') return poner(pantalla, pantallaDuraciones())
   ui.pantalla = 'inicio'
   poner(pantalla, pantallaInicio())
 }
@@ -293,7 +295,7 @@ function pantallaInicio() {
   const { lineas } = lineasIndicador(ind)
   const reglas = [...lab.ella.datos.reglas].sort((a, b) => (a.inicio < b.inicio ? 1 : -1))
   const compartes = ind?.compartes ?? []
-  const sug = sugerenciaDeHoy({ reglas: lab.ella.datos.reglas, hoy, compartiendo: estado === 'compartiendo' && compartes.length > 0, aplazamiento: ui.aplazamiento })
+  const sug = sugerenciaDeHoy({ reglas: lab.ella.datos.reglas, duraciones: lab.ella.datos, hoy, compartiendo: estado === 'compartiendo' && compartes.length > 0, aplazamiento: ui.aplazamiento })
 
   const piezas = [titular('Consona Ella')]
 
@@ -329,6 +331,15 @@ function pantallaInicio() {
     h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => { ui.apuntar = { corregir: null }; ir('apuntar') } }, 'Apuntar una regla')),
     // Texto de la demostración (D3b)
     h('p', { class: 'pie' }, 'Se guardan solo en este móvil, sin copia de seguridad. Si lo pierdes, vuelve a apuntar tu última regla.')))
+
+  // A.1 · Duraciones habituales (D-02) y de dónde sale cada duración de su estimación (DA-06)
+  const { cicloDeclarado, sangradoDeclarado } = lab.ella.datos
+  piezas.push(h('section', { class: 'bloque' },
+    h('h2', {}, 'Tus duraciones habituales'),
+    h('p', {}, `Ciclo: ${cicloDeclarado ? `${cicloDeclarado} días` : 'no lo sé'} · Regla: ${sangradoDeclarado ? `${sangradoDeclarado} ${sangradoDeclarado === 1 ? 'día' : 'días'}` : 'no lo sé'}`),
+    lineasDuraciones(lab.ella.datos.reglas, hoy, lab.ella.datos).map((l) => h('p', { class: 'nota' }, l)),
+    h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => ir('duraciones') }, 'Cambiar tus duraciones')),
+    h('p', { class: 'pie' }, DURACIONES.explicacion)))
 
   if (estado === 'compartiendo') {
     piezas.push(h('section', { class: 'bloque' },
@@ -557,6 +568,34 @@ function pantallaApuntar() {
       h('label', { class: 'opcion' }, solo, 'Solo para mí'),
       h('p', { class: 'pie' }, TEXTOS.soloParaMi),
       error,
+      h('div', { class: 'botones' }, h('button', { type: 'button', class: 'primario', alHacerClic: guardar }, 'Guardar (pide passkey)'))),
+  ]
+}
+
+/** A.1 · Duraciones habituales: opcionales, sin nada marcado y con «No lo sé» (D-20, D-02). */
+function pantallaDuraciones() {
+  const { cicloDeclarado, sangradoDeclarado } = lab.ella.datos
+  const opciones = (id, { min, max }, actual) => {
+    const select = h('select', { id },
+      h('option', { value: '' }, 'No lo sé'),
+      Array.from({ length: max - min + 1 }, (_, i) => h('option', { value: String(min + i) }, `${min + i} ${min + i === 1 ? 'día' : 'días'}`)))
+    select.value = actual ? String(actual) : ''
+    return select
+  }
+  const ciclo = opciones('ciclo-habitual', DURACIONES_HABITUALES.ciclo, cicloDeclarado)
+  const sangrado = opciones('regla-habitual', DURACIONES_HABITUALES.sangrado, sangradoDeclarado)
+  const guardar = () => hacer(async () => {
+    await lab.ella.declararDuraciones({ ciclo: ciclo.value ? Number(ciclo.value) : null, sangrado: sangrado.value ? Number(sangrado.value) : null })
+    lab.anotar('nota', 'Ella cambia sus duraciones habituales: se quedan en su móvil. Si comparte algo, a él le llega el resultado con el sobre del día siguiente.')
+    ui.pantalla = 'inicio'
+  })
+  return [
+    volver('← Volver', 'inicio'),
+    h('h1', {}, 'Tus duraciones habituales'),
+    h('section', { class: 'bloque formulario' },
+      h('label', { for: 'ciclo-habitual' }, 'Cuánto suele durar tu ciclo, de un inicio de regla al siguiente'), ciclo,
+      h('label', { for: 'regla-habitual' }, 'Cuántos días suele durar tu regla'), sangrado,
+      h('p', { class: 'pie' }, DURACIONES.explicacion),
       h('div', { class: 'botones' }, h('button', { type: 'button', class: 'primario', alHacerClic: guardar }, 'Guardar (pide passkey)'))),
   ]
 }

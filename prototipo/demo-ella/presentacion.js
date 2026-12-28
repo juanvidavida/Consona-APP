@@ -8,7 +8,8 @@
  * Textos: mensaje contra la coerción (CON-013 V-11), lo que él puede deducir de cada alcance
  * (CON-030 §2.1), indicador, cuándo le llegan los cambios, dos formas de dejar de compartir,
  * «solo para mí» y aviso al retirar (CON-030 §2.2; CON-013 V-08, V-10 y V-12), aviso antes de
- * borrar una regla (CON-033 §6, propuesta), avisar de un
+ * borrar una regla y duraciones habituales con de dónde sale cada una (CON-033 §6, propuesta),
+ * avisar de un
  * problema (CON-013 §6) y sugerencias (app-ella-sugerencias-v0.1.1, SUG-01 a SUG-05). Los que
  * no vienen de un documento son «texto de la demostración».
  *
@@ -17,7 +18,7 @@
  */
 
 import { sugerencia } from '../../src/motor/sugerencia.js'
-import { calcularAlcances } from '../protocolo/resultado.js'
+import { calcularAlcances, duracionesUsadas } from '../protocolo/resultado.js'
 import { fechaLarga } from '../demo-el/presentacion.js'
 
 export const ALCANCES = ['fase', 'cuentaAtras', 'calendario']
@@ -89,6 +90,38 @@ export function avisoBorrar(regla, ind, ahoraMs) {
   if (!ind.compartes?.length) return aviso
   if (ind.pausado) return { ...aviso, caso: 'pausa', pareja: AVISO_BORRAR.hasta(fecha, false), dejarYa: true }
   return { ...aviso, caso: 'conEnvio', pareja: AVISO_BORRAR.conEnvio }
+}
+
+/** Duraciones habituales (CON-033 §6, D-02) y de dónde sale cada una (panel DA-06). Propuesta (D-05). */
+const dias = (n) => `${n} ${n === 1 ? 'día' : 'días'}`
+export const DURACIONES = {
+  explicacion: 'Son opcionales y se quedan en este móvil. Ajustan tu estimación; a tu pareja solo le llega el resultado.',
+  ciclo: {
+    calculado: (n, k) => `Tu estimación usa un ciclo de ${dias(n)}, calculado con tus ${k} últimos ciclos.`,
+    distinto: (d) => `Indicaste ${dias(d)}: con dos ciclos o más se usa el calculado. Puedes cambiar lo que indicaste.`,
+    declarado: (d) => `Tu estimación usa el ciclo que indicaste, ${dias(d)}: todavía no hay dos ciclos para calcularlo.`,
+    referencia: (n) => `Tu estimación usa una referencia general de ${dias(n)}, no la tuya: todavía no hay dos ciclos para calcularlo.`,
+  },
+  sangrado: {
+    apuntado: (n) => `La regla cuenta ${dias(n)}: los que apuntaste en la última.`,
+    declarado: (n) => `La regla cuenta ${dias(n)}: la duración habitual que indicaste.`,
+    referencia: (n) => `La regla cuenta ${dias(n)}, una referencia general: no apuntaste cuántos duró la última.`,
+  },
+}
+
+/**
+ * De dónde sale cada duración de su estimación (panel DA-06), en frases. Con sus reglas, también
+ * las «solo para mí», porque es su estimación. Sin ninguna regla pasada, nada: no hay estimación.
+ * Si el ciclo declarado y el calculado difieren, dice los dos y no califica la diferencia (DA-07).
+ */
+export function lineasDuraciones(reglas, hoy, { cicloDeclarado, sangradoDeclarado } = {}) {
+  const pasadas = reglas.filter((r) => r.inicio <= hoy).sort((a, b) => (a.inicio < b.inicio ? -1 : 1))
+  if (pasadas.length === 0) return []
+  const { ciclo, sangrado } = duracionesUsadas(pasadas, cicloDeclarado, sangradoDeclarado)
+  const lineas = [ciclo.origen === 'calculado' ? DURACIONES.ciclo.calculado(ciclo.dias, ciclo.ciclos) : DURACIONES.ciclo[ciclo.origen](ciclo.dias)]
+  if (ciclo.declarado != null && ciclo.declarado !== ciclo.dias) lineas.push(DURACIONES.ciclo.distinto(ciclo.declarado))
+  lineas.push(DURACIONES.sangrado[sangrado.origen](sangrado.dias))
+  return lineas
 }
 
 /** Límites de la vista «así lo verá tu pareja» (CON-030 §2.1). Texto de la demostración, a partir de esa lista. */
@@ -170,12 +203,12 @@ export function textoCambio(e) {
  * es su estimación, no lo que le llega a él (V-10). Mientras no esté portado el motor
  * auditado (JUA-48), sale del estimador provisional del prototipo.
  */
-export function estadoPropio(reglas, hoy) {
+export function estadoPropio(reglas, hoy, { cicloDeclarado, sangradoDeclarado } = {}) {
   const suyas = reglas.map(({ inicio, duracion }) => ({ inicio, ...(duracion ? { duracion } : {}) }))
   const pasadas = suyas.filter((r) => r.inicio <= hoy).sort((a, b) => (a.inicio < b.inicio ? -1 : 1))
   if (pasadas.length === 0) return { estado: 'insuficiente', ultimoInicio: null, ventana: null }
   const ultimoInicio = pasadas.at(-1).inicio
-  const a = calcularAlcances({ hoy, reglas: suyas, compartidos: { fase: true, calendario: true } })
+  const a = calcularAlcances({ hoy, reglas: suyas, compartidos: { fase: true, calendario: true }, cicloDeclarado, sangradoDeclarado })
   const deHoy = a.fase.dias[0]
   if (deHoy.rotulo === 'datos-antiguos') return { estado: 'datos_antiguos', ultimoInicio, ventana: null }
   if (deHoy.rotulo === 'sin-fecha-reciente') return { estado: deHoy.fase === 'menstruacion' ? 'menstruacion_estimada' : 'estimacion', ultimoInicio, ventana: null }
@@ -195,8 +228,8 @@ const SUGERENCIA = {
  * La sugerencia de hoy, con su texto y sus acciones (SUG-05), o null.
  * Sin vínculo o sin compartir nada, no hay sugerencia: todas hablan de lo que comparte (S-06).
  */
-export function sugerenciaDeHoy({ reglas, hoy, compartiendo, aplazamiento }) {
-  const sug = sugerencia({ estadoMotor: estadoPropio(reglas, hoy), hoy, compartiendoFechas: compartiendo, aplazamiento })
+export function sugerenciaDeHoy({ reglas, hoy, compartiendo, aplazamiento, duraciones }) {
+  const sug = sugerencia({ estadoMotor: estadoPropio(reglas, hoy, duraciones), hoy, compartiendoFechas: compartiendo, aplazamiento })
   if (!sug) return null
   return {
     ...sug,

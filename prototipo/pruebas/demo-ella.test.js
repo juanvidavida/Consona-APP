@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises'
 import { aplazar } from '../../src/motor/sugerencia.js'
 import { Laboratorio, MS_DIA, reglasSinteticas } from '../laboratorio/escenario.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
-import { AVISO_BORRAR, PROMESA, TEXTOS, avisoBorrar, estadoPropio, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
+import { AVISO_BORRAR, DURACIONES, PROMESA, TEXTOS, avisoBorrar, estadoPropio, lineasDuraciones, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 const leer = (ruta) => readFile(new URL(`../../${ruta}`, import.meta.url), 'utf8')
@@ -33,7 +33,7 @@ test('demo de ella: los textos aprobados son, letra por letra, los de los docume
 })
 
 test('demo de ella: la promesa y su «Más información» son los de la especificación (CON-033 §4.3) y sus orígenes', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.1.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.2.md')
   const jua42 = await leer('docs/security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md')
   const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
   // El primero, el de los metadatos, está adaptado de JUA-42 (CON-030 §6.5): solo se comprueba en la especificación
@@ -44,7 +44,7 @@ test('demo de ella: la promesa y su «Más información» son los de la especifi
 })
 
 test('demo de ella: el aviso antes de borrar una regla es el de la especificación (CON-033 §6)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.1.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.2.md')
   assert.ok(con033.includes(`> ES: ${AVISO_BORRAR.pregunta}`))
   for (const t of [AVISO_BORRAR.conEnvio, `${AVISO_BORRAR.hasta('{fecha}', false)} · Dejar de compartir ya`, AVISO_BORRAR.hasta('{fecha}', true)]) {
     assert.ok(con033.includes(`| ${t} |`), t)
@@ -80,6 +80,43 @@ test('demo de ella: el aviso antes de borrar habla de él solo si él puede tene
   assert.equal(cerrando.caso, 'cierre')
   assert.equal(cerrando.pareja, 'Tu pareja puede seguir viéndola como máximo hasta el 31 de marzo, como todo lo que compartiste; después, nada.')
   assert.equal(cerrando.dejarYa, false)
+})
+
+test('demo de ella: los textos de las duraciones habituales son los de la especificación (CON-033 §6)', async () => {
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.2.md')
+  const { ciclo, sangrado } = DURACIONES
+  const textos = [
+    DURACIONES.explicacion, ciclo.calculado('{n}', '{k}'), ciclo.distinto('{d}'), ciclo.declarado('{d}'), ciclo.referencia('{n}'),
+    sangrado.apuntado('{n}'), sangrado.declarado('{n}'), sangrado.referencia('{n}'),
+  ]
+  for (const t of textos) assert.ok(con033.includes(`| ${t} |`), t)
+})
+
+test('demo de ella: dice de dónde sale cada duración de su estimación (DA-06)', () => {
+  const hoy = '2001-05-01'
+  assert.deepEqual(lineasDuraciones([], hoy, { cicloDeclarado: 30 }), [], 'sin reglas no hay estimación')
+  assert.deepEqual(lineasDuraciones([{ inicio: '2001-04-20' }], hoy), [
+    'Tu estimación usa una referencia general de 29 días, no la tuya: todavía no hay dos ciclos para calcularlo.',
+    'La regla cuenta 5 días, una referencia general: no apuntaste cuántos duró la última.',
+  ])
+  assert.deepEqual(lineasDuraciones([{ inicio: '2001-04-20' }], hoy, { cicloDeclarado: 33, sangradoDeclarado: 1 }), [
+    'Tu estimación usa el ciclo que indicaste, 33 días: todavía no hay dos ciclos para calcularlo.',
+    'La regla cuenta 1 día: la duración habitual que indicaste.',
+  ])
+  // Tres reglas con 30 y 31 días entre ellas; la última, «solo para mí», también cuenta: es su estimación
+  const reglas = [{ inicio: '2001-02-18' }, { inicio: '2001-03-20' }, { inicio: '2001-04-20', duracion: 4, soloParaMi: true }]
+  assert.deepEqual(lineasDuraciones(reglas, hoy, { cicloDeclarado: 26 }), [
+    'Tu estimación usa un ciclo de 31 días, calculado con tus 2 últimos ciclos.',
+    'Indicaste 26 días: con dos ciclos o más se usa el calculado. Puedes cambiar lo que indicaste.',
+    'La regla cuenta 4 días: los que apuntaste en la última.',
+  ])
+  assert.equal(lineasDuraciones(reglas, hoy, { cicloDeclarado: 31 }).length, 2, 'si coinciden, no se repite')
+})
+
+test('demo de ella: su estimación usa las duraciones que indicó', () => {
+  const reglas = [{ inicio: '2001-04-01' }]
+  assert.equal(estadoPropio(reglas, '2001-05-15').estado, 'estimacion', 'con 29 días, la ventana ya pasó')
+  assert.equal(estadoPropio(reglas, '2001-05-15', { cicloDeclarado: 40 }).estado, 'normal', 'con 40, todavía no')
 })
 
 test('demo de ella: el indicador dice qué comparte, desde cuándo y hasta cuándo lo ve él (V-04, D-11)', async () => {

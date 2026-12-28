@@ -15,7 +15,7 @@
  * - Si el servidor intermediario responde que el buzón está cerrado o ya no existe, pierde las
  *   claves del vínculo y conserva sus datos (§6.4).
  * - Acciones sensibles, con passkey (§8): confirmar el código, cambiar lo que
- *   comparte y registrar o borrar una regla.
+ *   comparte, registrar o borrar una regla y declarar sus duraciones habituales.
  * - Dejar de compartir no pide passkey (D-15). Pasa a cierre pendiente: borra al
  *   momento lo que sirve para leer o escribir y reintenta el cierre (X-01).
  * - Dejar que caduque (CON-013 V-08, revisión de la persona experta del 17-12): la otra forma
@@ -87,6 +87,12 @@ export const REGISTRO_DIAS = 90
 export const REGLAS_GUARDADAS = HISTORIAL_MAX + 1
 
 /** Las reglas en orden, solo las REGLAS_GUARDADAS más recientes. */
+/**
+ * Duraciones habituales que puede declarar (panel DA-01; CON-033 §6, D-02): días enteros, sin
+ * nada marcado de antemano. Los márgenes solo descartan errores: no son rangos clínicos (DA-07).
+ */
+export const DURACIONES_HABITUALES = Object.freeze({ ciclo: Object.freeze({ min: 15, max: 60 }), sangrado: Object.freeze({ min: 1, max: 10 }) })
+
 const recortar = (reglas) => [...reglas].sort((a, b) => (a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : 0)).slice(-REGLAS_GUARDADAS)
 
 /** Los alcances que están activos en `compartidos`. */
@@ -101,7 +107,8 @@ export class AppElla {
     this.d = { estado: 'sin_vinculo' }
     // Persistente, fuera del vínculo: sobrevive a los cambios de estado (H-07)
     this.intentos = intentosIniciales()
-    // Sus datos propios: siguen en su móvil aunque cierre el vínculo
+    // Sus datos propios: siguen en su móvil aunque cierre el vínculo. Con sus duraciones
+    // habituales, si las declara, también `cicloDeclarado` y `sangradoDeclarado` (D-02)
     this.datos = { reglas: [], compartidos: {} }
     // Desde qué día comparte cada alcance (V-04): va con lo compartido y se borra con ello
     this.desde = {}
@@ -284,7 +291,8 @@ export class AppElla {
     const deja = antes.filter((k) => !despues.includes(k))
     const hoy = dia(this.reloj())
     this.desde = Object.fromEntries(despues.map((k) => [k, this.desde[k] ?? hoy]))
-    this.datos = { reglas: recortar(reglas), compartidos }
+    // Lo demás de sus datos (las duraciones habituales) se queda como estaba
+    this.datos = { ...this.datos, reglas: recortar(reglas), compartidos }
     if (empieza.length) this.anotar('empieza-a-compartir', empieza)
     if (deja.length) this.anotar('deja-de-compartir-alcances', deja)
     // Una retirada no espera al día siguiente: sale ya, y se publica al momento (D2, parte 1)
@@ -314,6 +322,28 @@ export class AppElla {
       delete copia.soloParaMi
       return soloParaMi ? { ...copia, soloParaMi: true } : copia
     })
+  }
+
+  /**
+   * Declara o retira sus duraciones habituales del ciclo y de la regla (panel DA-01 y DA-06;
+   * CON-033 §6, D-02). Con passkey, como apuntar una regla. `null` es «No lo sé». Son datos de
+   * ella, no un alcance: se quedan en su móvil y solo cambian el resultado, que le llega a él
+   * con el sobre del día siguiente (§6.1).
+   */
+  async declararDuraciones({ ciclo = null, sangrado = null } = {}) {
+    for (const [nombre, valor] of Object.entries({ ciclo, sangrado })) {
+      const { min, max } = DURACIONES_HABITUALES[nombre]
+      if (valor !== null && !(Number.isInteger(valor) && valor >= min && valor <= max)) {
+        throw new RangeError(`La duración habitual de ${nombre} va de ${min} a ${max} días`)
+      }
+    }
+    await this.desbloqueo.exigir()
+    const datos = { ...this.datos }
+    delete datos.cicloDeclarado
+    delete datos.sangradoDeclarado
+    if (ciclo !== null) datos.cicloDeclarado = ciclo
+    if (sangrado !== null) datos.sangradoDeclarado = sangrado
+    this.datos = datos
   }
 
   /** Borra una regla. Con passkey. El sobre siguiente ya no la incluye (§6.3). */

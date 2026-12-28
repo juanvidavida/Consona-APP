@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-28 (CON-033). Relacionadas: JUA-41 (app de ella), JUA-22 (revisión jurídica), JUA-44 (violencia tecnológica y EIPD), JUA-66 (catalán) |
-| Versión | v0.1.1 · 28 dic 2026 |
+| Versión | v0.1.2 · 28 dic 2026 |
 | Estado | **Propuesta para revisar.** Producto decidió D-01 y D-02 el 22-12 (apartado 10). Después la revisan la persona jurista (JUA-22) y la persona experta en violencia (JUA-44); el catalán, una persona nativa (JUA-66). |
 | Construido en | Demostración de la app de ella con datos ficticios, `prototipo/demo-ella/` (PR #106). El apartado 11 dice en qué se diferencia de esta especificación. |
 | Fuentes | ADR-001 §3 y C3 · [CON-007](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) · [CON-030](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) §2.1, §2.2, §6 y §8 · [JUA-42](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) §1.1, §4.2 y §4.3.1 · [CON-013](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) V-08 a V-12 · [Panel](./panel-principal-v1.1.0.md) DA-01 a DA-11 · [Mapa de pantallas](./mapa-de-pantallas.md) 0.2 |
@@ -219,8 +219,41 @@ Sus datos se quedan en su móvil y no necesitan consentimiento para guardarse ah
 |---|---|---|
 | Inicios de regla, con su duración si la sabe | Ella los apunta, corrige o borra con passkey. Se guardan los 7 últimos inicios (6 ciclos). Borrar es borrar: no hay papelera. | DA-01, DA-11; CON-030 §6.3 (PD-01) |
 | «Solo para mí» | Una regla marcada así cuenta para su estimación y no para lo que le llega a él. | CON-013 V-10 |
-| Duración habitual del ciclo y de la regla | Opcionales, sin nada marcado y con «No lo sé». Ajustan su estimación; a él solo le llega el resultado (D-02, decidido el 22-12). | DA-01, DA-06, DA-07 |
+| Duración habitual del ciclo y de la regla | Opcionales, sin nada marcado y con «No lo sé». Declararlas o cambiarlas pide passkey. Ajustan su estimación; a él solo le llega el resultado (D-02, decidido el 22-12). Detalle debajo. | DA-01, DA-06, DA-07 |
 | Consentimiento por alcance, fechas «desde» y cambios recientes | Solo en su móvil. Ningún registro de consentimiento viaja (apartado 7). | CON-007 §10.2; CON-030 §2.2 |
+
+### Duraciones habituales
+
+Decidido por producto el 28-12. Todos los textos son **propuesta**.
+
+| | ES | CA |
+|---|---|---|
+| Título | Tus duraciones habituales | Les teves durades habituals |
+| Ciclo | Cuánto suele durar tu ciclo, de un inicio de regla al siguiente | Quant sol durar el teu cicle, d'un inici de regla al següent |
+| Regla | Cuántos días suele durar tu regla | Quants dies sol durar la teva regla |
+| Explicación | Son opcionales y se quedan en este móvil. Ajustan tu estimación; a tu pareja solo le llega el resultado. | Són opcionals i es queden en aquest mòbil. Ajusten la teva estimació; a la teva parella només li arriba el resultat. |
+
+* **Opciones:** «No lo sé» (lo que aparece si no ha indicado nada) y días enteros: el ciclo, de 15 a 60; la regla, de 1 a 10. Los márgenes solo descartan errores: no son rangos clínicos, y la app no dice si un valor es normal (DA-07).
+* **Cómo se usan** (DA-06): la regla dura lo que apuntó en la última; si no lo apuntó, la duración habitual; si tampoco, 5 días. El ciclo es el valor central de sus ciclos si hay dos o más; si no, el habitual; si tampoco, 29 días.
+* **En el calendario que ve él**, una regla sin duración apuntada lleva la habitual, o 5 días, marcada como referencia: no es la de esa regla.
+* **Le llegan** con el sobre del día siguiente, como cualquier cambio de sus datos (5.1). Ningún campo del sobre las nombra.
+
+**De dónde sale cada duración.** Debajo de sus duraciones, la app de ella dice qué valor usa su estimación y de dónde sale (DA-06). Si el ciclo indicado y el calculado no coinciden, dice los dos y no califica la diferencia.
+
+| Caso | ES | CA |
+|---|---|---|
+| Ciclo calculado | Tu estimación usa un ciclo de {n} días, calculado con tus {k} últimos ciclos. | La teva estimació fa servir un cicle de {n} dies, calculat amb els teus {k} últims cicles. |
+| Indicado y distinto del calculado (se añade) | Indicaste {d} días: con dos ciclos o más se usa el calculado. Puedes cambiar lo que indicaste. | Vas indicar {d} dies: amb dos cicles o més es fa servir el calculat. Pots canviar el que vas indicar. |
+| Ciclo indicado | Tu estimación usa el ciclo que indicaste, {d} días: todavía no hay dos ciclos para calcularlo. | La teva estimació fa servir el cicle que vas indicar, {d} dies: encara no hi ha dos cicles per calcular-lo. |
+| Ciclo de referencia | Tu estimación usa una referencia general de {n} días, no la tuya: todavía no hay dos ciclos para calcularlo. | La teva estimació fa servir una referència general de {n} dies, no la teva: encara no hi ha dos cicles per calcular-lo. |
+| Regla apuntada | La regla cuenta {n} días: los que apuntaste en la última. | La regla compta {n} dies: els que vas apuntar a l'última. |
+| Regla habitual | La regla cuenta {n} días: la duración habitual que indicaste. | La regla compta {n} dies: la durada habitual que vas indicar. |
+| Regla de referencia | La regla cuenta {n} días, una referencia general: no apuntaste cuántos duró la última. | La regla compta {n} dies, una referència general: no vas apuntar quants va durar l'última. |
+
+Sin ninguna regla apuntada no hay estimación y no se dice nada. Con 1, «1 día».
+
+* **En la app de él no se dice de dónde sale.** Habría que añadirlo al sobre, y sería un dato nuevo sobre ella: él sabría si ha indicado duraciones o si tiene pocas reglas apuntadas. Si se quiere, es una decisión aparte, con la persona experta (JUA-44), que cambiaría lo que él puede deducir (4.5) y la EIPD.
+* **Umbral provisional:** el estimador del prototipo calcula el ciclo con dos ciclos; el panel habla de 3 a 6 (RU-05). Lo fija el motor auditado (CON-032), y el texto «dos ciclos» cambia con él.
 
 ### Aviso antes de borrar una regla
 
@@ -287,7 +320,7 @@ Y debajo, según el caso:
 | ID | Pregunta | Propuesta | Quién |
 |---|---|---|---|
 | D-01 | **«Rechazar» en el primer consentimiento:** ¿deja el vínculo sin compartir nada o lo cierra? JUA-42 §4.3.1 evitó dejar «credenciales dormidas» al retirar el consentimiento; un vínculo sin alcances se parece. | **Decidido por producto (22-12): mantenerlo abierto**, como hace la demostración: emparejar no es consentir (CS-02), ella puede decidir más tarde sin repetir el emparejamiento, y él no distingue rechazar de no haber decidido (CS-09). Salir sigue a un toque: «Dejar de compartir ya». Si no lo usa, el vínculo se borra a los 90 días sin envíos (CON-030 §6.5). | Producto (decidido); lo valida JUA-44 |
-| D-02 | **Duraciones habituales:** DA-03 pedía un alcance propio para las fechas y otro para las duraciones. En el modelo E no viajan ni unas ni otras: solo el resultado. | **Decidido por producto (22-12): datos de ella, sin alcance** (apartado 6). Se quedan en su móvil como sus fechas, y la explicación previa ya lo dice (4.4, «Qué y dónde»). Hay que añadirlas a la app simulada de ella, que hoy no las guarda. | Producto (decidido) |
+| D-02 | **Duraciones habituales:** DA-03 pedía un alcance propio para las fechas y otro para las duraciones. En el modelo E no viajan ni unas ni otras: solo el resultado. | **Decidido por producto (22-12): datos de ella, sin alcance** (apartado 6). Se quedan en su móvil como sus fechas, y la explicación previa ya lo dice (4.4, «Qué y dónde»). Añadidas a la app simulada de ella el 28-12 (apartado 6). | Producto (decidido) |
 | D-03 | **Edad mínima en la app de ella.** La de él pide 18 años o más (0.1c); la de ella no pregunta la edad. | Pedir también 18 o más, con una casilla sin marcar en la bienvenida y sin guardar la edad. | JUA-22 |
 | D-04 | **Aviso al ampliar lo compartido** (US-05, CON-030 §2.2): la revisión propuso un retraso y un aviso. El retraso ya existe (sobre del día siguiente). | Sin aviso adicional; el indicador y los cambios recientes ya lo muestran en la siguiente apertura. | JUA-44 |
 | D-05 | **Textos «propuesta»** de los apartados 4 a 6. | Revisarlos con la persona experta de JUA-44 y la persona jurista de JUA-22; el catalán, con JUA-66. | JUA-44, JUA-22, JUA-66 |
@@ -300,7 +333,7 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 |---|---|
 | ~~Sin «Más información» de 4.3.~~ | Hecho el 28-12 (PR #109). |
 | Sin comprobación de bloqueo de pantalla ni de instalación (apartado 8): en un navegador no se puede saber. | Queda para la app real; en la demostración, una nota. |
-| Sin duraciones habituales (D-02). | Añadirlas a `AppElla` y a A.1, con sus pruebas. |
+| ~~Sin duraciones habituales (D-02).~~ | Hecho el 28-12, con de dónde sale cada duración (apartado 6). |
 | ~~Sin aviso antes de borrar una regla (apartado 6).~~ | Hecho el 28-12, con los casos de la v0.1.1. |
 | Solo en castellano. | Catalán tras JUA-66. |
 
@@ -318,5 +351,6 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| v0.1.2 | 28 dic 2026 | Apartado 6: duraciones habituales (opciones, cómo se usan, textos) y, en la app de ella, de dónde sale cada duración de su estimación (DA-06); en la de él no. D-02 y apartado 11, al día. |
 | v0.1.1 | 28 dic 2026 | Apartado 6: el aviso antes de borrar una regla se reescribe (le llega a él con el envío siguiente, no al abrir su app) y cambia según el caso: compartiendo, en pausa, cerrando el vínculo o sin nada que él tenga. Apartado 11: «Más información» y el aviso, hechos en la demostración. |
 | v0.1.0 | 22 dic 2026 | Primera versión, a partir del modelo E (CON-030, JUA-42), de las decisiones de CON-013 y de la demostración de la app de ella (PR #106). Producto decide D-01 («Rechazar» deja el vínculo abierto) y D-02 (duraciones sin alcance). |
