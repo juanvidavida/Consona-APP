@@ -118,7 +118,7 @@ La v0.5.0 no contiene:
 ### [0.2.0] — 06-11-2026
 
 - Trazabilidad apuntada a la investigación de base de JUA-36 (`docs/research/fases/`, rama de JUA-36). **Sin cambios en el texto de las tarjetas**: la investigación lo confirma.
-- Pantalla educativa asociada: `menstruacion-v0.3.2.md`.
+- Pantalla educativa asociada: `menstruacion-v0.3.3.md`.
 
 ### [0.2.0] — Enmienda del 10-11-2026
 
