@@ -200,6 +200,7 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 | Dato | Móvil de ella | Servidor intermediario | Móvil de él |
 |---|---|---|---|
 | Fechas de inicio y duraciones | Sí, las de los últimos 6 ciclos: 7 inicios (11-12, PD-01) | Solo dentro del sobre, y solo si ella comparte el calendario o el historial (D-12) Nunca las marcadas «solo para mí» (V-10). | Solo si ella comparte el calendario o el historial, y solo las que muestra esa pantalla (§5.3) |
+| Duración habitual de su ciclo y de su regla, si las indica (28-12, CON-033 §6) | Sí, hasta que las retire o «borrar todo» | No: ningún campo del sobre las nombra | No como tales, pero el resultado cambia con ellas y puede deducirlas (debajo) |
 | Resultado de cada alcance: fase de hoy y previsión de 35 días con sus rótulos, cuenta atrás en intervalo | Calculado al enviar, no guardado | Solo dentro del sobre | Sí, el del último sobre vigente |
 | Variables consentidas | Sí | Solo dentro del sobre | Sí, si el alcance lo permite |
 | Consentimiento por alcance | Sí | No | No. Solo recibe el resultado de los alcances que ella comparte (D-B) |
@@ -221,6 +222,8 @@ Estos cambios se formalizan en CON-008 y en ADR-003 (JUA-29) cuando se acepte JU
 Las estimaciones se calculan cada vez y no se guardan. Así, borrar un dato de origen no deja un derivado atrás (CON-007 §7). En el móvil de él, el resultado del último sobre sustituye al anterior y se borra al caducar.
 
 **Lo que el resultado deja ver (D-12; corregido el 17-12, D2 parte 2).** La fase de hoy con el día del ciclo deja deducir cuándo empezó la regla en curso, y la previsión, cuándo podría llegar la siguiente: es lo que él ve en pantalla y no se puede evitar. Si ella no comparte el calendario ni el historial, las fechas y duraciones de sus reglas anteriores no viajan tal cual, **pero él puede reconstruirlas** si guarda lo que ve cada día: cada regla que ella apunta cambia la fase y el día del ciclo. Se le dice a ella junto a cada alcance (§2.1).
+
+**Duraciones habituales (28-12; anotado el 29-12).** Son opcionales y no son un alcance: declararlas o cambiarlas pide passkey (§8), se quedan en el móvil de ella y solo ajustan el cálculo, que le llega a él con el sobre del día siguiente (§6.1). Pero él puede deducirlas. La del ciclo, por la cuenta atrás o la próxima regla prevista, sobre todo con menos de dos ciclos apuntados, que es cuando se usa. La de la regla, por los días de menstruación de la fase; y, si ella comparte el calendario, porque una regla sin duración apuntada lleva la habitual marcada como referencia, y sin indicarla son siempre 5 días. Los textos de §2.1 ya dicen que él puede saber cuánto suelen durar sus ciclos con la fase o la cuenta atrás; **falta decidir si el de la fase o el del calendario mencionan también la duración de la regla** (producto, con JUA-28 y la persona experta de JUA-44).
 
 ### 4.2. Almacenamiento
 
@@ -667,7 +670,7 @@ Las medidas de esta tabla son propuestas de diseño. Ninguna está validada ni p
 
 ## 14. Qué falta para cerrar JUA-47
 
-* Revisión de este borrador por producto, seguridad e ingeniería, y revisión de seguridad humana independiente (JUA-43). La [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) del 01-12 la hizo otra IA y no la sustituye.
+* Revisión de este borrador por producto, seguridad e ingeniería, y revisión de seguridad humana (JUA-43): la del 08-12, actualizada, basta para el piloto (producto, 29-12). La [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) del 01-12 la hizo otra IA y no la sustituye.
 * Especificación formal de los mensajes del protocolo (emparejamiento, sobre, pruebas de posesión y cierre) en el esquema `consona-coordination-v1`, con una máquina de estados de cada app (X-07, X-09).
 * Decidir D-05 con el dictamen de JUA-22 y las respuestas del proveedor (§10.3).
 * Definir la vigilancia externa (§9.3): dónde se ejecuta, cada cuánto y a quién avisa.

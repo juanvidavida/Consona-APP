@@ -1,6 +1,6 @@
 # Consona — Paquete v2 de revisión clínica JUA-16 (ADR-002 P7)
 
-**Estado del paquete:** **congelado el 7 de diciembre de 2026, enviado el 8 y revisado por una doctora en medicina, que marca «Apruebo con cambios»** (sección 9). Antes del envío, revisado por el responsable del producto ese mismo día. Desde ahora, los trece artefactos no se editan: cualquier cambio va en una versión nueva, con su huella y su revisión. Las decisiones que se piden confirmar están marcadas en cada artefacto (sección 7).
+**Estado del paquete:** **congelado el 7 de diciembre de 2026, enviado el 8 y revisado por una doctora en medicina, que marca «Apruebo con cambios» y da el visto bueno a los cambios aplicados** (sección 9). Antes del envío, revisado por el responsable del producto ese mismo día. Desde ahora, los trece artefactos no se editan: cualquier cambio va en una versión nueva, con su huella y su revisión. Las decisiones que se piden confirmar están marcadas en cada artefacto (sección 7).
 **Fecha de preparación:** 7 de diciembre de 2026.
 **Responsable del producto:** Juan Vidaechea.
 
@@ -162,6 +162,6 @@ El formulario pide nombre, profesión, número de colegiación y especialidad pa
 | Constancia | Formulario guardado fuera del repositorio. Producto comunica la decisión el 29-12-2026; la fecha del formulario, por anotar. |
 | Cambios | Aplicados el 28-12-2026, uno a uno (sección 7). Con ajustes: BIE-02 mantiene el estereotipo nombrado, sin recrear su imagen, y PRV-06 se retira en lugar de renombrarse. |
 | Propuestas que producto no aplica, con su motivo en la sección 7 | RUE-02 (repetir «fase estimada» en el centro de la rueda); diferenciar a la vista la rueda de referencia; que SUG-04 deje de reaparecer; reforzar en SUG-03 y SUG-08 que no registrar no es un retraso. |
-| Por confirmar con ella | Las versiones finales, las propuestas no aplicadas y los cambios del 29-12: el orden de la ayuda urgente en [«Antes de la regla» v0.8.4](../../education/spm-tdpm-v0.8.4.md), que va antes de la introducción, y la corrección de BIE-01, BIE-03 y RUE-04. |
+| Visto bueno a los cambios | **Dado; producto lo comunica el 29-12-2026.** La constancia se guarda fuera del repositorio. Abarca las versiones finales, las propuestas no aplicadas y los cambios del 29-12: el orden de la ayuda urgente en [«Antes de la regla» v0.8.4](../../education/spm-tdpm-v0.8.4.md), que va antes de la introducción, y la corrección de BIE-01, BIE-03 y RUE-04. |
 
 Se refiere solo a contenido educativo estático: no autoriza registros, inferencias ni el piloto.

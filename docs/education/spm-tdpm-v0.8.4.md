@@ -213,7 +213,7 @@ Lista para comprobar en cada versión. La v0.8.1 no contiene:
 ### [0.8.4] — Accesos y posición de la ayuda urgente (29-12-2026)
 
 - U-01: tercer enlace estático, desde la bienvenida (BIE-02). U-04: se vuelve a la pantalla de origen. U-05: la app de ella la muestra en solo lectura. C-03, al día.
-- DER-02 pasa delante de la introducción (SPM-02): en un móvil quedaba por debajo de la primera vista, en contra de R-04. Queda igual que en «La menstruación» y «La fase lútea». Es un cambio de orden, que la revisión clínica debe confirmar.
+- DER-02 pasa delante de la introducción (SPM-02): en un móvil quedaba por debajo de la primera vista, en contra de R-04. Queda igual que en «La menstruación» y «La fase lútea». Es un cambio de orden, con el visto bueno de la revisión clínica (comunicado el 29-12-2026).
 - El texto de la pantalla y de los mensajes de derivación no cambia.
 
 ### [0.8.3] — Revisión clínica, resto de la pantalla (28-12-2026)

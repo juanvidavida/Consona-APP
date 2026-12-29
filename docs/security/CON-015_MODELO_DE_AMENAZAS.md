@@ -1,6 +1,6 @@
 # CON-015 — Modelo de amenazas de la primera versión del modelo E
 
-**Estado:** borrador, 01-12-2026. Catálogo de amenazas, decisiones D-A a D-D y plazos (apartado 6), pruebas PA-01 a PA-39 (apartado 8) y correcciones de la [revisión interna](./CON-015_REVISION_INTERNA_2026-12-01.md) aplicadas el mismo día (bloque H). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) (X-01 a X-25): bloque I, amenazas AM-43 a AM-54, pruebas PA-40 a PA-51 y cambios en las anteriores. **Actualizado del 10 al 14-12-2026** con la revisión de seguridad y protección de datos del 08-12: AM-55 y el bloque J (AM-56 a AM-63). Pendiente de la revisión de seguridad humana independiente.
+**Estado:** borrador, 01-12-2026. Catálogo de amenazas, decisiones D-A a D-D y plazos (apartado 6), pruebas PA-01 a PA-39 (apartado 8) y correcciones de la [revisión interna](./CON-015_REVISION_INTERNA_2026-12-01.md) aplicadas el mismo día (bloque H). **Actualizado el 03-12-2026** con las decisiones que siguieron a la [revisión externa](./CON-015_REVISION_EXTERNA_2026-12-01.md) (X-01 a X-25): bloque I, amenazas AM-43 a AM-54, pruebas PA-40 a PA-51 y cambios en las anteriores. **Actualizado del 10 al 14-12-2026** con la revisión de seguridad y protección de datos del 08-12: AM-55 y el bloque J (AM-56 a AM-63). **Actualizado el 28 y el 29-12-2026:** final de la estimación (AM-15, AM-17, PA-17) y duraciones habituales (AS-1, AM-48). Pendiente de la revisión de seguridad humana independiente.
 **Incidencia:** JUA-43. Condición C7 de ADR-001 y parte de P6 de ADR-002.
 **Parte de:** la [arquitectura de la primera versión](./CON-030_ARQUITECTURA_PRIMERA_VERSION.md) (CON-030), la [revisión arquitectónica](./JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) (JUA-42) y [CON-007](./CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md).
 **Alimenta:** la EIPD y la evaluación de violencia tecnológica (CON-013, JUA-44) y el expediente de revisión jurídica (JUA-22).
@@ -42,7 +42,7 @@
 
 | # | Activo | Dónde está | Por qué importa |
 |---|---|---|---|
-| AS-1 | Datos de ella: fechas y duraciones; más adelante, si se aprueban, variables. La franja de edad ya no se pide (17-12, D4) | Su móvil | Son datos de salud (art. 9 RGPD). |
+| AS-1 | Datos de ella: fechas y duraciones, también las habituales si las indica (28-12); más adelante, si se aprueban, variables. La franja de edad ya no se pide (17-12, D4) | Su móvil | Son datos de salud (art. 9 RGPD). |
 | AS-2 | Resultado de lo que ella comparte: fase y previsión de 35 días y, si los comparte, calendario e historial | Móvil de él | Datos de salud en un dispositivo que ella no controla. |
 | AS-3 | Consentimiento por alcance | Móvil de ella | Decide qué sale y qué no. |
 | AS-4 | Claves del vínculo: de los sobres, de firma, de escritura, de cierre y secreto de lectura (CON-030 §5.1) | Los dos móviles | Quien las tiene puede leer, escribir o cerrar. |
@@ -51,7 +51,7 @@
 | AS-7 | Código servido: las dos PWA y su Service Worker, y la cadena que las compila | Alojamiento, GitHub y dependencias | Quien lo cambia puede sacar las claves. |
 | AS-8 | ~~Copias de seguridad y códigos de recuperación~~ | — | **Desaparece el 10-12 (D3b):** no hay copia de seguridad (CON-030 §7). |
 | AS-9 | Passkeys | Sistema del móvil y, a veces, su nube | Protegen las acciones sensibles y, con PRF, los datos. |
-| AS-10 | Lo que se ve en pantalla: fase, cuenta atrás, calendario, «sin fecha reciente» | Los dos móviles | Se puede mirar por encima del hombro o fotografiar. |
+| AS-10 | Lo que se ve en pantalla: fase, cuenta atrás, calendario, «no se puede estimar» | Los dos móviles | Se puede mirar por encima del hombro o fotografiar. |
 
 ## 3. Fronteras de confianza
 
@@ -177,7 +177,7 @@ Amenazas que encontró la [revisión externa del 01-12-2026](./CON-015_REVISION_
 | AM-45 (X-05) | Un servidor intermediario malicioso, o uno honesto mientras ella no puede abrir su app, sigue entregando para siempre un sobre auténtico pero antiguo: de antes de un cierre o de una retirada de alcance. Las consultas de él mantenían vivo el buzón. | AC-3, AC-4 | Media / alto | Vigencia firmada por ella; repetir un sobre no la renueva, ni tampoco las consultas de él (D-11). Desde el 10-12, las consultas de él tampoco cuentan como actividad: el buzón se borra a los 90 días sin envíos de ella (CON-030 §6.5). | Hasta 30 días. No prueba que el sobre sea el último que ella envió. | EIPD (RD-04). |
 | AM-46 (X-06) | El móvil anterior conserva las claves del vínculo y descifra sobres nuevos si los consigue por otra vía. | AC-1, AC-2 | — | Móvil nuevo, emparejamiento nuevo, con claves nuevas; el vínculo anterior se cierra (D-10). | El móvil anterior puede descifrar sobres del vínculo antiguo que alguien haya guardado, no los del nuevo. | Aceptado, con prueba. |
 | AM-47 (X-07) | Una rotación del buzón a medias, o una respuesta perdida, deja a las dos apps con referencias distintas. | — | — | Referencia fija (D-13). | — | **Desaparece (D-13).** |
-| AM-48 (X-10) | Ella comparte la fase, no el historial, pero el móvil de él recibe las fechas y duraciones de seis ciclos: una app modificada las ve. | AC-1 | Media / alto | **A él solo le llega el resultado de cada alcance**, calculado en la app de ella; las fechas, solo con calendario o historial (D-12). | La fase con el día del ciclo deja deducir el inicio de la regla en curso, y la previsión, la siguiente: es lo que él ve en pantalla. Guardando lo que ve cada día, puede reconstruir las fechas de las reglas que ella apunta aunque no comparta el calendario. **Aceptado el 17-12 (D2 parte 2):** reducir lo que recibe solo le quitaría precisión; se le dice a ella junto a cada alcance (CON-030 §2.1, G-09). Desde el 17-12, además, ella puede apuntar una regla «solo para mí» (V-10, G-31). | EIPD (RD-01). Persona experta de JUA-44. |
+| AM-48 (X-10) | Ella comparte la fase, no el historial, pero el móvil de él recibe las fechas y duraciones de seis ciclos: una app modificada las ve. | AC-1 | Media / alto | **A él solo le llega el resultado de cada alcance**, calculado en la app de ella; las fechas, solo con calendario o historial (D-12). | La fase con el día del ciclo deja deducir el inicio de la regla en curso, y la previsión, la siguiente: es lo que él ve en pantalla. Guardando lo que ve cada día, puede reconstruir las fechas de las reglas que ella apunta aunque no comparta el calendario. **Aceptado el 17-12 (D2 parte 2):** reducir lo que recibe solo le quitaría precisión; se le dice a ella junto a cada alcance (CON-030 §2.1, G-09). Desde el 17-12, además, ella puede apuntar una regla «solo para mí» (V-10, G-31). Desde el 28-12, si ella indica sus duraciones habituales, él también puede deducirlas (CON-030 §4.1). | EIPD (RD-01). Persona experta de JUA-44. |
 | AM-49 (X-11) | El servidor intermediario, o quien intercepte una petición, repite una petición válida antigua. | AC-3, AC-5 | Baja / medio | `write_proof` firma el número del sobre y el servidor intermediario solo acepta números mayores; leer no cambia el estado; cerrar es idempotente; no hay sustitución de credenciales (CON-030 §5.4). | Ninguno relevante. | Aceptado, con prueba. |
 | AM-50 (X-13) | Al dejar de compartir un alcance se borra también el número del último sobre, y un sobre antiguo vuelve a traer lo retirado. | AC-3 | Baja / alto | El número y la fecha más alta vista se conservan mientras dure el vínculo; solo se borra el resultado del alcance (CON-030 §11). | Ninguno relevante. | Aceptado, con prueba. |
 | AM-51 (X-14) | Ella no puede dejar de compartir porque ha perdido la passkey o no puede completar la verificación. | AC-1 | Media / alto | Dejar de compartir no pide passkey (D-15). La referencia y la clave de cierre quedan fuera del envoltorio PRF (CON-030 §4.2). | Lo valida la persona experta de JUA-44. | EIPD (RD-04). |
@@ -314,11 +314,12 @@ Además, el prototipo prueba la actualización del Service Worker y la compatibi
 | AM-20, AM-28, AM-38, AM-39, AM-47 | Desaparecen; sin prueba. |
 | AM-34 | Disponibilidad; lo cubre la prueba de persistencia del prototipo de CON-030 §14. |
 | AM-56 a AM-61, AM-63 | Pruebas del prototipo fuera de la numeración PA: AM-56, PA-01 y PA-02 con el servidor intermediario (`pa-01-02-emparejamiento-con-rele.test.js`); AM-57, «Una respuesta tardía del vínculo anterior no afecta al nuevo» y AM-58, «Un vínculo nuevo empieza sin compartir nada» (`pa-40-49-cierre-pendiente.test.js`); AM-60, `rc-05-06-relojes.test.js`; AM-61, PA-43 y las pruebas del indicador de `pa-40-49-cierre-pendiente.test.js` y `recorrido-completo.test.js`; AM-63, PA-10. |
-| AM-59, AM-62 | Sin prueba: dependen de G-07 y de D2. |
+| AM-62 | PA-52 (17-12). |
+| AM-59 | Sin prueba: depende de G-07. |
 | Todas las demás | Al menos una prueba PA de la tabla anterior. |
 
 ## 9. Qué falta para cerrar JUA-43
 
 * Ejecutar las pruebas del apartado 8 cuando exista el prototipo (CON-030 §14).
-* Revisión de seguridad humana independiente del catálogo, de los bloques H e I y de sus pruebas. La revisión externa del 01-12 la hizo otra IA y no la sustituye.
+* Actualización de la revisión técnica del 08-12 con lo que cambió después ([resumen](./CON-015_ACTUALIZACION_REVISION_2026-12-29.md)). *Hasta el 29-12 aquí se pedía una revisión humana independiente; producto decidió ese día que la del 08-12 basta para el piloto.* La revisión externa del 01-12 la hizo otra IA y no la sustituye.
 * Revisión por seguridad y, para el bloque D y AM-51, por la persona experta en violencia tecnológica de JUA-44.
