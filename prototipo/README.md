@@ -68,7 +68,7 @@ npm run test:protocolo
 npm run test:cobertura   # las mismas, con informe de cobertura
 ```
 
-Hace falta Node 24 o posterior. Son 361 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 29-12 estaba en 99,3 %, 93,5 % y 99,2 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
+Hace falta Node 24 o posterior. Son 363 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 29-12 estaba en 99,3 %, 93,5 % y 99,2 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
 
 ## Estado
 

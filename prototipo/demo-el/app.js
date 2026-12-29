@@ -126,7 +126,7 @@ function dibujarEl() {
   poner($('acciones-cabecera'), h('button', { type: 'button', class: 'enlace', alHacerClic: ui.vista === 'ayuda' ? cerrarAyuda : abrirAyuda }, ui.vista === 'ayuda' ? 'Volver' : 'Ayuda'))
   dibujarNavegacion(hecha && !ui.emparejamiento, enlazado)
 
-  if (ui.vista === 'ayuda') return poner(pantalla, pantallaAyuda(enlazado))
+  if (ui.vista === 'ayuda') return poner(pantalla, pantallaAyuda())
   if (!hecha) return poner(pantalla, ui.lectura.length ? lector({ pila: ui.lectura, ir: leer, salir: { texto: 'Bienvenida', accion: () => leer([]) } }) : pantallaBienvenida())
   if (ui.emparejamiento) return poner(pantalla, pantallaCodigo())
   // «Comprender» es contenido fijo: se lee sin vínculo y sin desbloquear
@@ -290,6 +290,7 @@ function pantallaControl() {
       // Texto de la demostración, a partir de CON-030 §2.1 y D-12
       h('p', {}, 'Solo el resultado de lo que ella decide compartir, calculado en su móvil y cifrado de extremo a extremo. El servidor intermediario por el que pasa no puede leerlo. Ella puede dejar de compartir cuando quiera.'),
       cierre),
+    h('section', { class: 'bloque' }, h('h2', {}, 'Si pierdes el móvil'), h('p', {}, TEXTOS.perderMovil)),
     h('section', { class: 'bloque' },
       h('h2', {}, 'Lo que Consona no registra ni deduce'),
       h('ul', {},
@@ -299,13 +300,13 @@ function pantallaControl() {
   ]
 }
 
-/** C.3 · Ayuda de la app de él: escrita en la app, sin red. Primero la ayuda urgente (DER-02). */
-function pantallaAyuda(enlazado) {
-  return [
-    h('h1', {}, 'Ayuda'),
-    ayudaUrgente(),
-    enlazado ? h('section', { class: 'bloque' }, h('h2', {}, 'Si pierdes el móvil'), h('p', {}, TEXTOS.perderMovil)) : null,
-  ]
+/**
+ * C.3 · Ayuda de la app de él: solo la ayuda urgente (DER-02), escrita en la app y sin red.
+ * Es igual para todos, con vínculo o sin él, no habla de lo que ella comparte y abrirla no se
+ * comunica a nadie (CON-013, V-13). «Si pierdes el móvil» está en «Datos».
+ */
+function pantallaAyuda() {
+  return [h('h1', {}, 'Ayuda'), ayudaUrgente()]
 }
 
 // --- Panel de la simulación ----------------------------------------------------------

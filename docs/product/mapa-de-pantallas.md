@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.14 · 29 dic 2026 |
+| Versión | v0.5.15 · 29 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -34,7 +34,7 @@
 | 2.4 | 2 · Comprender | Fuentes | JUA-31 | CONSTRUIDA (demostración) | Nueva el 11-11-2026 (D-21). En la [demostración de la app de él](../../prototipo/demo-el/) (29-12). |
 | C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. Abre con el mensaje contra la coerción (V-11, 17-12). |
 | C.2 | Control | Estados de retirada | CON-007 §3.8, §6 | BLOQUEADA | **Nueva** respecto al inventario de JUA-26. |
-| C.3 | Control | Ayuda de la app de él: ayuda urgente y si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) · DER-02 de «Antes de la regla» v0.8.3 | CONSTRUIDA (demostración) | Nueva el 10-12-2026. *(28-12)* Siempre en la cabecera, con la ayuda urgente primero (revisión clínica de JUA-16, PR-17 y PR-24); en la demostración de él. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
+| C.3 | Control | Ayuda de la app de él: ayuda urgente | CON-013 V-13 · DER-02 de «Antes de la regla» v0.8.4 | CONSTRUIDA (demostración) | Nueva el 10-12-2026. *(28-12)* Siempre en la cabecera, con la ayuda urgente primero (revisión clínica de JUA-16, PR-17 y PR-24); en la demostración de él. *(29-12)* «Si pierdes el móvil» pasa a C.1 (texto ES/CA en CON-030 §5.2). El catalán, en JUA-66. Sin wireframe visual. |
 | X.1 | Condicionada | Datos semilla: fechas pasadas confirmadas | Definición §5–6 · ADR-001 | BLOQUEADA | Pregunta de anticoncepción primero. |
 | X.2 | Condicionada | Dispositivo receptor y coordinación | JUA-21 (CON-008) · JUA-5 | BLOQUEADA | Solo estructura; no fija la vinculación. |
 | X.3 | Condicionada | Aprendizaje local y patrones (fuera de Hoy) | ADR-002 · JUA-14 | BLOQUEADA | Sin wireframe: requiere decisión propia. |
@@ -129,24 +129,25 @@ Sustituyen el bloque de fase; nunca muestran una fase no vigente.
 Pestaña Comprender · acceso a Cómo funciona · temas: el cuerpo en cada fase, variabilidad, consentimiento, sesgo de atribución, anticoncepción · cada artículo termina en pregunta o acción propia · sin «leído», progreso ni rachas.
 
 ### 2.4 · Fuentes — CONSTRUIDA en la demostración
-«← volver» · lista fija de las referencias de la pantalla de la que se viene, en el orden de su bloque «Fuentes» · autoría, título, año y revista o institución, como texto · enlace opcional con aviso antes de salir de la app · sin contadores ni registro de qué se abre.
+«← volver» · lista fija de las referencias de la pantalla de la que se viene, en el orden de su bloque «Fuentes» · autoría, título, año y revista o institución, como texto · enlace opcional con aviso antes de salir de la app · sin contadores ni registro de qué se abre. El aviso, igual en las dos apps *(29-12, revisión de violencia: el historial puede verse desde otro dispositivo)*:
+
+> ES: Los enlaces abren páginas de fuera de Consona. Al abrirlas, esos sitios pueden saber que las has visitado, y quedan en el historial del navegador, que puede sincronizarse con otros dispositivos.
 
 ### C.1 · Control de datos — CONSTRUIDA (parcial)
 Estado («Sin autorización activa») · **mensaje contra la coerción** (V-11; construido en `src/App.jsx` el 17-12, solo en castellano, como el resto del prototipo) · alcances en este dispositivo, uno a uno · Qué no registra nunca · Qué hace una retirada · «Retirar una autorización» deshabilitado sin autorización · sin historial ni fechas visibles.
 
-### C.2 · Estados de retirada — BLOQUEADA (CON-007 §6)
-Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable · C · borrado local ejecutado. Prohibido: «Los datos se han eliminado de todos los dispositivos».
-
-### C.3 · Ayuda de la app de él — CONSTRUIDA en la demostración (CON-030 §5.2 · DER-02 de «Antes de la regla»)
-*(28-12-2026, revisión clínica de JUA-16, PR-17 y PR-24)* Siempre accesible desde la cabecera, también antes de emparejar. Escrita en la propia app, sin red. Por este orden:
-
-1. **Si hace falta ayuda ahora:** el texto de DER-02 de [`spm-tdpm-v0.8.4.md`](../education/spm-tdpm-v0.8.4.md), con el 112, el 024 y el 016.
-2. **Si pierdes el móvil** (solo con un vínculo). Solo texto: el cierre del vínculo lo envía la app de ella y no necesita el móvil perdido, así que esta parte no ofrece ninguna acción.
+*(29-12)* Con un vínculo, **«Si pierdes el móvil»**, que antes estaba en C.3. Solo texto: el cierre lo envía la app de ella y no necesita el móvil perdido. Sin avisos a ella desde la app: es algo que hablan entre los dos.
 
 > ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.
 > CA: Si perds el mòbil, demana-li que deixi de compartir o que us torneu a emparellar.
 
-Sin avisos a ella desde la app: es algo que hablan entre los dos.
+### C.2 · Estados de retirada — BLOQUEADA (CON-007 §6)
+Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable · C · borrado local ejecutado. Prohibido: «Los datos se han eliminado de todos los dispositivos».
+
+### C.3 · Ayuda de la app de él — CONSTRUIDA en la demostración (CON-013 V-13 · DER-02 de «Antes de la regla»)
+*(28-12-2026, revisión clínica de JUA-16, PR-17 y PR-24)* Siempre accesible desde la cabecera, también antes de emparejar. Escrita en la propia app, sin red. Contiene solo **«Si hace falta ayuda ahora»**: el texto de DER-02 de [`spm-tdpm-v0.8.4.md`](../education/spm-tdpm-v0.8.4.md), con el 112, el 024 y el 016.
+
+*(29-12, CON-013 V-13)* Se llama «Ayuda», es igual para todos, con vínculo o sin él, no habla de lo que ella comparte y abrirla no se comunica a nadie. «Si pierdes el móvil» pasa a C.1.
 
 ### A.3 · Ayuda de la app de ella — CONSTRUIDA en la demostración (CON-030 §2.2 · CON-013 §6 y V-11)
 Escrita en la propia app: abrirla no llama al servidor intermediario ni deja rastro (US-07). Por este orden:
@@ -188,10 +189,11 @@ Todas las pantallas cumplen: sin nombres · sin historial (salvo el calendario 1
 | 2.3 | Progreso de lectura o insignias. |
 | 2.4 | Salir de la app sin aviso o registrar qué fuente se abre. |
 | C.1 | Fechas guardadas como historial fuera del alcance «historial de reglas». |
-| 1.3 | Leer «No se puede estimar la fase actual ni la próxima regla» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
+| 1.3 | Leer «La estimación no está disponible en este momento» como «retraso»; usar el calendario para evitar o buscar un embarazo. |
 | A.2 | Que el aviso revele a terceros que se espera la regla; que lo reciba otra persona. |
 | C.2 | Prometer un borrado remoto inmediato. |
-| C.3 | Que suene a culpa o alarma; que la app ofrezca avisarla a ella en lugar de dejar que lo hablen. |
+| C.1 | «Si pierdes el móvil»: que suene a culpa o alarma; que la app ofrezca avisarla a ella en lugar de dejar que lo hablen. |
+| C.3 | Que parezca que la app sospecha de él o que ella necesita protección; que cambie según el vínculo o lo que ella haga (CON-013, V-13). |
 | X.1 | Lista de fechas visible como historial. |
 | X.2 | Que la vinculación revele identidad o ubicación. |
 
@@ -249,11 +251,12 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.4 | 21 dic 2026 | Demostración funcional de la app de ella sobre el protocolo del prototipo, con datos ficticios (`prototipo/demo-ella/`, JUA-41): A.0, 0.2, A.1, A.2 y A.3, más la invitación, el código, la vista «así lo verá tu pareja» y el aviso al retirar (V-12). A.0 y A.3 pasan a construidas en la demostración; 0.2, A.1 y A.2 siguen bloqueadas para datos reales. Textos sin documento aprobado, marcados en el código. |
 | v0.5.5 | 22 dic 2026 | 0.2 enlaza su especificación, [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.6.md) (JUA-28). D-17, D-18 y D-20 resueltas. |
 | v0.5.6 | 28 dic 2026 | A.1: la demostración de la app de ella ya tiene el aviso antes de borrar y las duraciones habituales. Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.6.md). |
-| v0.5.7 | 28 dic 2026 | Revisión clínica de JUA-16: sin «menstruación estimada» ni ciclos estimados sin fecha reciente. Pasada la ventana prevista, estado «Sin fecha reciente» (1.2) con contenido general de las fases; el calendario (1.3), sin reglas previstas (panel v1.6.0, [home-prevision-v0.1.4](../education/home-prevision-v0.1.6.md)). |
+| v0.5.7 | 28 dic 2026 | Revisión clínica de JUA-16: sin «menstruación estimada» ni ciclos estimados sin fecha reciente. Pasada la ventana prevista, estado «Sin fecha reciente» (1.2) con contenido general de las fases; el calendario (1.3), sin reglas previstas (panel v1.6.0, [home-prevision-v0.1.4](../education/home-prevision-v0.1.7.md)). |
 | v0.5.8 | 28 dic 2026 | Revisión clínica de JUA-16, bienvenida: el piloto no pregunta por el método anticonceptivo, así que el estado 1.2 de anticoncepción no se usa (panel v1.6.1). Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.6.md). |
-| v0.5.9 | 28 dic 2026 | Revisión clínica de JUA-16, rueda: rótulo «Fase estimada» sobre la rueda de 1.1 y estado sin estimación con «No se puede estimar la fase actual ni la próxima regla» (panel v1.6.2; [rueda-ciclo-v0.1.2](../education/rueda-ciclo-v0.1.3.md), [home-prevision-v0.1.5](../education/home-prevision-v0.1.6.md)). |
-| v0.5.10 | 28 dic 2026 | Revisión clínica de JUA-16, previsión: fuera los «Días previos a la menstruación» de 1.1 (D-13); el calendario 1.3 muestra «Reglas registradas» y una sola «Próxima regla estimada» (panel v1.6.3, [home-prevision-v0.1.6](../education/home-prevision-v0.1.6.md)). Enlaces a [consentimiento-ella-v0.1.4](./consentimiento-ella-v0.1.6.md). |
+| v0.5.9 | 28 dic 2026 | Revisión clínica de JUA-16, rueda: rótulo «Fase estimada» sobre la rueda de 1.1 y estado sin estimación con «No se puede estimar la fase actual ni la próxima regla» (panel v1.6.2; [rueda-ciclo-v0.1.2](../education/rueda-ciclo-v0.1.3.md), [home-prevision-v0.1.5](../education/home-prevision-v0.1.7.md)). |
+| v0.5.10 | 28 dic 2026 | Revisión clínica de JUA-16, previsión: fuera los «Días previos a la menstruación» de 1.1 (D-13); el calendario 1.3 muestra «Reglas registradas» y una sola «Próxima regla estimada» (panel v1.6.3, [home-prevision-v0.1.6](../education/home-prevision-v0.1.7.md)). Enlaces a [consentimiento-ella-v0.1.4](./consentimiento-ella-v0.1.6.md). |
 | v0.5.11 | 28 dic 2026 | Revisión clínica de JUA-16, tarjetas: en 1.1 van bajo «Sobre la fase estimada», con su nota, y en versión compacta (panel v1.6.4; índice de tarjetas H-11 y H-12). |
 | v0.5.12 | 28 dic 2026 | Revisión clínica de JUA-16, ayuda urgente: C.3 pasa a ser la ayuda de la app de él, siempre en la cabecera, con el 112, el 024 y el 016 primero; A.3 añade el 024. |
 | v0.5.13 | 28 dic 2026 | Revisión clínica de JUA-16, sugerencias de la app de ella ([app-ella-sugerencias-v0.1.2](../education/app-ella-sugerencias-v0.1.2.md)): el indicador de A.1 dice «como máximo» y lleva «Más información»; la vista previa, «puede ver». Enlaces a [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.6.md). |
 | v0.5.14 | 29 dic 2026 | Contenido educativo en las demostraciones, desde un módulo común generado de los documentos: 0.1, 2.1, 2.2, 2.3 y 2.4 en la app de él, con la navegación P-1, y la pantalla nueva A.4, «Todo lo que lee tu pareja», en la de ella (BIE-06). Enlaces a [consentimiento-ella-v0.1.6](./consentimiento-ella-v0.1.6.md) y [spm-tdpm-v0.8.4](../education/spm-tdpm-v0.8.4.md). Textos de él corregidos: las fechas de ella no salen de su móvil ([bienvenida-v0.1.3](../education/bienvenida-v0.1.3.md) y [rueda-ciclo-v0.1.3](../education/rueda-ciclo-v0.1.3.md)). |
+| v0.5.15 | 29 dic 2026 | Actualización de la revisión de violencia: el estado sin estimación dice «La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.» ([home-prevision-v0.1.7](../education/home-prevision-v0.1.7.md)); C.3 queda solo con la ayuda urgente y «Si pierdes el móvil» pasa a C.1; el aviso de 2.4 dice que el historial puede sincronizarse. |

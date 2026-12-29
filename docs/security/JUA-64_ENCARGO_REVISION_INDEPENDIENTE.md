@@ -6,7 +6,7 @@
 
 ## Qué se pide
 
-Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 361 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
+Se pide una **revisión de seguridad independiente del diseño** de la primera versión de Consona, en la que los datos de ella se quedan en su móvil y al de él solo le llega, cifrado de extremo a extremo, lo que ella decide compartir (modelo E), con un informe escrito y firmado. El protocolo existe también como prototipo técnico con datos sintéticos: código público y 363 pruebas que se pueden ejecutar. La revisión es de arquitectura, protocolo criptográfico, modelo de amenazas y código del prototipo.
 
 **Copia con versión:** este texto es el mismo que el del paquete que se comparte con la persona revisora. Esta copia queda fijada en cada commit del repositorio, para que el informe pueda citar exactamente la versión que se revisó.
 
@@ -210,7 +210,7 @@ Con los documentos 1 y 2 basta para empezar; el 4 y el 6 dicen lo que ya se enco
 git clone https://github.com/juanvidavida/Consona-APP.git
 cd Consona-APP
 npm ci
-npm run test:protocolo     # 361 pruebas, unos segundos
+npm run test:protocolo     # 363 pruebas, unos segundos
 npm run test:cobertura     # las mismas, con cobertura mínima
 ```
 
@@ -218,7 +218,7 @@ npm run test:cobertura     # las mismas, con cobertura mínima
 
 ## Pruebas, límites y supuestos
 
-**Las 42 pruebas automáticas de amenaza ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un servidor intermediario simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 361 pruebas, más 13 de la entrega del código; GitHub Actions exige una cobertura mínima (hoy, 99,3 % de líneas y 93,5 % de ramas) y CodeQL analiza el código en cada cambio: el 29-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
+**Las 42 pruebas automáticas de amenaza ya se ejecutan**, en cada cambio, en el prototipo técnico: solo con datos sintéticos y un servidor intermediario simulado con modos maliciosos. Las de dispositivo se hicieron en un Android, un iPhone y un Mac el 03-12. En total son 363 pruebas, más 13 de la entrega del código; GitHub Actions exige una cobertura mínima (hoy, 99,3 % de líneas y 93,5 % de ramas) y CodeQL analiza el código en cada cambio: el 29-12 no tiene alertas abiertas. Las maquetas de diseño exportadas en HTML se excluyen del análisis porque no son código de la app (explicado en la revisión del código).
 
 | Conjunto | Qué cubre | Estado (29-12) |
 | --- | --- | --- |
@@ -244,7 +244,7 @@ Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierre
 - Con la fase o la cuenta atrás, él puede deducir las fechas de las reglas que ella apunta y si pasa la fecha prevista sin que apunte una: se le dice a ella, no se evita (G-09).
 - Él ve qué días abre ella la app, y cuándo retira un alcance; el servidor intermediario, además, a qué hora llega cada petición (G-29).
 - Si ella pierde el móvil, vuelve a apuntar su última regla: no hay copia.
-- Una regla «solo para mí» no oculta que falta información: pasada la ventana prevista, la app de él dice «No se puede estimar la fase actual ni la próxima regla», y él puede leerlo como un retraso.
+- Una regla «solo para mí» no oculta que falta información: pasada la ventana prevista, la app de él dice «La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.», y él puede leerlo como un retraso.
 - Si ella indica sus duraciones habituales, él puede deducirlas: la fase y la cuenta atrás cambian con ellas, y en el calendario una regla sin duración apuntada lleva la habitual, marcada como referencia (sin indicarla, siempre son 5 días).
 - La vista de apps abiertas del móvil muestra los datos aunque la página los tape: una web no puede impedir esa captura (banco de dispositivos).
 - La passkey se sincroniza con la cuenta de Google o de iCloud, y el gestor de contraseñas muestra la dirección de la web.
@@ -257,7 +257,7 @@ Las pruebas generativas ejecutan secuencias al azar de envíos, lecturas, cierre
 - Faltan pruebas en dispositivo: PA-27, la parte de desinstalación de PA-30, PA-35 en iPhone, PA-46 con Web Locks en un navegador real, la estabilidad de la passkey y de PRF tras actualizar o restaurar, y la salida rápida.
 - El diseño, el código, las pruebas y las revisiones anteriores los ha hecho un equipo de una persona, con ayuda de IA. Ninguna revisión ha sido independiente hasta ahora: la humana del 08-12 la hizo una persona con relación personal con quien lleva el proyecto.
 
-**Pendiente de terceros:** el proveedor del servidor intermediario (logs, que nada registre cuerpos de petición, región y subencargados, CON-030 §10.3), el dictamen jurídico, las condiciones de uso que pidió la persona experta en violencia y su opinión sobre lo que cambió el 28 y el 29-12 (el final de la estimación, la ayuda de la app de él y que ella pueda leer lo que lee él).
+**Pendiente de terceros:** el proveedor del servidor intermediario (logs, que nada registre cuerpos de petición, región y subencargados, CON-030 §10.3), el dictamen jurídico y las condiciones de uso que pidió la persona experta en violencia.
 
 ## Entregable y condiciones
 

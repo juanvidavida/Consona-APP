@@ -108,7 +108,7 @@ function contenido(clave, abrir) {
         h1,
         h('p', { class: 'pie' }, tituloDe(de)),
         // Texto de la demostración: el aviso antes de salir de la app (mapa de pantallas, 2.4)
-        h('p', { class: 'nota' }, 'Los enlaces abren páginas de fuera de Consona. Al abrirlas, esos sitios pueden saber que las has visitado, y quedan en el historial del navegador.'),
+        h('p', { class: 'nota' }, 'Los enlaces abren páginas de fuera de Consona. Al abrirlas, esos sitios pueden saber que las has visitado, y quedan en el historial del navegador, que puede sincronizarse con otros dispositivos.'),
         h('ol', { class: 'referencias' }, PANTALLAS[de].referencias.map((r) => h('li', {}, r.texto, r.url ? [' ', h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir la fuente')] : null))),
       ]
     default: {

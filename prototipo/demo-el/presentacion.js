@@ -7,7 +7,7 @@
  * ella (CON-030 §5.3, D-12). Solo deduce la duración del ciclo para dibujar la rueda, a
  * partir de la secuencia de fases que recibe, igual que podría hacerlo él (CON-030 §2.1).
  *
- * Textos: previsión (home-prevision-v0.1.6, PRV-01 a PRV-03, PRV-07 y PRV-08), estados del
+ * Textos: previsión (home-prevision-v0.1.7, PRV-01 a PRV-03, PRV-07 y PRV-08), estados del
  * panel (mapa de pantallas, 1.2) y mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los
  * que no vienen de un documento aprobado están marcados con «texto de la demostración». El
  * contenido educativo (bienvenida, tarjetas, «Comprender») está en ../contenido/contenido.js.
@@ -48,7 +48,7 @@ export const TEXTOS = {
   prv02: 'La regla podría empezar estos días.',
   prv03: 'Es una estimación a partir de sus fechas. No sirve para evitar ni para buscar un embarazo.',
   // home-prevision v0.1.4: pasada la ventana sin una fecha nueva, sin estimación y con contenido general
-  prv07: 'No se puede estimar la fase actual ni la próxima regla.',
+  prv07: 'La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.',
   prv07General: 'Información general. No indica en qué fase está tu pareja.',
   // rueda-ciclo v0.1.3: rótulo del conjunto (RUE-01) y descripción accesible (RUE-03)
   rue01: 'Fase estimada',
@@ -56,7 +56,7 @@ export const TEXTOS = {
   tarjetasTitulo: 'Sobre la fase estimada',
   tarjetasNota: 'Información general. No te dice cómo está tu pareja.',
   leerMas: 'Leer más',
-  // home-prevision v0.1.6, PRV-08: bloques del calendario y duración no apuntada
+  // home-prevision v0.1.7, PRV-08: bloques del calendario y duración no apuntada
   registradas: 'Reglas registradas',
   proxima: 'Próxima regla estimada',
   duracionEstimada: '(duración estimada)',

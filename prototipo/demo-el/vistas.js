@@ -46,7 +46,7 @@ export function bloquesHoy(v, { alCalendario } = {}) {
   const bloque = h('section', { class: 'bloque', 'aria-labelledby': 'titulo-fase' })
 
   if (v.fase?.tipo === 'datos-antiguos') {
-    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.6, PRV-07)
+    // Sin estimación: ni rueda ni fase ni cuenta atrás (home-prevision v0.1.7, PRV-07)
     anadir(bloque, h('h2', { id: 'titulo-fase' }, 'Sin estimación'), h('p', {}, TEXTOS.prv07))
   } else if (v.rueda) {
     const { rueda } = v
