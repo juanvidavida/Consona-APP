@@ -1,4 +1,4 @@
-# Consona — Pantalla educativa «La fase folicular» v0.3.3
+# Consona — Pantalla educativa «La fase folicular» v0.3.4
 
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda profesional (DER-01) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.3.0 es el artefacto A9 y se conserva sin cambios; la v0.2.0, en el paquete v1.
 **Issue:** JUA-36. Versión 0.3.0: JUA-49. Sirve como artículo de «Comprender» (pantalla 2.3, JUA-31).
@@ -56,7 +56,7 @@ Los días en que la rueda pasa de una fase a otra los calcula Consona a partir d
 
 Circula mucho la idea de que en esta fase hay más energía, mejor ánimo o más ganas de hacer cosas, y de que conviene organizar el ejercicio, la dieta o la agenda según la fase, como si la fase marcara cuánta energía hay. La evidencia científica no lo respalda.
 
-Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten. Uno de esos estudios se hizo en Madrid con deportistas de resistencia entrenadas. Las revisiones recientes consideran prematuro planificar el entrenamiento según la fase. Tampoco se han demostrado cambios consistentes en la concentración o el razonamiento que permitan predecir cómo rendirá una mujer concreta.
+En deportistas, con la fase comprobada en análisis de sangre, los estudios encuentran pocos cambios o ninguno en el esfuerzo que perciben. Uno de ellos, hecho en Madrid, tampoco los encontró en lo preparadas que se sentían. Las revisiones recientes consideran prematuro planificar el entrenamiento según la fase. Tampoco se han demostrado cambios consistentes en la concentración o el razonamiento que permitan predecir cómo rendirá una mujer concreta.
 
 Eso es lo que muestra la investigación en general. Si tu pareja nota cambios en su caso, lo que ella cuente es lo que vale.
 
@@ -121,7 +121,13 @@ Fuente: orientación pública de ACOG sobre sangrado uterino anormal (`jua-10/13
 
 | D-07 | Verificación de cifras y fuentes (revisión clínica de JUA-16, FOL-07). | **Decidida (28-12-2026):** la pantalla ya no da cifras (salvo «del día 1 al 14» como mito); cada fuente que nombra FOL-07 está en la lista. Referencias completas, con enlace, en la sección final «Referencias (pantalla 2.4, «Fuentes»)», generadas desde la trazabilidad (revisión clínica de JUA-16, bloque de fuentes). |
 
+| D-08 | FOL-04 decía que no se han encontrado cambios en el esfuerzo percibido. El texto completo de FENDURA (FS-14) recoge uno pequeño, en una de tres medidas. | **Decidida (29-12-2026):** «pocos cambios o ninguno». Aprobada por producto; pendiente de que la revisora la confirme. |
+
 ## 6. Historial
+
+### [0.3.4] — Esfuerzo percibido (29-12-2026)
+
+- FOL-04: «En deportistas, con la fase comprobada en análisis de sangre, los estudios encuentran pocos cambios o ninguno en el esfuerzo que perciben. Uno de ellos, hecho en Madrid, tampoco los encontró en lo preparadas que se sentían.» sustituye a «Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten. Uno de esos estudios se hizo en Madrid con deportistas de resistencia entrenadas.» (D-08, FO-A09). Pendiente de confirmación clínica.
 
 ### [0.3.3] — Fuentes (28-12-2026, revisión clínica de JUA-16)
 

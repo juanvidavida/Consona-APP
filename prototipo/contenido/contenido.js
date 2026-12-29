@@ -7,7 +7,7 @@ export const DOCUMENTOS = {
   "comoFunciona": "rueda-ciclo-v0.1.3.md",
   "antes": "spm-tdpm-v0.8.4.md",
   "menstruacion": "menstruacion-v0.3.4.md",
-  "folicular": "folicular-v0.3.3.md",
+  "folicular": "folicular-v0.3.4.md",
   "ovulatoria": "ovulatoria-v0.2.4.md",
   "lutea": "lutea-v0.4.4.md",
   "tarjetasMenstruacion": "home-cards-menstruation-v0.7.0.md",
@@ -518,7 +518,7 @@ export const PANTALLAS = {
             "p": "Circula mucho la idea de que en esta fase hay más energía, mejor ánimo o más ganas de hacer cosas, y de que conviene organizar el ejercicio, la dieta o la agenda según la fase, como si la fase marcara cuánta energía hay. La evidencia científica no lo respalda."
           },
           {
-            "p": "Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten. Uno de esos estudios se hizo en Madrid con deportistas de resistencia entrenadas. Las revisiones recientes consideran prematuro planificar el entrenamiento según la fase. Tampoco se han demostrado cambios consistentes en la concentración o el razonamiento que permitan predecir cómo rendirá una mujer concreta."
+            "p": "En deportistas, con la fase comprobada en análisis de sangre, los estudios encuentran pocos cambios o ninguno en el esfuerzo que perciben. Uno de ellos, hecho en Madrid, tampoco los encontró en lo preparadas que se sentían. Las revisiones recientes consideran prematuro planificar el entrenamiento según la fase. Tampoco se han demostrado cambios consistentes en la concentración o el razonamiento que permitan predecir cómo rendirá una mujer concreta."
           },
           {
             "p": "Eso es lo que muestra la investigación en general. Si tu pareja nota cambios en su caso, lo que ella cuente es lo que vale."

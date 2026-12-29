@@ -30,6 +30,8 @@ export const CON_ARTICULO = { fase: 'la fase', cuentaAtras: 'la cuenta atrás', 
 export const TITULO_ALCANCE = { fase: 'La fase de cada día', cuentaAtras: 'La cuenta atrás de la próxima regla', calendario: 'El calendario de tus reglas' }
 
 export const TEXTOS = {
+  // CON-033 §8 (D-03), el mismo texto que marca él (BIE-05)
+  edad: 'Tengo 18 años o más.',
   // CON-013 V-11, a ella (bienvenida, consentimiento y ayuda)
   coercion: 'Consona no es una app de control. Tú decides qué compartes y puedes dejar de hacerlo cuando quieras. No tienes que aceptar presiones ni nada que te haga sentir incómoda.',
   // CON-030 §2.1: lo que él puede deducir, junto a cada alcance y, debajo, uno para todos

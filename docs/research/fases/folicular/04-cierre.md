@@ -28,7 +28,7 @@ El cierre **no autoriza** pautas de entrenamiento, dieta o planificación (salvo
 **Lo que la fase no dice**
 > «Circula mucho la idea de que en esta fase hay más energía, mejor ánimo o más ganas de hacer cosas. La investigación no la respalda.» (FO-A08 a FO-A12; texto de JUA-23 equivalente)
 
-> «Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten.» (FO-A09)
+> ~~«Incluso en deportistas, con la fase comprobada en análisis de sangre, no se han encontrado cambios en el esfuerzo que perciben ni en lo preparadas que se sienten.»~~ Sustituida el 29-12-2026 (P-04) por: «En deportistas, con la fase comprobada en análisis de sangre, los estudios encuentran pocos cambios o ninguno en el esfuerzo que perciben. Uno de ellos, hecho en Madrid, tampoco los encontró en lo preparadas que se sentían.» (FO-A09)
 
 > «Las revisiones recientes no respaldan organizar el ejercicio, la dieta o la agenda según la fase.» (FO-A10)
 
@@ -55,6 +55,7 @@ El cierre **no autoriza** pautas de entrenamiento, dieta o planificación (salvo
 
 | ID | Pendiente | Bloquea |
 |---|---|---|
-| P-01 | Texto completo de Taylor et al. 2024 (FENDURA). El 08-11-2026 solo llegó la ficha de EBSCO, sin el artículo, y el 10-11-2026, el resumen (incorporado a FS-14). Falta comprobar en el texto completo la financiación, los conflictos, la descripción de la muestra y cómo se analizó la asociación de la testosterona con la potencia en 30 s (entre personas o dentro de cada persona). | No. |
+| P-01 | Texto completo de Taylor et al. 2024 (FENDURA). **Cerrado el 29-12-2026:** leído completo; financiación, conflictos, muestra y análisis de la testosterona, en la ficha FS-14. Descubre un error de la ficha anterior: el estudio sí midió el esfuerzo percibido (P-04). | No. |
 | P-02 | Buscar fuentes catalanas o en catalán sobre el ciclo y la actividad física o la salud. | No. |
 | P-03 | Revisión clínica de la pantalla y de las tarjetas de la fase folicular (JUA-16). | Sí, la publicación. |
+| P-04 | Corregir FOL-04 en la pantalla de la fase folicular ([v0.3.4](../../../education/folicular-v0.3.4.md)): «no se han encontrado cambios en el esfuerzo que perciben» no es exacto (FS-14). **Corregido el 29-12-2026** (v0.3.4, aprobado por producto). Falta que la revisora confirme la frase, porque cambia un texto con visto bueno clínico. | Sí, esa frase. |

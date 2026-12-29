@@ -98,7 +98,7 @@ test('contenido: las tarjetas son, letra por letra, las de cada fase tras la rev
 })
 
 test('contenido: las dos frases que se lo presentan a ella son las de CON-033 §4.7', async () => {
-  const con033 = await readFile(new URL('../../docs/product/consentimiento-ella-v0.1.7.md', import.meta.url), 'utf8')
+  const con033 = await readFile(new URL('../../docs/product/consentimiento-ella-v0.1.8.md', import.meta.url), 'utf8')
   for (const t of PARA_ELLA) assert.ok(con033.includes(`> ES: ${t}`), t)
 })
 

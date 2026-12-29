@@ -40,6 +40,8 @@ let lab
 let ocupado = false
 const ui = {
   empezado: false,
+  // Casilla de la bienvenida (CON-033 D-03): solo deja pulsar «Empezar»; no se guarda con sus datos
+  mayorDeEdad: false,
   pantalla: 'inicio',
   // Emparejamiento: { sElla, codigo } mientras espera; después, también sEl y quién ha confirmado
   pareo: null,
@@ -142,6 +144,7 @@ async function empezarDeCero() {
   await lab.reiniciar()
   reiniciarUi()
   ui.empezado = false
+  ui.mayorDeEdad = false
   lab.anotar('nota', 'Empezáis de cero: ella acaba de instalar Consona Ella y él tiene Consona sin emparejar.')
 }
 
@@ -269,6 +272,10 @@ const volver = (texto, a) => h('div', {}, h('button', { type: 'button', class: '
 
 /** A.0 · Bienvenida de Consona Ella (CON-013 V-09 y V-11). */
 function pantallaBienvenida() {
+  // En la app, «Empezar» crea su passkey, y con eso ya queda desbloqueada (CON-030 §8)
+  const empezar = h('button', { type: 'button', class: 'primario', disabled: !ui.mayorDeEdad, alHacerClic: () => hacer(async () => { ui.empezado = true; await lab.ella.desbloquearVista(lab.ahora) }) }, 'Empezar')
+  const edad = h('input', { type: 'checkbox', id: 'mayor-de-edad', checked: ui.mayorDeEdad })
+  edad.addEventListener('change', () => { ui.mayorDeEdad = edad.checked; empezar.disabled = !edad.checked })
   return [
     h('h1', {}, 'Consona Ella'),
     h('section', { class: 'bloque' },
@@ -277,8 +284,8 @@ function pantallaBienvenida() {
       h('p', {}, 'Tus fechas se guardan solo en este móvil. Tu pareja solo ve lo que tú decidas compartir, y puedes dejar de compartirlo cuando quieras.'),
       h('p', { class: 'pie' }, 'Consona es un proyecto piloto en desarrollo, con revisión de seguridad, jurídica y clínica en curso.')),
     coercion(),
-    // En la app, «Empezar» crea su passkey, y con eso ya queda desbloqueada (CON-030 §8)
-    h('div', { class: 'botones' }, h('button', { type: 'button', class: 'primario', alHacerClic: () => hacer(async () => { ui.empezado = true; await lab.ella.desbloquearVista(lab.ahora) }) }, 'Empezar')),
+    h('section', { class: 'bloque' }, h('label', { class: 'casilla' }, edad, TEXTOS.edad)),
+    h('div', { class: 'botones' }, empezar),
     h('p', { class: 'pie' }, 'En la demostración, la passkey es sintética: se crea sola.'),
   ]
 }

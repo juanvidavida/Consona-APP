@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-28 (CON-033). Relacionadas: JUA-41 (app de ella), JUA-22 (revisión jurídica), JUA-44 (violencia tecnológica y EIPD), JUA-66 (catalán) |
-| Versión | v0.1.7 · 29 dic 2026 |
+| Versión | v0.1.8 · 29 dic 2026 |
 | Estado | **Propuesta para revisar.** Producto decidió D-01 y D-02 el 22-12 (apartado 10). Después la revisan la persona jurista (JUA-22) y la persona experta en violencia (JUA-44); el catalán, una persona nativa (JUA-66). |
 | Construido en | Demostración de la app de ella con datos ficticios, `prototipo/demo-ella/` (PR #106). El apartado 11 dice en qué se diferencia de esta especificación. |
 | Fuentes | ADR-001 §3 y C3 · [CON-007](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) · [CON-030](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) §2.1, §2.2, §6 y §8 · [JUA-42](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) §1.1, §4.2 y §4.3.1 · [CON-013](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) V-08 a V-12 · [Panel](./panel-principal-v1.1.0.md) DA-01 a DA-11 · [Mapa de pantallas](./mapa-de-pantallas.md) 0.2 |
@@ -52,7 +52,7 @@ La incidencia se escribió en octubre y noviembre, antes del modelo E. Desde ent
 
 ```mermaid
 flowchart TD
-  A0["A.0 · Bienvenida<br/>«Empezar» crea su passkey"] --> INI["Pantalla principal<br/>sus reglas, sin vínculo"]
+  A0["A.0 · Bienvenida<br/>confirma que tiene 18 años o más<br/>«Empezar» crea su passkey"] --> INI["Pantalla principal<br/>sus reglas, sin vínculo"]
   INI -->|"Invitar"| INV["Código de invitación<br/>8 caracteres, 10 minutos"]
   INV -->|"él lo escribe en su app"| COD["Código de 6 cifras<br/>los dos lo confirman"]
   COD -->|"ella confirma con passkey"| C02["0.2 · Qué quieres compartir<br/>(primer consentimiento)"]
@@ -311,10 +311,18 @@ Y debajo, según el caso:
 
 | Requisito | Regla | Origen |
 |---|---|---|
+| Edad | 18 años o más, confirmado en la bienvenida (A.0). | D-03 |
 | App instalada | Obligatoria en iPhone y Android: sin instalar, el navegador puede borrar sus datos. | CON-030 D-03 |
 | Passkey | Creada al empezar, con verificación del usuario. | CON-030 §8 |
 | Bloqueo de pantalla | Si no hay, se le pide activarlo antes de aceptar. | CON-030 §8; JUA-42 §5 |
 | Vínculo | Emparejadas con el código de 6 cifras confirmado en los dos móviles. | CON-030 §5.2 |
+
+**Casilla de edad (A.0).** *(v0.1.8, decisión de producto del 29-12-2026.)* Va en la bienvenida, encima de «Empezar», sin marcar. «Empezar» no se activa hasta que ella la marca. La app no guarda la edad ni la fecha de nacimiento, y él no recibe nada de esto. Es una declaración: la app no comprueba la edad.
+
+> ES: Tengo 18 años o más.
+> CA: Tinc 18 anys o més.
+
+**Aprobado** en castellano (BIE-05 de la [bienvenida](../education/bienvenida-v0.1.3.md), el mismo texto que marca él). El catalán es un borrador para JUA-66.
 
 ## 9. Trazabilidad
 
@@ -342,7 +350,7 @@ Y debajo, según el caso:
 |---|---|---|---|
 | D-01 | **«Rechazar» en el primer consentimiento:** ¿deja el vínculo sin compartir nada o lo cierra? JUA-42 §4.3.1 evitó dejar «credenciales dormidas» al retirar el consentimiento; un vínculo sin alcances se parece. | **Decidido por producto (22-12): mantenerlo abierto**, como hace la demostración: emparejar no es consentir (CS-02), ella puede decidir más tarde sin repetir el emparejamiento, y él no distingue rechazar de no haber decidido (CS-09). Salir sigue a un toque: «Dejar de compartir ya». Si no lo usa, el vínculo se borra a los 90 días sin envíos (CON-030 §6.5). | Producto (decidido); lo valida JUA-44 |
 | D-02 | **Duraciones habituales:** DA-03 pedía un alcance propio para las fechas y otro para las duraciones. En el modelo E no viajan ni unas ni otras: solo el resultado. | **Decidido por producto (22-12): datos de ella, sin alcance** (apartado 6). Se quedan en su móvil como sus fechas, y la explicación previa ya lo dice (4.4, «Qué y dónde»). Añadidas a la app simulada de ella el 28-12 (apartado 6). | Producto (decidido) |
-| D-03 | **Edad mínima en la app de ella.** La de él pide 18 años o más (0.1c); la de ella no pregunta la edad. | Pedir también 18 o más, con una casilla sin marcar en la bienvenida y sin guardar la edad. | JUA-22 |
+| D-03 | **Edad mínima en la app de ella.** La de él pide 18 años o más (0.1c); la de ella no preguntaba la edad. | **Decidido por producto (29-12): pedir también 18 o más**, con una casilla sin marcar en la bienvenida y sin guardar la edad (apartado 8). | Producto (decidido); JUA-22 dirá si basta con la declaración |
 | D-04 | **Aviso al ampliar lo compartido** (US-05, CON-030 §2.2): la revisión propuso un retraso y un aviso. El retraso ya existe (sobre del día siguiente). | Sin aviso adicional; el indicador y los cambios recientes ya lo muestran en la siguiente apertura. | JUA-44 |
 | D-05 | **Textos «propuesta»** de los apartados 4 a 6. | Revisarlos con la persona experta de JUA-44 y la persona jurista de JUA-22; el catalán, con JUA-66. | JUA-44, JUA-22, JUA-66 |
 
@@ -373,6 +381,7 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| v0.1.8 | 29 dic 2026 | Apartado 8: casilla «Tengo 18 años o más» en la bienvenida, sin guardar la edad (D-03, decidida por producto). |
 | v0.1.7 | 29 dic 2026 | Apartado 6: aviso de que su pareja puede deducir la duración habitual de su regla si la indica. |
 | v0.1.6 | 29 dic 2026 | Nuevo apartado 4.7: «Lo que lee tu pareja» (BIE-06 y B-07 de la bienvenida), aquí y en la pantalla principal; los botones pasan al 4.8. |
 | v0.1.5 | 28 dic 2026 | Apartado 4.6: «Ver lo que puede ver tu pareja», sin afirmar que lo recibe (revisión clínica de JUA-16, SUG-07). |
