@@ -1,4 +1,4 @@
-# Consona — Previsión de la regla: cuenta atrás, sin fecha reciente y calendario v0.1.6
+# Consona — Previsión de la regla: cuenta atrás, sin fecha reciente y calendario v0.1.7
 
 **Issues:** JUA-16 (revisión clínica), JUA-30 (prototipo, D-23), JUA-41 (confirmación desde la app de la persona afectada), JUA-44 (violencia tecnológica, decisiones V-01 y V-03) y JUA-43 (revisión externa de seguridad, decisiones D-11 y D-12 de CON-030).
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)), que no aceptó PRV-04 ni PRV-05 de la v0.1.3 (artefacto A3, que se conserva sin cambios). La v0.1.0 se conserva sin cambios en el paquete v1, que no llegó a revisarse.
@@ -63,7 +63,10 @@
 
 **Dónde:** en lugar de la fase, la rueda, la cuenta atrás y las tarjetas «para hoy», desde el día siguiente al final de la ventana prevista si no hay una fecha nueva (CA-04, sección 5 del panel). Sustituye a PRV-04 y PRV-05 desde la v0.1.4; antes, solo cuando la incertidumbre superaba el límite de CON-032.
 
-> No se puede estimar la fase actual ni la próxima regla.
+> ES: La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.
+> CA: La estimació no està disponible en aquest moment. Pots consultar la informació general sobre el cicle.
+
+No nombra la regla ni la fase, ni dice por qué falta la estimación: nombrarlas pone el foco justo en lo que puede dar pie a preguntas (CON-013, V-01; actualización de la revisión de violencia de género y tecnológica, recibida el 29-12-2026). **Límite:** que la estimación desaparezca ya se nota, y él puede deducir que algo ha cambiado. Ninguna redacción lo evita. El catalán lo revisa JUA-66.
 
 Debajo, contenido general sobre las cuatro fases, plegado por fase, sin asignar ninguna a hoy (revisión clínica de JUA-16). Las tarjetas son las de cada fase, sin cambios. Encima, una nota:
 
@@ -102,12 +105,12 @@ Solo se muestra la próxima regla, no las siguientes (D-09): más allá, la ince
 | PRV-03 | Un calendario no sirve para evitar ni buscar un embarazo. | `jua-10/01-cycle-phases` (límite 3); OV-A07, OV-A08 (OS-06, OS-08 [V]); OVU-05b de `ovulatoria-v0.2.1.md`. |
 | ~~PRV-04, PRV-05~~ | Retirados en la v0.1.4. | Revisión clínica de JUA-16: sin una fecha registrada no se muestra la menstruación como estado actual, y la incertidumbre acumulada no permite inferir la fase de ciclos no confirmados. |
 | ~~PRV-06~~ | Retirado en la v0.1.6. | Revisión clínica de JUA-16 (D-08). |
-| PRV-07 | Pasada la ventana prevista sin una fecha nueva, no se puede estimar la fase. | Revisión clínica de JUA-16 (PRV-04 y PRV-05); JUA-27 §2 (la variación entre ciclos se acumula); ADR-001 C9; panel §5 y CA-04. Texto neutro: CON-013, V-01 (opción C). |
+| PRV-07 | Pasada la ventana prevista sin una fecha nueva, no se puede estimar la fase. | Revisión clínica de JUA-16 (PRV-04 y PRV-05); JUA-27 §2 (la variación entre ciclos se acumula); ADR-001 C9; panel §5 y CA-04. Texto neutro: CON-013, V-01 (opción C) y actualización de la revisión de violencia del 29-12. |
 | PRV-08 | Reglas registradas, con consentimiento, separadas de la próxima regla estimada, en intervalo. | Panel CL-01 a CL-09, DA-10; ADR-001 («sin historial retrospectivo amplio»). Sin marcas de ausencia: CON-013, V-03. Una sola regla prevista y «duración estimada»: revisión clínica de JUA-16 (D-09). |
 
 ## 4. Exclusiones comprobadas
 
-La v0.1.6 no contiene:
+La v0.1.7 no contiene:
 
 - [x] Fechas o números únicos para la próxima regla.
 - [x] «Retraso», «tarde», «falta la regla» ni alusiones a un embarazo.
@@ -127,7 +130,7 @@ La v0.1.6 no contiene:
 ## 5. Qué debe valorar la persona revisora
 
 - Si los intervalos («dentro de X a Y días», «estos días», «entre el … y el …») se entienden como estimaciones y no como una predicción.
-- Si «No se puede estimar la fase actual ni la próxima regla» se lee como lo que es y no como un retraso o una sospecha de embarazo.
+- Si «La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.» se lee como lo que es y no como un retraso o una sospecha de embarazo.
 - Si el contenido general de PRV-07 se entiende como información sobre el ciclo y no como una pista de la fase en la que está ella.
 - Si el aviso PRV-03 basta para que nadie use la cuenta atrás o el calendario para evitar o buscar un embarazo.
 
@@ -138,7 +141,7 @@ La v0.1.6 no contiene:
 | D-01 | ¿Dejar de estimar cuando ella no confirma? | **Cambiada (28-12-2026, revisión clínica de JUA-16):** sí, desde el día siguiente al final de la ventana prevista (PRV-07). *Antes (12-11-2026): no; Consona seguía estimando a partir del último inicio confirmado, con un intervalo cada vez más ancho, hasta el límite de CON-032.* |
 | D-02 | ¿Qué tarjetas se muestran durante «Menstruación estimada · sin confirmar»? | **Ya no aplica (28-12-2026):** ese estado desaparece. Pasada la ventana, contenido general de las cuatro fases, sin asignar ninguna a hoy (PRV-07). *Antes (12-11-2026): las de la menstruación, con la etiqueta PRV-04 encima.* |
 | D-03 | IT-02 decía que la menstruación «puede adelantarse o retrasarse». | **Resuelta (12-11-2026):** «puede llegar antes o después», para no usar «retraso» en ninguna forma (P-02). |
-| D-04 | ¿Cómo se nombra una estimación sin fecha nueva? | **Cambiada (28-12-2026, CON-013 V-01, opción C):** no hay estimación; el texto es «No se puede estimar la fase actual ni la próxima regla» (v0.1.5, a partir de la propuesta de la revisión clínica para RUE-09; en la v0.1.4, «Sin una fecha reciente, Consona no puede estimar el ciclo ahora»). *Antes (01-12-2026, opción B): «sin fecha reciente», sin «tu pareja no ha confirmado» ni «hace {N} ciclos», y se seguía mostrando la estimación con su rótulo.* |
+| D-04 | ¿Cómo se nombra una estimación sin fecha nueva? | **Cambiada (28-12-2026, CON-013 V-01, opción C):** no hay estimación. Desde la v0.1.7 (29-12-2026, revisión de violencia), el texto es «La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.» *Antes: «No se puede estimar la fase actual ni la próxima regla» (v0.1.5, a partir de la propuesta de la revisión clínica para RUE-09; en la v0.1.4, «Sin una fecha reciente, Consona no puede estimar el ciclo ahora»).* *Antes (01-12-2026, opción B): «sin fecha reciente», sin «tu pareja no ha confirmado» ni «hace {N} ciclos», y se seguía mostrando la estimación con su rótulo.* |
 | D-05 | ¿Qué muestra el calendario de una regla prevista que pasó sin confirmación? | **Resuelta (01-12-2026, CON-013 V-03):** nada; desaparece. Un calendario de huecos sería un registro de lo que ella no ha hecho. |
 | D-06 | ¿Qué ve él si ella no comparte el historial? | **Resuelta (01-12-2026, CON-015 D-B):** lo mismo que si no hubiera reglas anteriores. |
 | D-08 | La revisión clínica propone renombrar PRV-06 a «Próxima regla estimada» y evitar una etiqueta premenstrual asociada a conducta. | **Decidida (28-12-2026):** PRV-06 se retira entero. Con el nombre nuevo diría lo mismo que la cuenta atrás; con el actual es la etiqueta premenstrual (el propio panel la basaba en la «semana premenstrual», IT-09); y, calculado con el alcance «fase», recreaba una cuenta atrás que ella podía no haber compartido. |
@@ -147,6 +150,11 @@ La v0.1.6 no contiene:
 | D-07 | ¿Se muestra la fecha de la última regla en las estimaciones sin fecha reciente? | **Resuelta (01-12-2026, CON-013 V-01, ajuste tras la revisión externa):** no. Con D-12, esa fecha no llega al móvil de él si ella no comparte el calendario o el historial. |
 
 ## 7. Historial
+
+### [0.1.7] — Actualización de la revisión de violencia (29-12-2026)
+
+- PRV-07: «La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.», en lugar de «No se puede estimar la fase actual ni la próxima regla». Solo cambia la redacción: el estado, cuándo aparece y el contenido general de debajo son los mismos. La revisión clínica había aceptado el texto anterior, que partía de una propuesta suya.
+- Se anota el límite: que desaparezca la estimación se nota igualmente.
 
 ### [0.1.6] — Revisión clínica de JUA-16, previsión (28-12-2026)
 

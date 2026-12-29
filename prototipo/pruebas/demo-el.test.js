@@ -1,7 +1,7 @@
 /**
  * La demostración de la app de él (prototipo/demo-el/) muestra lo que le llega por el
  * protocolo. Estas pruebas comprueban, con el laboratorio, que lo que dibuja sale de lo
- * recibido y respeta las reglas de la previsión (home-prevision-v0.1.6).
+ * recibido y respeta las reglas de la previsión (home-prevision-v0.1.7).
  */
 
 import { test } from 'node:test'
@@ -10,6 +10,7 @@ import { readFile } from 'node:fs/promises'
 
 import { diasEntre } from '../../src/motor/fechas.js'
 import { Laboratorio, MS_DIA } from '../laboratorio/escenario.js'
+import { PANTALLAS } from '../contenido/contenido.js'
 import { TEXTOS, compactar, deducirCiclo, tramosRueda, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
@@ -50,9 +51,9 @@ test('demo de él: la cuenta atrás es siempre un intervalo y va con su aviso (P
   assert.ok(v.descripcion.includes('Próxima menstruación estimada entre el'))
 })
 
-test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.6', async () => {
-  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.6.md', import.meta.url), 'utf8')
-  for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, TEXTOS.prv07, TEXTOS.prv07General, `**${TEXTOS.registradas}**`, `**${TEXTOS.proxima}**`, `Empezó el {fecha} · {N} días ${TEXTOS.duracionEstimada}`]) {
+test('demo de él: los textos de la previsión son, letra por letra, los de home-prevision v0.1.7', async () => {
+  const prevision = await readFile(new URL('../../docs/education/home-prevision-v0.1.7.md', import.meta.url), 'utf8')
+  for (const t of [TEXTOS.prv01('{X}', '{Y}'), TEXTOS.prv02, TEXTOS.prv03, `ES: ${TEXTOS.prv07}`, TEXTOS.prv07General, `**${TEXTOS.registradas}**`, `**${TEXTOS.proxima}**`, `Empezó el {fecha} · {N} días ${TEXTOS.duracionEstimada}`]) {
     assert.ok(prevision.includes(`> ${t}`), t)
   }
 })
@@ -80,7 +81,8 @@ test('demo de él: pasada la ventana sin una fecha nueva, ni fase ni rueda ni cu
   assert.equal(v.rueda, null)
   assert.equal(v.cuenta, null)
   assert.equal(v.tarjetas, null, 'sin tarjetas «para hoy»: el contenido general no se asigna a ningún día')
-  assert.equal(v.descripcion, 'No se puede estimar la fase actual ni la próxima regla.')
+  assert.equal(v.descripcion, 'La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.')
+  assert.doesNotMatch(v.descripcion, /regla|fase|fecha|pareja/i, 'ni la regla, ni la fase, ni por qué falta (CON-013, V-01)')
 })
 
 test('demo de él: el calendario solo existe si ella lo comparte (D-B)', async () => {
@@ -120,4 +122,13 @@ test('demo de él: los tramos de la rueda cubren el ciclo entero, sin huecos', (
     assert.equal(tramos.at(-1).hasta, ciclo)
     for (let i = 1; i < tramos.length; i++) assert.equal(tramos[i].desde, tramos[i - 1].hasta + 1)
   }
+})
+
+test('demo de él: «Ayuda» es igual para todos y no habla de ella, de compartir ni de la pareja como agresor (CON-013, V-13)', async () => {
+  const app = await readFile(new URL('../demo-el/app.js', import.meta.url), 'utf8')
+  const cuerpo = app.match(/function pantallaAyuda\(\) \{\n([\s\S]*?)\n\}/)?.[1]
+  assert.equal(cuerpo?.trim(), "return [h('h1', {}, 'Ayuda'), ayudaUrgente()]", 'sin parámetros ni estado: nada que la haga cambiar, ni red ni registro')
+  const der02 = JSON.stringify(PANTALLAS.antes.bloques.find((b) => b.id === 'DER-02'))
+  for (const n of ['112', '024', '016']) assert.ok(der02.includes(`**${n}**`), n)
+  assert.doesNotMatch(der02, /compart|consentimiento|\bella\b|agres|maltrat/i)
 })

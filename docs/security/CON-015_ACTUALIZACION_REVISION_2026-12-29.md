@@ -9,7 +9,7 @@
 | Revisión | Quién | Estado |
 |---|---|---|
 | Técnica: seguridad y privacidad | Una persona experta, con relación personal con quien lleva el proyecto | Hecha y aplicada. Con su actualización, es la revisión técnica para el piloto (decisión del 29-12). **Este documento sirve para actualizarla** |
-| Violencia de género y tecnológica | Una persona experta (identidad confidencial) | Hecha el 17-12 y aplicada. Se le consultan tres cambios del 28 y el 29-12 |
+| Violencia de género y tecnológica | Una persona experta (identidad confidencial) | Hecha el 17-12 y aplicada. Sobre tres cambios del 28 y el 29-12 hay una revisión independiente favorable (29-12), con ajustes ya aplicados |
 | Médica: contenidos y estimación | Una doctora en medicina | Aprobada con cambios, ya aplicados (28 y 29-12) |
 
 La segunda y la tercera cambiaron cosas que la técnica no ha visto: están en el apartado 2.
@@ -23,7 +23,7 @@ La segunda y la tercera cambiaron cosas que la técnica no ha visto: están en e
 
 | | En la revisión (`f9db887`) | Hoy |
 |---|---|---|
-| Pruebas del protocolo | 205 | 361 |
+| Pruebas del protocolo | 205 | 363 |
 | Garantías declaradas | 26 | 31 numeradas, 2 de ellas retiradas con la copia |
 | Amenazas | 54 | 63 (AM-19 ya no aplica) |
 | Pruebas de amenaza (PA) | 51 | 54, varias retiradas |
@@ -52,14 +52,14 @@ La segunda y la tercera cambiaron cosas que la técnica no ha visto: están en e
 
 ### Por la revisión clínica y el diseño del consentimiento (28-12)
 
-- **Sin estimación pasada la ventana prevista.** Si no hay una fecha nueva, a él no le llegan fase, cuenta atrás ni regla prevista. Antes veía fases de ciclos supuestos. Que la estimación se detenga le sigue diciendo que no hay una fecha nueva.
+- **Sin estimación pasada la ventana prevista.** Si no hay una fecha nueva, a él no le llegan fase, cuenta atrás ni regla prevista. Antes veía fases de ciclos supuestos. Que la estimación se detenga le sigue diciendo que algo ha cambiado. El texto es neutro: «La estimación no está disponible en este momento. Puedes consultar la información general sobre el ciclo.»
 - **Una sola regla prevista en el calendario.** Antes, hasta tres.
 - **Duraciones habituales: un dato nuevo de ella.** Puede indicar cuánto suelen durar su ciclo y su regla. Pide passkey, se queda en su móvil y se borra con «borrar todo». **Él puede deducirlo** del resultado: ningún campo lo nombra, pero la fase y la cuenta atrás cambian y, si ella comparte el calendario, una regla sin duración apuntada lleva la habitual, marcada como referencia, en lugar de 5 días.
-- **Ayuda en la app de él**, con el 112, el 024 y el 016: contenido fijo que no dice nada de ella.
+- **Ayuda en la app de él**, con el 112, el 024 y el 016: contenido fijo, igual para todos, que no dice nada de ella; abrirla no usa la red ni se registra (CON-013, V-13).
 
 ### Demostraciones (18-12 al 29-12)
 
-Hay una demostración de cada app sobre el código del prototipo. Desde la suya, ella puede leer todo el contenido educativo que lee él; no usa sus datos ni pide desbloquear. Los enlaces a las fuentes abren webs externas y quedan en el historial del navegador; se avisa antes.
+Hay una demostración de cada app sobre el código del prototipo. Desde la suya, ella puede leer todo el contenido educativo que lee él; no usa sus datos ni pide desbloquear. Los enlaces a las fuentes abren webs externas y quedan en el historial del navegador, que puede sincronizarse con otros dispositivos; se avisa antes.
 
 ## 3. Lo que sigue pendiente
 

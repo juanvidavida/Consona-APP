@@ -111,3 +111,11 @@ test('contenido: la ayuda urgente va antes que el resto de la pantalla (R-04), y
   const enlaces = textos(PANTALLAS).flatMap((t) => [...t.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]))
   assert.deepEqual(enlaces, ['antes'], 'solo LUT-05 enlaza «Antes de la regla» (U-01)')
 })
+
+test('contenido: antes de las fuentes se avisa del historial y de que puede sincronizarse', async () => {
+  const lectura = await readFile(new URL('../contenido/lectura.js', import.meta.url), 'utf8')
+  const mapa = await readFile(new URL('../../docs/product/mapa-de-pantallas.md', import.meta.url), 'utf8')
+  const aviso = lectura.match(/'(Los enlaces abren páginas de fuera de Consona\.[^']*)'/)?.[1]
+  assert.match(aviso ?? '', /historial del navegador, que puede sincronizarse con otros dispositivos\.$/)
+  assert.ok(mapa.includes(`> ES: ${aviso}`), 'el mismo texto que el mapa de pantallas (2.4)')
+})

@@ -1,7 +1,7 @@
 # Consona — Bienvenida de las dos apps v0.1.3
 
 **Issue:** JUA-16 (paquete v2, decisión de producto del 07-12-2026). Sustituye al borrador de bienvenida de la maqueta.
-**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la de la bienvenida (BIE-01 a BIE-06, decisiones de producto del 28-12) y, en BIE-03, la de la previsión (PRV-04 y PRV-05 no aceptados; [`home-prevision-v0.1.6.md`](./home-prevision-v0.1.6.md)). La v0.1.0 es el artefacto A1 y se conserva sin cambios.
+**Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la de la bienvenida (BIE-01 a BIE-06, decisiones de producto del 28-12) y, en BIE-03, la de la previsión (PRV-04 y PRV-05 no aceptados; [`home-prevision-v0.1.6.md`](./home-prevision-v0.1.7.md)). La v0.1.0 es el artefacto A1 y se conserva sin cambios.
 **Público y tono:** BIE-01 a BIE-05, la persona que acompaña, en segunda persona; BIE-06, ella, en segunda persona. Frases breves, sin paternalismo y sin presentar nada como obligatorio salvo la confirmación final.
 **Reglas:** especificación del panel §4.1 (onboarding) y §4.2 («Cómo funciona») ([`panel-principal-v1.1.0.md`](../product/panel-principal-v1.1.0.md)); reglas comunes de las tarjetas H-05 y H-09 ([`home-cards-index.md`](./home-cards-index.md)); U-02 y U-03 de «Antes de la regla» ([`spm-tdpm-v0.8.1.md`](./spm-tdpm-v0.8.1.md)).
 **No habilita:** registros, notas, texto libre, preferencias ni datos nuevos. La conversación de BIE-04 no se guarda.
