@@ -200,6 +200,8 @@ Requisitos mínimos (los detalla CON-015 / JUA-43):
 
 ### 4.6. Preguntas para la revisión jurídica (JUA-22)
 
+> **Sustituidas el 29-12-2026.** Describen el diseño de noviembre: desde entonces no hay papelera ni copias, la fase se calcula en el móvil de ella y sale como mucho un envío al día. Las preguntas vigentes, con la misma numeración y dos más, están en el expediente que se entrega a la persona jurista. Estas se conservan como antecedente.
+
 > **Cerrada el 26-11-2026** para la revisión jurídica (JUA-22). Recoge las decisiones del 19-11 (§1.1, §4.2, §4.3, §4.5, §5 y §8), quién deshace el vínculo (§4.3.1, 26-11) y el descarte del correo (§7, 26-11). Incorpora las preguntas de la ampliación del 13-11 de JUA-22 que siguen vigentes (preguntas 1, 17 y 18); las que hablaban de QR sin servidor quedan sustituidas por la opción 3 (§4.7). Es la lista única de preguntas para la persona revisora: 18 preguntas en ocho bloques.
 
 #### Qué se somete a revisión

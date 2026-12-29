@@ -349,7 +349,8 @@ function pantallaInicio() {
     h('p', {}, `Ciclo: ${cicloDeclarado ? `${cicloDeclarado} días` : 'no lo sé'} · Regla: ${sangradoDeclarado ? `${sangradoDeclarado} ${sangradoDeclarado === 1 ? 'día' : 'días'}` : 'no lo sé'}`),
     lineasDuraciones(lab.ella.datos.reglas, hoy, lab.ella.datos).map((l) => h('p', { class: 'nota' }, l)),
     h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => ir('duraciones') }, 'Cambiar tus duraciones')),
-    h('p', { class: 'pie' }, DURACIONES.explicacion)))
+    h('p', { class: 'pie' }, DURACIONES.explicacion),
+    h('p', { class: 'nota' }, DURACIONES.aviso)))
 
   if (estado === 'compartiendo') {
     piezas.push(h('section', { class: 'bloque' },
@@ -627,6 +628,7 @@ function pantallaDuraciones() {
       h('label', { for: 'ciclo-habitual' }, 'Cuánto suele durar tu ciclo, de un inicio de regla al siguiente'), ciclo,
       h('label', { for: 'regla-habitual' }, 'Cuántos días suele durar tu regla'), sangrado,
       h('p', { class: 'pie' }, DURACIONES.explicacion),
+      h('p', { class: 'nota' }, DURACIONES.aviso),
       h('div', { class: 'botones' }, h('button', { type: 'button', class: 'primario', alHacerClic: guardar }, 'Guardar (pide passkey)'))),
   ]
 }

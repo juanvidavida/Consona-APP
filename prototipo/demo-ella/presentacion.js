@@ -100,6 +100,7 @@ export function avisoBorrar(regla, ind, ahoraMs) {
 const dias = (n) => `${n} ${n === 1 ? 'día' : 'días'}`
 export const DURACIONES = {
   explicacion: 'Son opcionales y se quedan en este móvil. Ajustan tu estimación; a tu pareja solo le llega el resultado.',
+  aviso: 'Si indicas cuánto suele durar tu regla, tu pareja puede deducirlo.',
   ciclo: {
     calculado: (n, k) => `Tu estimación usa un ciclo de ${dias(n)}, calculado con tus ${k} últimos ciclos.`,
     distinto: (d) => `Indicaste ${dias(d)}: con dos ciclos o más se usa el calculado. Puedes cambiar lo que indicaste.`,
