@@ -109,6 +109,25 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .coercion { background: var(--chip-bg); color: var(--chip-fg); border-radius: 18px; padding: 18px; }
 .coercion h2 { font-size: 20px; }
 
+/* Navegación principal y lectura */
+.navegacion { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.navegacion[hidden] { display: none; }
+.navegacion button { flex: 1; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); }
+.navegacion button[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.app { scroll-margin-top: 8px; }
+.urgente { border: 2px solid var(--ink); }
+.rotulo { margin-top: 1em; margin-bottom: 0.2em; }
+.bloque a, .referencias a { color: var(--accent); font-weight: 600; }
+.bloque ul { padding-left: 20px; margin: 0 0 0.7em; }
+.bloque ul.lista, .bloque ul.fases { padding-left: 0; }
+.bloque ul:not(.lista):not(.fases) li + li { margin-top: 6px; }
+.bloque ul.indice { list-style: none; padding: 0; margin: 0; }
+.indice .enlace { width: 100%; text-align: left; }
+.en-linea { display: inline; min-height: 0; padding: 0; }
+.referencias { padding-left: 28px; margin: 0; display: grid; gap: 12px; font-size: 15px; overflow-wrap: anywhere; }
+.casilla { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.casilla input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
+
 /* Rueda */
 .rueda-figura { position: relative; width: min(100%, 300px); margin: 4px auto 8px; }
 .rueda { display: block; width: 100%; height: auto; }

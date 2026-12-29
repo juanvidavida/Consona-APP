@@ -61,7 +61,7 @@ Los días en que la rueda pasa de una fase a otra los calcula Consona a partir d
 
 Hacia el final de esta fase, algunas mujeres notan cambios en el cuerpo o en el ánimo: por ejemplo, dolor, hinchazón o cansancio; irritabilidad, tristeza o tensión; o cambios en el sueño o el apetito. Otras no notan ninguno, y en una misma mujer puede cambiar de un ciclo a otro. No son una lista para observar a tu pareja: si no te cuenta nada, no busques señales.
 
-Cuando los cambios se repiten ciclo tras ciclo y afectan de forma importante al día a día, se habla de síndrome premenstrual o, cuando predominan los cambios emocionales y se cumplen criterios propios, de trastorno disfórico premenstrual. Son términos clínicos que solo puede valorar un profesional. Los explicamos en [«Antes de la regla»](./spm-tdpm-v0.8.3.md).
+Cuando los cambios se repiten ciclo tras ciclo y afectan de forma importante al día a día, se habla de síndrome premenstrual o, cuando predominan los cambios emocionales y se cumplen criterios propios, de trastorno disfórico premenstrual. Son términos clínicos que solo puede valorar un profesional. Los explicamos en [«Antes de la regla»](./spm-tdpm-v0.8.4.md).
 
 ### LUT-06 · Lo que la fase lútea no dice
 

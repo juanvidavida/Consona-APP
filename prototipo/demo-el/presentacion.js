@@ -7,10 +7,10 @@
  * ella (CON-030 §5.3, D-12). Solo deduce la duración del ciclo para dibujar la rueda, a
  * partir de la secuencia de fases que recibe, igual que podría hacerlo él (CON-030 §2.1).
  *
- * Textos: tarjetas de cada fase (home-cards-*-v0.7.0 y luteal-v0.6.0), previsión
- * (home-prevision-v0.1.6, PRV-01 a PRV-03, PRV-07 y PRV-08), estados del panel (mapa de pantallas, 1.2) y
- * mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los que no vienen de un
- * documento aprobado están marcados con «texto de la demostración».
+ * Textos: previsión (home-prevision-v0.1.6, PRV-01 a PRV-03, PRV-07 y PRV-08), estados del
+ * panel (mapa de pantallas, 1.2) y mensaje contra la coerción (CON-013 V-11, pantalla 0.1a). Los
+ * que no vienen de un documento aprobado están marcados con «texto de la demostración». El
+ * contenido educativo (bienvenida, tarjetas, «Comprender») está en ../contenido/contenido.js.
  *
  * Funciona igual en el navegador y en Node (prototipo/pruebas/demo-el.test.js).
  * Solo datos sintéticos.
@@ -50,7 +50,7 @@ export const TEXTOS = {
   // home-prevision v0.1.4: pasada la ventana sin una fecha nueva, sin estimación y con contenido general
   prv07: 'No se puede estimar la fase actual ni la próxima regla.',
   prv07General: 'Información general. No indica en qué fase está tu pareja.',
-  // rueda-ciclo v0.1.2: rótulo del conjunto (RUE-01) y descripción accesible (RUE-03)
+  // rueda-ciclo v0.1.3: rótulo del conjunto (RUE-01) y descripción accesible (RUE-03)
   rue01: 'Fase estimada',
   // Índice de tarjetas, H-11 y H-12: título y nota de la sección, y el enlace de la versión compacta
   tarjetasTitulo: 'Sobre la fase estimada',
@@ -65,14 +65,6 @@ export const TEXTOS = {
   // Texto de la demostración: no hay todavía un texto aprobado para «emparejados, sin datos»
   sinDatos: 'Estáis emparejados. Emparejar no es compartir: ella decide qué comparte y cuándo. Si comparte algo, lo verás aquí.',
   perderMovil: 'Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.',
-  // Ayuda de la app de él (C.3 del mapa de pantallas): DER-02 de «Antes de la regla» v0.8.3
-  ayudaTitulo: 'Si hace falta ayuda ahora',
-  ayudaIntro: 'Si alguien, sea tu pareja, tú u otra persona, tiene pensamientos de hacerse daño o de suicidio, o no está a salvo, busca ayuda ya. No esperes a otro momento del ciclo.',
-  ayudaRecursos: [
-    ['112', 'si hay un peligro inmediato para la vida o la salud.'],
-    ['024', 'atención a la conducta suicida: apoyo y orientación, también para familiares y personas allegadas; gratuito, 24 horas. En una emergencia, el 112.'],
-    ['016', 'violencia contra las mujeres; gratuito, confidencial, 24 horas; también por WhatsApp en el 600 000 016. Ante un peligro inmediato, el 112.'],
-  ],
 }
 
 /**
@@ -83,70 +75,6 @@ export function compactar(parrafos) {
   const [primero, ...demas] = parrafos
   const corte = primero.startsWith('«') ? null : primero.match(/^(.+?[.!?])\s+(.+)$/s)
   return corte ? { primera: corte[1], resto: [corte[2], ...demas] } : { primera: primero, resto: demas }
-}
-
-/** Tarjetas de orientación por fase: «Qué pasa en su cuerpo», «Qué no asumir», «Cómo acompañar». */
-export const TARJETAS = {
-  menstruacion: [
-    ['Conocimiento general', 'Qué pasa en su cuerpo', [
-      'La menstruación es el sangrado con el que el útero desprende su revestimiento, y su primer día marca el inicio de un nuevo ciclo. Suele durar unos 5 días, aunque cambia de una mujer a otra; en los primeros días, el flujo suele ser mayor.',
-      'Puede tener asociados dolor o calambres en algunas mujeres. Saber que tiene la regla no te dice cómo lo está viviendo tu pareja.',
-    ]],
-    ['Antiestereotipo', 'Qué no asumir', [
-      'Tener la regla no significa estar de mal humor, tener dolor ni necesitar cuidados especiales. Tampoco que todo vaya bien porque no diga nada. Lo que te cuente vale más que cualquier idea previa sobre la regla.',
-    ]],
-    ['Comunicación y tu parte', 'Cómo acompañar', [
-      '«¿Hay algo que te venga bien hoy, o prefieres que todo siga como siempre?»',
-      'Preguntar sin dar por hecho que algo va mal le deja decidir qué contarte.',
-      'Si te ha contado que la regla le duele o la cansa, pregúntale qué le ayuda y encárgate tú de algo que suela hacer ella. Si no te ha contado nada, no des por hecho que le pasa algo.',
-      'Haz tu parte sin esperar a que te lo pidan y habla de la regla con naturalidad. Los planes siguen en pie, y se mueven si ella lo prefiere.',
-    ]],
-  ],
-  folicular: [
-    ['Conocimiento general', 'Qué pasa en su cuerpo', [
-      'En general, la fase folicular empieza con la menstruación y llega hasta la ovulación. En ella maduran folículos en los ovarios hasta que normalmente uno libera un óvulo. Esos folículos producen hormonas, entre ellas los estrógenos, que vuelven a engrosar el revestimiento del útero. Es la parte del ciclo que más cambia: puede ser bastante más corta o más larga, incluso en la misma mujer.',
-      'Una fecha calculada no te dice en qué punto está su ciclo ni cómo se encuentra tu pareja.',
-    ]],
-    ['Antiestereotipo', 'Qué no asumir', [
-      'Esta parte del ciclo no significa que tu pareja tenga más energía, mejor ánimo o más ganas de hacer planes. Es una idea muy extendida que conviene revisar: la evidencia científica no la respalda, y cada mujer y cada ciclo son distintos.',
-    ]],
-    ['Comunicación y tu parte', 'Cómo acompañar', [
-      '«¿Cómo te va esta semana? ¿Hay algo que te apetezca que hagamos o que prefieras dejar para otro momento?»',
-      'Preguntar por sus planes, y no por su ciclo, abre una conversación sin etiquetas.',
-      'Si te ha contado que en algunos momentos del ciclo le van mejor ciertos planes, podéis tenerlo en cuenta al organizaros. Si no, la fecha no te dice nada de sus ganas.',
-      'Cuenta tus planes y da tú el primer paso en lo que os toque organizar. Si ella te lo propone, podéis mirar juntos el intervalo previsto de la próxima regla antes de cerrar un plan.',
-    ]],
-  ],
-  ovulatoria: [
-    ['Conocimiento general', 'Qué pasa en su cuerpo', [
-      'La ovulación es el momento en que un ovario libera un óvulo. No es una fase de varios días, sino un hecho puntual cuyo momento cambia de un ciclo a otro. Esta ventana marca un momento aproximado, calculado hacia atrás desde la fecha prevista de la siguiente regla.',
-      'Es solo un cálculo: no detecta si la ovulación ha ocurrido ni cuándo, y no sirve para buscar ni para evitar un embarazo.',
-    ]],
-    ['Antiestereotipo', 'Qué no asumir', [
-      'Que la app marque esta ventana no dice nada de cómo se siente tu pareja, de lo que quiere ni de cómo está vuestra relación. Es una fecha calculada, no algo que le esté pasando ni una señal para actuar.',
-    ]],
-    ['Comunicación y tu parte', 'Cómo acompañar', [
-      '«¿Cómo te encuentras hoy? ¿Hay algo en lo que te pueda echar una mano?»',
-      'Lo que te cuente dice mucho más que cualquier fecha del calendario.',
-      'Si te ha contado que a mitad de ciclo a veces se encuentra peor, pregúntale si quiere cambiar algo de lo que teníais previsto. Si no, la ventana no te dice cómo está.',
-      'Mantén tus compromisos y tu parte de las tareas, como cualquier otra semana.',
-    ]],
-  ],
-  lutea: [
-    ['Conocimiento general', 'Qué pasa en su cuerpo', [
-      'En general, la fase lútea va desde la ovulación hasta la siguiente menstruación. El folículo que liberó el óvulo se transforma en el cuerpo lúteo, que produce sobre todo progesterona: prepara el revestimiento del útero por si hubiera un embarazo. Si no lo hay, bajan las hormonas y empieza la menstruación. Es la parte del ciclo cuya duración menos cambia, aunque también varía.',
-      'Hacia el final de esta fase, algunas mujeres notan cambios físicos o de ánimo, y otras no. Una fecha calculada no confirma que haya habido ovulación ni te dice cómo se encuentra tu pareja.',
-    ]],
-    ['Antiestereotipo', 'Qué no asumir', [
-      'Que se acerque la regla no explica cómo se siente tu pareja, qué necesita ni cómo quiere que actúes. Atribuir un enfado o una tensión al ciclo resta valor a lo que te dice: preguntar funciona mejor que suponer.',
-    ]],
-    ['Comunicación y tu parte', 'Cómo acompañar', [
-      '«¿Cómo estás hoy? ¿Hay algo que prefieras que tenga en cuenta?»',
-      'Una pregunta abierta deja espacio para escuchar sin dar nada por hecho. Si prefiere no hablar, también es una respuesta.',
-      'Si te ha contado que los días antes de la regla nota cambios, del cuerpo o del ánimo, pregúntale qué le viene bien esos días en lugar de suponerlo. Si no te ha contado nada, la cercanía de la regla no te dice cómo está.',
-      'Por lo demás, como cualquier otra semana: organiza tus propias responsabilidades, comunica tus planes con claridad y deja margen para ajustar la logística si tu pareja lo pide.',
-    ]],
-  ],
 }
 
 const formatoFecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' })
@@ -243,7 +171,7 @@ export function vistaHoy(alcances, hoy) {
 
     r.tarjetas = { fase: deHoy.fase }
 
-    // Descripción accesible de la rueda (RUE-03 de rueda-ciclo v0.1.2), con la previsión detrás (mapa de pantallas, 1.1, D-11)
+    // Descripción accesible de la rueda (RUE-03 de rueda-ciclo v0.1.3), con la previsión detrás (mapa de pantallas, 1.1, D-11)
     const partes = [TEXTOS.rue03(NOMBRE_FASE[deHoy.fase], deHoy.dia)]
     if (r.cuenta?.desde) partes.push(`Próxima menstruación estimada entre el ${fechaLarga(r.cuenta.desde)} y el ${fechaLarga(r.cuenta.hasta)}.`)
     else if (r.cuenta) partes.push('Próxima menstruación estimada estos días.')

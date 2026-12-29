@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises'
 
 import { diasEntre } from '../../src/motor/fechas.js'
 import { Laboratorio, MS_DIA } from '../laboratorio/escenario.js'
-import { NOMBRE_FASE, TARJETAS, TEXTOS, compactar, deducirCiclo, tramosRueda, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
+import { TEXTOS, compactar, deducirCiclo, tramosRueda, vistaCalendario, vistaHoy } from '../demo-el/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
 
@@ -57,15 +57,7 @@ test('demo de él: los textos de la previsión son, letra por letra, los de home
   }
 })
 
-test('demo de él: las tarjetas son, letra por letra, las de cada fase tras la revisión clínica', async () => {
-  const doc = { menstruacion: 'menstruation-v0.7.0', folicular: 'follicular-v0.7.0', ovulatoria: 'ovulatory-v0.7.0', lutea: 'luteal-v0.6.0' }
-  for (const [fase, nombre] of Object.entries(doc)) {
-    const texto = await readFile(new URL(`../../docs/education/home-cards-${nombre}.md`, import.meta.url), 'utf8')
-    for (const [, titulo, parrafos] of TARJETAS[fase]) {
-      assert.ok(texto.includes(`### ${titulo}`), `${NOMBRE_FASE[fase]}: ${titulo}`)
-      for (const t of parrafos) assert.ok(texto.includes(`> ${t}`), `${NOMBRE_FASE[fase]}: ${t.slice(0, 60)}`)
-    }
-  }
+test('demo de él: el título, la nota y «Leer más» de las tarjetas son los del índice (H-11, H-12)', async () => {
   const indice = await readFile(new URL('../../docs/education/home-cards-index.md', import.meta.url), 'utf8')
   for (const t of [TEXTOS.tarjetasTitulo, TEXTOS.tarjetasNota, TEXTOS.leerMas]) assert.ok(indice.includes(`«${t}»`), t)
 })
@@ -76,15 +68,8 @@ test('demo de él: la versión compacta deja la primera frase y no corta una cit
   assert.deepEqual(compactar(['Solo una.']), { primera: 'Solo una.', resto: [] })
 })
 
-test('demo de él: la ayuda urgente es, letra por letra, DER-02 de «Antes de la regla» v0.8.3', async () => {
-  const spm = await readFile(new URL('../../docs/education/spm-tdpm-v0.8.3.md', import.meta.url), 'utf8')
-  assert.ok(spm.includes(`> **${TEXTOS.ayudaTitulo}**`))
-  assert.ok(spm.includes(`> ${TEXTOS.ayudaIntro}`))
-  for (const [tel, texto] of TEXTOS.ayudaRecursos) assert.ok(spm.includes(`> - **${tel}** · ${texto}`), tel)
-})
-
-test('demo de él: los textos de la rueda son, letra por letra, los de rueda-ciclo v0.1.2', async () => {
-  const rueda = await readFile(new URL('../../docs/education/rueda-ciclo-v0.1.2.md', import.meta.url), 'utf8')
+test('demo de él: los textos de la rueda son, letra por letra, los de rueda-ciclo v0.1.3', async () => {
+  const rueda = await readFile(new URL('../../docs/education/rueda-ciclo-v0.1.3.md', import.meta.url), 'utf8')
   for (const t of [TEXTOS.rue01, TEXTOS.rue03('{Fase}', '{N}')]) assert.ok(rueda.includes(`> ${t}`), t)
 })
 

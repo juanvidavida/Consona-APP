@@ -9,7 +9,7 @@
  *
  * Pantallas del mapa de pantallas v0.5.3: A.0 (bienvenida), 0.2 (consentimiento), A.1 (sus
  * fechas), A.2 (sugerencias dentro de la app) y A.3 (ayuda), más la invitación, el código, la
- * vista previa y el aviso al retirar.
+ * vista previa, el aviso al retirar y «Ver todo lo que lee tu pareja» (../contenido/).
  *
  * El texto se escribe siempre con textContent, nunca como HTML.
  * Solo datos sintéticos, con fechas de 2001 y passkeys sintéticas.
@@ -17,6 +17,8 @@
 
 import { sumarDias } from '../../src/motor/fechas.js'
 import { aplazar } from '../../src/motor/sugerencia.js'
+import { BIENVENIDA } from '../contenido/contenido.js'
+import { dibujarBloque, lector } from '../contenido/lectura.js'
 import { DURACIONES_HABITUALES } from '../apps-simuladas/app-ella.js'
 import { Laboratorio, resumirAlcances } from '../laboratorio/escenario.js'
 import { diaPublicacion, instantePublicacion } from '../rele-simulado/publicacion.js'
@@ -46,6 +48,8 @@ const ui = {
   modoConsentimiento: 'primero',
   retirada: null,
   vistaDe: null,
+  // «Ver todo lo que lee tu pareja» (BIE-06): páginas abiertas y pantalla a la que se vuelve
+  lectura: null,
   apuntar: null,
   aplazamiento: null,
   confirmarBorrar: false,
@@ -82,8 +86,8 @@ function ir(pantalla) {
   ui.confirmarBorrar = false
   ui.borrarRegla = null
   dibujar()
-  $('pantalla').focus()
-  window.scrollTo({ top: 0 })
+  $('pantalla').focus({ preventScroll: true })
+  $('app').scrollIntoView({ block: 'start' })
 }
 
 /** Ella abre su app: si comparte y hoy no ha salido nada, sale el sobre de hoy (CON-030 §6.1). */
@@ -112,7 +116,7 @@ async function pasarDias(n) {
 }
 
 function reiniciarUi() {
-  Object.assign(ui, { pantalla: 'inicio', pareo: null, eleccion: {}, retirada: null, vistaDe: null, apuntar: null, aplazamiento: null, confirmarBorrar: false, borrarRegla: null, loQueVeEl: null })
+  Object.assign(ui, { pantalla: 'inicio', pareo: null, eleccion: {}, retirada: null, vistaDe: null, lectura: null, apuntar: null, aplazamiento: null, confirmarBorrar: false, borrarRegla: null, loQueVeEl: null })
   if (ui.sinConexion) lab.modo('inaccesible', true)
 }
 
@@ -243,6 +247,9 @@ function dibujarElla() {
   if (ui.pantalla === 'codigo' && ui.pareo?.sEl) return poner(pantalla, pantallaCodigo())
   if (ui.pantalla === 'consentimiento' && lab.ella.d.estado === 'compartiendo') return poner(pantalla, pantallaConsentimiento())
 
+  // Contenido fijo, sin sus datos: no hace falta desbloquear
+  if (ui.pantalla === 'lectura' && ui.lectura) return poner(pantalla, pantallaLectura())
+
   // Lo que enseña sus datos, solo unos minutos tras desbloquear (D-C)
   if (lab.ella.pantalla(lab.ahora).vista === 'bloqueada') return poner(pantalla, pantallaBloqueada())
   if (ui.pantalla === 'vista' && ui.vistaDe) return poner(pantalla, pantallaVista())
@@ -355,6 +362,7 @@ function pantallaInicio() {
           ui.modoConsentimiento = 'cambiar'
           ir('consentimiento')
         } }, 'Cambiar lo que compartes'))),
+    loQueLeeTuPareja('inicio'),
     h('section', { class: 'bloque' },
       h('p', {}, TEXTOS.invitacionVista),
       h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => { ui.vistaDe = { compartidos: { ...lab.ella.datos.compartidos }, volverA: 'inicio' }; ir('vista') } }, 'Ver lo que puede ver tu pareja'))))
@@ -481,6 +489,7 @@ function pantallaConsentimiento() {
     h('p', { class: 'nota' }, TEXTOS.deduceTodos),
     h('p', { class: 'pie' }, TEXTOS.cuandoLlega),
     h('div', { class: 'botones' }, h('button', { type: 'button', class: 'enlace', alHacerClic: () => { ui.vistaDe = { compartidos: elegidos(), volverA: 'consentimiento' }; ir('vista') } }, 'Ver lo que puede ver tu pareja →')),
+    loQueLeeTuPareja('consentimiento'),
     // «Rechazar» y «Aceptar» con el mismo peso (mapa de pantallas, 0.2)
     h('div', { class: 'botones iguales' },
       primero
@@ -489,6 +498,24 @@ function pantallaConsentimiento() {
       aceptar),
     h('p', { class: 'pie' }, 'Para aceptar, elige «Compartir» o «No compartir» en cada apartado: no hay nada marcado de antemano. Cambiar lo que compartes pide tu passkey.'),
   ]
+}
+
+/** BIE-06: qué lee él, con el acceso a todo el contenido. En el consentimiento y siempre en «Qué compartes». */
+function loQueLeeTuPareja(volverA) {
+  const { paraElla } = BIENVENIDA
+  return dibujarBloque(paraElla, {
+    despues: h('div', { class: 'botones' }, h('button', { type: 'button', alHacerClic: () => { ui.lectura = { pila: ['todo'], volverA }; ir('lectura') } }, paraElla.enlace)),
+  })
+}
+
+/** Todo lo que lee él, en solo lectura (B-07): el mismo lector y los mismos textos que su app. */
+function pantallaLectura() {
+  const { pila, volverA } = ui.lectura
+  return lector({
+    pila,
+    ir: (nueva) => { ui.lectura = { pila: nueva, volverA }; ir('lectura') },
+    salir: { texto: 'Volver', accion: () => { ui.lectura = null; ir(volverA) } },
+  })
 }
 
 /** «Así lo verá tu pareja»: la vista previa con la misma función que el envío (CON-030 §2.1, N-01). */

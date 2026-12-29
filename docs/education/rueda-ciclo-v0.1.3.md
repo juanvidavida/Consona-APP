@@ -1,4 +1,4 @@
-# Consona — Cómo dibuja Consona el ciclo: la rueda y «Cómo funciona» v0.1.2
+# Consona — Cómo dibuja Consona el ciclo: la rueda y «Cómo funciona» v0.1.3
 
 **Issue:** JUA-16 (paquete v2, decisión de producto del 07-12-2026). Resume, para la revisión clínica, la rueda de JUA-25 y las duraciones de referencia de JUA-27.
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la de la rueda (sección 1 y RUE-01 a RUE-09, decisiones de producto del 28-12) y la de la previsión (PRV-04 y PRV-05 no aceptados; [`home-prevision-v0.1.6.md`](./home-prevision-v0.1.6.md)). La v0.1.0 es el artefacto A2 y se conserva sin cambios.
@@ -53,7 +53,7 @@ El rótulo «Fase estimada» del conjunto (RUE-01) queda encima. Pasada la venta
 
 **Dónde:** pantalla «Cómo funciona», desde «Comprender» y desde la bienvenida.
 
-> Consona solo usa las fechas que tu pareja decide compartir desde su propia app: cuándo empezó cada regla y, si quiere, cuánto le suelen durar el ciclo y la regla. Tú no puedes introducirlas ni confirmarlas por ella.
+> El cálculo se hace en el móvil de tu pareja, con las fechas de inicio de sus reglas y, si lo ha indicado, cuánto le suelen durar el ciclo y la regla. A tu móvil solo llega lo que ella decide compartir. Tú no puedes introducir ni confirmar fechas por ella.
 
 ### RUE-05 · Cómo funciona: qué es una estimación
 
@@ -81,7 +81,7 @@ El rótulo «Fase estimada» del conjunto (RUE-01) queda encima. Pasada la venta
 |---|---|
 | RUE-01, RUE-02 | RU-01, RU-03, RU-04; revisión clínica de JUA-16 (rótulo del conjunto). |
 | RUE-03 | RU-05b; revisión clínica de JUA-16 (la fase también es estimada). |
-| RUE-04 | DA-01, DA-11 de la especificación del panel; ADR-001. |
+| RUE-04 | DA-01, DA-11 de la especificación del panel; ADR-001; CON-030 §5.3 y D-12 (el cálculo, en el móvil de ella). |
 | RUE-05 | Revisión clínica de JUA-16 («estima un posible momento»); CA-01; JUA-36: FO-A06 y FO-A07 (la fase folicular es la que más varía). |
 | RUE-06 | RU-02, RU-05, RU-05b; JUA-27 §0; revisión clínica de JUA-16 (cifras como ejemplo, sin límites individuales). |
 | RUE-07 | RU-03; JUA-36: OV-A04 a OV-A08; revisión clínica de JUA-16 (no es fase ni ventana fértil). |
@@ -111,6 +111,10 @@ La v0.1.2 no contiene «ovulación», «día de ovulación», «días fértiles�
 | D-06 | La revisión clínica propone diferenciar a la vista la rueda de referencia de la estimada (sección 1). | **Desestimada (28-12-2026):** la app de él solo recibe el resultado y no sabe si la rueda sale de los ciclos de ella o de la referencia; diferenciarlas exigiría enviarle un dato más sobre ella (que tiene pocas reglas apuntadas o no ha indicado su ciclo), y el piloto se mantiene lo más sencillo posible. Lo cubren el rótulo «Fase estimada» (RUE-01) y RUE-06, que dice que las cifras del dibujo son un ejemplo general y que los límites no son los de ella. |
 
 ## 7. Historial
+
+### [0.1.3] — 29-12-2026
+
+- RUE-04 decía que ella comparte sus fechas y duraciones. Se quedan en su móvil, donde se hace el cálculo, y a él solo le llega lo que ella decide compartir (CON-030 §5.3 y D-12). Corrección de producto, sin cambios clínicos, igual que BIE-01 y BIE-03 de la bienvenida v0.1.3.
 
 ### [0.1.2] — 28-12-2026
 

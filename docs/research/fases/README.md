@@ -11,7 +11,7 @@
 | Menstruación | [`menstruacion/`](./menstruacion/) | `docs/education/menstruacion-v0.3.4.md` (la v0.3.1 es A8 del paquete v2 de JUA-16) | JUA-23 | Borrador; revisión clínica recibida el 28-12-2026, en aplicación |
 | Fase folicular | [`folicular/`](./folicular/) | `docs/education/folicular-v0.3.3.md` (la v0.3.0 es A9 del paquete v2 de JUA-16) | JUA-23 | Borrador; revisión clínica recibida el 28-12-2026, en aplicación |
 | Ventana ovulatoria estimada | [`ovulatoria/`](./ovulatoria/) | `docs/education/ovulatoria-v0.2.4.md` (la v0.2.1 es A10 del paquete v2 de JUA-16) | JUA-23 | Borrador; revisión clínica recibida el 28-12-2026, en aplicación |
-| Fase lútea | [`lutea/`](./lutea/). Reúne lo auditado en `../jua-10/01-cycle-phases.md`, `../jua-10/audit-02-asrm-lpd.md`, `../jua-10/audit-07-rcog-pms.md` y JUA-27 (PR #12), con fuentes verificadas en las otras fases | `docs/education/lutea-v0.4.4.md` (la v0.4.0 es A11 del paquete v2); los cambios premenstruales se desarrollan en `spm-tdpm-v0.8.3.md` (JUA-19; la v0.8.1 es A12 del paquete v2) | `home-cards-luteal-v0.4.0.md` (JUA-19) | Borrador, pendiente de revisión |
+| Fase lútea | [`lutea/`](./lutea/). Reúne lo auditado en `../jua-10/01-cycle-phases.md`, `../jua-10/audit-02-asrm-lpd.md`, `../jua-10/audit-07-rcog-pms.md` y JUA-27 (PR #12), con fuentes verificadas en las otras fases | `docs/education/lutea-v0.4.4.md` (la v0.4.0 es A11 del paquete v2); los cambios premenstruales se desarrollan en `spm-tdpm-v0.8.4.md` (JUA-19; la v0.8.1 es A12 del paquete v2) | `home-cards-luteal-v0.4.0.md` (JUA-19) | Borrador, pendiente de revisión |
 
 ## Estructura de cada fase
 
