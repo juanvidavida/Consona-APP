@@ -86,13 +86,13 @@ export const REGISTRO_DIAS = 90
  */
 export const REGLAS_GUARDADAS = HISTORIAL_MAX + 1
 
-/** Las reglas en orden, solo las REGLAS_GUARDADAS más recientes. */
 /**
  * Duraciones habituales que puede declarar (panel DA-01; CON-033 §6, D-02): días enteros, sin
  * nada marcado de antemano. Los márgenes solo descartan errores: no son rangos clínicos (DA-07).
  */
 export const DURACIONES_HABITUALES = Object.freeze({ ciclo: Object.freeze({ min: 15, max: 60 }), sangrado: Object.freeze({ min: 1, max: 10 }) })
 
+/** Las reglas en orden, solo las REGLAS_GUARDADAS más recientes. */
 const recortar = (reglas) => [...reglas].sort((a, b) => (a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : 0)).slice(-REGLAS_GUARDADAS)
 
 /** Los alcances que están activos en `compartidos`. */

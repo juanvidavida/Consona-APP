@@ -1,8 +1,8 @@
 # CON-015 — Revisión de seguridad y privacidad del 08-12-2026: qué se hizo con cada hallazgo
 
-**Fecha:** 17-12-2026.
+**Fecha:** 17-12-2026; actualizado el 29-12-2026: US-03 y G-13, ya hechos, y la decisión sobre G-10. Lo que ha cambiado desde la revisión, en la [actualización del 29-12](./CON-015_ACTUALIZACION_REVISION_2026-12-29.md).
 **Incidencia:** JUA-64 (preparación de la revisión independiente).
-**Quién la hizo:** una persona con conocimientos de seguridad y **relación personal con quien lleva el proyecto**. Por eso **no cuenta como revisión independiente**: la independiente es la que encarga JUA-64 ([encargo](./JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md)).
+**Quién la hizo:** una persona experta en seguridad que tiene **relación personal con quien lleva el proyecto**; por eso no se presenta como revisión independiente. **Decisión de producto del 29-12-2026:** esta revisión, actualizada con los cambios posteriores, es la revisión técnica que se exige para el piloto. No se encarga otra; el [encargo](./JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md) que se había preparado queda en reserva.
 **Sobre qué:** el commit `f9db887` (08-12-2026): la arquitectura (CON-030), las garantías, el modelo de amenazas (CON-015), el prototipo técnico, la landing y los documentos de protección de datos.
 
 Este documento resume los hallazgos con palabras del proyecto y dice qué se hizo con cada uno. El informe original, sus pruebas de concepto y el inventario de trabajo se guardan fuera del repositorio. Se publica ahora porque ya no queda ningún hallazgo sin corregir o sin decisión que pueda poner en riesgo a nadie.
@@ -22,16 +22,16 @@ Este documento resume los hallazgos con palabras del proyecto y dice qué se hiz
 
 | | N.º | Cuáles |
 |---|---|---|
-| Corregidos o hechos | 42 | MV-01 a MV-08, MV-11 a MV-14, MV-16, MV-18, MV-19, MV-21; US-02, US-05 a US-08, US-12; CE-01, CE-02, CE-04, CE-06; PD-01, PD-03, PD-04, PD-06, PD-08; G-01 a G-07, G-09, G-11, G-12, G-14 |
+| Corregidos o hechos | 44 | MV-01 a MV-08, MV-11 a MV-14, MV-16, MV-18, MV-19, MV-21; US-02, US-03, US-05 a US-08, US-12; CE-01, CE-02, CE-04, CE-06; PD-01, PD-03, PD-04, PD-06, PD-08; G-01 a G-07, G-09, G-11 a G-14 |
 | Corregidos en parte, con el resto fuera por un motivo | 3 | MV-17, MV-22, CE-03 |
 | Simplificados: desaparecen al quitar la función | 2 | MV-20, US-10 |
-| Documentados o aceptados, con su motivo | 8 | MV-09, MV-10, MV-15, US-01, US-04, US-09, US-11, CE-05 |
-| Pendientes de otras personas | 7 | US-03, PD-02, PD-05, PD-07, G-08, G-10, G-13 |
+| Documentados o aceptados, con su motivo | 9 | MV-09, MV-10, MV-15, US-01, US-04, US-09, US-11, CE-05, G-10 |
+| Pendientes de otras personas | 4 | PD-02, PD-05, PD-07, G-08 |
 | **Total** | **62** | 22 MV, 12 US, 6 CE, 8 PD y 14 G |
 
 Además, la revisión planteaba cinco decisiones de producto (D1 a D5), y del contraste con otras apps de pareja salieron tres ideas (N-01 a N-03).
 
-**Cifras del prototipo:** de 205 pruebas a **296**; garantías declaradas, de 26 a **29**; amenazas, de 54 a **63** (AM-19 desaparece); pruebas de amenaza, de 51 a **52**.
+**Cifras del prototipo:** de 205 pruebas a **296**; garantías declaradas, de 26 a **29**; amenazas, de 54 a **63** (AM-19 desaparece); pruebas de amenaza, de 51 a **52** (al 17-12, antes de la revisión de violencia).
 
 ## 2. Decisiones de producto
 
@@ -79,7 +79,7 @@ Además, la revisión planteaba cinco decisiones de producto (D1 a D5), y del co
 |---|---|---|---|---|
 | US-01 | Alta | Compartir la fase deja deducir la última regla, la duración del ciclo y un posible retraso. | Aceptado y dicho: G-09 corregida, y ella ve junto a cada alcance lo que él puede deducir (CON-030 §2.1). Lo valida la persona experta de JUA-44. | #91 |
 | US-02 | Media | Él sabe cuándo y cuántas veces abre ella la app. | Corregido: un sobre al día, publicado a las 01:01 (G-29). Él sigue viendo qué días. | #90 |
-| US-03 | Media | No hay forma discreta de dejar de compartir ni de usar la app solo para ella. | **Pendiente** de la persona experta: V-08 y V-10 (registrar sin compartir) en CON-013. | #91 |
+| US-03 | Media | No hay forma discreta de dejar de compartir ni de usar la app solo para ella. | Corregido (17-12), con lo que decidió la persona experta: «dejar que caduque» (V-08, G-30) y regla «solo para mí» (V-10, G-31). | #91, #99, #100 |
 | US-04 | Media | Retirar una categoría se nota. | Aceptado como inherente: ocultarlo exigiría enseñarle datos que ella ya no comparte (CON-013, V-08). | #94 |
 | US-05 | Media | La app de ella no registra emparejamientos ni cambios, y el indicador no dice desde cuándo. | Corregido: registro de 90 días y fecha por alcance. | #64 |
 | US-06 | Media | El tamaño de las peticiones delata la operación, y el dominio, el papel. | Corregido: peticiones de tamaño fijo y dominio neutro. | #63 |
@@ -127,10 +127,10 @@ Además, la revisión planteaba cinco decisiones de producto (D1 a D5), y del co
 | G-07 | Postcuántico. | Comprobado el TLS del alojamiento; el paso a un emparejamiento postcuántico queda escrito para cuando Web Crypto lo permita. | #86 |
 | G-08 | Pruebas en dispositivo de la passkey y de PRF. | **Pendiente** del banco de dispositivos (JUA-65). | — |
 | G-09 | «No coincide» no borraba la ranura en el servidor intermediario. | Corregido: `pair_cancel`. | #84 |
-| G-10 | Revisión independiente. | **Pendiente:** es JUA-64. | — |
+| G-10 | Revisión independiente. | **No se encarga para el piloto** (decisión de producto del 29-12): basta la revisión del 08-12, actualizada. | — |
 | G-11 | No publicar MV-01 ni US-01 hasta corregirlos. | Cumplido. | — |
 | G-12 | Avisar de los ajustes a los modelos ProVerif. | Hecho. | — |
-| G-13 | Un texto de la app de ella decía «lo ve hasta» en el caso de error. | **Pendiente:** se cambia tras la revisión clínica (JUA-16). | — |
+| G-13 | Un texto de la app de ella decía «lo ve hasta» en el caso de error. | Corregido (28-12), tras la revisión clínica: «puede verlo como máximo hasta». | #120 |
 | G-14 | El término «relé». | Corregido: «servidor intermediario». | #39 |
 
 ## 4. Lo que queda fuera, con su motivo
@@ -143,12 +143,11 @@ Además, la revisión planteaba cinco decisiones de producto (D1 a D5), y del co
 
 | Quién | Qué |
 |---|---|
-| Persona experta en violencia (JUA-44) | US-03 (V-08 y V-10), validar US-01, US-04, D-15 y los textos para ella; las condiciones de uso (N-02). |
-| Revisión clínica (JUA-16) | G-13. |
+| Persona experta en violencia (JUA-44) | Las condiciones de uso (N-02). US-03, US-01 y D-15 los trató en su revisión del 17-12. |
 | Banco de dispositivos (JUA-65) | G-08 y la salida rápida de US-07. |
 | Dictamen jurídico (JUA-22) | PD-02 y PD-07. |
 | Proveedor del alojamiento | US-09 (que nada registre cuerpos de petición) y PA-14. |
-| Revisión independiente (JUA-64) | G-10. |
+| Quien hizo esta revisión | Actualizarla con lo que cambió después ([resumen del 29-12](./CON-015_ACTUALIZACION_REVISION_2026-12-29.md)). |
 
 ## 6. Ideas que no venían de la revisión
 
@@ -158,4 +157,4 @@ Del contraste con otras apps de pareja (09-12) y de las decisiones de D2:
 |---|---|---|---|
 | N-01 | Que ella vea, antes de compartir, exactamente lo que le llegará a él. | Hecho: la vista previa usa la misma función que el envío. | #87 |
 | N-02 | Prohibir de forma expresa los usos coercitivos en las condiciones de uso. | Condición previa del piloto; se redacta con la persona experta. | #82 |
-| N-03 | Registrar sin compartir: una regla «solo para mí» o una pausa. | Propuesta para la persona experta (CON-013, V-10). | #91 |
+| N-03 | Registrar sin compartir: una regla «solo para mí» o una pausa. | Hecho las dos cosas (17-12): V-10 y V-08. | #91, #99, #100 |

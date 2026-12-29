@@ -8,13 +8,13 @@ Código del protocolo que describe [CON-030](../docs/security/CON-030_ARQUITECTU
 
 > **Prototipo con datos sintéticos.** No habilita datos reales, servidor intermediario desplegado ni piloto. No está integrado en las apps de Consona, y no se integra hasta la puerta 3 de la [ruta crítica](../docs/governance/ruta-critica-modelo-e.md).
 
-> **Para quien revise.** El diseño, el código y las pruebas los escribe el mismo equipo. Que las pruebas pasen no demuestra que el diseño sea seguro: muestra que el código hace lo que el diseño dice. Por eso hace falta la revisión independiente.
+> **Para quien revise.** El diseño, el código y las pruebas los escribe el mismo equipo. Que las pruebas pasen no demuestra que el diseño sea seguro: muestra que el código hace lo que el diseño dice. Por eso hace falta que lo revise alguien de fuera del equipo.
 >
 > Qué se pide y en qué orden leerlo, en el [encargo de la revisión](../docs/security/JUA-64_ENCARGO_REVISION_INDEPENDIENTE.md). Qué afirma el diseño, garantía por garantía, en las [garantías declaradas](../docs/security/CON-030_GARANTIAS_DECLARADAS.md). Lo que ya se encontró al revisar este código, en la [revisión del código del 04-12](../docs/security/CON-015_REVISION_CODIGO_2026-12-04.md).
 
 ## Por dónde empezar
 
-Unas 4 800 líneas de JavaScript sin dependencias: unas 2 400 de código y otras tantas de pruebas. Orden de lectura recomendado:
+Unas 3 200 líneas de protocolo, servidor intermediario simulado y apps simuladas, sin dependencias, y unas 5 400 de pruebas. Aparte, el laboratorio, las dos demostraciones y el contenido educativo, que no hace falta leer para revisar el protocolo. Orden de lectura recomendado:
 
 1. **CON-030, apartados 5 a 8 y 10**, con el **§5.5**, que recoge lo que el código ha concretado o corregido del documento.
 2. [`protocolo/emparejamiento.js`](./protocolo/emparejamiento.js): registro, compromiso, código de 6 cifras y prueba de posesión. Es donde más pesa la revisión criptográfica (preguntas 1 y 2 del paquete de JUA-64).
@@ -68,7 +68,7 @@ npm run test:protocolo
 npm run test:cobertura   # las mismas, con informe de cobertura
 ```
 
-Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 09-12 estaba en 98,7 %, 89,0 % y 98,6 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
+Hace falta Node 24 o posterior. Son 361 pruebas y tardan unos segundos, sin red ni datos externos. Se ejecutan en cada PR (`.github/workflows/pruebas.yml`), que falla si la cobertura baja de 95 % de líneas, 85 % de ramas o 95 % de funciones. El 29-12 estaba en 99,3 %, 93,5 % y 99,2 %. Además, CodeQL analiza el código en cada PR y cada lunes (`.github/workflows/codeql.yml`).
 
 ## Estado
 
@@ -176,7 +176,7 @@ Hace falta Node 24 o posterior. Son 210 pruebas y tardan unos segundos, sin red 
 
 **Publicación a las 01:01 en las pruebas.** Casi todas las pruebas de extremo a extremo tratan de otra cosa (cierre, vigencia, passkey…) y usan un servidor intermediario simulado que entrega cada sobre en cuanto llega (`publicarAlMomento` en [`pruebas/ayudas-rele.js`](./pruebas/ayudas-rele.js)). El servidor intermediario real no tiene esa opción. PA-52, PA-11, las pruebas generativas y el laboratorio usan la publicación real.
 
-Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban siete invariantes tras cada paso (I7, desde el 17-12: una regla «solo para mí» no sale nunca). Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas. Con el código del 17-12 (publicación a las 01:01, «pasa más de un mes», la pausa de V-08 y las reglas «solo para mí» de V-10), la vigencia desactivada hace saltar I1 en 8 de las 25; el marcador ignorado, I5 en 2 de las 25 (1000 y 1013), y quitar el filtro de las reglas «solo para mí», I7 en 22 de las 25: las secuencias cambian cuando cambia el código, así que el número no es fijo, pero el fallo se sigue detectando.
+Además: **M-01 a M-06** de la matriz de CON-007, en [`m-01-06-modelo-e.test.js`](./pruebas/m-01-06-modelo-e.test.js), y las **pruebas generativas**, 25 secuencias de 60 pasos que comprueban siete invariantes tras cada paso (I7, desde el 17-12: una regla «solo para mí» no sale nunca). Para comprobar que detectan fallos, el 04-12 se estropearon a propósito dos cosas: la vigencia desactivada en la app de él hizo fallar I1, y el marcador de cierre ignorado, I5 en 6 de las 25 semillas. Con el código del 17-12 (publicación a las 01:01, «pasa más de un mes», la pausa de V-08 y las reglas «solo para mí» de V-10), la vigencia desactivada hace saltar I1 en 8 de las 25; el marcador ignorado, I5 en 2 de las 25 (1000 y 1013), y quitar el filtro de las reglas «solo para mí», I7 en 22 de las 25: las secuencias cambian cuando cambia el código, así que el número no es fijo, pero el fallo se sigue detectando. Repetido el 29-12, con las mismas cifras.
 
 ## Lo que el código ha cambiado en el diseño
 
