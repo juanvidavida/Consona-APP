@@ -8,7 +8,8 @@
  * El texto se escribe siempre con textContent, nunca como HTML.
  */
 
-import { NOMBRE_CORTO, NOMBRE_FASE, ORDEN_FASES, TARJETAS, TEXTOS, compactar } from './presentacion.js'
+import { TARJETAS } from '../contenido/contenido.js'
+import { NOMBRE_CORTO, NOMBRE_FASE, ORDEN_FASES, TEXTOS, compactar } from './presentacion.js'
 
 const SVG = 'http://www.w3.org/2000/svg'
 
@@ -28,6 +29,14 @@ export function h(etiqueta, atributos = {}, ...hijos) {
 const limpio = (hijos) => hijos.flat(Infinity).filter((x) => x != null && x !== false)
 export const anadir = (el, ...hijos) => el.append(...limpio(hijos))
 export const poner = (el, ...hijos) => el.replaceChildren(...limpio(hijos))
+
+const parrafo = (t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)
+
+/** Una tarjeta de orientación entera: [antetítulo, título, párrafos]. */
+export const tarjeta = ([antetitulo, titulo, parrafos]) => h('article', { class: 'bloque tarjeta' },
+  h('p', { class: 'antetitulo' }, antetitulo),
+  h('h3', {}, titulo),
+  parrafos.map(parrafo))
 
 /**
  * El bloque principal de «Hoy» y las tarjetas, a partir de vistaHoy() (presentacion.js).
@@ -65,11 +74,6 @@ export function bloquesHoy(v, { alCalendario } = {}) {
       h('p', {}, 'Es una ventana, no un día exacto, y cambia cuando ella confirma un nuevo inicio. No diagnostica, no confirma la ovulación y no sirve como anticonceptivo.')),
   )
 
-  const parrafo = (t) => h('p', { class: t.startsWith('«') ? 'cita' : null }, t)
-  const tarjeta = ([antetitulo, titulo, parrafos]) => h('article', { class: 'bloque tarjeta' },
-    h('p', { class: 'antetitulo' }, antetitulo),
-    h('h3', {}, titulo),
-    parrafos.map(parrafo))
   // Versión compacta (H-12): la primera frase y el resto al tocar «Leer más»
   const tarjetaCompacta = ([antetitulo, titulo, parrafos]) => {
     const { primera, resto } = compactar(parrafos)

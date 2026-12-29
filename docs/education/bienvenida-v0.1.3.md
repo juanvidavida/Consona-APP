@@ -1,4 +1,4 @@
-# Consona — Bienvenida de las dos apps v0.1.2
+# Consona — Bienvenida de las dos apps v0.1.3
 
 **Issue:** JUA-16 (paquete v2, decisión de producto del 07-12-2026). Sustituye al borrador de bienvenida de la maqueta.
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la de la bienvenida (BIE-01 a BIE-06, decisiones de producto del 28-12) y, en BIE-03, la de la previsión (PRV-04 y PRV-05 no aceptados; [`home-prevision-v0.1.6.md`](./home-prevision-v0.1.6.md)). La v0.1.0 es el artefacto A1 y se conserva sin cambios.
@@ -18,7 +18,7 @@
 | B-04 | La confirmación de BIE-05 no se presenta como una renuncia a derechos y no sustituye el consentimiento de ella (§4.1; ADR-001). |
 | B-05 | La conversación de BIE-04 es una propuesta. Consona no la registra: sin notas, texto libre ni casillas de «ya lo hemos hablado» (ADR-002). Ella decide qué cuenta y cuándo. |
 | B-06 | Nada en la bienvenida menciona ni sugiere deseo sexual, actividad sexual, consentimiento sexual, límites ni disponibilidad (H-05). |
-| B-07 | La app de ella puede mostrar, en solo lectura, todo el contenido que lee él: la bienvenida (BIE-01 a BIE-04), «Comprender», «Antes de la regla» y las tarjetas de las cuatro fases (BIE-06). Así los dos parten de la misma información. Es contenido fijo: no muestra datos ni lo que él ha abierto. |
+| B-07 | La app de ella puede mostrar, en solo lectura, todo el contenido que lee él: la bienvenida (BIE-01 a BIE-04), «Cómo funciona», «Comprender», «Antes de la regla» y las tarjetas de las cuatro fases (BIE-06). Así los dos parten de la misma información. Es contenido fijo: no muestra datos ni lo que él ha abierto. |
 | B-08 | Consona no pregunta por el método anticonceptivo ni por ninguna medicación: no es un dato que necesite el piloto. BIE-03 y el consentimiento de ella explican qué pasa con los anticonceptivos hormonales (decisión de producto del 28-12-2026). |
 
 ## 2. Texto
@@ -31,7 +31,7 @@
 > Consona te ayuda a entender el ciclo menstrual de tu pareja para acompañarla mejor, preguntando en lugar de suponer.
 > **Qué hace**
 > - Explica qué pasa en el cuerpo en cada fase del ciclo.
-> - Estima en qué fase del ciclo está, con las fechas que ella decide compartir desde su propia app. Es una estimación: puede no corresponder a la fase real.
+> - Estima en qué fase del ciclo está, a partir de las fechas de sus reglas. El cálculo se hace en el móvil de ella, y tú solo ves lo que decide compartir. Es una estimación: puede no corresponder a la fase real.
 > - Te da ideas para conversar y para hacer tu parte.
 > **Qué no hace**
 > - No diagnostica.
@@ -55,7 +55,7 @@
 **Dónde:** paso 3 de 4.
 
 > **Cómo calcula Consona**
-> - Usa las fechas de inicio de la regla que ella registra y decide compartir.
+> - El cálculo se hace en el móvil de ella, a partir de las fechas de inicio de sus reglas. A tu móvil solo llega lo que ella decide compartir.
 > - El día del ciclo se cuenta desde el inicio de la última regla registrada. La fase es una estimación a partir de esas fechas.
 > - Muestra intervalos, nunca un día exacto: los ciclos cambian de una mujer a otra y de un mes a otro.
 > - La estimación se recalcula cuando ella registra una regla nueva, así que puede cambiar.
@@ -100,7 +100,7 @@
 | BIE-02 | El ánimo y los síntomas varían de una mujer a otra y de un ciclo a otro, y no se deducen de una fecha. | Revisión clínica de JUA-16 (su texto, con «mujer» por la decisión de usar «mujeres» en las afirmaciones generales); SPM-04; JUA-36: LU-A10 y LU-A11, ME-A15. |
 | BIE-02 | Atribuir un mal día al ciclo es un estereotipo y resta valor a lo que ella siente. | SPM-05; JUA-36: LU-A12, ME-A17; decisión de nombrarlo en varias piezas (D-06 de «Antes de la regla»), aquí sin recrear la imagen del mito (D-04). |
 | BIE-02 | Ella es la autoridad sobre su experiencia. | SPM-05, SPM-07; JUA-36: ME-A18; H-09. |
-| BIE-03 | Fechas que ella comparte; día contado frente a fase estimada; intervalos, recálculo, sin estimación pasada la fecha prevista sin una fecha nueva; anticonceptivos hormonales que impiden la ovulación y sangrado que no es menstruación; no anticonceptivo. | Revisión clínica de JUA-16 (BIE-03, PRV-04 y PRV-05); especificación del panel §4.1 y §4.2; CA-01, CA-04; PRV-03 y PRV-07 de la previsión v0.1.4; JUA-36: OV-A07, OV-A08. |
+| BIE-03 | El cálculo en el móvil de ella y lo que llega al de él (CON-030 §5.3 y D-12); día contado frente a fase estimada; intervalos, recálculo, sin estimación pasada la fecha prevista sin una fecha nueva; anticonceptivos hormonales que impiden la ovulación y sangrado que no es menstruación; no anticonceptivo. | Revisión clínica de JUA-16 (BIE-03, PRV-04 y PRV-05); especificación del panel §4.1 y §4.2; CA-01, CA-04; PRV-03 y PRV-07 de la previsión v0.1.4; JUA-36: OV-A07, OV-A08. |
 | BIE-04 | Preguntar en lugar de suponer; la conversación es opcional para los dos; respetar que prefiera no hablar. | SPM-07; T-03 de «Antes de la regla»; H-09; revisión clínica de JUA-16. |
 | BIE-05 | Confirmación sin renuncia de derechos; el consentimiento de ella es aparte. | Especificación del panel §4.1; ADR-001. |
 | BIE-06 | Transparencia hacia ella sobre todo lo que lee él. | CON-013 (JUA-44): el diseño no supone que él actúe siempre a favor de ella; revisión clínica de JUA-16. |
@@ -134,6 +134,12 @@ La v0.1.2 no contiene:
 | D-05 | La revisión clínica recuerda que algunos anticonceptivos impiden la ovulación y que el sangrado no siempre es menstruación. Con los datos solo en el móvil de ella, ninguna pantalla pregunta por el método, así que Consona no puede dejar de mostrar fases en ese caso. | **Decidida (28-12-2026):** no se pregunta por el método ni por ninguna medicación (piloto lo más sencillo posible). Se dice en BIE-03 y, a ella, junto al alcance «fase» del consentimiento (CON-033). |
 
 ## 7. Historial
+
+### [0.1.3] — 29-12-2026
+
+- BIE-01 y BIE-03 decían que ella comparte sus fechas. En el modelo E las fechas se quedan en su móvil, donde se hace el cálculo, y a él solo le llega lo que ella decide compartir (CON-030 §5.3 y D-12). Es una corrección de producto, sin cambios clínicos: ella puede leer los textos de él (BIE-06) y no debían contradecir los suyos.
+- No dicen que él no vea ninguna fecha: si ella comparte el calendario, ve las de sus reglas. Tampoco enumeran lo que se puede compartir, para no señalarle lo que ella no comparte (CON-015 D-B).
+- B-07 incluye «Cómo funciona».
 
 ### [0.1.2] — 28-12-2026
 

@@ -1,4 +1,4 @@
-# Consona — Pantalla educativa «Antes de la regla» (síndrome premenstrual y trastorno disfórico premenstrual) v0.8.3
+# Consona — Pantalla educativa «Antes de la regla» (síndrome premenstrual y trastorno disfórico premenstrual) v0.8.4
 
 **Estado:** Borrador para revisión de producto. Aplica la revisión clínica del paquete v2 de JUA-16 ([`docs/review/jua-16-v2/`](../review/jua-16-v2/)): la ayuda urgente y profesional (DER-01 y DER-02) y el resto de los bloques de la pantalla, decisiones de producto del 28-12-2026. La v0.8.1 es el artefacto A12 y se conserva sin cambios; la v0.8.0, en el paquete v1.
 **Incidencia:** JUA-19 (CON-027). Su versión aprobada será el artefacto que revise JUA-16 (ADR-002 P7).
@@ -27,10 +27,11 @@ La pantalla es una subpantalla de **«Cómo funciona»**. No es la pantalla de i
 
 | ID | Regla de acceso |
 |---|---|
-| U-01 | Se abre desde dos enlaces estáticos. (1) Dentro de «Cómo funciona», en el punto donde se explica que los patrones no diagnostican SPM ni TDPM (`CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §4.2); su implementación corresponde a JUA-7. (2) Desde el bloque LUT-05 de la pantalla «La fase lútea» de «Comprender» (`lutea-v0.4.0.md`, JUA-36). Ninguno de los dos depende de la fase, la fecha ni ningún dato (U-02). |
+| U-01 | Se abre desde tres enlaces estáticos. (1) Dentro de «Cómo funciona», en el punto donde se explica que los patrones no diagnostican SPM ni TDPM (`CONSONA_ESPECIFICACION_PANEL_PRINCIPAL.md` §4.2); su implementación corresponde a JUA-7. (2) Desde el bloque LUT-05 de la pantalla «La fase lútea» de «Comprender» (`lutea-v0.4.0.md`, JUA-36). (3) *(v0.8.4)* Desde el segundo paso de la bienvenida, BIE-02, como lectura opcional ([`bienvenida-v0.1.3.md`](./bienvenida-v0.1.3.md), B-03). Ninguno de los tres depende de la fase, la fecha ni ningún dato (U-02). |
 | U-02 | El enlace es siempre visible y tiene el mismo texto para todas las personas. No aparece, cambia ni se destaca según la fase estimada, la fecha o cualquier dato local. |
 | U-03 | La home no enlaza directamente a esta pantalla ni muestra avisos que remitan a ella. |
-| U-04 | Desde la pantalla se puede volver a «Cómo funciona» con un control visible y accesible para lector de pantalla. |
+| U-04 | Desde la pantalla se puede volver a la pantalla de la que se viene («Cómo funciona», «La fase lútea» o la bienvenida) con un control visible y accesible para lector de pantalla. |
+| U-05 | *(v0.8.4)* La app de ella también la muestra, en solo lectura y con el mismo texto, dentro de «Ver todo lo que lee tu pareja» (BIE-06 y B-07 de la bienvenida). |
 
 ### Coherencia con la pantalla de inicio
 
@@ -40,7 +41,7 @@ La home muestra el día del ciclo, la fase estimada y tres tarjetas de orientaci
 |---|---|
 | C-01 | En los días premenstruales estimados, las tarjetas de la home no nombran SPM ni TDPM y no presentan cambios emocionales o físicos como algo que la pareja vaya a tener o esté teniendo. |
 | C-02 | Si una tarjeta de la home menciona variabilidad premenstrual, usa el mismo marco que SPM-02 y SPM-04: «algunas mujeres», «puede», información general, no predicción. |
-| C-03 | La home no cambia su texto, color ni tarjetas para dirigir a esta pantalla en función de la fase (U-02, U-03). Los únicos caminos son los dos enlaces estáticos de U-01. |
+| C-03 | La home no cambia su texto, color ni tarjetas para dirigir a esta pantalla en función de la fase (U-02, U-03). Los únicos caminos son los tres enlaces estáticos de U-01. |
 | C-04 | Cualquier cambio en las tarjetas de la home asociadas a la fase lútea o a los días premenstruales se revisa contra esta pantalla antes de publicarse. Ver D-05. |
 
 ## 3. Reglas de la pantalla
@@ -69,13 +70,13 @@ Síndrome premenstrual y trastorno disfórico premenstrual
 
 > Consona ofrece educación general. No diagnostica ni sustituye la atención profesional.
 
+### DER-02 · Ayuda urgente (ver sección 5)
+
 ### SPM-02 · Introducción
 
 En los días previos a la menstruación, algunas mujeres notan cambios en el cuerpo o en el ánimo. Otras no notan ninguno, o los viven de otra manera. Y en una misma mujer pueden variar de un ciclo a otro.
 
 Conocer esta variabilidad ayuda a acompañar sin dar nada por supuesto.
-
-### DER-02 · Ayuda urgente (ver sección 5)
 
 ### SPM-03 · Tres ideas distintas
 
@@ -144,7 +145,7 @@ Los mensajes son estáticos y se muestran siempre, a todas las personas, en la p
 
 ### DER-02 · Ayuda urgente
 
-**Posición:** inmediatamente después de SPM-02, visible en la primera vista (R-04).
+**Posición:** inmediatamente después de SPM-01, antes de la introducción, visible en la primera vista (R-04). *(v0.8.4; antes, después de SPM-02.)*
 
 > **Si hace falta ayuda ahora**
 > Si alguien, sea tu pareja, tú u otra persona, tiene pensamientos de hacerse daño o de suicidio, o no está a salvo, busca ayuda ya. No esperes a otro momento del ciclo.
@@ -208,6 +209,12 @@ Lista para comprobar en cada versión. La v0.8.1 no contiene:
 | D-12 | Revisión clínica de JUA-16, resto de la pantalla (SPM-03 a SPM-06; PR-02, PR-21, PR-22, PR-25, PR-26). | **Decidida (28-12-2026):** SPM-03 añade el intervalo casi sin síntomas tras la regla y que el profesional descarta otros problemas, y deja de presentar el TDPM como un SPM más intenso (sin convertirlo en una lista de criterios para evaluar a la pareja); SPM-04 distingue el día contado de la fase estimada y no quita importancia a los cambios que una mujer nota; SPM-05 mantiene aquí la explicación completa del estereotipo, ahora la única, con una etiqueta menos y sin la idea repetida, y sin «pesan mucho más»; SPM-06 mantiene el 1,6 % con su intervalo dicho en llano (comprobado con el texto completo de Reilly 2024: IC 95 % 1,0–2,5; I² = 26 %) y que no se extrapola. PR-25 y PR-26 confirman el planteamiento actual: sin cambios. Las fuentes completas (SPM-08) se revisan en un bloque aparte. |
 
 ## 9. Historial
+
+### [0.8.4] — Accesos y posición de la ayuda urgente (29-12-2026)
+
+- U-01: tercer enlace estático, desde la bienvenida (BIE-02). U-04: se vuelve a la pantalla de origen. U-05: la app de ella la muestra en solo lectura. C-03, al día.
+- DER-02 pasa delante de la introducción (SPM-02): en un móvil quedaba por debajo de la primera vista, en contra de R-04. Queda igual que en «La menstruación» y «La fase lútea». Es un cambio de orden, que la revisión clínica debe confirmar.
+- El texto de la pantalla y de los mensajes de derivación no cambia.
 
 ### [0.8.3] — Revisión clínica, resto de la pantalla (28-12-2026)
 

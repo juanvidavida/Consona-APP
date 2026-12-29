@@ -9,6 +9,8 @@
  * Solo datos sintéticos, con fechas de 2001 y passkeys sintéticas.
  */
 
+import { BIENVENIDA } from '../contenido/contenido.js'
+import { ayudaUrgente, contraLaCoercion, dibujarPiezas, lector, pasoBienvenida } from '../contenido/lectura.js'
 import { Laboratorio, NOMBRES_ALCANCE } from '../laboratorio/escenario.js'
 import { diaPublicacion, instantePublicacion, HORA_PUBLICACION } from '../rele-simulado/publicacion.js'
 import { TEXTOS, diaLargo, fechaLarga, vistaCalendario, vistaHoy } from './presentacion.js'
@@ -23,7 +25,17 @@ const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 
 let lab
 let ocupado = false
-const ui = { vista: 'hoy', emparejamiento: null, confirmarCierre: false, cadaDia: true, notas: [] }
+const ui = {
+  vista: 'hoy',
+  // Bienvenida (B-01): se ve una vez, antes del primer panel; el paso y las dos casillas de BIE-05
+  bienvenida: { hecha: true, paso: 0, casillas: [false, false] },
+  // Páginas abiertas de «Comprender», o de «Antes de la regla» desde la bienvenida (lectura.js)
+  lectura: [],
+  emparejamiento: null,
+  confirmarCierre: false,
+  cadaDia: true,
+  notas: [],
+}
 
 // --- Acciones ------------------------------------------------------------------
 
@@ -58,12 +70,14 @@ async function pasarDias(n) {
   lab.anotar('nota', 'Él tiene que desbloquear otra vez para ver: los datos de ella solo se ven unos minutos cada vez.')
 }
 
+function reiniciarUi({ bienvenidaHecha }) {
+  Object.assign(ui, { vista: 'hoy', lectura: [], emparejamiento: null, confirmarCierre: false, bienvenida: { hecha: bienvenidaHecha, paso: 0, casillas: [false, false] } })
+}
+
 /** El punto de partida: emparejados, ella comparte las tres cosas y él lo ve, en la fase lútea. */
 async function montarEjemplo() {
   await lab.reiniciar()
-  ui.vista = 'hoy'
-  ui.emparejamiento = null
-  ui.confirmarCierre = false
+  reiniciarUi({ bienvenidaHecha: true })
   await lab.emparejar()
   await lab.compartir({ fase: true, cuentaAtras: true, calendario: true })
   await pasarDias(10)
@@ -74,10 +88,8 @@ async function montarEjemplo() {
 
 async function empezarDeCero() {
   await lab.reiniciar()
-  ui.vista = 'hoy'
-  ui.emparejamiento = null
-  ui.confirmarCierre = false
-  lab.anotar('nota', 'Empezáis de cero: dos apps sin vínculo.')
+  reiniciarUi({ bienvenidaHecha: false })
+  lab.anotar('nota', 'Empezáis de cero: dos apps sin vínculo. Él acaba de instalar la suya y ve la bienvenida.')
 }
 
 async function emparejar() {
@@ -109,17 +121,17 @@ async function apuntarRegla(soloParaMi) {
 function dibujarEl() {
   const pantalla = $('pantalla')
   const enlazado = Boolean(lab.el.d.lector)
-  poner($('acciones-cabecera'),
-    enlazado && !ui.emparejamiento && ui.vista !== 'ayuda'
-      ? h('button', { type: 'button', class: 'enlace', alHacerClic: () => cambiarVista(ui.vista === 'control' ? 'hoy' : 'control') }, ui.vista === 'control' ? 'Volver a Hoy' : 'Control de datos')
-      : null,
-    // Ayuda siempre a mano, también antes de emparejar (C.3; revisión clínica de JUA-16, PR-17 y PR-24)
-    h('button', { type: 'button', class: 'enlace', alHacerClic: () => cambiarVista(ui.vista === 'ayuda' ? 'hoy' : 'ayuda') }, ui.vista === 'ayuda' ? 'Volver' : 'Ayuda'),
-  )
+  const { hecha } = ui.bienvenida
+  // Ayuda siempre a mano, también antes de emparejar (C.3; revisión clínica de JUA-16, PR-17 y PR-24)
+  poner($('acciones-cabecera'), h('button', { type: 'button', class: 'enlace', alHacerClic: ui.vista === 'ayuda' ? cerrarAyuda : abrirAyuda }, ui.vista === 'ayuda' ? 'Volver' : 'Ayuda'))
+  dibujarNavegacion(hecha && !ui.emparejamiento, enlazado)
 
   if (ui.vista === 'ayuda') return poner(pantalla, pantallaAyuda(enlazado))
+  if (!hecha) return poner(pantalla, ui.lectura.length ? lector({ pila: ui.lectura, ir: leer, salir: { texto: 'Bienvenida', accion: () => leer([]) } }) : pantallaBienvenida())
   if (ui.emparejamiento) return poner(pantalla, pantallaCodigo())
-  if (!enlazado) return poner(pantalla, pantallaBienvenida())
+  // «Comprender» es contenido fijo: se lee sin vínculo y sin desbloquear
+  if (ui.vista === 'comprender') return poner(pantalla, lector({ pila: ui.lectura, ir: leer }))
+  if (!enlazado) return poner(pantalla, pantallaEmparejar())
   if (ui.vista === 'control') return poner(pantalla, pantallaControl())
 
   const p = lab.el.pantalla(lab.relojEl())
@@ -136,12 +148,43 @@ function dibujarEl() {
   poner(pantalla, pantallaHoy(vistaHoy(p.alcances, hoy)))
 }
 
+/** Dibuja la pantalla nueva y lleva el foco y la vista a su principio. */
+function mostrar() {
+  dibujar()
+  $('pantalla').focus({ preventScroll: true })
+  $('app').scrollIntoView({ block: 'start' })
+}
+
 function cambiarVista(vista) {
   ui.vista = vista
+  ui.lectura = vista === 'comprender' ? ['comprender'] : []
   ui.confirmarCierre = false
-  dibujar()
-  $('pantalla').focus()
-  window.scrollTo({ top: 0 })
+  mostrar()
+}
+
+function leer(pila) {
+  ui.lectura = pila
+  mostrar()
+}
+
+/** La ayuda se abre encima de lo que hubiera, y al volver sigue donde estaba. */
+function abrirAyuda() {
+  ui.antesDeAyuda = ui.vista
+  ui.vista = 'ayuda'
+  mostrar()
+}
+
+function cerrarAyuda() {
+  ui.vista = ui.antesDeAyuda ?? 'hoy'
+  mostrar()
+}
+
+/** Navegación principal (P-1): Hoy · Comprender · Datos. Aquí va arriba, porque abajo está el panel de la simulación. */
+function dibujarNavegacion(visible, enlazado) {
+  const pestanas = [['hoy', 'Hoy'], ['comprender', 'Comprender'], enlazado ? ['control', 'Datos'] : null].filter(Boolean)
+  const actual = ui.vista === 'calendario' ? 'hoy' : ui.vista
+  $('navegacion').hidden = !visible
+  poner($('navegacion'), pestanas.map(([vista, texto]) => h('button', { type: 'button', 'aria-current': actual === vista ? 'page' : null, alHacerClic: () => cambiarVista(vista) }, texto)))
 }
 
 function titular(texto = 'Hoy') {
@@ -181,18 +224,35 @@ function pantallaNeutra() {
   ]
 }
 
+/** 0.1 · Bienvenida: BIE-01 a BIE-04, un paso cada vez, y la confirmación de BIE-05 al final del último. */
 function pantallaBienvenida() {
+  const { paso, casillas } = ui.bienvenida
+  const ultimo = BIENVENIDA.pasos.length - 1
+  const a = (n) => { ui.bienvenida.paso = n; mostrar() }
+  const seguir = paso < ultimo
+    ? h('button', { type: 'button', class: 'primario', alHacerClic: () => a(paso + 1) }, 'Siguiente')
+    : h('button', { type: 'button', class: 'primario', disabled: !casillas.every(Boolean), alHacerClic: () => { ui.bienvenida.hecha = true; cambiarVista('hoy') } }, 'Ir a Hoy')
+  const casilla = (texto, i) => {
+    const el = h('input', { type: 'checkbox', id: `bienvenida-${i}`, checked: casillas[i] })
+    el.addEventListener('change', () => { casillas[i] = el.checked; seguir.disabled = !casillas.every(Boolean) })
+    return h('label', { class: 'casilla' }, el, texto)
+  }
   return [
-    h('h1', {}, 'Qué es Consona'),
+    h('div', { class: 'titular' }, h('p', { class: 'fecha' }, `${paso + 1} de ${ultimo + 1}`), h('h1', {}, 'Bienvenida')),
+    pasoBienvenida(paso, (clave) => leer([clave])),
+    paso === ultimo ? h('section', { class: 'bloque' }, BIENVENIDA.confirmacion.casillas.map(casilla), dibujarPiezas([{ p: BIENVENIDA.confirmacion.nota }])) : null,
+    h('div', { class: 'botones' }, paso > 0 ? h('button', { type: 'button', alHacerClic: () => a(paso - 1) }, 'Atrás') : null, seguir),
+  ]
+}
+
+/** «Hoy» sin vínculo: emparejar. Textos de la demostración. */
+function pantallaEmparejar() {
+  return [
+    titular(),
     h('section', { class: 'bloque' },
-      // Textos de la demostración para 0.1a (bloques «Hace» y «No hace»)
-      h('h2', {}, 'Hace'),
-      h('p', {}, 'Te muestra una estimación de su ciclo, si ella decide compartirla, y te orienta para acompañar sin suponer.'),
-      h('h2', {}, 'No hace'),
-      h('ul', {}, h('li', {}, 'No diagnostica nada.'), h('li', {}, 'No sirve para evitar ni para buscar un embarazo.'), h('li', {}, 'No lee cómo se siente tu pareja.'))),
-    h('section', { class: 'coercion' }, h('h2', {}, 'Antes de nada'), h('p', {}, TEXTOS.coercion)),
-    h('div', { class: 'botones' }, h('button', { type: 'button', class: 'primario', alHacerClic: () => hacer(emparejar) }, 'Emparejar con su app')),
-    h('p', { class: 'pie' }, 'Ella invita desde su app. Emparejar no es compartir: después, ella decide qué comparte.'),
+      h('h2', {}, 'Emparejar con su app'),
+      h('p', {}, 'Ella invita desde su app. Emparejar no es compartir: después, ella decide qué comparte.'),
+      h('div', { class: 'botones' }, h('button', { type: 'button', class: 'primario', alHacerClic: () => hacer(emparejar) }, 'Emparejar con su app'))),
   ]
 }
 
@@ -223,7 +283,7 @@ function pantallaControl() {
     : h('div', { class: 'botones' }, h('button', { type: 'button', class: 'peligro', alHacerClic: () => { ui.confirmarCierre = true; dibujar() } }, 'Cerrar el vínculo'))
   return [
     h('h1', {}, 'Control de datos'),
-    h('section', { class: 'coercion' }, h('h2', {}, 'Antes de nada'), h('p', {}, TEXTOS.coercion)),
+    contraLaCoercion(),
     h('section', { class: 'bloque' },
       h('span', { class: 'estado' }, 'Vínculo activo'),
       h('h2', {}, 'Qué te llega'),
@@ -243,10 +303,7 @@ function pantallaControl() {
 function pantallaAyuda(enlazado) {
   return [
     h('h1', {}, 'Ayuda'),
-    h('section', { class: 'bloque' },
-      h('h2', {}, TEXTOS.ayudaTitulo),
-      h('p', {}, TEXTOS.ayudaIntro),
-      h('ul', { class: 'lista' }, TEXTOS.ayudaRecursos.map(([tel, texto]) => h('li', {}, h('a', { href: `tel:${tel}` }, h('strong', {}, tel)), ` · ${texto}`)))),
+    ayudaUrgente(),
     enlazado ? h('section', { class: 'bloque' }, h('h2', {}, 'Si pierdes el móvil'), h('p', {}, TEXTOS.perderMovil)) : null,
   ]
 }

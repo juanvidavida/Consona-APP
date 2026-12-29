@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-26 |
-| Versión | v0.5.13 · 28 dic 2026 |
+| Versión | v0.5.14 · 29 dic 2026 |
 | Estado | P-1 (propuesta 1, navegación) y P-2 (propuesta 2, rueda, datos semilla y receptor) aprobadas. Quedan diferencias pendientes con la especificación del panel v1.1.0 y con JUA-28 (sección 6). |
 | Diagrama | [`mapa-de-pantallas.mmd`](./mapa-de-pantallas.mmd) |
 | Wireframes visuales | [`mapa-de-pantallas.html`](./mapa-de-pantallas.html) |
@@ -18,19 +18,20 @@
 | ID | Capa | Pantalla | Origen | Estado | Nota |
 |---|---|---|---|---|---|
 | E | Entrada | Landing provisional | JUA-24 | CONSTRUIDA (provisional) | `landing/index.html` no está en `main` a 20 oct. |
-| 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | ESPECIFICADA | Incluye selector ES/CA (sin inglés en el piloto; hipótesis JUA-67). |
-| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: no habilita datos reales. Especificada en [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md) (JUA-28, 22-12). |
+| 0.1a–c | 0 · Antes del primer uso | Inicio educativo y acceso 18+ (3 pasos) | Definición §5 · Panel §4.1 · CON-005/033 | CONSTRUIDA (demostración) | Incluye selector ES/CA (sin inglés en el piloto; hipótesis JUA-67). Desde el 29-12, con los cuatro pasos de [bienvenida-v0.1.3](../education/bienvenida-v0.1.3.md), en la [demostración de la app de él](../../prototipo/demo-el/), solo en castellano. |
+| 0.2 | 0 · Antes del primer uso | Consentimiento directo de la persona afectada | ADR-001 · JUA-6 · JUA-20 (CON-007) · JUA-41 | BLOQUEADA | En la app mínima de la persona afectada (JUA-41). Con el mensaje contra la coerción (V-11, 17-12). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: no habilita datos reales. Especificada en [consentimiento-ella-v0.1.6](./consentimiento-ella-v0.1.6.md) (JUA-28, 22-12). |
 | A.0 | App de la persona afectada | Bienvenida de Consona Ella | CON-013 V-09 y V-11 | CONSTRUIDA (demostración) | Nueva el 17-12-2026. Mensaje contra la coerción. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios. |
-| A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: inicio y duración opcional, con «No lo sé» y «solo para mí» (V-10), aviso antes de borrar, y duraciones habituales con «No lo sé» y de dónde sale cada duración de su estimación (28-12; [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md), apartado 6). |
+| A.1 | App de la persona afectada | Datos: fechas pasadas y duraciones | Panel DA-01 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026. Sin preselección (D-20). En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: inicio y duración opcional, con «No lo sé» y «solo para mí» (V-10), aviso antes de borrar, y duraciones habituales con «No lo sé» y de dónde sale cada duración de su estimación (28-12; [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.6.md), apartado 6). |
 | A.2 | App de la persona afectada | Confirmar el inicio de la regla | Panel DA-11 · JUA-41 | BLOQUEADA | Nueva el 12-11-2026 (D-24). Aviso programado en su dispositivo. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios: sugerencias dentro de la app (SUG-01 a SUG-05, app-ella-sugerencias v0.1.1), sin avisos con la app cerrada. |
 | A.3 | App de la persona afectada | Ayuda: recursos, avisar de un problema y salida rápida | CON-030 §2.2 · CON-013 §6 y V-11 | CONSTRUIDA (demostración) | Nueva el 17-12-2026. En la [demostración de la app de ella](../../prototipo/demo-ella/) (21-12), con datos ficticios. |
+| A.4 | App de la persona afectada | Todo lo que lee tu pareja, en solo lectura | BIE-06 y B-07 de la bienvenida · CON-033 §4.7 | CONSTRUIDA (demostración) | Nueva el 29-12-2026. En la [demostración de la app de ella](../../prototipo/demo-ella/). |
 | 1.1 | 1 · Uso diario | Hoy: fase, día, ventana, actualización, rueda con cuenta atrás y 3 tarjetas | JUA-5 · JUA-25 · JUA-23 | CONSTRUIDA (datos ficticios) | Ver D-01, D-06, D-07. |
 | 1.2a–f | 1 · Uso diario | Estados excepcionales de Hoy | Panel §5 | ESPECIFICADA | Sin fases por anticoncepción = contenido propio, no error; *no se usa en el piloto, que no pregunta por el método (panel v1.6.1).* Desde la v0.5.7, «Sin fecha reciente» (antes, «Datos antiguos») empieza el día siguiente al final de la ventana prevista sin una fecha nueva, con contenido general de las fases (panel CA-04 v1.6.0; revisión clínica de JUA-16). |
 | 1.3 | 1 · Uso diario | Calendario: reglas pasadas (6 ciclos, con consentimiento) y previstas en intervalo | Panel v1.2.0 §3.4 | ESPECIFICADA | Nueva el 12-11-2026 (D-23). Resuelve D-19. |
-| 2.1 | 2 · Comprender | Cómo funciona | JUA-7 · Panel §4.2 | ESPECIFICADA | Hoy es una sección ancla dentro de Hoy (D-02). |
-| 2.2 | 2 · Comprender | Antes de la regla: síndrome premenstrual y trastorno disfórico premenstrual (subpantalla de 2.1) | JUA-19 · JUA-16 · `docs/education/spm-tdpm-v0.8.0.md` | ESPECIFICADA | Texto v0.7.0, pendiente de enviar a revisión clínica (JUA-16). |
-| 2.3 | 2 · Comprender | Contenido educativo | Definición §5 · JUA-31 | ESPECIFICADA | Pantallas de fase en `docs/education/` (JUA-36). |
-| 2.4 | 2 · Comprender | Fuentes | JUA-31 | PENDIENTE | Nueva el 11-11-2026 (D-21). |
+| 2.1 | 2 · Comprender | Cómo funciona | JUA-7 · Panel §4.2 · [rueda-ciclo-v0.1.3](../education/rueda-ciclo-v0.1.3.md) | CONSTRUIDA (demostración) | En `src/` es una sección ancla dentro de Hoy (D-02). Pantalla propia en la [demostración de la app de él](../../prototipo/demo-el/) (29-12). |
+| 2.2 | 2 · Comprender | Antes de la regla: síndrome premenstrual y trastorno disfórico premenstrual (subpantalla de 2.1) | JUA-19 · JUA-16 · [spm-tdpm-v0.8.4](../education/spm-tdpm-v0.8.4.md) | CONSTRUIDA (demostración) | Texto con la revisión clínica de JUA-16 aplicada (28-12). En la [demostración de la app de él](../../prototipo/demo-el/) (29-12). |
+| 2.3 | 2 · Comprender | Contenido educativo | Definición §5 · JUA-31 | CONSTRUIDA (demostración, parcial) | Las cuatro pantallas de fase de `docs/education/` (JUA-36), en la [demostración de la app de él](../../prototipo/demo-el/) (29-12). Faltan los demás temas. |
+| 2.4 | 2 · Comprender | Fuentes | JUA-31 | CONSTRUIDA (demostración) | Nueva el 11-11-2026 (D-21). En la [demostración de la app de él](../../prototipo/demo-el/) (29-12). |
 | C.1 | Control | Control de datos: revisar, retirar, borrar | JUA-20 · JUA-18 · `src/App.jsx` | CONSTRUIDA (parcial) | Solo vista informativa sin autorización. Abre con el mensaje contra la coerción (V-11, 17-12). |
 | C.2 | Control | Estados de retirada | CON-007 §3.8, §6 | BLOQUEADA | **Nueva** respecto al inventario de JUA-26. |
 | C.3 | Control | Ayuda de la app de él: ayuda urgente y si pierdes el móvil | CON-030 §5.2 (un vínculo a la vez) · DER-02 de «Antes de la regla» v0.8.3 | CONSTRUIDA (demostración) | Nueva el 10-12-2026. *(28-12)* Siempre en la cabecera, con la ayuda urgente primero (revisión clínica de JUA-16, PR-17 y PR-24); en la demostración de él. Texto ES/CA en CON-030 §5.2; el catalán, en JUA-66. Sin wireframe visual. |
@@ -80,7 +81,7 @@ Progreso 2/3 · cuatro puntos: fechas pasadas confirmadas; ventana, no día exac
 Progreso 3/3 · casillas sin marcar: «Tengo 18 años o más», «He leído cómo calcula Consona» · aviso: esto no sustituye el consentimiento de la pareja, que decide desde su propio dispositivo (CON-007 §1) · «Ir a Hoy».
 
 ### 0.2 · Consentimiento directo — BLOQUEADA (ADR-001 · CON-007 · CON-008)
-**Especificación:** [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md) (CON-033, JUA-28, 22-12): texto exacto en castellano y catalán, qué pasa con cada decisión y decisiones D-01 a D-05. Donde este resumen diga otra cosa, manda la especificación.
+**Especificación:** [consentimiento-ella-v0.1.6](./consentimiento-ella-v0.1.6.md) (CON-033, JUA-28, 22-12): texto exacto en castellano y catalán, qué pasa con cada decisión y decisiones D-01 a D-05. Donde este resumen diga otra cosa, manda la especificación.
 
 Dispositivo de control de la persona afectada · **mensaje contra la coerción, antes de elegir** (V-11) · qué se guardaría, dónde, para qué, qué no puede concluir, cómo retirarlo, límite sin conexión · alcances uno a uno (Sí/No, sin preselección), cada uno con lo que él puede deducir (CON-030 §2.1) · «Rechazar» y «Aceptar» con igual peso · nunca en el dispositivo de quien consulta.
 
@@ -118,16 +119,16 @@ Sustituyen el bloque de fase; nunca muestran una fase no vigente.
 | 1.2e | Patrón sin evidencia | — (sin cambio visible) | — | Estado normal |
 | 1.2f | Fuera de vigencia | No podemos mostrar el ciclo con la información disponible. | Ver por qué | Rueda oculta |
 
-### 2.1 · Cómo funciona — ESPECIFICADA
+### 2.1 · Cómo funciona — CONSTRUIDA en la demostración
 «← Hoy» · acordeón: Qué datos usa · Por qué es una ventana · Actualización y caducidad · Anticoncepción · Lo que nunca deduce · Personalización local · enlace a SPM y TDPM. Funciona sin conexión; accesible con teclado y lector de pantalla.
 
-### 2.2 · Antes de la regla — ESPECIFICADA (revisión clínica)
+### 2.2 · Antes de la regla — CONSTRUIDA en la demostración
 «← Cómo funciona» · introducción · No es universal · Qué distingue SPM y TDPM · Consona no diagnostica (sin patrón por defecto) · Cuándo buscar atención sanitaria · cierre con una pregunta abierta.
 
-### 2.3 · Contenido educativo — ESPECIFICADA
+### 2.3 · Contenido educativo — CONSTRUIDA en la demostración (parcial)
 Pestaña Comprender · acceso a Cómo funciona · temas: el cuerpo en cada fase, variabilidad, consentimiento, sesgo de atribución, anticoncepción · cada artículo termina en pregunta o acción propia · sin «leído», progreso ni rachas.
 
-### 2.4 · Fuentes — PENDIENTE
+### 2.4 · Fuentes — CONSTRUIDA en la demostración
 «← volver» · lista fija de las referencias de la pantalla de la que se viene, en el orden de su bloque «Fuentes» · autoría, título, año y revista o institución, como texto · enlace opcional con aviso antes de salir de la app · sin contadores ni registro de qué se abre.
 
 ### C.1 · Control de datos — CONSTRUIDA (parcial)
@@ -139,7 +140,7 @@ Tres mensajes distintos: A · solicitud emitida · B · entrega no confirmable �
 ### C.3 · Ayuda de la app de él — CONSTRUIDA en la demostración (CON-030 §5.2 · DER-02 de «Antes de la regla»)
 *(28-12-2026, revisión clínica de JUA-16, PR-17 y PR-24)* Siempre accesible desde la cabecera, también antes de emparejar. Escrita en la propia app, sin red. Por este orden:
 
-1. **Si hace falta ayuda ahora:** el texto de DER-02 de [`spm-tdpm-v0.8.3.md`](../education/spm-tdpm-v0.8.3.md), con el 112, el 024 y el 016.
+1. **Si hace falta ayuda ahora:** el texto de DER-02 de [`spm-tdpm-v0.8.4.md`](../education/spm-tdpm-v0.8.4.md), con el 112, el 024 y el 016.
 2. **Si pierdes el móvil** (solo con un vínculo). Solo texto: el cierre del vínculo lo envía la app de ella y no necesita el móvil perdido, así que esta parte no ofrece ninguna acción.
 
 > ES: Si pierdes el móvil, pídele que deje de compartir o que os emparejéis de nuevo.
@@ -156,6 +157,11 @@ Escrita en la propia app: abrirla no llama al servidor intermediario ni deja ras
 4. **Salida rápida** y **borrar todo**, siempre a mano (CON-030 §2.2).
 
 Nueva el 17-12-2026.
+
+### A.4 · Todo lo que lee tu pareja — CONSTRUIDA en la demostración (BIE-06 y B-07 de la bienvenida · CON-033 §4.7)
+Desde 0.2 y, siempre, desde «Qué compartes» de su pantalla principal · dos frases que explican que está escrito para él · índice con la bienvenida, las tarjetas de las cuatro fases y «Comprender» entero · las mismas pantallas y el mismo texto que en la app de él, en solo lectura · sin datos, sin desbloquear y sin decirle a nadie qué se abre.
+
+Nueva el 29-12-2026.
 
 ### X.1 · Datos semilla — BLOQUEADA (ADR-001 C9)
 Pregunta de método hormonal primero (No / Sí, cuál / Prefiero no decir) · último inicio de sangrado (solo fechas pasadas, sin texto libre) · *(P-2 validada)* duraciones habituales de ciclo y sangrado, opcionales, con «No lo sé» → sangrado días 1–5 (D-15 · JUA-28) · fechas anteriores (3–6 máx.) · no se muestran como historial navegable.
@@ -220,10 +226,10 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 
 | ID | Pantalla | Qué muestra P-2 | Con qué choca | Qué hay que decidir o corregir | Destino |
 |---|---|---|---|---|---|
-| D-17 | X.2 | La frecuencia del consentimiento como opciones abiertas: una vez por alcance, renovación periódica o en cada envío. | DA-08 (decidido el 19 oct 2026): consentimiento inicial sin renovación periódica; revisión, cambio o retirada cuando ella quiera. | Corregir el wireframe: una sola opción, la decidida. | JUA-28 **Resuelta (22-12-2026):** un consentimiento inicial, sin renovación ni recordatorios (DA-08; [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md), CS-12). |
-| D-18 | X.2 | El dispositivo de control calcula localmente y el de quien consulta recibe fase, día, ventana y actualización. | CON-008, requisito 9: el dispositivo de control no pide, no muestra ni guarda datos de ciclo ni derivados. ADR-001 §2: los derivados tampoco pueden pasar por un servidor. | Tratarlo como una opción más de la revisión arquitectónica de JUA-28, no como diseño validado. Si solo viajan derivados, el traspaso tendría que ser directo entre dispositivos o depender de la excepción de JUA-29. | JUA-28 **Resuelta:** con el modelo E, los datos se quedan en el móvil de ella y a él solo le llega el resultado, cifrado (JUA-42, CON-030 D-12; [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md), apartado 1). |
+| D-17 | X.2 | La frecuencia del consentimiento como opciones abiertas: una vez por alcance, renovación periódica o en cada envío. | DA-08 (decidido el 19 oct 2026): consentimiento inicial sin renovación periódica; revisión, cambio o retirada cuando ella quiera. | Corregir el wireframe: una sola opción, la decidida. | JUA-28 **Resuelta (22-12-2026):** un consentimiento inicial, sin renovación ni recordatorios (DA-08; [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.6.md), CS-12). |
+| D-18 | X.2 | El dispositivo de control calcula localmente y el de quien consulta recibe fase, día, ventana y actualización. | CON-008, requisito 9: el dispositivo de control no pide, no muestra ni guarda datos de ciclo ni derivados. ADR-001 §2: los derivados tampoco pueden pasar por un servidor. | Tratarlo como una opción más de la revisión arquitectónica de JUA-28, no como diseño validado. Si solo viajan derivados, el traspaso tendría que ser directo entre dispositivos o depender de la excepción de JUA-29. | JUA-28 **Resuelta:** con el modelo E, los datos se quedan en el móvil de ella y a él solo le llega el resultado, cifrado (JUA-42, CON-030 D-12; [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.6.md), apartado 1). |
 | D-19 | 1.1 | «Próxima menstruación 30 oct – 5 nov» en el bloque principal, en lugar de la ventana de la fase actual; arco exterior con esa ventana. | Panel v1.1.0 §3 (bloque «Ventana y actualización») y RU-06: la ventana que se dibuja es la de la fase actual. IT-06 prohíbe cuentas atrás. Una fecha prevista de la próxima regla en la home de quien consulta es una predicción que la especificación no contempla. | Decidir si la home muestra la próxima menstruación prevista. Si se aprueba, añadirlo a la especificación con sus reglas; si no, volver a la ventana de la fase. | JUA-30 **Resuelta (12-11-2026):** la home muestra la cuenta atrás de la siguiente menstruación en intervalo (Panel v1.2.0 §3.3) y el calendario muestra las previstas (§3.4). |
-| D-20 | X.1 | Duraciones habituales con valores ya seleccionados: «Ciclo 28 días» y «Sangrado 5 días». | CON-007: ninguna opción preseleccionada. `13-cycle-variability.md`: no hay un ciclo «normal» de 28 días. | Campos vacíos por defecto; «No lo sé» como opción explícita. | JUA-28 **Resuelta (22-12-2026):** sin nada marcado y con «No lo sé»; las duraciones son datos de ella, sin alcance propio ([consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md), apartado 6 y D-02). |
+| D-20 | X.1 | Duraciones habituales con valores ya seleccionados: «Ciclo 28 días» y «Sangrado 5 días». | CON-007: ninguna opción preseleccionada. `13-cycle-variability.md`: no hay un ciclo «normal» de 28 días. | Campos vacíos por defecto; «No lo sé» como opción explícita. | JUA-28 **Resuelta (22-12-2026):** sin nada marcado y con «No lo sé»; las duraciones son datos de ella, sin alcance propio ([consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.6.md), apartado 6 y D-02). |
 
 ## Historial
 
@@ -241,12 +247,13 @@ Estos puntos de P-2 chocan con decisiones ya tomadas o con la especificación vi
 | v0.5.2 | 10 dic 2026 | Nueva pantalla C.3 en la app de él: ayuda si pierde el móvil (CON-030 §5.2, un vínculo a la vez). |
 | v0.5.3 | 17 dic 2026 | Mensajes contra la coerción (CON-013 V-11): en 0.1a y C.1 para él (C.1, construido en `src/App.jsx`), y en 0.2 para ella. Pantallas nuevas de la app de ella: A.0, bienvenida de Consona Ella, y A.3, ayuda. |
 | v0.5.4 | 21 dic 2026 | Demostración funcional de la app de ella sobre el protocolo del prototipo, con datos ficticios (`prototipo/demo-ella/`, JUA-41): A.0, 0.2, A.1, A.2 y A.3, más la invitación, el código, la vista «así lo verá tu pareja» y el aviso al retirar (V-12). A.0 y A.3 pasan a construidas en la demostración; 0.2, A.1 y A.2 siguen bloqueadas para datos reales. Textos sin documento aprobado, marcados en el código. |
-| v0.5.5 | 22 dic 2026 | 0.2 enlaza su especificación, [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.5.md) (JUA-28). D-17, D-18 y D-20 resueltas. |
-| v0.5.6 | 28 dic 2026 | A.1: la demostración de la app de ella ya tiene el aviso antes de borrar y las duraciones habituales. Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.5.md). |
+| v0.5.5 | 22 dic 2026 | 0.2 enlaza su especificación, [consentimiento-ella-v0.1.0](./consentimiento-ella-v0.1.6.md) (JUA-28). D-17, D-18 y D-20 resueltas. |
+| v0.5.6 | 28 dic 2026 | A.1: la demostración de la app de ella ya tiene el aviso antes de borrar y las duraciones habituales. Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.6.md). |
 | v0.5.7 | 28 dic 2026 | Revisión clínica de JUA-16: sin «menstruación estimada» ni ciclos estimados sin fecha reciente. Pasada la ventana prevista, estado «Sin fecha reciente» (1.2) con contenido general de las fases; el calendario (1.3), sin reglas previstas (panel v1.6.0, [home-prevision-v0.1.4](../education/home-prevision-v0.1.6.md)). |
-| v0.5.8 | 28 dic 2026 | Revisión clínica de JUA-16, bienvenida: el piloto no pregunta por el método anticonceptivo, así que el estado 1.2 de anticoncepción no se usa (panel v1.6.1). Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.5.md). |
-| v0.5.9 | 28 dic 2026 | Revisión clínica de JUA-16, rueda: rótulo «Fase estimada» sobre la rueda de 1.1 y estado sin estimación con «No se puede estimar la fase actual ni la próxima regla» (panel v1.6.2; [rueda-ciclo-v0.1.2](../education/rueda-ciclo-v0.1.2.md), [home-prevision-v0.1.5](../education/home-prevision-v0.1.6.md)). |
-| v0.5.10 | 28 dic 2026 | Revisión clínica de JUA-16, previsión: fuera los «Días previos a la menstruación» de 1.1 (D-13); el calendario 1.3 muestra «Reglas registradas» y una sola «Próxima regla estimada» (panel v1.6.3, [home-prevision-v0.1.6](../education/home-prevision-v0.1.6.md)). Enlaces a [consentimiento-ella-v0.1.4](./consentimiento-ella-v0.1.5.md). |
+| v0.5.8 | 28 dic 2026 | Revisión clínica de JUA-16, bienvenida: el piloto no pregunta por el método anticonceptivo, así que el estado 1.2 de anticoncepción no se usa (panel v1.6.1). Enlaces a [consentimiento-ella-v0.1.3](./consentimiento-ella-v0.1.6.md). |
+| v0.5.9 | 28 dic 2026 | Revisión clínica de JUA-16, rueda: rótulo «Fase estimada» sobre la rueda de 1.1 y estado sin estimación con «No se puede estimar la fase actual ni la próxima regla» (panel v1.6.2; [rueda-ciclo-v0.1.2](../education/rueda-ciclo-v0.1.3.md), [home-prevision-v0.1.5](../education/home-prevision-v0.1.6.md)). |
+| v0.5.10 | 28 dic 2026 | Revisión clínica de JUA-16, previsión: fuera los «Días previos a la menstruación» de 1.1 (D-13); el calendario 1.3 muestra «Reglas registradas» y una sola «Próxima regla estimada» (panel v1.6.3, [home-prevision-v0.1.6](../education/home-prevision-v0.1.6.md)). Enlaces a [consentimiento-ella-v0.1.4](./consentimiento-ella-v0.1.6.md). |
 | v0.5.11 | 28 dic 2026 | Revisión clínica de JUA-16, tarjetas: en 1.1 van bajo «Sobre la fase estimada», con su nota, y en versión compacta (panel v1.6.4; índice de tarjetas H-11 y H-12). |
 | v0.5.12 | 28 dic 2026 | Revisión clínica de JUA-16, ayuda urgente: C.3 pasa a ser la ayuda de la app de él, siempre en la cabecera, con el 112, el 024 y el 016 primero; A.3 añade el 024. |
-| v0.5.13 | 28 dic 2026 | Revisión clínica de JUA-16, sugerencias de la app de ella ([app-ella-sugerencias-v0.1.2](../education/app-ella-sugerencias-v0.1.2.md)): el indicador de A.1 dice «como máximo» y lleva «Más información»; la vista previa, «puede ver». Enlaces a [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.5.md). |
+| v0.5.13 | 28 dic 2026 | Revisión clínica de JUA-16, sugerencias de la app de ella ([app-ella-sugerencias-v0.1.2](../education/app-ella-sugerencias-v0.1.2.md)): el indicador de A.1 dice «como máximo» y lleva «Más información»; la vista previa, «puede ver». Enlaces a [consentimiento-ella-v0.1.5](./consentimiento-ella-v0.1.6.md). |
+| v0.5.14 | 29 dic 2026 | Contenido educativo en las demostraciones, desde un módulo común generado de los documentos: 0.1, 2.1, 2.2, 2.3 y 2.4 en la app de él, con la navegación P-1, y la pantalla nueva A.4, «Todo lo que lee tu pareja», en la de ella (BIE-06). Enlaces a [consentimiento-ella-v0.1.6](./consentimiento-ella-v0.1.6.md) y [spm-tdpm-v0.8.4](../education/spm-tdpm-v0.8.4.md). Textos de él corregidos: las fechas de ella no salen de su móvil ([bienvenida-v0.1.3](../education/bienvenida-v0.1.3.md) y [rueda-ciclo-v0.1.3](../education/rueda-ciclo-v0.1.3.md)). |

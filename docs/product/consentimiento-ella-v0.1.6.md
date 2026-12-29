@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Issue | JUA-28 (CON-033). Relacionadas: JUA-41 (app de ella), JUA-22 (revisión jurídica), JUA-44 (violencia tecnológica y EIPD), JUA-66 (catalán) |
-| Versión | v0.1.5 · 28 dic 2026 |
+| Versión | v0.1.6 · 29 dic 2026 |
 | Estado | **Propuesta para revisar.** Producto decidió D-01 y D-02 el 22-12 (apartado 10). Después la revisan la persona jurista (JUA-22) y la persona experta en violencia (JUA-44); el catalán, una persona nativa (JUA-66). |
 | Construido en | Demostración de la app de ella con datos ficticios, `prototipo/demo-ella/` (PR #106). El apartado 11 dice en qué se diferencia de esta especificación. |
 | Fuentes | ADR-001 §3 y C3 · [CON-007](../security/CON-007_AUTORIZACION_REVOCACION_Y_OFFLINE.md) · [CON-030](../security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md) §2.1, §2.2, §6 y §8 · [JUA-42](../security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md) §1.1, §4.2 y §4.3.1 · [CON-013](../security/CON-013_VIOLENCIA_TECNOLOGICA.md) V-08 a V-12 · [Panel](./panel-principal-v1.1.0.md) DA-01 a DA-11 · [Mapa de pantallas](./mapa-de-pantallas.md) 0.2 |
@@ -168,7 +168,21 @@ La vista usa las pantallas de la app de él con el mismo resultado que iría en 
 | Es una simulación hecha en tu móvil con tus datos, no una confirmación de lo que conserva su app. | És una simulació feta al teu mòbil amb les teves dades, no una confirmació del que conserva la seva app. |
 | Lo que tu pareja tenga apuntado fuera de la app, como una captura o una nota, queda fuera. | El que la teva parella tingui apuntat fora de l'app, com una captura o una nota, queda fora. |
 
-### 4.7. Botones
+### 4.7. Lo que lee tu pareja
+
+*(v0.1.6)* El bloque BIE-06 de la [bienvenida](../education/bienvenida-v0.1.3.md), con su texto exacto y el botón «Ver todo lo que lee tu pareja». Va aquí, antes de los botones, y siempre en su pantalla principal, debajo de «Qué compartes».
+
+El botón abre, en solo lectura, las mismas pantallas y el mismo texto que la app de él (B-07): la bienvenida (BIE-01 a BIE-04, con el mensaje contra la coerción que él lee en el primer paso), «Cómo funciona» (RUE-04 a RUE-09 de [`rueda-ciclo-v0.1.3.md`](../education/rueda-ciclo-v0.1.3.md)), las tarjetas de las cuatro fases, las cuatro pantallas de «Comprender» y «Antes de la regla», con sus fuentes.
+
+Es contenido fijo: no usa sus datos, no pide desbloquear, no usa la red y no anota qué se abre. Al volver al consentimiento, lo que estuviera eligiendo sigue igual. Delante del índice, dos frases **propuestas**, porque los textos están escritos para él:
+
+> ES: Es lo que lee tu pareja en su app, palabra por palabra. Está escrito para tu pareja: donde dice «tu pareja», habla de ti.
+> CA: És el que llegeix la teva parella a la seva app, paraula per paraula. Està escrit per a la teva parella: on diu «la teva parella», parla de tu.
+
+> ES: Es contenido general, igual para todo el mundo: no usa tus datos. Consona no te dice qué ha leído tu pareja, ni le dice que tú lo has abierto.
+> CA: És contingut general, igual per a tothom: no fa servir les teves dades. Consona no et diu què ha llegit la teva parella, ni li diu que tu ho has obert.
+
+### 4.8. Botones
 
 | | ES | CA | Comportamiento |
 |---|---|---|---|
@@ -340,6 +354,7 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 | Sin comprobación de bloqueo de pantalla ni de instalación (apartado 8): en un navegador no se puede saber. | Queda para la app real; en la demostración, una nota. |
 | ~~Sin duraciones habituales (D-02).~~ | Hecho el 28-12, con de dónde sale cada duración (apartado 6). |
 | ~~Sin aviso antes de borrar una regla (apartado 6).~~ | Hecho el 28-12, con los casos de la v0.1.1. |
+| ~~Sin «Lo que lee tu pareja» (4.7).~~ | Hecho el 29-12, con el contenido en un módulo común a las dos demostraciones ([`prototipo/contenido/`](../../prototipo/contenido/)). |
 | Solo en castellano. | Catalán tras JUA-66. |
 
 ## 12. Criterios de aceptación de JUA-28
@@ -356,6 +371,7 @@ La [demostración de la app de ella](../../prototipo/demo-ella/) (PR #106) sigue
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| v0.1.6 | 29 dic 2026 | Nuevo apartado 4.7: «Lo que lee tu pareja» (BIE-06 y B-07 de la bienvenida), aquí y en la pantalla principal; los botones pasan al 4.8. |
 | v0.1.5 | 28 dic 2026 | Apartado 4.6: «Ver lo que puede ver tu pareja», sin afirmar que lo recibe (revisión clínica de JUA-16, SUG-07). |
 | v0.1.4 | 28 dic 2026 | Apartado 4.5: el calendario muestra solo la próxima regla prevista (revisión clínica de JUA-16; CON-030 §2.1, al día). |
 | v0.1.3 | 28 dic 2026 | Apartado 4.5: nota sobre los anticonceptivos hormonales junto al alcance `fase` (revisión clínica de JUA-16; sin preguntar por el método). |
