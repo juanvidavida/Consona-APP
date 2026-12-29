@@ -26,7 +26,7 @@ export const DOCUMENTOS = {
   comoFunciona: 'rueda-ciclo-v0.1.3.md',
   antes: 'spm-tdpm-v0.8.4.md',
   menstruacion: 'menstruacion-v0.3.4.md',
-  folicular: 'folicular-v0.3.3.md',
+  folicular: 'folicular-v0.3.4.md',
   ovulatoria: 'ovulatoria-v0.2.4.md',
   lutea: 'lutea-v0.4.4.md',
   tarjetasMenstruacion: 'home-cards-menstruation-v0.7.0.md',

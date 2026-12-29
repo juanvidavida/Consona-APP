@@ -11,6 +11,7 @@ import { readFile } from 'node:fs/promises'
 import { aplazar } from '../../src/motor/sugerencia.js'
 import { Laboratorio, MS_DIA, reglasSinteticas } from '../laboratorio/escenario.js'
 import { calcularAlcances } from '../protocolo/resultado.js'
+import { BIENVENIDA } from '../contenido/contenido.js'
 import { AVISO_BORRAR, DURACIONES, PROMESA, TEXTOS, avisoBorrar, estadoPropio, lineasDuraciones, lineasIndicador, listaConArticulo, sugerenciaDeHoy, textoCambio, textoRetirar } from '../demo-ella/presentacion.js'
 
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10)
@@ -36,7 +37,7 @@ test('demo de ella: los textos aprobados son, letra por letra, los de los docume
 })
 
 test('demo de ella: la promesa y su «Más información» son los de la especificación (CON-033 §4.3) y sus orígenes', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.7.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.8.md')
   const jua42 = await leer('docs/security/JUA-42_REVISION_ARQUITECTONICA_MODELO_E.md')
   const con030 = await leer('docs/security/CON-030_ARQUITECTURA_PRIMERA_VERSION.md')
   // El primero, el de los metadatos, está adaptado de JUA-42 (CON-030 §6.5): solo se comprueba en la especificación
@@ -47,12 +48,18 @@ test('demo de ella: la promesa y su «Más información» son los de la especifi
 })
 
 test('demo de ella: la nota sobre los anticonceptivos hormonales es la de la especificación (CON-033 §4.5)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.7.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.8.md')
   assert.ok(con033.includes(`> ES: ${TEXTOS.anticonceptivos}`))
 })
 
+test('demo de ella: la casilla de edad es la de la especificación (CON-033 §8) y la misma que marca él (BIE-05)', async () => {
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.8.md')
+  assert.ok(con033.includes(`> ES: ${TEXTOS.edad}`))
+  assert.ok(BIENVENIDA.confirmacion.casillas.includes(TEXTOS.edad))
+})
+
 test('demo de ella: el aviso antes de borrar una regla es el de la especificación (CON-033 §6)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.7.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.8.md')
   assert.ok(con033.includes(`> ES: ${AVISO_BORRAR.pregunta}`))
   for (const t of [AVISO_BORRAR.conEnvio, `${AVISO_BORRAR.hasta('{fecha}', false)} · Dejar de compartir ya`, AVISO_BORRAR.hasta('{fecha}', true)]) {
     assert.ok(con033.includes(`| ${t} |`), t)
@@ -91,7 +98,7 @@ test('demo de ella: el aviso antes de borrar habla de él solo si él puede tene
 })
 
 test('demo de ella: los textos de las duraciones habituales son los de la especificación (CON-033 §6)', async () => {
-  const con033 = await leer('docs/product/consentimiento-ella-v0.1.7.md')
+  const con033 = await leer('docs/product/consentimiento-ella-v0.1.8.md')
   const { ciclo, sangrado } = DURACIONES
   const textos = [
     DURACIONES.explicacion, DURACIONES.aviso, ciclo.calculado('{n}', '{k}'), ciclo.distinto('{d}'), ciclo.declarado('{d}'), ciclo.referencia('{n}'),
